@@ -1,0 +1,11 @@
+{
+  "name": "医学研究支援アプリ（独立版）",
+  "short_name": "研究支援（独立版）",
+  "display": "standalone",
+  "start_url": "../index.html",
+  "background_color": "#f4f6f5",
+  "theme_color": "#00854a",
+  "icons": [
+    { "src": "icon.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }
+  ]
+}
