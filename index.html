@@ -270,6 +270,11 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .fieldhint{margin:.35rem 0 0;color:var(--ink2)}
 .pl-num{display:inline-block;border-radius:8px;padding:.12rem.55rem;font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-meta{font-size:.82rem;color:var(--ink2)}
+/* 倫理申請：研究計画書の取り込み場所をひと目で分かるよう枠で囲んで示す */
+.srcbox{border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0}
+.srcbox h2{margin:0 0 .35rem;font-size:1.08rem}
+.srcbox label{font-weight:700}
+.srcbox select{font-size:1rem;padding:.55rem .6rem}
 </style>
 </head>
 <body>
@@ -295,8 +300,8 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。関連する教科書ページを自動で探して案内します。</li>
 <li><b>添削</b>：文章の形式面チェック（文体の混在、長文、表記ゆれ等）と根拠ページの案内を行います。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
-<li><b>研究計画書・倫理申請書</b>：書式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、研究計画書を選ぶと全書類へ一括で反映できます。</li>
-<li><b>その他</b>：計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の14項目（通常版と同じ構成）。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。</li>
+<li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、画面上部の「研究計画書を取り込む」で研究計画書を選ぶと全書類へ一括で反映できます。</li>
+<li><b>その他</b>：研究計画書、計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の15項目。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。</li>
 </ol>
 <p class="small">AIによる自動執筆・AI添削・AI解析はサーバーが必要なため、この独立版では実行できません。各画面ではテンプレートと教科書の該当ページへの案内で支援します。数値は入力されたものだけを使い、捏造しません。</p>
 <p class="small">ホーム画面に追加すると、アイコンからフルスクリーンで起動できます（App Storeアプリではありません）。</p>
@@ -350,7 +355,8 @@ var store = (function(){
   if (!data.drafts) data.drafts = [];       /* 論文下書き */
   if (!data.abstracts) data.abstracts = []; /* 抄録下書き */
   if (!data.notes) data.notes = [];         /* 研究ノート */
-  if (!data.plans) data.plans = [];         /* 計画書・倫理 */
+  if (!data.plans) data.plans = [];         /* 倫理審査申請書類 */
+  if (!data.researchPlans) data.researchPlans = []; /* 研究計画書（「その他」で作成） */
   if (!data.presentations) data.presentations = [];
   if (!data.planFormats) data.planFormats = [];
   if (!data.planSeq || typeof data.planSeq!=="object" || Array.isArray(data.planSeq)) data.planSeq = {}; /* 倫理申請の受付番号カウンタ（年ごと・削除しても再利用しない） */
@@ -375,7 +381,7 @@ var store = (function(){
 })();
 function ensureData(){
   var d = store.data;
-  ["drafts","abstracts","notes","plans","presentations","planFormats","screening","milestones","dataDict","participants","authors","reviewer","rehearsals","citations","datasets","analyses"].forEach(function(k){ if (!Array.isArray(d[k])) d[k] = []; });
+  ["drafts","abstracts","notes","plans","researchPlans","presentations","planFormats","screening","milestones","dataDict","participants","authors","reviewer","rehearsals","citations","datasets","analyses"].forEach(function(k){ if (!Array.isArray(d[k])) d[k] = []; });
   if (!d.crf || !Array.isArray(d.crf.fields) || !Array.isArray(d.crf.records)) d.crf = {fields:[], records:[]};
   if (!d.settings) d.settings = {font:"normal", layout:"auto"};
   if (!d.pico) d.pico = {p:"",i:"",c:"",o:"",question:""};
@@ -411,7 +417,7 @@ function applySettings(){
 }
 function renderCounts(){
   var d = store.data;
-  var t = "論文下書き "+d.drafts.length+"件 ／ 抄録 "+d.abstracts.length+"件 ／ 研究ノート "+d.notes.length+"件 ／ 計画書・倫理 "+d.plans.length+"件 ／ 発表資料 "+d.presentations.length+"件";
+  var t = "論文下書き "+d.drafts.length+"件 ／ 抄録 "+d.abstracts.length+"件 ／ 研究ノート "+d.notes.length+"件 ／ 倫理申請 "+d.plans.length+"件 ／ 研究計画書 "+(d.researchPlans? d.researchPlans.length: 0)+"件 ／ 発表資料 "+d.presentations.length+"件";
   var el = $("#settingsCounts"); if (el) el.textContent = t;
   var hc = [["#hcDrafts",d.drafts.length],["#hcAbstracts",d.abstracts.length],["#hcNotes",d.notes.length],["#hcPlans",d.plans.length],["#hcPres",d.presentations.length]];
   hc.forEach(function(p){ var n = $(p[0]); if (n) n.textContent = p[1]; });
@@ -468,7 +474,7 @@ var TABS = [
   {id:"abstract",name:"抄録",  long:"抄録作成",             icon:"fileText",     color:"#0e7c9c", tc:"abstracts"},
   {id:"proof",  name:"添削",   long:"添削",                 icon:"spellCheck",   color:"#bc3f2a", tc:"reviews"},
   {id:"pres",   name:"発表",   long:"発表資料",             icon:"presentation", color:"#6c4ab0", tc:"presentations"},
-  {id:"plan",   name:"計画",   long:"研究計画書・倫理申請書", icon:"shield",     color:"#8a5a2b", tc:"protocols"},
+  {id:"plan",   name:"倫理",   long:"倫理審査申請書類", icon:"shield",     color:"#8a5a2b", tc:"protocols"},
   {id:"other",  name:"その他", long:"その他",               icon:"grid",         color:"#5b6b7a", tc:"more"}
 ];
 var currentTab = "home";
@@ -538,7 +544,7 @@ function renderHome(){
     '<button type="button" class="stat tc-drafts" data-goto="paper"><b id="hcDrafts">0</b><span>論文下書き</span></button>' +
     '<button type="button" class="stat tc-abstracts" data-goto="abstract"><b id="hcAbstracts">0</b><span>抄録</span></button>' +
     '<button type="button" class="stat tc-more" data-goto="other"><b id="hcNotes">0</b><span>研究ノート</span></button>' +
-    '<button type="button" class="stat tc-protocols" data-goto="plan"><b id="hcPlans">0</b><span>計画書・倫理</span></button>' +
+    '<button type="button" class="stat tc-protocols" data-goto="plan"><b id="hcPlans">0</b><span>倫理申請</span></button>' +
     '<button type="button" class="stat tc-presentations" data-goto="pres"><b id="hcPres">0</b><span>発表資料</span></button>' +
   '</div></div>' +
   '<div class="card"><h3 style="margin-top:0">全体検索（書籍全文・下書き・ノート）</h3>' +
@@ -1953,8 +1959,27 @@ refreshSizes(); refreshSrc(); refreshList();
 }
 
 /* ================= PLAN / ETHICS ================= */
+/* 研究計画書の書式（16項目）。研究計画書の作成・編集は「その他」の「研究計画書」で行い、
+   このタブ（倫理審査申請書類）には書式として出さない。 */
 var GENERIC_FORMAT = ["研究課題名","研究責任者・所属","共同研究者","背景・目的","研究デザイン","対象者（選択・除外基準）","介入・観察内容","主要評価項目","副次評価項目","サンプルサイズと根拠","統計解析方法","倫理的配慮（同意取得）","個人情報の取り扱い","利益相反","研究期間","データ管理・保管"];
+var RESEARCH_FORMAT_NAME = "汎用書式（16項目）";
 var UNFILLED = "（未入力）";
+/* 旧仕様で倫理タブ側に保存された研究計画書（汎用書式）を、研究計画書の保存先へ移す（内容はそのまま保持） */
+function migrateResearchPlans(){
+  if (!Array.isArray(store.data.researchPlans)) store.data.researchPlans = [];
+  var keep = [], moved = false;
+  store.data.plans.forEach(function(p){
+    if (p.format === RESEARCH_FORMAT_NAME){ store.data.researchPlans.push(p); moved = true; }
+    else keep.push(p);
+  });
+  if (moved){ store.data.plans = keep; store.save(); }
+}
+/* 取り込み元として、倫理申請書類と研究計画書の両方から探す */
+function findPlanById(id){
+  var p = store.data.plans.filter(function(x){ return x.id===id; })[0];
+  if (p) return p;
+  return (store.data.researchPlans||[]).filter(function(x){ return x.id===id; })[0] || null;
+}
 /* ---- 江東リハビリテーション病院 倫理様式（様式第1号〜第4号） ----
    施設名・宛名・委員長名・院長名などの固定文は様式の原文どおり保持する。
    defaults は様式に印字された選択肢・文言で、新規作成時にそのまま入る（編集可）。 */
@@ -2076,15 +2101,18 @@ function sortedPlans(){
 }
 function renderPlan(){
 var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
+migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
-'<h1>研究計画書・倫理申請書</h1>' +
-'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8.0001号」のドット形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。</p>' +
-'<div class="formgrid c2"><div><label for="plFormat">書式</label><select id="plFormat"></select></div>' +
-'<div><label for="plSrc">取り込む元の資料（任意）</label><select id="plSrc"></select></div></div>' +
-'<p><button type="button" class="btn sub" id="plImport">元の資料から反映</button> ' +
+'<h1>倫理審査申請書類</h1>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8.0001号」のドット形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」で行います。</p>' +
+'<div class="srcbox"><h2>研究計画書を取り込む</h2>' +
+'<p class="small" style="margin:.2rem 0 .5rem">ここで研究計画書を選ぶと、その内容が下の申請書類の全項目に自動で入ります。研究計画書は「その他」タブの「研究計画書」で作成・編集します。</p>' +
+'<label for="plSrc">取り込む研究計画書</label><select id="plSrc"></select>' +
+'<p style="margin:.7rem 0 0"><button type="button" class="btn" id="plImport">この書類に反映する</button> ' +
 '<button type="button" class="btn sub" id="plReflectAll">全書類へ一括再反映</button></p>' +
-'<p class="small">「元の資料」で研究計画書（保存済みの計画書・倫理申請書）を選ぶと、その内容が対象の書類の全項目に反映されます。計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。</p>' +
+'<p class="small" style="margin:.5rem 0 0">計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。論文・抄録の下書きから取り込むこともできます。</p></div>' +
+'<div><label for="plFormat">書式（倫理審査の様式）</label><select id="plFormat"></select></div>' +
 '<div class="formgrid c3"><div><label for="plApplyDate">申請日</label><input type="date" id="plApplyDate"></div>' +
 '<div><label for="plPeriodStart">研究期間（開始）</label><input type="date" id="plPeriodStart"></div>' +
 '<div><label for="plPeriodEnd">研究期間（終了）</label><input type="date" id="plPeriodEnd"></div></div>' +
@@ -2102,19 +2130,26 @@ el.innerHTML =
 '<h2>保存済みの申請書類（受付番号順）</h2><div id="plList"></div>';
 var currentId = null;
 var currentReceipt = null;
+/* 一覧にない旧書式で保存された書類を開いたときの受け皿（項目は保存内容から復元する） */
+var legacyFmt = null;
+function activeFormat(){
+if (legacyFmt) return legacyFmt;
+return formats()[parseInt($("#plFormat").value,10)||0];
+}
 function formats(){
-var f = [{name:"汎用書式（16項目）", items:GENERIC_FORMAT}];
+var f = [];
 KOTO_FORMATS.forEach(function(x){ f.push(x);});
 store.data.planFormats.forEach(function(x){ f.push(x);});
 return f;
 }
-function currentFormat(){ return formats()[parseInt($("#plFormat").value,10)||0]; }
+function currentFormat(){ return activeFormat(); }
 function refreshFormats(){
 $("#plFormat").innerHTML = formats().map(function(f,i){ return '<option value="'+i+'">'+esc(f.name)+'</option>';}).join("");
 }
 function refreshSrc(){
-var opts = ['<option value="">取り込まない</option>'];
-sortedPlans().forEach(function(p){ opts.push('<option value="plan:'+p.id+'">計画書：'+esc(p.receiptNo||"番号なし")+" "+esc(p.title||"無題")+'</option>');});
+var opts = ['<option value="">選択してください（取り込まない）</option>'];
+(store.data.researchPlans||[]).forEach(function(p){ opts.push('<option value="plan:'+p.id+'">研究計画書：'+esc(p.title||"無題")+'</option>');});
+sortedPlans().forEach(function(p){ opts.push('<option value="plan:'+p.id+'">申請書類：'+esc(p.receiptNo||"番号なし")+" "+esc(p.title||"無題")+'</option>');});
 store.data.drafts.forEach(function(d){ opts.push('<option value="paper:'+d.id+'">論文：'+esc(d.title||"無題")+'</option>');});
 store.data.abstracts.forEach(function(d){ opts.push('<option value="abs:'+d.id+'">抄録：'+esc(d.title||"無題")+'</option>');});
 $("#plSrc").innerHTML = opts.join("");
@@ -2122,7 +2157,7 @@ $("#plSrc").innerHTML = opts.join("");
 function findSource(){
 var v = $("#plSrc").value; if (!v) return null;
 var parts = v.split(":");
-if (parts[0]==="plan"){ var p = store.data.plans.filter(function(x){ return x.id===parts[1];})[0]; return p? {kind:"plan", obj:p}: null; }
+if (parts[0]==="plan"){ var p = findPlanById(parts[1]); return p? {kind:"plan", obj:p}: null; }
 var coll = parts[0]==="abs"? store.data.abstracts: store.data.drafts;
 var d = coll.filter(function(x){ return x.id===parts[1];})[0];
 return d? {kind:parts[0], obj:d}: null;
@@ -2171,7 +2206,7 @@ return vals;
 }
 function periodText(){ return warekiPeriod($("#plPeriodStart").value, $("#plPeriodEnd").value); }
 function prefillPeriod(){
-var f = formats()[parseInt($("#plFormat").value,10)||0];
+var f = activeFormat();
 var pt = periodText(); if (!pt) return;
 f.items.forEach(function(it, i){
 var ta = $("#plF"+i); if (!ta || ta.value.trim()) return;
@@ -2180,7 +2215,7 @@ else if (it==="実施計画") ta.value = "対象：\n期間："+pt;
 });
 }
 function buildFields(values){
-var f = formats()[parseInt($("#plFormat").value,10)||0];
+var f = activeFormat();
 var vals = {};
 if (f.defaults) Object.keys(f.defaults).forEach(function(k){ vals[k] = f.defaults[k]; });
 if (values) Object.keys(values).forEach(function(k){ vals[k] = values[k]; });
@@ -2190,7 +2225,7 @@ return '<label for="plF'+i+'">'+esc(it)+'</label><textarea id="plF'+i+'" rows="3
 prefillPeriod();
 }
 function collect(){
-var f = formats()[parseInt($("#plFormat").value,10)||0];
+var f = activeFormat();
 var vals = {};
 f.items.forEach(function(it, i){ vals[it] = $("#plF"+i).value;});
 f.items.forEach(function(it){
@@ -2227,7 +2262,8 @@ $$("[data-load]", $("#plList")).forEach(function(b){ b.addEventListener("click",
 var p = store.data.plans.filter(function(x){ return x.id===b.dataset.load;})[0]; if (!p) return;
 currentId = p.id; currentReceipt = p.receiptNo || null;
 var idx = formats().findIndex(function(f){ return f.name===p.format;});
-if (idx>=0) $("#plFormat").value = idx;
+if (idx>=0){ legacyFmt = null; $("#plFormat").value = idx; }
+else legacyFmt = { name: p.format, items: Object.keys(p.values||{}) };
 setMeta(p);
 buildFields(p.values);
 updateReceiptLabel();
@@ -2237,7 +2273,7 @@ window.scrollTo({top:0, behavior:"smooth"});
 $$("[data-refl]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
 var p = store.data.plans.filter(function(x){ return x.id===b.dataset.refl;})[0]; if (!p) return;
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に「取り込む元の資料」で研究計画書などを選んでください。</div>'; window.scrollTo({top:0, behavior:"smooth"}); return; }
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に上の「研究計画書を取り込む」で研究計画書などを選んでください。</div>'; window.scrollTo({top:0, behavior:"smooth"}); return; }
 var items = null;
 formats().forEach(function(f){ if (f.name===p.format) items = f.items; });
 if (!items) items = Object.keys(p.values||{});
@@ -2253,30 +2289,30 @@ $$("[data-del]", $("#plList")).forEach(function(b){ b.addEventListener("click", 
 var delId = b.dataset.del;
 var gone = store.data.plans.filter(function(x){ return x.id===delId;})[0];
 store.data.plans = store.data.plans.filter(function(x){ return x.id!==delId;}); store.save();
-if (currentId===delId){ currentId = null; currentReceipt = null; setMeta(null); buildFields(null); }
+if (currentId===delId){ currentId = null; currentReceipt = null; legacyFmt = null; setMeta(null); buildFields(null); }
 refreshList(); refreshSrc(); updateReceiptLabel(); renderCounts();
 $("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(gone && gone.receiptNo? gone.receiptNo: "")+' の書類を削除しました。この番号は再利用されません。</div>';
 });});
 }
-$("#plFormat").addEventListener("change", function(){ buildFields(null);});
+$("#plFormat").addEventListener("change", function(){ legacyFmt = null; buildFields(null);});
 ["plApplyDate","plPeriodStart","plPeriodEnd"].forEach(function(id){
 $("#"+id).addEventListener("change", function(){ updateReceiptLabel(); prefillPeriod(); });
 });
 $("#plImport").addEventListener("click", function(){
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">「取り込む元の資料」を選んでください。</div>'; return; }
-var f = formats()[parseInt($("#plFormat").value,10)||0];
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">上の「研究計画書を取り込む」で、取り込む研究計画書を選んでください。</div>'; return; }
+var f = activeFormat();
 var vals = sourceValues(src, f.items);
 if (src.kind==="plan"){
 if (src.obj.periodStart) $("#plPeriodStart").value = src.obj.periodStart;
 if (src.obj.periodEnd) $("#plPeriodEnd").value = src.obj.periodEnd;
 }
 buildFields(vals);
-$("#plMsg").innerHTML = '<div class="notice">元の資料から反映しました。対応する項目がないものは空欄のままです（書き出し時は'+UNFILLED+'と表示されます）。</div>';
+$("#plMsg").innerHTML = '<div class="notice">選んだ資料から反映しました。対応する項目がないものは空欄のままです（書き出し時は'+UNFILLED+'と表示されます）。</div>';
 });
 $("#plReflectAll").addEventListener("click", function(){
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に「取り込む元の資料」で研究計画書などを選んでください。</div>'; return; }
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に上の「研究計画書を取り込む」で研究計画書などを選んでください。</div>'; return; }
 var targets = sortedPlans();
 if (!targets.length){ $("#plMsg").innerHTML = '<div class="notice warnbox">保存済みの申請書類がありません。</div>'; return; }
 var i = 0;
@@ -2303,7 +2339,7 @@ setTimeout(step, 30);
 step();
 });
 $("#plNew").addEventListener("click", function(){
-currentId = null; currentReceipt = null;
+currentId = null; currentReceipt = null; legacyFmt = null;
 setMeta(null); buildFields(null); updateReceiptLabel();
 $("#plMsg").innerHTML = '<div class="notice">新規の申請書類を作成します。保存すると受付番号が自動で割り振られます。</div>';
 window.scrollTo({top:0, behavior:"smooth"});
@@ -2407,6 +2443,7 @@ var CONF_GROUPS = { all:"すべて", pt:"理学療法（協会）", pt_sub:"理�
 /* 通常版アプリの「その他」と同一のグループ・項目・並び順・説明文（アイコンも通常版と同じLucideの線画アイコン） */
 var OTHER_GROUPS = [
   { heading:"計画・準備", items:[
+    { key:"researchPlan", icon:"fileText", title:"研究計画書",             desc:"16項目の書式で研究計画書を作成・編集（倫理審査申請書類への取り込み元）" },
     { key:"planning",   icon:"compass",    title:"計画支援",               desc:"PICO整理・先行研究マップ・データ辞書・助成金申請" },
     { key:"sampleSize", icon:"calculator", title:"サンプルサイズ計算",     desc:"検出力と効果量から必要症例数を計算" },
     { key:"screening",  icon:"filter",     title:"文献スクリーニング",     desc:"採否判定とPRISMAフローの集計" },
@@ -2454,13 +2491,87 @@ function renderOtherView(el){
   el.innerHTML = head + '<div id="ovBody"></div>';
   $("#ovBack").addEventListener("click", function(){ otherView=null; renderOther(); window.scrollTo({top:0}); });
   var body = $("#ovBody");
-  ({ planning:ovPlanning, sampleSize:ovSampleSize, screening:ovScreening, outcomes:ovOutcomes,
+  ({ researchPlan:ovResearchPlan, planning:ovPlanning, sampleSize:ovSampleSize, screening:ovScreening, outcomes:ovOutcomes,
      milestones:ovMilestones, conferences:ovConferences, crf:ovCrf, conduct:ovConduct,
      table1:ovTable1, merge:ovMerge, writing:ovWriting, reviewer:ovReviewer, qa:ovQa, records:ovRecords
   })[otherView](body);
 }
 function aiNote(what){
   return '<div class="notice">この独立版では、'+esc(what)+'のAIによる自動生成は実行できません（サーバーが必要なため）。通常版アプリでは利用できます。ここでは、端末内でできる範囲の支援を用意しています。</div>';
+}
+
+/* ---- 研究計画書（16項目）：倫理審査申請書類への取り込み元 ---- */
+function ovResearchPlan(body){
+  migrateResearchPlans();
+  var currentId = null;
+  body.innerHTML =
+  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」タブ（倫理審査申請書類）の「研究計画書を取り込む」で選ぶと、申請書類の全項目に自動で反映されます。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  '<div id="rpFields"></div>' +
+  '<p><button type="button" class="btn" id="rpSave">保存する</button> ' +
+  '<button type="button" class="btn sub" id="rpNew">新規作成</button> ' +
+  '<button type="button" class="btn sub" id="rpDoc">Word（.doc）で書き出す</button> ' +
+  '<button type="button" class="btn sub" id="rpTxt">テキストで書き出す</button></p>' +
+  '<div id="rpMsg"></div>' +
+  '<h2>保存済みの研究計画書</h2><div id="rpList"></div>';
+  function buildFields(values){
+    $("#rpFields").innerHTML = GENERIC_FORMAT.map(function(it, i){
+      return '<label for="rpF'+i+'">'+esc(it)+'</label><textarea id="rpF'+i+'" rows="3">'+esc((values && values[it]) || "")+'</textarea>';
+    }).join("");
+  }
+  function collect(){
+    var vals = {};
+    GENERIC_FORMAT.forEach(function(it, i){ vals[it] = $("#rpF"+i).value; });
+    return vals;
+  }
+  function refreshList(){
+    var list = (store.data.researchPlans||[]).slice().sort(function(a,b){ return String(a.updated||"") < String(b.updated||"")? 1: -1; });
+    $("#rpList").innerHTML = list.map(function(p){
+      return '<div class="listitem"><span class="grow">'+esc(p.title||"（無題）")+'</span><button type="button" class="btn sub sm" data-rload="'+p.id+'">開く</button><button type="button" class="btn ghost sm" data-rdel="'+p.id+'">削除</button></div>';
+    }).join("") || '<p class="small">まだ保存はありません。</p>';
+    $$("[data-rload]", body).forEach(function(b){ b.addEventListener("click", function(){
+      var p = store.data.researchPlans.filter(function(x){ return x.id===b.dataset.rload; })[0]; if (!p) return;
+      currentId = p.id; buildFields(p.values);
+      $("#rpMsg").innerHTML = '<div class="notice">研究計画書を開きました。</div>';
+      window.scrollTo({top:0, behavior:"smooth"});
+    }); });
+    $$("[data-rdel]", body).forEach(function(b){ b.addEventListener("click", function(){
+      var delId = b.dataset.rdel;
+      store.data.researchPlans = store.data.researchPlans.filter(function(x){ return x.id!==delId; });
+      store.save();
+      if (currentId===delId){ currentId = null; buildFields(null); }
+      refreshList(); renderCounts();
+      $("#rpMsg").innerHTML = '<div class="notice">研究計画書を削除しました。</div>';
+    }); });
+  }
+  function planText(){
+    var vals = collect();
+    return GENERIC_FORMAT.map(function(it){ return it + "\n" + (vals[it] && vals[it].trim()? vals[it]: UNFILLED); }).join("\n\n");
+  }
+  $("#rpSave").addEventListener("click", function(){
+    var vals = collect();
+    var title = vals["研究課題名"] || "";
+    if (currentId){
+      var p = store.data.researchPlans.filter(function(x){ return x.id===currentId; })[0];
+      if (p){ p.title = title; p.values = vals; p.updated = new Date().toISOString(); }
+    } else {
+      var np = { id: uid(), format: RESEARCH_FORMAT_NAME, title: title, values: vals, updated: new Date().toISOString() };
+      store.data.researchPlans.push(np); currentId = np.id;
+    }
+    store.save(); refreshList(); renderCounts();
+    $("#rpMsg").innerHTML = '<div class="notice">研究計画書を保存しました。「倫理」タブの「研究計画書を取り込む」から申請書類へ反映できます。</div>';
+  });
+  $("#rpNew").addEventListener("click", function(){
+    currentId = null; buildFields(null);
+    $("#rpMsg").innerHTML = '<div class="notice">新規の研究計画書を作成します。</div>';
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  $("#rpTxt").addEventListener("click", function(){ download("研究計画書.txt", planText()); });
+  $("#rpDoc").addEventListener("click", function(){
+    var vals = collect();
+    var bodyHtml = GENERIC_FORMAT.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(vals[it] && vals[it].trim()? vals[it]: UNFILLED).replace(/\n/g,"<br>")+"</p>"; }).join("");
+    download("研究計画書.doc", wordDocHtml("研究計画書", bodyHtml), "application/msword");
+  });
+  buildFields(null); refreshList();
 }
 
 /* ---- 計画支援：PICO＋データ辞書（先行研究マップ・助成金申請はAI生成のため注記） ---- */
@@ -2776,7 +2887,7 @@ function ovConduct(body){
   '<div><label for="dcB">入力2（CSV）</label><textarea id="dcB" rows="5"></textarea></div></div>' +
   '<p><button type="button" class="btn sub" id="dcRun">照合する</button></p><div id="dcOut"></div>' +
   '<h2>評価タイミング・SAP・欠測対応・サブグループ解析・図表</h2>' +
-  '<p class="small">評価タイミングとSAP（統計解析計画）は「研究計画書・倫理申請書」タブの計画書に記載してください。欠測の統一・外れ値の報告は「統計（量的）」で生データとして取り込む際に行われます（クリーニング済みデータはそのまま使います）。サブグループ解析は群変数を変えて同じ解析を繰り返すことで対応できます。図表の作り方は教科書『伝わるデザインの基本』を参照してください。</p>';
+  '<p class="small">評価タイミングとSAP（統計解析計画）は「その他」の「研究計画書」に記載してください。欠測の統一・外れ値の報告は「統計（量的）」で生データとして取り込む際に行われます（クリーニング済みデータはそのまま使います）。サブグループ解析は群変数を変えて同じ解析を繰り返すことで対応できます。図表の作り方は教科書『伝わるデザインの基本』を参照してください。</p>';
   function renderPt(){
     $("#ptList").innerHTML = store.data.participants.length ?
       '<table><tr><th>ID</th><th>群</th><th>状態</th><th></th></tr>' +
@@ -2979,7 +3090,7 @@ function ovRecords(body){
   '<h2>ファイル保管庫について</h2>' +
   '<p class="small">独立版では、ファイルそのものは端末のブラウザ内に保持しません（容量と安全性のため）。重要なファイルは端末のファイルアプリ等で管理し、必要な情報は研究ノートや各下書きに転記してください。バックアップJSONには文章データのみが含まれます。</p>' +
   '<h2>バックアップ（書き出し／復元）</h2>' +
-  '<div class="notice">下書き・抄録・ノート・計画書・PICO・辞書・設定など、この端末に保存された個人データをすべてJSONで書き出します。本体の新しいバージョンに置き換えても、同じ保存領域を使うため個人データは消えません。端末を替える場合は、書き出したJSONを新しい端末で復元してください。</div>' +
+  '<div class="notice">下書き・抄録・ノート・研究計画書・倫理申請書類・PICO・辞書・設定など、この端末に保存された個人データをすべてJSONで書き出します。本体の新しいバージョンに置き換えても、同じ保存領域を使うため個人データは消えません。端末を替える場合は、書き出したJSONを新しい端末で復元してください。</div>' +
   '<p><button type="button" class="btn" id="bkExp">バックアップを書き出す</button> ' +
   '<label for="bkFile" class="btn sub" style="cursor:pointer">バックアップから復元</label>' +
   '<input type="file" id="bkFile" accept=".json" style="display:none"></p><div id="bkMsg"></div>';
