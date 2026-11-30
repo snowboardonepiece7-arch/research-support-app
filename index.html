@@ -20,6 +20,18 @@
 --line:#dbe3de; --good:#00854a; --warn:#b25e09; --warn-soft:#fdf3e3; --bad:#d70015;
 --chip:#e3f2e9; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.035);
 --radius:16px;
+/* Safe-area (notch / status bar) and sticky-header heights.
+   --sat is 0 in a normal browser tab, and equals the status-bar /
+   notch height when launched full-screen (home-screen app or a
+   translucent status bar), so the top bar is never hidden under it.
+   --topbar-h / --header-h are measured by JS at runtime; the values
+   here are fallbacks for the first paint. */
+--sat:env(safe-area-inset-top,0px);
+--sab:env(safe-area-inset-bottom,0px);
+--sal:env(safe-area-inset-left,0px);
+--sar:env(safe-area-inset-right,0px);
+--topbar-h:57px;
+--header-h:128px;
 /* Section colors (通常版と同一): each work area owns one color. */
 --c-home:#00854a; --c-home-strong:#00693a;
 --c-papers:#2563a8; --c-papers-strong:#1c4c84;
@@ -73,14 +85,14 @@ body[data-tab="pres"]{--accent:var(--c-presentations);--accent-strong:var(--c-pr
 body[data-tab="plan"]{--accent:var(--c-protocols);--accent-strong:var(--c-protocols-strong);--chip:color-mix(in srgb,var(--c-protocols) 12%,var(--surface))}
 body[data-tab="other"]{--accent:var(--c-more);--accent-strong:var(--c-more-strong);--chip:color-mix(in srgb,var(--c-more) 12%,var(--surface))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 10px)}
 body{margin:0;background:var(--bg);color:var(--ink);
 font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
 font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
 body.font-large{font-size:18px}
 body.font-xlarge{font-size:20px}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
-button,select,input[type="text"],input[type="number"],input[type="search"]{min-height:48px}
+button,select,input[type="text"],input[type="number"],input[type="search"],input[type="date"]{min-height:48px}
 a{color:var(--accent)}
 h1{font-size:1.5rem;font-weight:700;line-height:1.35;margin:.2rem 0.7rem}
 h2{font-size:1.18rem;font-weight:700;margin:1.6rem 0.6rem}
@@ -96,7 +108,7 @@ border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointe
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.sm{min-height:40px;padding:.35rem.9rem;font-size:.9rem;border-radius:10px}
-input[type="text"],input[type="number"],input[type="search"],select,textarea{
+input[type="text"],input[type="number"],input[type="search"],input[type="date"],select,textarea{
 width:100%;padding:.65rem.8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 textarea{min-height:7rem;resize:vertical}
 textarea.tall{min-height:14rem}
@@ -120,14 +132,25 @@ mark{background:#ffe58a;color:#333;padding:0.1em;border-radius:2px}
 @media (prefers-color-scheme: dark){mark{background:#8a6d1a;color:#fff}}
 
 /* ===== layout: header + tabs ===== */
+/* Portrait fix: the top bar reserves the status-bar / notch height
+   (safe-area inset) at the top, never wraps its buttons onto a second
+   line, and the tab bar sticks directly under its *measured* height
+   (--topbar-h, set by JS) instead of a hard-coded 56px that drifted
+   whenever the bar wrapped or the safe area was non-zero. */
 .topbar{position:sticky;top:0;z-index:40;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);
-padding:.5rem.9rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.topbar.ttl{font-weight:700;font-size:1rem;letter-spacing:.02em}
-.topbar.sp{flex:1}
+padding:calc(.5rem + var(--sat)) calc(.9rem + var(--sar)) .5rem calc(.9rem + var(--sal));
+display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap}
+.topbar .ttl{font-weight:700;font-size:1rem;letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .sp{flex:1 1 auto;min-width:.2rem}
 .topbar button{background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;
-padding:.35rem.85rem;min-height:40px;cursor:pointer;font-weight:700}
-.tabbar{position:sticky;top:56px;z-index:39;background:var(--surface);border-bottom:1px solid var(--line);
-display:flex;flex-wrap:wrap;gap:2px;padding:.4rem.5rem}
+padding:.35rem.85rem;min-height:40px;cursor:pointer;font-weight:700;flex:0 0 auto;white-space:nowrap}
+@media (max-width:640px){
+.topbar{gap:.4rem;padding-left:calc(.6rem + var(--sal));padding-right:calc(.6rem + var(--sar))}
+.topbar .ttl{font-size:.86rem}
+.topbar button{padding:.3rem.6rem;font-size:.88rem}
+}
+.tabbar{position:sticky;top:var(--topbar-h);z-index:39;background:var(--surface);border-bottom:1px solid var(--line);
+display:flex;flex-wrap:wrap;gap:2px;padding:.4rem calc(.5rem + var(--sar)) .4rem calc(.5rem + var(--sal))}
 .tabbar button{flex:1 1 18%;min-height:56px;border:0;background:transparent;color:var(--ink2);cursor:pointer;
 border-radius:10px;font-size:.8rem;font-weight:600;padding:.3rem.1rem;line-height:1.25}
 .tabbar button .ic{display:block;line-height:1.1;color:var(--tc,var(--ink2))}
@@ -136,7 +159,7 @@ border-radius:10px;font-size:.8rem;font-weight:600;padding:.3rem.1rem;line-heigh
 .topbar button svg{width:16px;height:16px;vertical-align:-3px;margin-right:.3rem}
 h1 svg.luc{width:22px;height:22px;vertical-align:-3px;margin-right:.15rem}
 .tabbar button[aria-selected="true"]{background:var(--tc,var(--accent));color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-main{max-width:1060px;margin:0 auto;padding:1.1rem 1rem 4rem}
+main{max-width:1060px;margin:0 auto;padding:1.1rem calc(1rem + var(--sar)) calc(4rem + var(--sab)) calc(1rem + var(--sal))}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 @media (min-width:900px){.statgrid{grid-template-columns:repeat(5,1fr)}}
 .stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:.75rem.4rem;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-height:76px}
@@ -147,7 +170,7 @@ section.tab.active{display:block}
 @media (min-width:900px){
 .tabbar{flex-wrap:nowrap}
 .tabbar button{flex:1 1 0;font-size:.82rem}
-main{padding:1.2rem 1.4rem 4rem}
+main{padding:1.2rem calc(1.4rem + var(--sar)) calc(4rem + var(--sab)) calc(1.4rem + var(--sal))}
 }
 /* landscape phones / tablets: two-column content where useful */
 @media (orientation:landscape) and (min-width:700px){
@@ -165,9 +188,8 @@ main{max-width:1240px}
 .finding.pg{font-weight:700;color:var(--accent);font-size:.85rem}
 
 /* reader */
-.readerbar{position:sticky;top:128px;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+.readerbar{position:sticky;top:calc(var(--header-h) + 6px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
 padding:.6rem.8rem;box-shadow:var(--shadow)}
-@media (max-width:899px){.readerbar{top:186px}}
 .pageblock{margin:1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .pageblock.phead{display:flex;justify-content:space-between;align-items:center;padding:.35rem.8rem;background:var(--surface2);
 font-weight:700;font-size:.88rem;color:var(--ink2)}
@@ -196,7 +218,7 @@ font-weight:700;font-size:.88rem;color:var(--ink2)}
 .featcard .fd{font-size:.82rem;color:var(--ink2);line-height:1.45}
 .diff-del{background:#fbe4e2;text-decoration:line-through}
 .diff-add{background:#dcf2e3}
-.modal{position:fixed;inset:0;background:rgba(6,24,28,.55);display:none;z-index:80;padding:1rem;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(6,24,28,.55);display:none;z-index:80;padding:calc(1rem + var(--sat)) calc(1rem + var(--sar)) calc(1rem + var(--sab)) calc(1rem + var(--sal));overflow:auto}
 .modal.open{display:block}
 .modal.box{background:var(--surface);color:var(--ink);max-width:640px;margin:4vh auto;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 progress{width:100%;height:10px}
@@ -232,7 +254,22 @@ progress{width:100%;height:10px}
 .pv-pbox{border:1px solid var(--line);border-radius:8px;padding:20px}
 .pv-plabel{font-size:25px;font-weight:700;margin:0;padding-bottom:.5rem;border-bottom:3px solid var(--accent)}
 .pv-pbody{font-size:20px;line-height:1.7;white-space:pre-wrap;margin:.8rem 0 0}
-footer{max-width:1060px;margin:0 auto;padding:0.95rem 2.5rem;color:var(--ink2);font-size:.85rem}
+footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) calc(.95rem + var(--sab)) calc(1rem + var(--sal));color:var(--ink2);font-size:.85rem}
+/* ===== aligned form grids (発表資料フォームの位置ズレ修正) =====
+   .row は align-items:flex-end のため、列の中に説明文（サイズの寸法
+   ヒント等）が入ると列の高さが変わり、ラベルと入力欄の位置が列ごとに
+   ズレて見えた。フォーム用途では上端で揃えるグリッドを使い、ヒントは
+   行の外（下）に全幅で出す。 */
+.formgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 .8rem;align-items:start}
+.formgrid>div{min-width:0}
+.formgrid label{margin:.6rem 0 .25rem}
+@media (min-width:641px){
+.formgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formgrid.c3{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr))}
+}
+.fieldhint{margin:.35rem 0 0;color:var(--ink2)}
+.pl-num{display:inline-block;border-radius:8px;padding:.12rem.55rem;font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-meta{font-size:.82rem;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -258,7 +295,7 @@ footer{max-width:1060px;margin:0 auto;padding:0.95rem 2.5rem;color:var(--ink2);f
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。関連する教科書ページを自動で探して案内します。</li>
 <li><b>添削</b>：文章の形式面チェック（文体の混在、長文、表記ゆれ等）と根拠ページの案内を行います。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
-<li><b>研究計画書・倫理申請書</b>：書式に沿って項目を埋め、未入力はとして書き出します。</li>
+<li><b>研究計画書・倫理申請書</b>：書式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、研究計画書を選ぶと全書類へ一括で反映できます。</li>
 <li><b>その他</b>：計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の14項目（通常版と同じ構成）。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。</li>
 </ol>
 <p class="small">AIによる自動執筆・AI添削・AI解析はサーバーが必要なため、この独立版では実行できません。各画面ではテンプレートと教科書の該当ページへの案内で支援します。数値は入力されたものだけを使い、捏造しません。</p>
@@ -316,6 +353,7 @@ var store = (function(){
   if (!data.plans) data.plans = [];         /* 計画書・倫理 */
   if (!data.presentations) data.presentations = [];
   if (!data.planFormats) data.planFormats = [];
+  if (!data.planSeq || typeof data.planSeq!=="object" || Array.isArray(data.planSeq)) data.planSeq = {}; /* 倫理申請の受付番号カウンタ（年ごと・削除しても再利用しない） */
   if (!data.settings) data.settings = {font:"normal", layout:"auto"};
   if (!data.pico) data.pico = {p:"",i:"",c:"",o:"",question:""};
   if (!data.qualDict) data.qualDict = {stop:"", syn:""};
@@ -342,7 +380,23 @@ function ensureData(){
   if (!d.settings) d.settings = {font:"normal", layout:"auto"};
   if (!d.pico) d.pico = {p:"",i:"",c:"",o:"",question:""};
   if (!d.qualDict) d.qualDict = {stop:"", syn:""};
+  if (!d.planSeq || typeof d.planSeq!=="object" || Array.isArray(d.planSeq)) d.planSeq = {};
 }
+/* Measure the real header heights (top bar incl. safe-area padding,
+   plus the tab bar which wraps to two rows in portrait) and publish
+   them as CSS variables, so every sticky element below sticks exactly
+   under the header instead of a hard-coded pixel value. */
+function updateStickyOffsets(){
+  var tb = document.querySelector(".topbar"), nav = $("#tabbar");
+  if (!tb) return;
+  var th = tb.offsetHeight || 57;
+  var hh = th + (nav ? (nav.offsetHeight || 71) : 71);
+  var root = document.documentElement.style;
+  root.setProperty("--topbar-h", th + "px");
+  root.setProperty("--header-h", hh + "px");
+}
+window.addEventListener("resize", updateStickyOffsets);
+window.addEventListener("orientationchange", function(){ setTimeout(updateStickyOffsets, 60); setTimeout(updateStickyOffsets, 350); });
 function applySettings(){
   var s = store.data.settings;
   document.body.classList.toggle("font-large", s.font==="large");
@@ -353,6 +407,7 @@ function applySettings(){
   else { main.style.maxWidth=""; }
   $("#setFont").value = s.font; $("#setLayout").value = s.layout;
   renderCounts();
+  updateStickyOffsets();
 }
 function renderCounts(){
   var d = store.data;
@@ -1688,13 +1743,14 @@ var el = $("#tab-pres"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
 '<h1>発表資料</h1>' +
 '<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。</p>' +
-'<div class="row"><div><label for="prKind">種別</label><select id="prKind"><option value="slide">スライド</option><option value="poster">ポスター</option></select></div>' +
-'<div><label for="prSize">サイズ</label><select id="prSize"></select><p class="small" id="prSizeHint" style="margin:.3rem 0 0"></p></div>' +
+'<div class="formgrid c3"><div><label for="prKind">種別</label><select id="prKind"><option value="slide">スライド</option><option value="poster">ポスター</option></select></div>' +
+'<div><label for="prSize">サイズ</label><select id="prSize"></select></div>' +
 '<div><label for="prSrc">元の下書き</label><select id="prSrc"></select></div></div>' +
-'<div class="row" id="prCustomRow" style="display:none"><div><label for="prSizeW">幅（mm）</label><input type="number" id="prSizeW" min="1" step="1" placeholder="例：900"></div>' +
-'<div><label for="prSizeH">高さ（mm）</label><input type="number" id="prSizeH" min="1" step="1" placeholder="例：1200"></div>' +
-'<div><p class="small" style="margin:0">学会の指定サイズなど、規格にない寸法はここに数値で入力してください。縦向きは幅＜高さ、横向きは幅＞高さで入力します。</p></div></div>' +
-'<div class="row"><div><label for="prConf">学会・提出先</label><input type="text" id="prConf"></div>' +
+'<p class="small fieldhint" id="prSizeHint" aria-live="polite"></p>' +
+'<div class="formgrid c2" id="prCustomRow" style="display:none"><div><label for="prSizeW">幅（mm）</label><input type="number" id="prSizeW" min="1" step="1" placeholder="例：900"></div>' +
+'<div><label for="prSizeH">高さ（mm）</label><input type="number" id="prSizeH" min="1" step="1" placeholder="例：1200"></div></div>' +
+'<p class="small fieldhint" id="prCustomHint" style="display:none">学会の指定サイズなど、規格にない寸法は上の「幅」「高さ」に数値で入力してください。縦向きは幅＜高さ、横向きは幅＞高さで入力します。</p>' +
+'<div class="formgrid c2"><div><label for="prConf">学会・提出先</label><input type="text" id="prConf"></div>' +
 '<div><label for="prPresenter">発表者・所属</label><input type="text" id="prPresenter"></div></div>' +
 '<p><button type="button" class="btn" id="prGen">構成案を作成</button></p><div id="prOut"></div>' +
 '<h2>保存済みの構成案</h2><div id="prList"></div>';
@@ -1734,6 +1790,7 @@ var kind = $("#prKind").value;
 var sel = $("#prSize");
 var isCustom = sel.value==="__custom";
 $("#prCustomRow").style.display = isCustom? "": "none";
+var ch = $("#prCustomHint"); if (ch) ch.style.display = isCustom? "": "none";
 var hint = $("#prSizeHint");
 if (isCustom){ hint.textContent = "下の「幅」「高さ」にmm単位で入力してください。"; return; }
 var found = null;
@@ -1897,16 +1954,104 @@ refreshSizes(); refreshSrc(); refreshList();
 
 /* ================= PLAN / ETHICS ================= */
 var GENERIC_FORMAT = ["研究課題名","研究責任者・所属","共同研究者","背景・目的","研究デザイン","対象者（選択・除外基準）","介入・観察内容","主要評価項目","副次評価項目","サンプルサイズと根拠","統計解析方法","倫理的配慮（同意取得）","個人情報の取り扱い","利益相反","研究期間","データ管理・保管"];
+var UNFILLED = "（未入力）";
+/* ---- 受付番号（R8-0001形式：令和の年＋4桁連番） ---- */
+function reiwaYearOf(dateStr){
+  var y = NaN;
+  if (dateStr){ var m = /^(\d{4})-/.exec(String(dateStr)); if (m) y = parseInt(m[1],10); }
+  if (!(y>0)) y = new Date().getFullYear();
+  return Math.max(1, y - 2018);
+}
+function warekiDate(dateStr){
+  if (!dateStr) return "";
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dateStr));
+  if (!m) return String(dateStr);
+  var y = parseInt(m[1],10), mo = parseInt(m[2],10), d = parseInt(m[3],10);
+  if (y >= 2019) return "令和"+(y-2018)+"年"+mo+"月"+d+"日";
+  if (y >= 1989) return "平成"+(y-1988)+"年"+mo+"月"+d+"日";
+  return y+"年"+mo+"月"+d+"日";
+}
+function warekiPeriod(s, e){
+  var a = warekiDate(s), b = warekiDate(e);
+  if (a && b) return a+"〜"+b;
+  if (a) return a+"〜";
+  if (b) return "〜"+b;
+  return "";
+}
+function receiptParts(no){
+  var m = /^R(\d+)-(\d+)$/.exec(String(no||""));
+  if (!m) return null;
+  return { year: parseInt(m[1],10), seq: parseInt(m[2],10) };
+}
+function receiptSortKey(no){
+  var p = receiptParts(no);
+  return p? (p.year*100000 + p.seq): 999999999;
+}
+function maxReceiptSeq(year){
+  var mx = 0;
+  (store.data.planSeq && store.data.planSeq[year]) ? mx = Math.max(mx, store.data.planSeq[year]|0) : 0;
+  store.data.plans.forEach(function(p){
+    var pt = receiptParts(p.receiptNo);
+    if (pt && pt.year===year) mx = Math.max(mx, pt.seq);
+  });
+  return mx;
+}
+function formatReceipt(year, seq){ return "R"+year+"-"+String(seq).padStart(4,"0"); }
+function nextReceiptNo(dateStr){
+  var y = reiwaYearOf(dateStr);
+  return formatReceipt(y, maxReceiptSeq(y)+1);
+}
+function assignReceiptNo(dateStr){
+  var y = reiwaYearOf(dateStr);
+  var seq = maxReceiptSeq(y)+1;
+  if (!store.data.planSeq || typeof store.data.planSeq!=="object") store.data.planSeq = {};
+  store.data.planSeq[y] = seq;
+  return formatReceipt(y, seq);
+}
+/* 番号のない過去の保存分には、古い順に番号を付け直す（カウンタも進める） */
+function ensurePlanNumbers(){
+  var changed = false;
+  var legacy = store.data.plans.filter(function(p){ return !receiptParts(p.receiptNo); });
+  legacy.sort(function(a,b){ return String(a.updated||"") < String(b.updated||"")? -1: 1; });
+  legacy.forEach(function(p){
+    p.receiptNo = assignReceiptNo(p.applyDate || (p.updated? String(p.updated).slice(0,10): "") || todayStr());
+    changed = true;
+  });
+  store.data.plans.forEach(function(p){
+    var pt = receiptParts(p.receiptNo);
+    if (pt){
+      if (!store.data.planSeq || typeof store.data.planSeq!=="object") store.data.planSeq = {};
+      if ((store.data.planSeq[pt.year]|0) < pt.seq){ store.data.planSeq[pt.year] = pt.seq; changed = true; }
+    }
+  });
+  if (changed) store.save();
+  return changed;
+}
+function sortedPlans(){
+  return store.data.plans.slice().sort(function(a,b){
+    var d = receiptSortKey(a.receiptNo) - receiptSortKey(b.receiptNo);
+    if (d!==0) return d;
+    return String(a.updated||"") < String(b.updated||"")? -1: 1;
+  });
+}
 function renderPlan(){
 var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
+ensurePlanNumbers();
 el.innerHTML =
 '<h1>研究計画書・倫理申請書</h1>' +
-'<p class="small">書式の項目に沿って入力し、Word／テキストで書き出します。未入力の項目はとして明示されます（空欄のまま提出されることを防ぎます）。施設指定の書式は下の「書式の登録・編集」から追加できます。</p>' +
-'<div class="row"><div><label for="plFormat">書式</label><select id="plFormat"></select></div>' +
-'<div><label for="plSrc">取り込む下書き（任意）</label><select id="plSrc"></select></div>' +
-'<div class="fixed"><button type="button" class="btn sub" id="plImport">下書きから反映</button></div></div>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。施設指定の書式は下の「書式の登録・編集」から追加できます。</p>' +
+'<div class="formgrid c2"><div><label for="plFormat">書式</label><select id="plFormat"></select></div>' +
+'<div><label for="plSrc">取り込む元の資料（任意）</label><select id="plSrc"></select></div></div>' +
+'<p><button type="button" class="btn sub" id="plImport">元の資料から反映</button> ' +
+'<button type="button" class="btn sub" id="plReflectAll">全書類へ一括再反映</button></p>' +
+'<p class="small">「元の資料」で研究計画書（保存済みの計画書・倫理申請書）を選ぶと、その内容が対象の書類の全項目に反映されます。計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。</p>' +
+'<div class="formgrid c3"><div><label for="plApplyDate">申請日</label><input type="date" id="plApplyDate"></div>' +
+'<div><label for="plPeriodStart">研究期間（開始）</label><input type="date" id="plPeriodStart"></div>' +
+'<div><label for="plPeriodEnd">研究期間（終了）</label><input type="date" id="plPeriodEnd"></div></div>' +
+'<p style="margin:.6rem 0 0">受付番号：<span class="pl-num" id="plReceiptNo"></span> <span class="small">番号は作成時に決まり、あとから変更されません。研究期間は、書式の「研究期間」の項目が空欄のとき自動で入ります。</span></p>' +
 '<div id="plFields"></div>' +
 '<p><button type="button" class="btn" id="plSave">保存する</button> ' +
+'<button type="button" class="btn sub" id="plNew">新規作成</button> ' +
 '<button type="button" class="btn sub" id="plDoc">Word（.doc）で書き出す</button> ' +
 '<button type="button" class="btn sub" id="plTxt">テキストで書き出す</button></p>' +
 '<div id="plMsg"></div>' +
@@ -1914,8 +2059,9 @@ el.innerHTML =
 '<label for="plFmtName">書式名</label><input type="text" id="plFmtName" placeholder="例：○○病院 倫理委員会書式">' +
 '<label for="plFmtItems">項目（1行に1項目）</label><textarea id="plFmtItems" rows="6"></textarea>' +
 '<p><button type="button" class="btn sub" id="plFmtAdd">書式を登録</button></p>' +
-'<h2>保存済みの計画書・倫理申請書</h2><div id="plList"></div>';
+'<h2>保存済みの申請書類（受付番号順）</h2><div id="plList"></div>';
 var currentId = null;
+var currentReceipt = null;
 function formats(){
 var f = [{name:"汎用書式（16項目）", items:GENERIC_FORMAT}];
 store.data.planFormats.forEach(function(x){ f.push(x);});
@@ -1926,85 +2072,211 @@ $("#plFormat").innerHTML = formats().map(function(f,i){ return '<option value="'
 }
 function refreshSrc(){
 var opts = ['<option value="">取り込まない</option>'];
-store.data.abstracts.forEach(function(d){ opts.push('<option value="abs:'+d.id+'">抄録：'+esc(d.title||"無題")+'</option>');});
+sortedPlans().forEach(function(p){ opts.push('<option value="plan:'+p.id+'">計画書：'+esc(p.receiptNo||"番号なし")+" "+esc(p.title||"無題")+'</option>');});
 store.data.drafts.forEach(function(d){ opts.push('<option value="paper:'+d.id+'">論文：'+esc(d.title||"無題")+'</option>');});
+store.data.abstracts.forEach(function(d){ opts.push('<option value="abs:'+d.id+'">抄録：'+esc(d.title||"無題")+'</option>');});
 $("#plSrc").innerHTML = opts.join("");
+}
+function findSource(){
+var v = $("#plSrc").value; if (!v) return null;
+var parts = v.split(":");
+if (parts[0]==="plan"){ var p = store.data.plans.filter(function(x){ return x.id===parts[1];})[0]; return p? {kind:"plan", obj:p}: null; }
+var coll = parts[0]==="abs"? store.data.abstracts: store.data.drafts;
+var d = coll.filter(function(x){ return x.id===parts[1];})[0];
+return d? {kind:parts[0], obj:d}: null;
+}
+/* 元の資料 → 対象書式の項目名に合わせた値の対応表を作る */
+function sourceValues(src, items){
+var vals = {};
+if (!src) return vals;
+if (src.kind==="plan"){
+var sv = src.obj.values || {};
+items.forEach(function(it){ if (sv[it]) vals[it] = sv[it]; });
+if (!vals["研究課題名"] && src.obj.title){ items.forEach(function(it){ if (/課題名|タイトル|題名/.test(it)) vals[it] = src.obj.title; }); }
+return vals;
+}
+var d = src.obj, sec = d.sections || {};
+items.forEach(function(it){
+if (/課題名|タイトル|題名/.test(it)) vals[it] = d.title||"";
+else if (/背景|目的/.test(it)) vals[it] = sec.intro||"";
+else if (/方法|デザイン/.test(it)) vals[it] = sec.methods||"";
+else if (/結果|評価項目/.test(it)) vals[it] = sec.results||"";
+else if (/考察/.test(it)) vals[it] = sec.discussion||"";
+else if (/結論/.test(it)) vals[it] = sec.conclusion||"";
+});
+return vals;
+}
+function periodText(){ return warekiPeriod($("#plPeriodStart").value, $("#plPeriodEnd").value); }
+function prefillPeriod(){
+var f = formats()[parseInt($("#plFormat").value,10)||0];
+var pt = periodText(); if (!pt) return;
+f.items.forEach(function(it, i){
+if (/研究期間/.test(it)){ var ta = $("#plF"+i); if (ta && !ta.value.trim()) ta.value = pt; }
+});
 }
 function buildFields(values){
 var f = formats()[parseInt($("#plFormat").value,10)||0];
 $("#plFields").innerHTML = f.items.map(function(it, i){
 return '<label for="plF'+i+'">'+esc(it)+'</label><textarea id="plF'+i+'" rows="3">'+esc(values && values[it]? values[it]: "")+'</textarea>';
 }).join("");
+prefillPeriod();
 }
 function collect(){
 var f = formats()[parseInt($("#plFormat").value,10)||0];
 var vals = {};
 f.items.forEach(function(it, i){ vals[it] = $("#plF"+i).value;});
-return { format: f.name, items: f.items, values: vals};
+f.items.forEach(function(it){ if (/研究期間/.test(it) && !String(vals[it]||"").trim()){ var pt = periodText(); if (pt) vals[it] = pt; } });
+return { format: f.name, items: f.items, values: vals,
+applyDate: $("#plApplyDate").value || todayStr(),
+periodStart: $("#plPeriodStart").value || "",
+periodEnd: $("#plPeriodEnd").value || "" };
+}
+function updateReceiptLabel(){
+var elx = $("#plReceiptNo"); if (!elx) return;
+elx.textContent = currentReceipt || ("保存時に自動で割り振ります（次は "+nextReceiptNo($("#plApplyDate").value || todayStr())+"）");
+}
+function setMeta(p){
+$("#plApplyDate").value = (p && p.applyDate) || todayStr();
+$("#plPeriodStart").value = (p && p.periodStart) || "";
+$("#plPeriodEnd").value = (p && p.periodEnd) || "";
 }
 function refreshList(){
-$("#plList").innerHTML = store.data.plans.map(function(p){
-return '<div class="listitem"><span class="grow">'+esc(p.title||"（無題）")+'（'+esc(p.format)+'）</span><button type="button" class="btn sub sm" data-load="'+p.id+'">開く</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
+ensurePlanNumbers();
+var list = sortedPlans();
+$("#plList").innerHTML = list.map(function(p){
+var meta = [];
+if (p.applyDate) meta.push("申請日 "+warekiDate(p.applyDate));
+var per = warekiPeriod(p.periodStart, p.periodEnd);
+if (per) meta.push("研究期間 "+per);
+meta.push(esc(p.format));
+return '<div class="listitem"><span class="pl-num">'+esc(p.receiptNo||"番号なし")+'</span><span class="grow">'+esc(p.title||"（無題）")+'<br><span class="pl-meta">'+meta.join(" ／ ")+'</span></span><button type="button" class="btn sub sm" data-load="'+p.id+'">開く</button><button type="button" class="btn sub sm" data-refl="'+p.id+'">再反映</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
 }).join("") || '<p class="small">まだ保存はありません。</p>';
 $$("[data-load]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
 var p = store.data.plans.filter(function(x){ return x.id===b.dataset.load;})[0]; if (!p) return;
-currentId = p.id;
+currentId = p.id; currentReceipt = p.receiptNo || null;
 var idx = formats().findIndex(function(f){ return f.name===p.format;});
 if (idx>=0) $("#plFormat").value = idx;
+setMeta(p);
 buildFields(p.values);
+updateReceiptLabel();
+$("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(p.receiptNo||"")+' の書類を開きました。</div>';
+window.scrollTo({top:0, behavior:"smooth"});
+});});
+$$("[data-refl]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
+var p = store.data.plans.filter(function(x){ return x.id===b.dataset.refl;})[0]; if (!p) return;
+var src = findSource();
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に「取り込む元の資料」で研究計画書などを選んでください。</div>'; window.scrollTo({top:0, behavior:"smooth"}); return; }
+var items = null;
+formats().forEach(function(f){ if (f.name===p.format) items = f.items; });
+if (!items) items = Object.keys(p.values||{});
+var vals = sourceValues(src, items);
+Object.keys(vals).forEach(function(k){ if (vals[k]) p.values[k] = vals[k]; });
+if (src.kind==="plan"){ if (src.obj.periodStart) p.periodStart = src.obj.periodStart; if (src.obj.periodEnd) p.periodEnd = src.obj.periodEnd; }
+p.updated = new Date().toISOString();
+store.save(); refreshList(); refreshSrc();
+if (currentId===p.id){ setMeta(p); buildFields(p.values); }
+$("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(p.receiptNo||"")+' の書類に、元の資料の内容を反映しました。</div>';
 });});
 $$("[data-del]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
-store.data.plans = store.data.plans.filter(function(x){ return x.id!==b.dataset.del;}); store.save(); refreshList(); renderCounts();
+var delId = b.dataset.del;
+var gone = store.data.plans.filter(function(x){ return x.id===delId;})[0];
+store.data.plans = store.data.plans.filter(function(x){ return x.id!==delId;}); store.save();
+if (currentId===delId){ currentId = null; currentReceipt = null; setMeta(null); buildFields(null); }
+refreshList(); refreshSrc(); updateReceiptLabel(); renderCounts();
+$("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(gone && gone.receiptNo? gone.receiptNo: "")+' の書類を削除しました。この番号は再利用されません。</div>';
 });});
 }
 $("#plFormat").addEventListener("change", function(){ buildFields(null);});
-$("#plImport").addEventListener("click", function(){
-var v = $("#plSrc").value; if (!v) return;
-var parts = v.split(":"); var coll = parts[0]==="abs"? store.data.abstracts: store.data.drafts;
-var d = coll.filter(function(x){ return x.id===parts[1];})[0]; if (!d) return;
-var f = formats()[parseInt($("#plFormat").value,10)||0];
-var vals = {};
-f.items.forEach(function(it){
-if (/課題名|タイトル|題名/.test(it)) vals[it] = d.title||"";
-else if (/背景|目的/.test(it)) vals[it] = (d.sections||{}).intro||"";
-else if (/方法|デザイン/.test(it)) vals[it] = (d.sections||{}).methods||"";
-else if (/結果|評価項目/.test(it)) vals[it] = (d.sections||{}).results||"";
+["plApplyDate","plPeriodStart","plPeriodEnd"].forEach(function(id){
+$("#"+id).addEventListener("change", function(){ updateReceiptLabel(); prefillPeriod(); });
 });
+$("#plImport").addEventListener("click", function(){
+var src = findSource();
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">「取り込む元の資料」を選んでください。</div>'; return; }
+var f = formats()[parseInt($("#plFormat").value,10)||0];
+var vals = sourceValues(src, f.items);
+if (src.kind==="plan"){
+if (src.obj.periodStart) $("#plPeriodStart").value = src.obj.periodStart;
+if (src.obj.periodEnd) $("#plPeriodEnd").value = src.obj.periodEnd;
+}
 buildFields(vals);
-$("#plMsg").innerHTML = '<div class="notice">下書きから反映しました。対応する項目がないものは空欄のままです（書き出し時はと表示されます）。</div>';
+$("#plMsg").innerHTML = '<div class="notice">元の資料から反映しました。対応する項目がないものは空欄のままです（書き出し時は'+UNFILLED+'と表示されます）。</div>';
+});
+$("#plReflectAll").addEventListener("click", function(){
+var src = findSource();
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に「取り込む元の資料」で研究計画書などを選んでください。</div>'; return; }
+var targets = sortedPlans();
+if (!targets.length){ $("#plMsg").innerHTML = '<div class="notice warnbox">保存済みの申請書類がありません。</div>'; return; }
+var i = 0;
+function step(){
+if (i >= targets.length){
+store.save(); refreshList(); refreshSrc();
+var cur = currentId? store.data.plans.filter(function(x){ return x.id===currentId;})[0]: null;
+if (cur){ setMeta(cur); buildFields(cur.values); }
+$("#plMsg").innerHTML = '<div class="notice">全書類へ一括再反映が完了しました（'+targets.length+'件）。各書類の受付番号と日付はそのままです。</div>';
+return;
+}
+var p = targets[i];
+var items = null;
+formats().forEach(function(f){ if (f.name===p.format) items = f.items; });
+if (!items) items = Object.keys(p.values||{});
+var vals = sourceValues(src, items);
+Object.keys(vals).forEach(function(k){ if (vals[k]) p.values[k] = vals[k]; });
+if (src.kind==="plan"){ if (src.obj.periodStart) p.periodStart = src.obj.periodStart; if (src.obj.periodEnd) p.periodEnd = src.obj.periodEnd; }
+p.updated = new Date().toISOString();
+i++;
+$("#plMsg").innerHTML = '<div class="notice">一括再反映中… '+(i)+' / '+targets.length+' 件（受付番号 '+esc(p.receiptNo||"")+'）</div>';
+setTimeout(step, 30);
+}
+step();
+});
+$("#plNew").addEventListener("click", function(){
+currentId = null; currentReceipt = null;
+setMeta(null); buildFields(null); updateReceiptLabel();
+$("#plMsg").innerHTML = '<div class="notice">新規の申請書類を作成します。保存すると受付番号が自動で割り振られます。</div>';
+window.scrollTo({top:0, behavior:"smooth"});
 });
 $("#plSave").addEventListener("click", function(){
 var c = collect();
 var title = c.values["研究課題名"] || c.values[c.items[0]] || "";
 if (currentId){
 var p = store.data.plans.filter(function(x){ return x.id===currentId;})[0];
-if (p){ p.title = title; p.format = c.format; p.values = c.values; p.updated = new Date().toISOString();}
+if (p){ p.title = title; p.format = c.format; p.values = c.values; p.applyDate = c.applyDate; p.periodStart = c.periodStart; p.periodEnd = c.periodEnd; p.updated = new Date().toISOString(); if (!p.receiptNo) p.receiptNo = assignReceiptNo(c.applyDate); currentReceipt = p.receiptNo; }
 } else {
-var np = { id: uid(), title: title, format: c.format, values: c.values, updated: new Date().toISOString()};
-store.data.plans.push(np); currentId = np.id;
+var no = assignReceiptNo(c.applyDate);
+var np = { id: uid(), receiptNo: no, title: title, format: c.format, values: c.values, applyDate: c.applyDate, periodStart: c.periodStart, periodEnd: c.periodEnd, updated: new Date().toISOString()};
+store.data.plans.push(np); currentId = np.id; currentReceipt = no;
 }
-store.save(); refreshList(); renderCounts();
-$("#plMsg").innerHTML = '<div class="notice">保存しました。</div>';
+store.save(); refreshList(); refreshSrc(); renderCounts(); updateReceiptLabel();
+$("#plMsg").innerHTML = '<div class="notice">保存しました。受付番号は '+esc(currentReceipt||"")+' です。</div>';
 });
+function planHeaderLines(c){
+var no = currentReceipt || "（保存時に自動で割り振ります）";
+var lines = ["受付番号："+no, "申請日："+(warekiDate(c.applyDate) || UNFILLED)];
+var per = warekiPeriod(c.periodStart, c.periodEnd);
+lines.push("研究期間："+(per || UNFILLED));
+return lines;
+}
 function planText(){
 var c = collect();
-return c.items.map(function(it){ return "\n" + (c.values[it] && c.values[it].trim()? c.values[it]: "");}).join("\n\n");
+return planHeaderLines(c).join("\n") + "\n\n" + c.items.map(function(it){ return it + "\n" + (c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED); }).join("\n\n");
 }
-$("#plTxt").addEventListener("click", function(){ download("倫理申請書.txt", planText());});
+$("#plTxt").addEventListener("click", function(){ download("倫理申請書"+(currentReceipt? "_"+currentReceipt: "")+".txt", planText());});
 $("#plDoc").addEventListener("click", function(){
 var c = collect();
-var body = c.items.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(c.values[it] && c.values[it].trim()? c.values[it]: "").replace(/\n/g,"<br>")+"</p>";}).join("");
-download("倫理申請書.doc", wordDocHtml("倫理申請書", body), "application/msword");
+var head = planHeaderLines(c).map(function(l){ return "<p>"+esc(l)+"</p>"; }).join("");
+var body = head + c.items.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED).replace(/\n/g,"<br>")+"</p>";}).join("");
+download("倫理申請書"+(currentReceipt? "_"+currentReceipt: "")+".doc", wordDocHtml("倫理申請書", body), "application/msword");
 });
 $("#plFmtAdd").addEventListener("click", function(){
 var name = $("#plFmtName").value.trim();
 var items = $("#plFmtItems").value.split("\n").map(function(s){ return s.trim();}).filter(Boolean);
-if (!name ||!items.length){ $("#plMsg").innerHTML = '<div class="notice warnbox">書式名と項目を入力してください。</div>'; return;}
+if (!name || !items.length){ $("#plMsg").innerHTML = '<div class="notice warnbox">書式名と項目を入力してください。</div>'; return;}
 store.data.planFormats.push({name:name, items:items}); store.save();
 refreshFormats(); $("#plFormat").value = formats().length-1; buildFields(null);
 $("#plMsg").innerHTML = '<div class="notice">書式「'+esc(name)+'」を登録しました。</div>';
 });
-refreshFormats(); refreshSrc(); buildFields(null); refreshList();
+refreshFormats(); refreshSrc(); setMeta(null); buildFields(null); updateReceiptLabel(); refreshList();
 }
 </script>
 <script>
@@ -2664,6 +2936,9 @@ function init(){
   .then(function(){
     applySettings();
     switchTab("home");
+    updateStickyOffsets();
+    requestAnimationFrame(updateStickyOffsets);
+    setTimeout(updateStickyOffsets, 300);
   });
 }
 document.addEventListener("DOMContentLoaded", init);
