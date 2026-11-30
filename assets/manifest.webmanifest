@@ -1,6 +1,6 @@
 {
-  "name": "医学研究支援アプリ（独立版）",
-  "short_name": "研究支援（独立版）",
+  "name": "医学研究支援アプリ",
+  "short_name": "医学研究支援アプリ",
   "display": "standalone",
   "start_url": "../index.html",
   "background_color": "#f4f6f5",
