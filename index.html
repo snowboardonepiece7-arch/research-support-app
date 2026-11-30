@@ -1955,6 +1955,46 @@ refreshSizes(); refreshSrc(); refreshList();
 /* ================= PLAN / ETHICS ================= */
 var GENERIC_FORMAT = ["研究課題名","研究責任者・所属","共同研究者","背景・目的","研究デザイン","対象者（選択・除外基準）","介入・観察内容","主要評価項目","副次評価項目","サンプルサイズと根拠","統計解析方法","倫理的配慮（同意取得）","個人情報の取り扱い","利益相反","研究期間","データ管理・保管"];
 var UNFILLED = "（未入力）";
+/* ---- 江東リハビリテーション病院 倫理様式（様式第1号〜第4号） ----
+   施設名・宛名・委員長名・院長名などの固定文は様式の原文どおり保持する。
+   defaults は様式に印字された選択肢・文言で、新規作成時にそのまま入る（編集可）。 */
+var KOTO_ITEMS_AB = ["課題名","研究実施代表者","共同研究者","実施事項等の概要","実施計画","実施事項等における倫理的配慮について","裁量権について","医学からみた客観的意義","費用","その他"];
+var KOTO_ITEMS_CD = ["課題名","内容決定","承認附帯条件","条件・変更・不承認の理由"];
+var KOTO_DEFAULTS_AB = {
+"実施事項等の概要":"□研究計画書\n□同意文書その他の説明書\n□安全等に係る報告\n□その他（　　　　　　　　）",
+"実施事項等における倫理的配慮について":"同意書　□有\n　　　　□無",
+"裁量権について":"□病院に帰属　　　□所属部署に帰属"};
+var KOTO_DEFAULTS_CD = {
+"内容決定":"□承認する\n□修正の上で承認する\n□却下する\n□既に承認した事項を取り消す\n□保留",
+"承認附帯条件":"なし",
+"条件・変更・不承認の理由":"特記なし"};
+var KOTO_FORMATS = [
+{ name:"江東リハビリテーション病院 様式第1号（倫理審査申請書）", items:KOTO_ITEMS_AB, defaults:KOTO_DEFAULTS_AB,
+  spec:{ no:"（様式第１号）", title:"倫理審査申請書",
+    addressee:["江東リハビリテーション病院院長　殿"],
+    sender:["所属　　リハビリテーション科","職名","申請者　　　　　　　　　　㊞","所属長名　　　　　　　　　㊞"],
+    intro:"下記の通り研究等を実施致したく倫理審査を申請申し上げます。", receiptStyle:"a" } },
+{ name:"江東リハビリテーション病院 様式第2号（倫理委員会審査依頼書）", items:KOTO_ITEMS_AB, defaults:KOTO_DEFAULTS_AB,
+  spec:{ no:"（様式第２号）", title:"倫理委員会審査依頼書",
+    addressee:["倫理委員会委員長　　大島　哲　殿"],
+    sender:["江東リハビリテーション病院","院長　　梅北　信孝　　㊞"],
+    intro:"下記の研究等について、倫理委員会の審査を依頼します。", receiptStyle:"b" } },
+{ name:"江東リハビリテーション病院 様式第3号（審査結果通知書）", items:KOTO_ITEMS_CD, defaults:KOTO_DEFAULTS_CD,
+  spec:{ no:"（様式第３号）", title:"審査結果通知書",
+    addressee:["江東リハビリテーション病院","院長　　梅北　信孝　殿"],
+    sender:["倫理委員会委員長　　大島　哲　　㊞"],
+    intro:"{date}の江東リハビリテーション病院倫理委員会における審査結果を下記の通り報告します。", receiptStyle:"b" } },
+{ name:"江東リハビリテーション病院 様式第4号（審査結果通知書）", items:KOTO_ITEMS_CD, defaults:KOTO_DEFAULTS_CD,
+  spec:{ no:"（様式第４号）", title:"審査結果通知書",
+    addressee:["申請者　　　　　　　　　　　殿"],
+    sender:["社会医療法人社団　東京巨樹の会","江東リハビリテーション病院","院長　　梅北　信孝　　㊞"],
+    intro:"実施の可否については、{date}の江東リハビリテーション病院倫理委員会の審査結果を踏まえ、下記の通り決定したので通知します。", receiptStyle:"b" } }
+];
+/* 様式の番号欄用：R8-0001 → R8.0001（ドット形式）。アプリ内の採番・表示はハイフン形式のまま */
+function receiptDot(no){
+  var p = receiptParts(no);
+  return p? "R"+p.year+"."+String(p.seq).padStart(4,"0"): String(no||"");
+}
 /* ---- 受付番号（R8-0001形式：令和の年＋4桁連番） ---- */
 function reiwaYearOf(dateStr){
   var y = NaN;
@@ -2039,7 +2079,7 @@ var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
 ensurePlanNumbers();
 el.innerHTML =
 '<h1>研究計画書・倫理申請書</h1>' +
-'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。施設指定の書式は下の「書式の登録・編集」から追加できます。</p>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8.0001号」のドット形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。</p>' +
 '<div class="formgrid c2"><div><label for="plFormat">書式</label><select id="plFormat"></select></div>' +
 '<div><label for="plSrc">取り込む元の資料（任意）</label><select id="plSrc"></select></div></div>' +
 '<p><button type="button" class="btn sub" id="plImport">元の資料から反映</button> ' +
@@ -2064,9 +2104,11 @@ var currentId = null;
 var currentReceipt = null;
 function formats(){
 var f = [{name:"汎用書式（16項目）", items:GENERIC_FORMAT}];
+KOTO_FORMATS.forEach(function(x){ f.push(x);});
 store.data.planFormats.forEach(function(x){ f.push(x);});
 return f;
 }
+function currentFormat(){ return formats()[parseInt($("#plFormat").value,10)||0]; }
 function refreshFormats(){
 $("#plFormat").innerHTML = formats().map(function(f,i){ return '<option value="'+i+'">'+esc(f.name)+'</option>';}).join("");
 }
@@ -2093,12 +2135,33 @@ if (src.kind==="plan"){
 var sv = src.obj.values || {};
 items.forEach(function(it){ if (sv[it]) vals[it] = sv[it]; });
 if (!vals["研究課題名"] && src.obj.title){ items.forEach(function(it){ if (/課題名|タイトル|題名/.test(it)) vals[it] = src.obj.title; }); }
+/* 別書式（江東リハビリテーション病院の様式など）への項目対応づけ */
+function pick(){
+for (var i=0;i<arguments.length;i++){ var v = sv[arguments[i]]; if (v && String(v).trim()) return v; }
+return "";
+}
+items.forEach(function(it){
+if (vals[it]) return;
+if (it==="課題名") vals[it] = pick("研究課題名") || src.obj.title || "";
+else if (it==="研究実施代表者") vals[it] = pick("研究責任者・所属","研究責任者");
+else if (it==="実施計画"){
+var tgt = pick("対象者（選択・除外基準）","対象者","対象");
+var per = pick("研究期間") || warekiPeriod(src.obj.periodStart, src.obj.periodEnd);
+var parts = [];
+if (tgt) parts.push("対象："+tgt);
+if (per) parts.push("期間："+per);
+if (parts.length) vals[it] = parts.join("\n");
+}
+else if (it==="実施事項等における倫理的配慮について") vals[it] = pick("倫理的配慮（同意取得）","倫理的配慮");
+else if (it==="医学からみた客観的意義") vals[it] = pick("背景・目的");
+});
 return vals;
 }
 var d = src.obj, sec = d.sections || {};
 items.forEach(function(it){
 if (/課題名|タイトル|題名/.test(it)) vals[it] = d.title||"";
-else if (/背景|目的/.test(it)) vals[it] = sec.intro||"";
+else if (it==="実施計画") vals[it] = sec.methods||"";
+else if (/背景|目的|客観的意義/.test(it)) vals[it] = sec.intro||"";
 else if (/方法|デザイン/.test(it)) vals[it] = sec.methods||"";
 else if (/結果|評価項目/.test(it)) vals[it] = sec.results||"";
 else if (/考察/.test(it)) vals[it] = sec.discussion||"";
@@ -2111,13 +2174,18 @@ function prefillPeriod(){
 var f = formats()[parseInt($("#plFormat").value,10)||0];
 var pt = periodText(); if (!pt) return;
 f.items.forEach(function(it, i){
-if (/研究期間/.test(it)){ var ta = $("#plF"+i); if (ta && !ta.value.trim()) ta.value = pt; }
+var ta = $("#plF"+i); if (!ta || ta.value.trim()) return;
+if (/研究期間/.test(it)) ta.value = pt;
+else if (it==="実施計画") ta.value = "対象：\n期間："+pt;
 });
 }
 function buildFields(values){
 var f = formats()[parseInt($("#plFormat").value,10)||0];
+var vals = {};
+if (f.defaults) Object.keys(f.defaults).forEach(function(k){ vals[k] = f.defaults[k]; });
+if (values) Object.keys(values).forEach(function(k){ vals[k] = values[k]; });
 $("#plFields").innerHTML = f.items.map(function(it, i){
-return '<label for="plF'+i+'">'+esc(it)+'</label><textarea id="plF'+i+'" rows="3">'+esc(values && values[it]? values[it]: "")+'</textarea>';
+return '<label for="plF'+i+'">'+esc(it)+'</label><textarea id="plF'+i+'" rows="3">'+esc(vals[it] || "")+'</textarea>';
 }).join("");
 prefillPeriod();
 }
@@ -2125,7 +2193,11 @@ function collect(){
 var f = formats()[parseInt($("#plFormat").value,10)||0];
 var vals = {};
 f.items.forEach(function(it, i){ vals[it] = $("#plF"+i).value;});
-f.items.forEach(function(it){ if (/研究期間/.test(it) && !String(vals[it]||"").trim()){ var pt = periodText(); if (pt) vals[it] = pt; } });
+f.items.forEach(function(it){
+if (!String(vals[it]||"").trim()){ var pt = periodText(); if (!pt) return;
+if (/研究期間/.test(it)) vals[it] = pt;
+else if (it==="実施計画") vals[it] = "対象：\n期間："+pt;
+} });
 return { format: f.name, items: f.items, values: vals,
 applyDate: $("#plApplyDate").value || todayStr(),
 periodStart: $("#plPeriodStart").value || "",
@@ -2261,12 +2333,61 @@ function planText(){
 var c = collect();
 return planHeaderLines(c).join("\n") + "\n\n" + c.items.map(function(it){ return it + "\n" + (c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED); }).join("\n\n");
 }
-$("#plTxt").addEventListener("click", function(){ download("倫理申請書"+(currentReceipt? "_"+currentReceipt: "")+".txt", planText());});
+/* ---- 様式レイアウトの再現（江東リハビリテーション病院の様式など spec を持つ書式用） ---- */
+function layoutParts(c){
+var f = currentFormat(); if (!f || !f.spec) return null;
+var sp = f.spec;
+var date = warekiDate(c.applyDate) || "令和　年　月　日";
+var no = currentReceipt? receiptDot(currentReceipt): "（未採番）";
+return { sp: sp, date: date,
+receipt: sp.receiptStyle==="a"? "＊受付番号第　"+no+"号": "＊受付番号　第"+no+"号",
+intro: sp.intro.replace("{date}", date) };
+}
+function planLayoutText(c){
+var L = layoutParts(c); if (!L) return null;
+var lines = [L.sp.no, "", L.sp.title, "", L.date];
+L.sp.addressee.forEach(function(l){ lines.push(l); });
+L.sp.sender.forEach(function(l){ lines.push(l); });
+lines.push("", L.intro, "", "記", "", L.receipt, "");
+c.items.forEach(function(it){
+lines.push(it+"："+(c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED));
+});
+return lines.join("\n");
+}
+function planLayoutHtml(c){
+var L = layoutParts(c); if (!L) return null;
+var h = '<p>'+esc(L.sp.no)+'</p>';
+h += '<h1 style="text-align:center">'+esc(L.sp.title)+'</h1>';
+h += '<p style="text-align:right">'+esc(L.date)+'</p>';
+L.sp.addressee.forEach(function(l){ h += '<p>'+esc(l)+'</p>'; });
+L.sp.sender.forEach(function(l){ h += '<p style="text-align:right">'+esc(l)+'</p>'; });
+h += '<p>'+esc(L.intro)+'</p>';
+h += '<p style="text-align:center">記</p>';
+h += '<p>'+esc(L.receipt)+'</p>';
+h += '<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%">';
+c.items.forEach(function(it){
+var v = c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED;
+h += '<tr><td style="width:30%">'+esc(it)+'</td><td>'+esc(v).replace(/\n/g,"<br>")+'</td></tr>';
+});
+h += '</table>';
+return h;
+}
+$("#plTxt").addEventListener("click", function(){
+var lt = planLayoutText(collect());
+download("倫理申請書"+(currentReceipt? "_"+currentReceipt: "")+".txt", lt || planText());
+});
 $("#plDoc").addEventListener("click", function(){
 var c = collect();
+var lh = planLayoutHtml(c);
+var docTitle = "倫理申請書";
+if (lh){ var f0 = currentFormat(); if (f0 && f0.spec) docTitle = f0.spec.title; }
+var body;
+if (lh) body = lh;
+else {
 var head = planHeaderLines(c).map(function(l){ return "<p>"+esc(l)+"</p>"; }).join("");
-var body = head + c.items.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED).replace(/\n/g,"<br>")+"</p>";}).join("");
-download("倫理申請書"+(currentReceipt? "_"+currentReceipt: "")+".doc", wordDocHtml("倫理申請書", body), "application/msword");
+body = head + c.items.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(c.values[it] && c.values[it].trim()? c.values[it]: UNFILLED).replace(/\n/g,"<br>")+"</p>";}).join("");
+}
+download(docTitle+(currentReceipt? "_"+currentReceipt: "")+".doc", wordDocHtml(docTitle, body), "application/msword");
 });
 $("#plFmtAdd").addEventListener("click", function(){
 var name = $("#plFmtName").value.trim();
