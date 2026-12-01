@@ -295,15 +295,15 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <h2 style="margin-top:0">使い方</h2>
 <ol>
 <li><b>教科書・論文</b>：16冊の書誌・要約・ページ付き要点と、OCRテキストで読めるリーダー。全文検索は全冊横断です。</li>
-<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質から手法を選んで解析します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
+<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と教科書の参照ページ）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
-<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。関連する教科書ページを自動で探して案内します。</li>
-<li><b>添削</b>：文章の形式面チェック（文体の混在、長文、表記ゆれ等）と根拠ページの案内を行います。</li>
+<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、保存済みの研究計画書・解析結果・論文下書きから構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることもできます（数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。関連する教科書ページも自動で探して案内します。</li>
+<li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、画面上部の「研究計画書を取り込む」で研究計画書を選ぶと全書類へ一括で反映できます。</li>
 <li><b>その他</b>：研究計画書、計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の15項目。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。</li>
 </ol>
-<p class="small">AIによる自動執筆・AI添削・AI解析はサーバーが必要なため、この独立版では実行できません。各画面ではテンプレートと教科書の該当ページへの案内で支援します。数値は入力されたものだけを使い、捏造しません。</p>
+<p class="small">この独立版は外部AIを呼び出さないため、自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決定的なテンプレートと判定ルール）」で実行します。通常版のAI生成とは結果が異なる場合があります。数値は入力・保存されたものだけを使い、捏造しません。</p>
 <p class="small">ホーム画面に追加すると、アイコンからフルスクリーンで起動できます（App Storeアプリではありません）。</p>
 <button type="button" class="btn" data-close>閉じる</button>
 </div>
@@ -677,7 +677,15 @@ function renderLibrary(){
     '<div class="fixed"><button type="button" class="btn" id="libSearchBtn">全冊を検索</button></div></div>' +
     '<progress id="libProg" value="0" max="16" style="display:none"></progress>' +
     '<div id="libSearchOut"></div></div>' +
+  '<div class="card"><h3 style="margin-top:0">要約・重要所見の抽出（端末内のルール処理）</h3>' +
+    '<p class="small">AIではなく抽出型の処理です。生成型の言い換えはせず、キーワード頻度と文の重要度スコアで選んだ<b>原文の文</b>を抜き出します。各所見には出典ページを付けます。</p>' +
+    '<div class="row"><div><label for="exBook">対象の資料</label><select id="exBook"></select></div>' +
+    '<div><label for="exKw">キーワード（任意・スペース区切りで複数可）</label><input type="text" id="exKw" placeholder="例：効果量 検定"></div>' +
+    '<div class="fixed"><button type="button" class="btn" id="exRun">要約と所見を抽出</button></div></div>' +
+    '<div id="exOut"></div></div>' +
   '<div id="bookArea"></div><div id="readerArea"></div>';
+  $("#exBook").innerHTML = BOOKS.map(function(b){ return '<option value="'+b.id+'">'+esc(b.title)+'</option>'; }).join("");
+  $("#exRun").addEventListener("click", function(){ libExtract(parseInt($("#exBook").value,10), $("#exKw").value.trim()); });
   $("#libSearchBtn").addEventListener("click", libSearch);
   $("#libQ").addEventListener("keydown", function(e){ if(e.key==="Enter") libSearch(); });
   renderBookList();
@@ -769,6 +777,41 @@ function libSearch(){
     $$(".hit", out).forEach(function(btn){ btn.addEventListener("click", function(){ openReader(parseInt(btn.dataset.book,10), parseInt(btn.dataset.page,10)); }); });
   });
 }
+function libExtract(id, kwText){
+  var b = bookById(id); var out = $("#exOut");
+  if (!b){ out.innerHTML = '<p class="small">資料を選んでください。</p>'; return; }
+  out.innerHTML = '<p class="small">抽出中…（全文テキストを走査しています）</p>';
+  loadBookText(id).then(function(pages){
+    var full = pages.map(function(t){ return t||""; }).join("\n");
+    var topWords = keywordsFrom(full);
+    var kws = kwText? kwText.split(/[\s　]+/).filter(Boolean): [];
+    var focus = kws.length? kws: topWords.slice(0,4);
+    var sents = [];
+    pages.forEach(function(t, idx){
+      if (!t) return;
+      String(t).split(/(?<=。)/).forEach(function(s){
+        var ss = s.replace(/\s+/g," ").trim();
+        if (ss.length<15 || ss.length>220) return;
+        var score = 0;
+        focus.forEach(function(k){ var c = ss.split(k).length-1; score += c*3; });
+        topWords.forEach(function(w){ if (ss.indexOf(w)>=0) score += 1; });
+        if (/結論|重要|示唆|明らか|有効|有意|推奨|必要/.test(ss)) score += 1;
+        if (score>0) sents.push({page:idx+1, text:ss, score:score});
+      });
+    });
+    sents.sort(function(a,b2){ return b2.score-a.score; });
+    var picked = sents.slice(0,8).sort(function(a,b2){ return a.page-b2.page || b2.score-a.score; });
+    if (!picked.length){ out.innerHTML = '<p class="small">抽出できる文が見つかりませんでした。キーワードを変えてお試しください。</p>'; return; }
+    out.innerHTML = '<h3>'+esc(b.title)+' の抽出要約（原文の文の抜き出し）</h3>' +
+      '<p>'+picked.map(function(p){ return esc(p.text); }).join("")+'</p>' +
+      '<p class="small">抽出に使った注目語：'+focus.map(esc).join("、")+' ／ この資料の頻出語：'+topWords.map(esc).join("、")+'</p>' +
+      '<h3>重要所見リスト（出典ページ付き）</h3>' +
+      picked.map(function(p){
+        return '<button type="button" class="hit" data-page="'+p.page+'"><span class="hb">'+esc(b.title)+' p.'+p.page+'（スコア '+p.score+'）</span><br><span class="hs">'+esc(p.text)+'</span></button>';
+      }).join("");
+    $$(".hit", out).forEach(function(btn){ btn.addEventListener("click", function(){ openReader(id, parseInt(btn.dataset.page,10)); }); });
+  }).catch(function(){ out.innerHTML = '<p class="small">テキストの読み込みに失敗しました。</p>'; });
+}
 function openReader(id, startPage){
   var b = bookById(id); if(!b) return;
   reader = { bookId:id, mode:"text", startPage:startPage, renderedTo:startPage-1, pages:null };
@@ -809,7 +852,7 @@ function renderReaderChunk(){
 "use strict";
 /* ================= math ================= */
 function erf(x){ var s=x<0?-1:1; x=Math.abs(x);
-  var t=1/(1+0.3275911*x); var y=1-((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592*t*Math.exp(-x*x); return s*y; }
+  var t=1/(1+0.3275911*x); var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x); return s*y; }
 function normCdf(z){ return 0.5*(1+erf(z/Math.SQRT2)); }
 function normInv(p){ /* Acklam approximation */
   var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
@@ -864,7 +907,13 @@ var qdata = null;      /* {headers:[], rows:[[string]], types:[], toNum:fn, mode
 var qUnsaved = null;   /* 取り込んだが未保存のデータ */
 var qMode = "raw";     /* 取り込み時のデータの扱い */
 var tqDatasetId = null, tqMode = "raw"; /* 質的研究へ送る対象と扱い */
-var METHOD_LABELS = { desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", anova:"一元配置分散分析（ANOVA）", chi2:"カイ二乗検定（分割表）", corr:"Pearson相関・単回帰" };
+var METHOD_LABELS = { desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析（ANOVA）", kruskal:"Kruskal-Wallis検定", chi2:"カイ二乗検定（分割表）", fisher:"Fisherの正確検定（2×2）", corr:"Pearson相関・単回帰", spearman:"Spearman順位相関", reg:"重回帰分析（最小二乗法）" };
+function sigSentence(p){
+  if (p==null || isNaN(p)) return "";
+  if (p<0.001) return "解釈：p＜0.001であり、有意水準5%で統計学的に有意です。効果量の大きさとあわせて、臨床的な意味も検討してください。";
+  if (p<0.05) return "解釈：p＝"+fmtP(p)+"であり、有意水準5%で統計学的に有意です。効果量の大きさとあわせて、臨床的な意味も検討してください。";
+  return "解釈：p＝"+fmtP(p)+"であり、有意水準5%では統計学的に有意ではありませんでした。これは「差や関連がない」ことの証明ではないため、効果量と信頼区間の観点からも結果を解釈してください。";
+}
 var MISSING_TOKENS = {"":1,"NA":1,"N/A":1,"null":1,"-":1,"—":1};
 function toNumRaw(s){ /* 生データ用：欠測表記を統一し、全角数字を半角化して数値化 */
   if (s==null) return null;
@@ -889,7 +938,7 @@ function renderQuant(){
   var el = $("#tab-quant"); if (el.dataset.done) return; el.dataset.done="1";
   el.innerHTML =
   '<h1>統計解析（量的研究）</h1>' +
-  '<p class="small">計算はすべてこの端末内で行います（サーバー送信なし）。R／Pythonは実行しません。必要な場合は再現コードを生成します。外れ値（IQR法）は報告のみで、自動削除はしません。質問からの手法の自動選択は、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み）から端末内で判定します（AIによる自動解析はサーバーが必要なため、この独立版では実行できません）。</p>' +
+  '<p class="small">計算はすべてこの端末内で行います（サーバー送信なし）。R／Pythonは実行しません。必要な場合は再現コードを生成します。外れ値（IQR法）は報告のみで、自動削除はしません。質問からの手法の自動選択はAIではなく端末内のルール処理で、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から判定し、そのまま統計エンジンで実行します。通常版のAIによる自動解析とは、選択や解釈が異なる場合があります。選べない・実行できない場合は、その理由を明示します。</p>' +
   '<h2>調べたいことから自動解析</h2>' +
   '<h3>ステップ1　データを取り込む</h3>' +
   '<label for="qInput">CSV／TSVを貼り付け（1行目＝見出し）</label>' +
@@ -921,8 +970,11 @@ function renderQuant(){
   '<div><label for="qMethod">解析方法</label><select id="qMethod">' +
     '<option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
     '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
-    '<option value="anova">一元配置分散分析（ANOVA）</option><option value="chi2">カイ二乗検定（分割表）</option>' +
-    '<option value="corr">Pearson相関・単回帰</option></select></div>' +
+    '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
+    '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
+    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定（2×2）</option>' +
+    '<option value="corr">Pearson相関・単回帰</option><option value="spearman">Spearman順位相関</option>' +
+    '<option value="reg">重回帰分析（最小二乗法）</option></select></div>' +
   '<div><label for="qColA">変数A（数値／値）</label><select id="qColA"></select></div>' +
   '<div><label for="qColB">変数B（数値）</label><select id="qColB"></select></div>' +
   '<div><label for="qColG">群変数（カテゴリ）</label><select id="qColG"></select></div></div>' +
@@ -981,9 +1033,14 @@ function quantHint(){
     welch:"変数A＝値の列、群変数＝2群の列を選んでください。",
     paired:"変数A・変数B＝対応する2つの数値列を選んでください。",
     mw:"変数A＝値の列、群変数＝2群の列を選んでください。",
+    wilcoxon:"変数A・変数B＝対応する2つの数値列を選んでください（差の順位に基づくノンパラメトリック検定）。",
     anova:"変数A＝値の列、群変数＝3群以上の列を選んでください。",
+    kruskal:"変数A＝値の列、群変数＝3群以上の列を選んでください（順位に基づくノンパラメトリック検定）。",
     chi2:"変数A・群変数＝2つのカテゴリ列を選んでください（分割表を作成）。",
-    corr:"変数A・変数B＝2つの数値列を選んでください。"
+    fisher:"変数A・群変数＝それぞれ2水準のカテゴリ列を選んでください（2×2分割表の正確検定）。",
+    corr:"変数A・変数B＝2つの数値列を選んでください。",
+    spearman:"変数A・変数B＝2つの数値列を選んでください（順位に基づく相関）。",
+    reg:"変数A＝目的変数（数値）。説明変数には、データ内の他の数値変数をすべて使います（最大5つ）。"
   };
   $("#qHint").textContent = hints[m]||"";
 }
@@ -1150,6 +1207,14 @@ function colSkew(idx){
   var t = 0; v.forEach(function(x){ t += Math.pow((x-m)/s, 3); });
   return t * v.length / ((v.length-1)*(v.length-2));
 }
+function pairDiffSkew(aIdx, bIdx){
+  var d = [];
+  qdata.rows.forEach(function(r){ var a=qdata.toNum(r[aIdx]), b=qdata.toNum(r[bIdx]); if(a!==null&&b!==null) d.push(b-a); });
+  if (d.length<3) return 0;
+  var m = mean(d), s = sd(d); if (!s || isNaN(s)) return 0;
+  var t = 0; d.forEach(function(x){ t += Math.pow((x-m)/s, 3); });
+  return t * d.length / ((d.length-1)*(d.length-2));
+}
 function autoSelect(question){
   var q = question || "";
   var H = qdata.headers;
@@ -1157,21 +1222,53 @@ function autoSelect(question){
   var catIdx = H.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="cat"; });
   var why = [];
   var namedNum = numIdx.filter(function(i){ return H[i] && q.indexOf(H[i])>=0; }); /* 質問文に列名が含まれていれば優先 */
+  if (/重回帰|多変量|予測|影響|要因|説明変数/.test(q) && numIdx.length>=3){
+    var rA = namedNum.length ? namedNum[0] : numIdx[numIdx.length-1];
+    why.push("質問に「予測・影響要因・多変量」の意図が読み取れるため");
+    why.push("目的変数「"+H[rA]+"」に対し、他の数値変数（最大5つ）を説明変数とする重回帰分析を選んだ");
+    return { method:"reg", A:rA, B:numIdx[0], G:catIdx[0]||0, why:why, kw:["回帰","検定の選び方"] };
+  }
   if (/相関|関連|関係/.test(q) && numIdx.length>=2){
     var cA = namedNum.length>=1 ? namedNum[0] : numIdx[0];
     var cB = namedNum.length>=2 ? namedNum[1] : (numIdx[0]===cA ? numIdx[1] : numIdx[0]);
     why.push("質問に「相関・関連」の意図が読み取れるため");
     why.push("数値変数「"+H[cA]+"」と「"+H[cB]+"」を使用"+(namedNum.length? "（質問文で指定された列を優先）" : ""));
+    var skC = Math.max(Math.abs(colSkew(cA)), Math.abs(colSkew(cB)));
+    if (/順位|スピアマン|Spearman/i.test(q) || skC > 1.5){
+      why.push("分布の歪みが大きい（最大歪度 "+fmt(skC,2)+"）か順位相関の指定があるため、正規分布を仮定しないSpearman順位相関を選んだ");
+      return { method:"spearman", A:cA, B:cB, G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
+    }
+    why.push("どちらの変数も分布の歪みは大きくないため、Pearson相関を選んだ");
     return { method:"corr", A:cA, B:cB, G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
   }
   if (/対応|前後|ペア|介入前|介入後/.test(q) && numIdx.length>=2){
     why.push("質問に「対応のある2時点・ペア」の意図が読み取れるため");
     why.push("数値変数が2つあるため（「"+H[numIdx[0]]+"」と「"+H[numIdx[1]]+"」の差を検定）");
+    var dsk = pairDiffSkew(numIdx[0], numIdx[1]);
+    if (/中央値|ノンパラ|順位/.test(q) || Math.abs(dsk) > 1.5){
+      why.push("差の分布の歪みが大きい（歪度 "+fmt(dsk,2)+"）か、ノンパラメトリックな指定があるため、Wilcoxon符号付順位検定を選んだ");
+      return { method:"wilcoxon", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["Wilcoxon","検定の選び方"] };
+    }
+    why.push("差の分布の歪みは大きくない（歪度 "+fmt(dsk,2)+"）ため、対応のあるt検定を選んだ");
     return { method:"paired", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["t検定","検定の選び方"] };
   }
-  if (/カイ二乗|分割表|クロス|割合の差/.test(q) && catIdx.length>=2){
+  if (/カイ二乗|分割表|クロス|割合の差|割合/.test(q) && catIdx.length>=2){
     why.push("質問に「割合・分割表」の意図が読み取れるため");
     why.push("カテゴリ変数が2つあるため（「"+H[catIdx[0]]+"」×「"+H[catIdx[1]]+"」）");
+    var lvA = [], lvB = [];
+    qdata.rows.forEach(function(r){ if(r[catIdx[0]]!=="" && lvA.indexOf(r[catIdx[0]])<0) lvA.push(r[catIdx[0]]); if(r[catIdx[1]]!=="" && lvB.indexOf(r[catIdx[1]])<0) lvB.push(r[catIdx[1]]); });
+    if (lvA.length===2 && lvB.length===2){
+      var cnt = {}; var NN = 0;
+      qdata.rows.forEach(function(r){ if(r[catIdx[0]]!==""&&r[catIdx[1]]!==""){ var k=r[catIdx[0]]+"\u0001"+r[catIdx[1]]; cnt[k]=(cnt[k]||0)+1; NN++; } });
+      var rS = lvA.map(function(a){ return lvB.reduce(function(s,b){ return s+(cnt[a+"\u0001"+b]||0); },0); });
+      var cS = lvB.map(function(b){ return lvA.reduce(function(s,a){ return s+(cnt[a+"\u0001"+b]||0); },0); });
+      var minE = Infinity;
+      rS.forEach(function(rs){ cS.forEach(function(cs){ minE = Math.min(minE, rs*cs/NN); }); });
+      if (minE < 5){
+        why.push("2×2分割表で期待度数の最小値が "+fmt(minE,1)+" と5未満のため、カイ二乗検定ではなくFisherの正確検定を選んだ");
+        return { method:"fisher", A:catIdx[0], B:numIdx[0]||0, G:catIdx[1], why:why, kw:["カイ二乗","検定の選び方"] };
+      }
+    }
     return { method:"chi2", A:catIdx[0], B:numIdx[0]||0, G:catIdx[1], why:why, kw:["カイ二乗","検定の選び方"] };
   }
   if (catIdx.length>=1 && numIdx.length>=1){
@@ -1196,10 +1293,21 @@ function autoSelect(question){
     }
     if (levels.length>=3){
       why.push("群変数「"+H[G]+"」が"+levels.length+"群で、値「"+H[A]+"」が数値のため");
+      var sk3 = colSkew(A);
+      if (/中央値|ノンパラ|順位/.test(q) || Math.abs(sk3) > 1.5){
+        why.push("分布の歪みが大きい（歪度 "+fmt(sk3,2)+"）か、ノンパラメトリックな指定があるため、Kruskal-Wallis検定を選んだ");
+        return { method:"kruskal", A:A, B:numIdx[1]||0, G:G, why:why, kw:["Kruskal","検定の選び方"] };
+      }
+      why.push("分布の歪みは大きくない（歪度 "+fmt(sk3,2)+"）ため、一元配置分散分析を選んだ");
       return { method:"anova", A:A, B:numIdx[1]||0, G:G, why:why, kw:["分散分析","検定の選び方"] };
     }
   }
   if (numIdx.length>=2){
+    var skF = Math.max(Math.abs(colSkew(numIdx[0])), Math.abs(colSkew(numIdx[1])));
+    if (skF > 1.5){
+      why.push("群変数がなく、数値変数の分布の歪みが大きい（最大歪度 "+fmt(skF,2)+"）ため、Spearman順位相関を選んだ");
+      return { method:"spearman", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
+    }
     why.push("群変数がなく、数値変数が2つ以上あるため（「"+H[numIdx[0]]+"」と「"+H[numIdx[1]]+"」の相関）");
     return { method:"corr", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
   }
@@ -1212,6 +1320,7 @@ function runAutoAnalysis(){
   var question = $("#qQuestion").value.trim();
   var sel = autoSelect(question);
   var rationaleHtml = '<div class="card"><h3 style="margin-top:0">自動選択の結果</h3>' +
+    '<p class="small">これはAIではなく、端末内のルール処理による自動選択です（通常版のAIによる自動解析とは結果が異なる場合があります）。</p>' +
     '<p>選択した手法：<b>'+esc(METHOD_LABELS[sel.method])+'</b></p>' +
     '<p class="small" style="margin-bottom:.2rem">選択の根拠（質問のキーワードとデータの性質から判定）</p>' +
     '<ul class="check">' + sel.why.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join("") + '</ul>' +
@@ -1282,7 +1391,8 @@ function executeAnalysis(m, A, B, G, out){
         out.innerHTML = '<div class="card"><h3 style="margin-top:0">Welchのt検定（'+esc(H[A])+'）</h3><table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>' +
           '<tr><td>'+esc(keys[0])+'</td><td class="num">'+x.length+'</td><td class="num">'+fmt(mx,2)+'</td><td class="num">'+fmt(sd(x),2)+'</td></tr>' +
           '<tr><td>'+esc(keys[1])+'</td><td class="num">'+y.length+'</td><td class="num">'+fmt(my,2)+'</td><td class="num">'+fmt(sd(y),2)+'</td></tr></table>' +
-          '<p>平均差 ' + fmt(mx-my,2) + '、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>p = ' + fmtP(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p></div>';
+          '<p>平均差 ' + fmt(mx-my,2) + '、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>p = ' + fmtP(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
+          '<p class="small">' + sigSentence(p) + '</p></div>';
       } else {
         var all = x.map(function(v){return {v:v,g:0};}).concat(y.map(function(v){return {v:v,g:1};}));
         var rk = ranks(all.map(function(o){return o.v;}));
@@ -1292,7 +1402,8 @@ function executeAnalysis(m, A, B, G, out){
         var z = (U-mu)/su, p = 2*(1-normCdf(Math.abs(z)));
         out.innerHTML = '<div class="card"><h3 style="margin-top:0">Mann-Whitney U検定（'+esc(H[A])+'）</h3>' +
           '<p>'+esc(keys[0])+'：n='+x.length+'、中央値 '+fmt(median(x),2)+' ／ '+esc(keys[1])+'：n='+y.length+'、中央値 '+fmt(median(y),2)+'</p>' +
-          '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似）、<b>p = '+fmtP(p)+'</b></p></div>';
+          '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似）、<b>p = '+fmtP(p)+'</b>、効果量 r = '+fmt(Math.abs(z)/Math.sqrt(x.length+y.length),3)+'</p>' +
+          '<p class="small">' + sigSentence(p) + '</p></div>';
       }
     }
     else if (m==="paired"){
@@ -1300,7 +1411,7 @@ function executeAnalysis(m, A, B, G, out){
       qdata.rows.forEach(function(r){ var a=qdata.toNum(r[A]), b=qdata.toNum(r[B]); if(a!==null&&b!==null) pairs.push(b-a); });
       if (pairs.length<2) throw new Error("対応のあるペアが不足しています。");
       var md = mean(pairs), sdd = sd(pairs), tp = md/(sdd/Math.sqrt(pairs.length)), pp = tPval(tp, pairs.length-1);
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">対応のあるt検定（'+esc(H[B])+' − '+esc(H[A])+'）</h3><p>n='+pairs.length+'、差の平均 '+fmt(md,3)+'、SD '+fmt(sdd,3)+'、t = '+fmt(tp,3)+'、df = '+(pairs.length-1)+'、<b>p = '+fmtP(pp)+'</b></p></div>';
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">対応のあるt検定（'+esc(H[B])+' − '+esc(H[A])+'）</h3><p>n='+pairs.length+'、差の平均 '+fmt(md,3)+'、SD '+fmt(sdd,3)+'、t = '+fmt(tp,3)+'、df = '+(pairs.length-1)+'、<b>p = '+fmtP(pp)+'</b>、効果量 d = '+fmt(md/sdd,3)+'</p><p class="small">'+sigSentence(pp)+'</p></div>';
     }
     else if (m==="anova"){
       var map2 = grouped(A,G); var ks = Object.keys(map2);
@@ -1310,7 +1421,7 @@ function executeAnalysis(m, A, B, G, out){
       ks.forEach(function(k){ var v=map2[k], mk=mean(v); ssb += v.length*(mk-gm)*(mk-gm); v.forEach(function(x){ ssw += (x-mk)*(x-mk); }); });
       var d1 = ks.length-1, d2 = allV.length-ks.length, F = (ssb/d1)/(ssw/d2), pf = fPval(F,d1,d2);
       var trs = ks.map(function(k){ var v=map2[k]; return '<tr><td>'+esc(k)+'</td><td class="num">'+v.length+'</td><td class="num">'+fmt(mean(v),2)+'</td><td class="num">'+fmt(sd(v),2)+'</td></tr>'; }).join("");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">一元配置分散分析（'+esc(H[A])+'）</h3><table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>'+trs+'</table><p>F('+d1+', '+d2+') = '+fmt(F,3)+'、<b>p = '+fmtP(pf)+'</b>、η² = '+fmt(ssb/(ssb+ssw),3)+'</p></div>';
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">一元配置分散分析（'+esc(H[A])+'）</h3><table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>'+trs+'</table><p>F('+d1+', '+d2+') = '+fmt(F,3)+'、<b>p = '+fmtP(pf)+'</b>、η² = '+fmt(ssb/(ssb+ssw),3)+'</p><p class="small">'+sigSentence(pf)+'有意な場合は、どの群間に差があるか多重比較で確認してください。</p></div>';
     }
     else if (m==="chi2"){
       var rowKeys = {}, colKeys = {};
@@ -1326,7 +1437,7 @@ function executeAnalysis(m, A, B, G, out){
       var dfc = (rk2.length-1)*(ck.length-1), pc = chi2Pval(chi, dfc);
       var head = '<tr><th>'+esc(H[A])+' ＼ '+esc(H[G])+'</th>' + ck.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join("") + '</tr>';
       var body = table.map(function(row,i){ return '<tr><td>'+esc(rk2[i])+'</td>' + row.map(function(v){ return '<td class="num">'+v+'</td>'; }).join("") + '</tr>'; }).join("");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">カイ二乗検定（分割表）</h3><table>'+head+body+'</table><p>χ² = '+fmt(chi,3)+'、df = '+dfc+'、<b>p = '+fmtP(pc)+'</b>、Cramér\'s V = '+fmt(Math.sqrt(chi/(N*Math.min(rk2.length-1,ck.length-1))),3)+'</p></div>';
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">カイ二乗検定（分割表）</h3><table>'+head+body+'</table><p>χ² = '+fmt(chi,3)+'、df = '+dfc+'、<b>p = '+fmtP(pc)+'</b>、Cramér\'s V = '+fmt(Math.sqrt(chi/(N*Math.min(rk2.length-1,ck.length-1))),3)+'</p><p class="small">'+sigSentence(pc)+'</p></div>';
     }
     else if (m==="corr"){
       var xs=[], ys=[];
@@ -1338,7 +1449,120 @@ function executeAnalysis(m, A, B, G, out){
       var slope = sxy/sxx, inter = my2 - slope*mx2;
       out.innerHTML = '<div class="card"><h3 style="margin-top:0">Pearson相関・単回帰（'+esc(H[A])+' と '+esc(H[B])+'）</h3>' +
         '<p>n='+xs.length+'、r = '+fmt(r,3)+'、<b>p = '+fmtP(pr)+'</b>、決定係数 R² = '+fmt(r*r,3)+'</p>' +
-        '<p>回帰式：'+esc(H[B])+' = '+fmt(inter,3)+' + '+fmt(slope,3)+' × '+esc(H[A])+'</p></div>';
+        '<p>回帰式：'+esc(H[B])+' = '+fmt(inter,3)+' + '+fmt(slope,3)+' × '+esc(H[A])+'</p>' +
+        '<p class="small">'+sigSentence(pr)+'</p></div>';
+    }
+    else if (m==="wilcoxon"){
+      var diffs = [];
+      qdata.rows.forEach(function(r){ var a=qdata.toNum(r[A]), b=qdata.toNum(r[B]); if(a!==null&&b!==null && b-a!==0) diffs.push(b-a); });
+      if (diffs.length<2) throw new Error("差が0でないペアが不足しています（Wilcoxon符号付順位検定は実行できません）。");
+      var rkW = ranks(diffs.map(function(d){ return Math.abs(d); }));
+      var Wp = 0; diffs.forEach(function(d,i){ if (d>0) Wp += rkW[i]; });
+      var nW = diffs.length, muW = nW*(nW+1)/4;
+      var tieW = {}; diffs.forEach(function(d){ var k=Math.abs(d); tieW[k]=(tieW[k]||0)+1; });
+      var tieCorr = 0; Object.keys(tieW).forEach(function(k){ var t=tieW[k]; tieCorr += t*t*t - t; });
+      var varW = nW*(nW+1)*(2*nW+1)/24 - tieCorr/48;
+      var zW = (Wp-muW)/Math.sqrt(varW), pW = 2*(1-normCdf(Math.abs(zW)));
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Wilcoxon符号付順位検定（'+esc(H[B])+' − '+esc(H[A])+'）</h3>' +
+        '<p>n='+nW+'（差0のペアを除く）、正の順位和 W = '+fmt(Wp,1)+'、z = '+fmt(zW,3)+'（正規近似・タイ補正あり）、<b>p = '+fmtP(pW)+'</b>、効果量 r = '+fmt(Math.abs(zW)/Math.sqrt(nW),3)+'</p>' +
+        '<p class="small">'+sigSentence(pW)+'</p></div>';
+    }
+    else if (m==="kruskal"){
+      var mapK = grouped(A,G); var ksK = Object.keys(mapK);
+      if (ksK.length<3) throw new Error("群変数は3群以上にしてください（現在 "+ksK.length+" 群）。");
+      var allK = []; ksK.forEach(function(k){ mapK[k].forEach(function(v){ allK.push({v:v,g:k}); }); });
+      var rkK = ranks(allK.map(function(o){ return o.v; }));
+      var NK = allK.length, sumTerm = 0, Rmap = {};
+      allK.forEach(function(o,i){ Rmap[o.g]=(Rmap[o.g]||0)+rkK[i]; });
+      ksK.forEach(function(k){ sumTerm += Rmap[k]*Rmap[k]/mapK[k].length; });
+      var tieK = {}; allK.forEach(function(o){ tieK[o.v]=(tieK[o.v]||0)+1; });
+      var tieSum = 0; Object.keys(tieK).forEach(function(k){ var t=tieK[k]; tieSum += t*t*t - t; });
+      var corrK = 1 - tieSum/(NK*NK*NK - NK);
+      var HK = (12/(NK*(NK+1)))*sumTerm - 3*(NK+1); HK = HK/corrK;
+      var pK = chi2Pval(HK, ksK.length-1);
+      var trsK = ksK.map(function(k){ var v=mapK[k]; return '<tr><td>'+esc(k)+'</td><td class="num">'+v.length+'</td><td class="num">'+fmt(median(v),2)+'</td><td class="num">'+fmt(Rmap[k]/v.length,2)+'</td></tr>'; }).join("");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Kruskal-Wallis検定（'+esc(H[A])+'）</h3><table><tr><th>群</th><th>n</th><th>中央値</th><th>平均順位</th></tr>'+trsK+'</table>' +
+        '<p>H = '+fmt(HK,3)+'、df = '+(ksK.length-1)+'、<b>p = '+fmtP(pK)+'</b>、効果量 ε² = '+fmt((HK-ksK.length+1)/(NK-ksK.length),3)+'</p>' +
+        '<p class="small">'+sigSentence(pK)+'有意な場合は、どの群間に差があるか多重比較（Dunn検定など）で確認してください。</p></div>';
+    }
+    else if (m==="spearman"){
+      var xs2=[], ys2=[];
+      qdata.rows.forEach(function(r){ var a=qdata.toNum(r[A]), b=qdata.toNum(r[B]); if(a!==null&&b!==null){ xs2.push(a); ys2.push(b); } });
+      if (xs2.length<3) throw new Error("ペアが不足しています。");
+      var rx = ranks(xs2), ry = ranks(ys2);
+      var mrx=mean(rx), mry=mean(ry), sxy2=0, sxx2=0, syy2=0;
+      rx.forEach(function(v,i){ sxy2+=(v-mrx)*(ry[i]-mry); sxx2+=(v-mrx)*(v-mrx); syy2+=(ry[i]-mry)*(ry[i]-mry); });
+      var rho = sxy2/Math.sqrt(sxx2*syy2), tSp = rho*Math.sqrt((xs2.length-2)/(1-rho*rho)), pSp = tPval(tSp, xs2.length-2);
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Spearman順位相関（'+esc(H[A])+' と '+esc(H[B])+'）</h3>' +
+        '<p>n='+xs2.length+'、ρ = '+fmt(rho,3)+'、<b>p = '+fmtP(pSp)+'</b>（t近似）</p>' +
+        '<p class="small">'+sigSentence(pSp)+'</p></div>';
+    }
+    else if (m==="fisher"){
+      var rkF = {}, ckF = {};
+      qdata.rows.forEach(function(r){ if(r[A]!==""&&r[G]!==""){ rkF[r[A]]=1; ckF[r[G]]=1; } });
+      var rKeys = Object.keys(rkF), cKeys = Object.keys(ckF);
+      if (rKeys.length!==2 || cKeys.length!==2) throw new Error("Fisherの正確検定は2×2分割表専用です（現在 "+rKeys.length+"×"+cKeys.length+"）。3水準以上ではカイ二乗検定を使ってください。");
+      var tb = [[0,0],[0,0]];
+      qdata.rows.forEach(function(r){ if(r[A]!==""&&r[G]!=="") tb[rKeys.indexOf(r[A])][cKeys.indexOf(r[G])]++; });
+      var a1=tb[0][0], b1=tb[0][1], c1=tb[1][0], d1v=tb[1][1];
+      var r1=a1+b1, r2=c1+d1v, c1s=a1+c1, NF=a1+b1+c1+d1v;
+      function hyper(x){ return Math.exp(lgamma(r1+1)+lgamma(r2+1)+lgamma(c1s+1)+lgamma(NF-c1s+1)-lgamma(x+1)-lgamma(r1-x+1)-lgamma(c1s-x+1)-lgamma(NF-r1-c1s+x+1)-lgamma(NF+1)); }
+      var pObs = hyper(a1), pF = 0;
+      var lo = Math.max(0, r1+c1s-NF), hi = Math.min(r1, c1s);
+      for (var xv=lo; xv<=hi; xv++){ var pv = hyper(xv); if (pv <= pObs*1.0000001) pF += pv; }
+      var OR = (b1===0||c1===0||d1v===0) ? NaN : (a1*d1v)/(b1*c1);
+      var headF = '<tr><th>'+esc(H[A])+' ＼ '+esc(H[G])+'</th>' + cKeys.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join("") + '</tr>';
+      var bodyF = tb.map(function(row,i){ return '<tr><td>'+esc(rKeys[i])+'</td>' + row.map(function(v){ return '<td class="num">'+v+'</td>'; }).join("") + '</tr>'; }).join("");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Fisherの正確検定（2×2分割表）</h3><table>'+headF+bodyF+'</table>' +
+        '<p><b>p = '+fmtP(pF)+'</b>（両側・正確確率）'+(isNaN(OR)? "" : '、オッズ比 = '+fmt(OR,3))+'</p>' +
+        '<p class="small">'+sigSentence(pF)+'</p></div>';
+    }
+    else if (m==="reg"){
+      var predIdx = qdata.headers.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="num" && i!==A; }).slice(0,5);
+      if (!predIdx.length) throw new Error("説明変数にできる数値変数がありません。重回帰分析は実行できません。");
+      var rowsR = [];
+      qdata.rows.forEach(function(r){
+        var yv = qdata.toNum(r[A]); if (yv===null) return;
+        var xsr = predIdx.map(function(pi){ return qdata.toNum(r[pi]); });
+        if (xsr.some(function(v){ return v===null; })) return;
+        rowsR.push({y:yv, x:xsr});
+      });
+      var kR = predIdx.length, nR = rowsR.length;
+      if (nR < kR+3) throw new Error("完全なデータ行が不足しています（n="+nR+"、説明変数"+kR+"個）。重回帰分析は実行できません。");
+      var dim = kR+1;
+      var XtX = [], XtY = [];
+      for (var i1=0;i1<dim;i1++){ XtX.push(new Array(dim).fill(0)); XtY.push(0); }
+      rowsR.forEach(function(rw){
+        var xv = [1].concat(rw.x);
+        for (var i2=0;i2<dim;i2++){ XtY[i2]+=xv[i2]*rw.y; for (var j2=0;j2<dim;j2++) XtX[i2][j2]+=xv[i2]*xv[j2]; }
+      });
+      /* Gauss-Jordanで逆行列を求める */
+      var aug = XtX.map(function(row,i){ return row.concat([0,0,0,0,0,0].slice(0,dim).map(function(_,j){ return i===j?1:0; })); });
+      var singular = false;
+      for (var col=0; col<dim; col++){
+        var piv = col; for (var rr=col+1; rr<dim; rr++) if (Math.abs(aug[rr][col])>Math.abs(aug[piv][col])) piv = rr;
+        if (Math.abs(aug[piv][col])<1e-12){ singular = true; break; }
+        var tmpR = aug[col]; aug[col]=aug[piv]; aug[piv]=tmpR;
+        var dv = aug[col][col]; for (var cc=0; cc<2*dim; cc++) aug[col][cc]/=dv;
+        for (var rr2=0; rr2<dim; rr2++){ if (rr2===col) continue; var fct = aug[rr2][col]; if (fct===0) continue; for (var cc2=0; cc2<2*dim; cc2++) aug[rr2][cc2]-=fct*aug[col][cc2]; }
+      }
+      if (singular) throw new Error("説明変数同士の相関が強すぎる（多重共線性）等の理由で、逆行列を計算できませんでした。説明変数を減らして手動で試してください。");
+      var inv = aug.map(function(row){ return row.slice(dim); });
+      var beta = []; for (var i3=0;i3<dim;i3++){ var s3=0; for (var j3=0;j3<dim;j3++) s3+=inv[i3][j3]*XtY[j3]; beta.push(s3); }
+      var ybar = mean(rowsR.map(function(rw){ return rw.y; })), sse=0, sst=0;
+      rowsR.forEach(function(rw){ var xv=[1].concat(rw.x); var fit=0; for (var i4=0;i4<dim;i4++) fit+=beta[i4]*xv[i4]; sse+=(rw.y-fit)*(rw.y-fit); sst+=(rw.y-ybar)*(rw.y-ybar); });
+      var dofR = nR-dim, mse = sse/dofR, R2 = 1-sse/sst, adjR2 = 1-(1-R2)*(nR-1)/dofR;
+      var FR = (R2/kR)/((1-R2)/dofR), pFR = fPval(FR, kR, dofR);
+      var coefRows = predIdx.map(function(pi, j){
+        var se = Math.sqrt(mse*inv[j+1][j+1]), tv = beta[j+1]/se, pv = tPval(tv, dofR);
+        return '<tr><td>'+esc(H[pi])+'</td><td class="num">'+fmt(beta[j+1],3)+'</td><td class="num">'+fmt(se,3)+'</td><td class="num">'+fmt(tv,3)+'</td><td class="num">'+fmtP(pv)+'</td></tr>';
+      }).join("");
+      var se0 = Math.sqrt(mse*inv[0][0]), t0 = beta[0]/se0;
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">重回帰分析（目的変数：'+esc(H[A])+'）</h3>' +
+        '<table><tr><th>説明変数</th><th>偏回帰係数</th><th>標準誤差</th><th>t値</th><th>p値</th></tr>' +
+        '<tr><td>（切片）</td><td class="num">'+fmt(beta[0],3)+'</td><td class="num">'+fmt(se0,3)+'</td><td class="num">'+fmt(t0,3)+'</td><td class="num">'+fmtP(tPval(t0,dofR))+'</td></tr>' + coefRows + '</table>' +
+        '<p>n='+nR+'、R² = '+fmt(R2,3)+'、調整済みR² = '+fmt(adjR2,3)+'、F('+kR+', '+dofR+') = '+fmt(FR,3)+'、モデル全体の <b>p = '+fmtP(pFR)+'</b></p>' +
+        '<p class="small">'+sigSentence(pFR)+'説明変数は「データ内の他の数値変数（最大5つ）」を自動で使っています。多重共線性や残差の確認は別途行ってください。</p></div>';
     }
   } catch(e){ out.innerHTML = '<div class="notice warnbox">'+esc(e.message)+'</div>'; }
 }
@@ -1353,6 +1577,11 @@ function quantCode(){
   else if (m==="mw"){ rCode = 'wilcox.test(`'+A+'` ~ `'+G+'`, data = df)'; pyCode = 'from scipy import stats\nstats.mannwhitneyu(x, y)  # x, y は2群の値'; }
   else if (m==="anova"){ rCode = 'summary(aov(`'+A+'` ~ `'+G+'`, data = df))'; pyCode = 'from scipy import stats\nstats.f_oneway(*[g["'+A+'"] for _, g in df.groupby("'+G+'")])'; }
   else if (m==="chi2"){ rCode = 'chisq.test(table(df$`'+A+'`, df$`'+G+'`), correct = FALSE)'; pyCode = 'from scipy import stats\nstats.chi2_contingency(pd.crosstab(df["'+A+'"], df["'+G+'"]), correction=False)'; }
+  else if (m==="wilcoxon"){ rCode = 'wilcox.test(df$`'+B+'`, df$`'+A+'`, paired = TRUE)'; pyCode = 'from scipy import stats\nstats.wilcoxon(df["'+B+'"], df["'+A+'"])'; }
+  else if (m==="kruskal"){ rCode = 'kruskal.test(`'+A+'` ~ `'+G+'`, data = df)'; pyCode = 'from scipy import stats\nstats.kruskal(*[g["'+A+'"] for _, g in df.groupby("'+G+'")])'; }
+  else if (m==="spearman"){ rCode = 'cor.test(df$`'+A+'`, df$`'+B+'`, method = "spearman")'; pyCode = 'from scipy import stats\nstats.spearmanr(df["'+A+'"], df["'+B+'"])'; }
+  else if (m==="fisher"){ rCode = 'fisher.test(table(df$`'+A+'`, df$`'+G+'`))'; pyCode = 'from scipy import stats\nstats.fisher_exact(pd.crosstab(df["'+A+'"], df["'+G+'"]))'; }
+  else if (m==="reg"){ rCode = 'summary(lm(`'+A+'` ~ ., data = df[, sapply(df, is.numeric)]))  # 目的変数='+A; pyCode = 'import statsmodels.api as sm\nX = sm.add_constant(df.select_dtypes("number").drop(columns=["'+A+'"]))\nsm.OLS(df["'+A+'"], X).fit().summary()'; }
   else if (m==="corr"){ rCode = 'cor.test(df$`'+A+'`, df$`'+B+'`)\nsummary(lm(`'+B+'` ~ `'+A+'`, data = df))'; pyCode = 'from scipy import stats\nstats.pearsonr(df["'+A+'"], df["'+B+'"])'; }
   else { rCode = 'summary(df)  # 記述統計'; pyCode = 'df.describe()'; }
   out.innerHTML = '<div class="card"><h3 style="margin-top:0">再現コード（この端末では実行しません）</h3>' +
@@ -1473,7 +1702,10 @@ function renderQual(){
   '<div id="qlOut"></div>' +
   '<h2>4. 書き出し</h2>' +
   '<p><button type="button" class="btn sub" id="qlExpTxt">KH Coder用テキストをダウンロード</button> ' +
-  '<button type="button" class="btn sub" id="qlExpCsv">文書×語彙 行列CSVをダウンロード</button></p>';
+  '<button type="button" class="btn sub" id="qlExpCsv">文書×語彙 行列CSVをダウンロード</button></p>' +
+  '<h2>5. コーディング候補（端末内のルール処理）</h2>' +
+  '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の提案</b>です。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
+  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div>';
   var mode = "freq";
   $$("[data-qa]", el).forEach(function(b){ b.addEventListener("click", function(){ mode = b.dataset.qa; $$("[data-qa]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); }); });
   $("#qlSample").addEventListener("click", function(){
@@ -1575,6 +1807,75 @@ function renderQual(){
     docTokens.forEach(function(ts, i){ var c={}; ts.forEach(function(w){ c[w]=(c[w]||0)+1; }); csv += (i+1) + "," + words.map(function(w){ return c[w]||0; }).join(",") + "\n"; });
     download("doc_term_matrix.csv", csv, "text/csv");
   });
+  var codeCandidates = []; /* {code, basis, count, example, selected} */
+  $("#qlCodeGen").addEventListener("click", function(){
+    var out = $("#qlCodeOut");
+    if (!qualDocs.length){ out.innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
+    var docTokens = qualDocs.map(tokensOf);
+    var freq = {}, docFreq = {};
+    docTokens.forEach(function(ts, di){
+      var seen = {};
+      ts.forEach(function(w){ freq[w]=(freq[w]||0)+1; if (!seen[w]){ docFreq[w]=(docFreq[w]||0)+1; seen[w]=1; } });
+    });
+    /* 共起（同一文書）ペア */
+    var cooc = {};
+    docTokens.forEach(function(ts){
+      var uniq = []; ts.forEach(function(w){ if (uniq.indexOf(w)<0) uniq.push(w); });
+      for (var i=0;i<uniq.length;i++) for (var j=i+1;j<uniq.length;j++){
+        var k = uniq[i]+"\u0001"+uniq[j]; cooc[k]=(cooc[k]||0)+1;
+      }
+    });
+    var coocTop = Object.keys(cooc).filter(function(k){ return cooc[k]>=2; }).sort(function(a,b){ return cooc[b]-cooc[a]; }).slice(0,8)
+      .map(function(k){ var p = k.split("\u0001"); return {a:p[0], b:p[1], n:cooc[k]}; });
+    /* 内蔵辞書カテゴリ */
+    var DICT = [
+      { cat:"家族・支援", words:["家族","支え","支援","励まし","協力","見守り"] },
+      { cat:"痛み・症状", words:["痛み","痛い","しびれ","疲労","症状","苦痛"] },
+      { cat:"歩行・ADL", words:["歩行","歩く","移動","階段","食事","入浴","生活"] },
+      { cat:"仕事・社会参加", words:["仕事","復帰","職場","社会","参加","外出"] },
+      { cat:"不安・心理", words:["不安","心配","恐怖","落胆","孤独","悩み"] },
+      { cat:"前向きな感情", words:["楽しい","嬉しい","希望","安心","満足","感謝"] },
+      { cat:"つらい感情", words:["つらい","苦しい","悲しい","申し訳","後悔","辛い"] }
+    ];
+    codeCandidates = [];
+    DICT.forEach(function(d){
+      var hits = d.words.filter(function(w){ return freq[w]; });
+      if (!hits.length) return;
+      var total = hits.reduce(function(s,w){ return s+freq[w]; }, 0);
+      var exDoc = -1;
+      for (var di=0; di<qualDocs.length && exDoc<0; di++){ for (var hi=0; hi<hits.length; hi++){ if (qualDocs[di].indexOf(hits[hi])>=0){ exDoc = di; break; } } }
+      codeCandidates.push({ code:d.cat, basis:"内蔵辞書に一致："+hits.join("、"), count:total, example: exDoc>=0? "文書"+(exDoc+1)+"「"+qualDocs[exDoc].slice(0,60)+"…」": "", selected:false });
+    });
+    Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,15).forEach(function(w){
+      if (w.length<2) return;
+      if (codeCandidates.some(function(c){ return c.basis.indexOf(w)>=0; })) return;
+      var exDoc2 = -1;
+      for (var di=0; di<qualDocs.length; di++){ if (qualDocs[di].indexOf(w)>=0){ exDoc2 = di; break; } }
+      codeCandidates.push({ code:w, basis:"頻出語（出現 "+freq[w]+"回・"+docFreq[w]+"文書）", count:freq[w], example: exDoc2>=0? "文書"+(exDoc2+1)+"「"+qualDocs[exDoc2].slice(0,60)+"…」": "", selected:false });
+    });
+    coocTop.forEach(function(c){
+      codeCandidates.push({ code:c.a+"×"+c.b, basis:"共起パターン（同一文書に "+c.n+"回共起）", count:c.n, example:"", selected:false });
+    });
+    function renderCodes(){
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">コード候補（'+codeCandidates.length+'件）― 使う候補を選んでください</h3>' +
+        (codeCandidates.length? codeCandidates.map(function(c, i){
+          return '<div class="listitem"><span class="grow"><b>'+esc(c.code)+'</b><br><span class="small">根拠：'+esc(c.basis)+(c.example? '<br>例：'+esc(c.example): "")+'</span></span>' +
+            '<button type="button" class="btn '+(c.selected? "": "sub")+' sm" data-code="'+i+'" aria-pressed="'+(c.selected? "true": "false")+'">'+(c.selected? "使う（選択中）": "使わない")+'</button></div>';
+        }).join("") : '<p class="small">候補が生成できませんでした（コーパスが短すぎる可能性があります）。</p>') +
+        '<p><button type="button" class="btn sub" id="qlCodeDl">選んだコードをテキストで書き出す</button></p>' +
+        '<p class="small">候補はあくまで提案です。選んだコードは書き出して、質的分析のコーディングに使えます。</p></div>';
+      $$("[data-code]", out).forEach(function(b){ b.addEventListener("click", function(){
+        var c = codeCandidates[parseInt(b.dataset.code,10)]; c.selected = !c.selected; renderCodes();
+      }); });
+      var dl = $("#qlCodeDl");
+      if (dl) dl.addEventListener("click", function(){
+        var chosen = codeCandidates.filter(function(c){ return c.selected; });
+        if (!chosen.length){ out.insertAdjacentHTML("beforeend", '<div class="notice warnbox">コードが選ばれていません。</div>'); return; }
+        download("コード候補.txt", chosen.map(function(c){ return c.code + "（根拠：" + c.basis + "）"; }).join("\n"));
+      });
+    }
+    renderCodes();
+  });
 }
 </script>
 <script>
@@ -1584,7 +1885,8 @@ function draftEditor(cfg){
 var el = $("#tab-"+cfg.tab); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
 '<h1>'+cfg.heading+'</h1>' +
-'<div class="notice">AIによる自動執筆はサーバーが必要なため、この独立版では実行できません。代わりに、IMRADテンプレートでの作成支援と、入力内容から関連する教科書ページを自動で探して案内します。数値は入力したものだけが使われ、未入力の項目は「未記載」のまま書き出されます。</div>' +
+'<div class="notice">自動組み立てはAIではなく端末内のルール処理（テンプレート）です。通常版のAI生成とは結果が異なる場合があります。保存済みの資料から数値をそのまま転記し、ない項目は「未記載」と明示して創作しません。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません（参考文献に入るのは引用文献スロットで選んだ文献だけです）。</div>' +
+(cfg.autoKind? '<div class="card" id="'+cfg.tab+'Auto"></div>' : '') +
 '<div class="row"><div><label for="'+cfg.tab+'Sel">保存済みの下書き</label><select id="'+cfg.tab+'Sel"></select></div>' +
 '<div class="fixed"><button type="button" class="btn sub" id="'+cfg.tab+'New">＋ 新規作成</button></div></div>' +
 '<label for="'+cfg.tab+'Title">タイトル</label><input type="text" id="'+cfg.tab+'Title" placeholder="研究タイトル">' +
@@ -1593,7 +1895,9 @@ return '<label for="'+cfg.tab+'-'+s.key+'">'+s.label+'</label><textarea id="'+cf
 '<p class="small" id="'+cfg.tab+'Cnt-'+s.key+'">0字</p>' +
 (cfg.targets? '<div class="row"><div><label for="'+cfg.tab+'Tgt-'+s.key+'">目標文字数（任意）</label><input type="number" id="'+cfg.tab+'Tgt-'+s.key+'" min="0" placeholder="例：400"></div></div>': '');
 }).join("") +
-(cfg.targets? '<p class="small" id="'+cfg.tab+'Total">本文合計 0字</p>': '') +
+(cfg.targets? '<div class="row"><div><label for="'+cfg.tab+'TgtTitle">タイトルの文字数上限（任意）</label><input type="number" id="'+cfg.tab+'TgtTitle" min="0" placeholder="例：40"></div>' +
+'<div><label for="'+cfg.tab+'TgtTotal">本文全体の目標文字数（任意）</label><input type="number" id="'+cfg.tab+'TgtTotal" min="0" placeholder="例：1200"></div></div>' +
+'<p class="small" id="'+cfg.tab+'TitleCnt">タイトル 0字</p><p class="small" id="'+cfg.tab+'Total">本文合計 0字</p>': '') +
 '<p><button type="button" class="btn" id="'+cfg.tab+'Save">保存する</button> ' +
 '<button type="button" class="btn sub" id="'+cfg.tab+'Rel">関連する教科書ページを探す</button> ' +
 '<button type="button" class="btn sub" id="'+cfg.tab+'Doc">Word（.doc）で書き出す</button> ' +
@@ -1602,6 +1906,24 @@ return '<label for="'+cfg.tab+'-'+s.key+'">'+s.label+'</label><textarea id="'+cf
 '<div id="'+cfg.tab+'RelOut"></div>';
 var list = function(){ return store.data[cfg.storeKey];};
 var currentId = null;
+var autoRefs = []; /* 論文：引用文献スロットで選んだ収録資料のid */
+function renderAutoRefs(){
+var box = $("#"+cfg.tab+"Refs"); if (!box) return;
+box.innerHTML = autoRefs.length? autoRefs.map(function(id){
+var b = bookById(id); if (!b) return "";
+return '<div class="listitem"><span class="grow">'+esc(b.title)+(b.authors? '（'+esc(b.authors)+'、'+esc(b.year)+'）': '（'+esc(b.year)+'）')+'</span><button type="button" class="btn ghost sm" data-refdel="'+id+'">外す</button></div>';
+}).join("") : '<p class="small">まだ選ばれていません。下の候補から追加してください。</p>';
+$$("[data-refdel]", box).forEach(function(btn){ btn.addEventListener("click", function(){
+autoRefs = autoRefs.filter(function(x){ return x!==parseInt(btn.dataset.refdel,10); }); renderAutoRefs();
+}); });
+var cand = $("#"+cfg.tab+"RefCand"); if (!cand) return;
+cand.innerHTML = BOOKS.filter(function(b){ return autoRefs.indexOf(b.id)<0; }).map(function(b){
+return '<button type="button" class="btn sub sm" data-refadd="'+b.id+'">＋ '+esc(b.title)+'</button>';
+}).join(" ");
+$$("[data-refadd]", cand).forEach(function(btn){ btn.addEventListener("click", function(){
+autoRefs.push(parseInt(btn.dataset.refadd,10)); renderAutoRefs();
+}); });
+}
 function refreshSel(){
 var sel = $("#"+cfg.tab+"Sel");
 sel.innerHTML = list().map(function(d){ return '<option value="'+d.id+'">'+esc(d.title||"（無題）")+'（'+esc((d.updated||"").slice(0,10))+'）</option>';}).join("") || '<option value="">（保存済みなし）</option>';
@@ -1615,6 +1937,11 @@ cfg.sections.forEach(function(s){
 $("#"+cfg.tab+"-"+s.key).value = d? (d.sections[s.key]||""): "";
 if (cfg.targets) $("#"+cfg.tab+"Tgt-"+s.key).value = d && d.targets? (d.targets[s.key]||""): "";
 });
+if (cfg.targets){
+$("#"+cfg.tab+"TgtTitle").value = d && d.targets? (d.targets.title||""): "";
+$("#"+cfg.tab+"TgtTotal").value = d && d.targets? (d.targets.total||""): "";
+}
+if (cfg.autoKind==="paper"){ autoRefs = d && d.refs? d.refs.slice(): []; renderAutoRefs(); }
 counts();
 }
 function counts(){
@@ -1623,25 +1950,38 @@ cfg.sections.forEach(function(s){
 var v = $("#"+cfg.tab+"-"+s.key).value; var n = v.replace(/\s/g,"").length; total += n;
 var tgt = cfg.targets? parseInt($("#"+cfg.tab+"Tgt-"+s.key).value,10): NaN;
 var elc = $("#"+cfg.tab+"Cnt-"+s.key);
-elc.innerHTML = n + "字" + (tgt>0? " ／ 目標 "+tgt+"字" + (n>tgt? ' <b style="color:var(--bad)">（超過）</b>': ""): "");
+elc.innerHTML = n + "字" + (tgt>0? " ／ 目標 "+tgt+"字" + (n>tgt? ' <b style="color:var(--bad)">（'+(n-tgt)+'字 超過）</b>': ' <span class="small">（あと'+(tgt-n)+'字）</span>'): "");
 });
-if (cfg.targets) $("#"+cfg.tab+"Total").textContent = "本文合計 " + total + "字（空白除く）";
+if (cfg.targets){
+var tn = $("#"+cfg.tab+"Title").value.replace(/\s/g,"").length;
+var tLim = parseInt($("#"+cfg.tab+"TgtTitle").value,10);
+$("#"+cfg.tab+"TitleCnt").innerHTML = "タイトル " + tn + "字" + (tLim>0? " ／ 上限 "+tLim+"字" + (tn>tLim? ' <b style="color:var(--bad)">（'+(tn-tLim)+'字 超過）</b>': ' <span class="small">（あと'+(tLim-tn)+'字）</span>'): "");
+var tot = parseInt($("#"+cfg.tab+"TgtTotal").value,10);
+$("#"+cfg.tab+"Total").innerHTML = "本文合計 " + total + "字（空白除く）" + (tot>0? " ／ 全体目標 "+tot+"字" + (total>tot? ' <b style="color:var(--bad)">（'+(total-tot)+'字 超過）</b>': ' <span class="small">（あと'+(tot-total)+'字）</span>'): "");
+}
 }
 cfg.sections.forEach(function(s){
 $("#"+cfg.tab+"-"+s.key).addEventListener("input", counts);
 if (cfg.targets) $("#"+cfg.tab+"Tgt-"+s.key).addEventListener("input", counts);
 });
+if (cfg.targets){
+$("#"+cfg.tab+"Title").addEventListener("input", counts);
+$("#"+cfg.tab+"TgtTitle").addEventListener("input", counts);
+$("#"+cfg.tab+"TgtTotal").addEventListener("input", counts);
+}
 $("#"+cfg.tab+"New").addEventListener("click", function(){ currentId = null; $("#"+cfg.tab+"Sel").value=""; load(null);});
 $("#"+cfg.tab+"Sel").addEventListener("change", function(){ if (this.value) load(this.value);});
 $("#"+cfg.tab+"Save").addEventListener("click", function(){
 var sections = {}, targets = {};
 cfg.sections.forEach(function(s){ sections[s.key] = $("#"+cfg.tab+"-"+s.key).value; if (cfg.targets) targets[s.key] = parseInt($("#"+cfg.tab+"Tgt-"+s.key).value,10) || 0;});
+if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) || 0; targets.total = parseInt($("#"+cfg.tab+"TgtTotal").value,10) || 0; }
 var title = $("#"+cfg.tab+"Title").value;
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
-if (d){ d.title = title; d.sections = sections; d.targets = targets; d.updated = new Date().toISOString();}
+if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); d.updated = new Date().toISOString();}
 } else {
 var nd = { id: uid(), title: title, sections: sections, targets: targets, updated: new Date().toISOString()};
+if (cfg.autoKind==="paper") nd.refs = autoRefs.slice();
 list().push(nd); currentId = nd.id;
 }
 store.save(); refreshSel(); renderCounts(); renderHomeRecent();
@@ -1681,63 +2021,237 @@ var d = fullText();
 var body = "<h1>"+esc(d.title||cfg.heading)+"</h1>" + cfg.sections.map(function(s){ return "<h2>"+esc(s.label)+"</h2><p>"+esc(d.sections[s.key] && d.sections[s.key].trim()? d.sections[s.key]: "未記載").replace(/\n/g,"<br>")+"</p>";}).join("");
 download((d.title||cfg.heading)+".doc", wordDocHtml(d.title||cfg.heading, body), "application/msword");
 });
+/* ---- 自動組み立て（端末内のルール処理：テンプレート） ---- */
+function stripHtml(html){
+var div = document.createElement("div"); div.innerHTML = html||"";
+return (div.textContent||"").replace(/\s+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function buildAutoPanel(){
+var box = $("#"+cfg.tab+"Auto"); if (!box) return;
+var isPaper = cfg.autoKind==="paper";
+box.innerHTML =
+'<h3 style="margin-top:0">'+(isPaper? "論文の下書きを自動で組み立てる（IMRAD）": "抄録を自動で組み立てる")+'</h3>' +
+'<p class="small">AIではなく端末内のテンプレート処理です。選んだ資料の文章と数値をそのまま転記し、資料にない項目は「未記載」と表示します。組み立て後は各欄を編集してから保存してください。</p>' +
+'<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
+'<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
+'<label for="'+cfg.tab+'AutoSrc">'+(isPaper? "抄録（結論などの取り込み元）": "論文下書き（結論などの取り込み元）")+'</label><select id="'+cfg.tab+'AutoSrc"></select>' +
+(isPaper? '<h3>引用文献スロット</h3><p class="small">参考文献として扱うのは、ここで選んだ文献だけです。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません。</p><div id="'+cfg.tab+'Refs"></div><div id="'+cfg.tab+'RefCand" style="margin-top:.4rem"></div>' : '') +
+'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button></p>' +
+'<div id="'+cfg.tab+'AutoOut"></div>';
+var planSel = $("#"+cfg.tab+"AutoPlan");
+planSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.researchPlans||[]).map(function(p){ return '<option value="'+p.id+'">'+esc(p.title||"（無題）")+'</option>'; }).join("");
+var anSel = $("#"+cfg.tab+"AutoAn");
+anSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.analyses||[]).slice().reverse().map(function(a){ return '<option value="'+a.id+'">'+esc((METHOD_LABELS[a.method]||a.method)+"／"+(a.datasetName||"")+"／"+(a.at||""))+'</option>'; }).join("");
+var srcSel = $("#"+cfg.tab+"AutoSrc");
+var srcList = isPaper? store.data.abstracts: store.data.drafts;
+srcSel.innerHTML = '<option value="">（使わない）</option>' + srcList.map(function(d){ return '<option value="'+d.id+'">'+esc(d.title||"（無題）")+'</option>'; }).join("");
+if (isPaper) renderAutoRefs();
+$("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
+}
+function runAutoAssembly(){
+var out = $("#"+cfg.tab+"AutoOut");
+var isPaper = cfg.autoKind==="paper";
+var plan = (store.data.researchPlans||[]).filter(function(x){ return x.id===$("#"+cfg.tab+"AutoPlan").value; })[0];
+var an = (store.data.analyses||[]).filter(function(x){ return x.id===$("#"+cfg.tab+"AutoAn").value; })[0];
+var srcList = isPaper? store.data.abstracts: store.data.drafts;
+var src = srcList.filter(function(x){ return x.id===$("#"+cfg.tab+"AutoSrc").value; })[0];
+if (!plan && !an && !src){ out.innerHTML = '<div class="notice warnbox">組み立て元の資料を少なくとも1つ選んでください。資料がない場合は、先に研究計画書の作成や統計解析を行ってください。</div>'; return; }
+var pv = plan? (plan.values||{}): {};
+var sec = src? (src.sections||{}): {};
+var used = [], missing = [];
+function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
+var title = pick(plan && plan.title, src && src.title);
+if (title) $("#"+cfg.tab+"Title").value = title;
+/* 背景・目的 */
+var intro = pick(pv["背景・目的"], sec.intro);
+if (intro){ $("#"+cfg.tab+"-intro").value = intro; used.push("背景・目的"); } else missing.push("背景・目的");
+/* 方法：計画書の項目をラベル付きで連結（定型のつなぎ） */
+var methodParts = [];
+[["研究デザイン", pv["研究デザイン"]], ["対象", pv["対象者（選択・除外基準）"]], ["介入・観察内容", pv["介入・観察内容"]], ["主要評価項目", pv["主要評価項目"]], ["副次評価項目", pv["副次評価項目"]], ["統計解析方法", pv["統計解析方法"]]].forEach(function(pr){
+if (pr[1] && String(pr[1]).trim()) methodParts.push(pr[0]+"："+String(pr[1]).trim());
+});
+var methods = methodParts.length? methodParts.join("\n") : pick(sec.methods);
+if (methods){ $("#"+cfg.tab+"-methods").value = methods; used.push("方法"); } else missing.push("方法");
+/* 結果：解析結果のテキストをそのまま転記 */
+var results = "";
+if (an){ results = "【解析結果より転記】手法："+(METHOD_LABELS[an.method]||an.method)+(an.question? "／調べたいこと："+an.question: "")+"\n"+stripHtml(an.html); }
+if (!results) results = pick(sec.results);
+if (results){ $("#"+cfg.tab+"-results").value = results; used.push("結果"); } else missing.push("結果");
+if (isPaper){
+var disc = pick(sec.discussion);
+if (!disc){
+var lines = [];
+lines.push("本研究では、"+(pv["主要評価項目"]? "主要評価項目「"+String(pv["主要評価項目"]).trim()+"」": "主要評価項目")+"について検討した。結果の数値は「結果」に転記したとおりである。");
+lines.push("先行研究との比較：【未記載：引用文献スロットで選んだ文献をもとに、ご自身で記述してください】");
+lines.push("研究の限界：【未記載：対象の偏り・サンプルサイズ・測定方法などの限界を記述してください】");
+disc = lines.join("\n");
+}
+$("#"+cfg.tab+"-discussion").value = disc; used.push("考察（ひな形含む）");
+var conclP = pick(sec.conclusion);
+if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
+else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
+} else {
+var concl = pick(sec.conclusion);
+if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); } else missing.push("結論");
+}
+cfg.sections.forEach(function(s){
+var ta = $("#"+cfg.tab+"-"+s.key);
+if (ta && !ta.value.trim()) ta.value = "未記載";
+});
+counts();
+var refHtml = "";
+if (isPaper){
+refHtml = '<h3>参考文献（引用文献スロットで選択）</h3>' + (autoRefs.length? '<ul class="check">'+autoRefs.map(function(id){ var b = bookById(id); return b? '<li>'+esc(b.title)+(b.authors? '　'+esc(b.authors): '')+'（'+esc(b.year)+'）</li>': ""; }).join("")+'</ul>' : '<p class="small">選ばれた文献はありません。教科書は参考文献に含めず、書き方の土台としてのみ使います。</p>');
+}
+out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+'内容を確認・編集してから「保存する」を押してください。</div>' + refHtml;
+}
+if (cfg.autoKind) buildAutoPanel();
 refreshSel();
 if (list().length) load(list()[0].id); else load(null);
 }
 function renderPaper(){
-draftEditor({ tab:"paper", storeKey:"drafts", heading:"論文作成", targets:false,
+draftEditor({ tab:"paper", storeKey:"drafts", heading:"論文作成", targets:false, autoKind:"paper",
 sections:[ {key:"intro",label:"背景・目的"}, {key:"methods",label:"方法"}, {key:"results",label:"結果"}, {key:"discussion",label:"考察"}, {key:"conclusion",label:"結論"}]});
 }
 function renderAbstract(){
-draftEditor({ tab:"abstract", storeKey:"abstracts", heading:"抄録作成", targets:true,
+draftEditor({ tab:"abstract", storeKey:"abstracts", heading:"抄録作成", targets:true, autoKind:"abstract",
 sections:[ {key:"intro",label:"背景・目的"}, {key:"methods",label:"方法"}, {key:"results",label:"結果"}, {key:"conclusion",label:"結論"}]});
 }
 
-/* ================= PROOFREAD ================= */
+/* ================= PROOFREAD（端末内のルールベース添削） ================= */
 function renderProof(){
 var el = $("#tab-proof"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
 '<h1>添削</h1>' +
-'<div class="notice">AI添削はサーバーが必要なため、この独立版では実行できません。代わりに、形式面のチェック（文体の混在・長文・冗長表現・表記）と、根拠になる教科書ページの自動案内を行います。数値は書き換えず、原文の数値をそのまま一覧表示して確認できるようにします。</div>' +
+'<div class="notice">これはAIではなく端末内のルール処理による添削です（通常版のAI添削とは結果が異なる場合があります）。表記ゆれ・誤字脱字の定型パターン・句読点／括弧／単位／数字表記の不統一・冗長な定型表現を検出し、修正前／修正後・分類・理由を一覧表示します。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。適用されるのは、下の一覧で自分が選んだ修正だけです。</div>' +
 '<label for="pfText">添削する文章</label><textarea id="pfText" class="tall" placeholder="ここに文章を貼り付けます"></textarea>' +
-'<p><button type="button" class="btn" id="pfRun">チェックする</button></p><div id="pfOut"></div>';
+'<p><button type="button" class="btn" id="pfRun">添削候補を検出する</button></p><div id="pfOut"></div>';
+var suggestions = []; /* {start,end,before,after,cat,reason,selected} */
+var warnings = [];
+function digitSeq(s){ return String(s).replace(/[^0-9]/g,""); }
+function addSug(text, start, end, after, cat, reason){
+  var before = text.slice(start, end);
+  if (before===after) return;
+  if (digitSeq(before) !== digitSeq(after)) return; /* 数値の並びが変わる提案は出さない */
+  for (var i=0;i<suggestions.length;i++){ var s = suggestions[i]; if (start < s.end && end > s.start) return; } /* 重なりは先勝ち */
+  suggestions.push({start:start, end:end, before:before, after:after, cat:cat, reason:reason, selected:false});
+}
+function scanAll(text, re, fn){ var m; re.lastIndex = 0; while ((m = re.exec(text))){ fn(m); if (m[0].length===0) re.lastIndex++; } }
+function detect(text){
+  suggestions = []; warnings = [];
+  /* 全角英数字 → 半角 */
+  scanAll(text, /[Ａ-Ｚａ-ｚ０-９]+/g, function(m){
+    var half = m[0].replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
+    addSug(text, m.index, m.index+m[0].length, half, "数字・英字表記", "全角の英数字は半角に統一するのが一般的です。");
+  });
+  /* 句読点・記号の重なりと混在 */
+  scanAll(text, /、、+|。。+/g, function(m){ addSug(text, m.index, m.index+m[0].length, m[0].charAt(0), "句読点", "同じ句読点が連続しています。"); });
+  scanAll(text, /[ \t]{2,}/g, function(m){ addSug(text, m.index, m.index+m[0].length, " ", "空白", "空白が連続しています。"); });
+  scanAll(text, /[ \t]+(?=[。、）」』])/g, function(m){ addSug(text, m.index, m.index+m[0].length, "", "空白", "句読点・閉じ括弧の直前の空白は不要です。"); });
+  if (/、/.test(text) && /，/.test(text)) warnings.push({cat:"句読点", msg:"読点「、」と「，」が混在しています。どちらかに統一してください（自動修正の対象にはしていません）。"});
+  /* 半角括弧（日本語を含む）→ 全角括弧 */
+  scanAll(text, /\([^()]{1,60}\)/g, function(m){
+    if (!/[一-龠ぁ-んァ-ヶ]/.test(m[0])) return;
+    addSug(text, m.index, m.index+m[0].length, "（"+m[0].slice(1,-1)+"）", "括弧", "日本語文中の括弧は全角（ ）に統一します。");
+  });
+  /* 単位表記：数値と単位の間の空白を統一（数字そのものは変えない） */
+  scanAll(text, /[0-9]\s+(mg|kg|g|cm|mm|mL|L|%|名|例|歳|点|回|分|秒)/g, function(m){
+    addSug(text, m.index, m.index+m[0].length, m[0].replace(/\s+/,""), "単位表記", "数値と単位の間の空白をなくして表記を統一します（数値自体は変更しません）。");
+  });
+  /* 冗長な定型表現 */
+  [["することができる","できる","冗長表現","「することができる」は「できる」と簡潔にできます。"],
+   ["することが可能である","できる","冗長表現","「することが可能である」は「できる」と簡潔にできます。"],
+   ["ものと考えられる","と考えられる","冗長表現","「ものと考えられる」は「と考えられる」と簡潔にできます。"],
+   ["においては","では","冗長表現","「においては」は多くの場合「では」で置き換えられます。文意が変わる場合は適用しないでください。"],
+   ["行なう","行う","誤字・表記","「行なう」は現代仮名遣いでは「行う」と書きます。"],
+   ["下さい","ください","表記","補助動詞の「ください」は平仮名で書くのが一般的です。"],
+   ["致します","いたします","表記","補助動詞の「いたします」は平仮名で書くのが一般的です。"],
+   ["出来る","できる","表記","「できる」は平仮名で書くのが一般的です。"]]
+  .forEach(function(rule){
+    scanAll(text, new RegExp(rule[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "g"), function(m){
+      addSug(text, m.index, m.index+m[0].length, rule[1], rule[2], rule[3]);
+    });
+  });
+  /* 表記ゆれ：同一文書内で両方の表記が使われている場合、多い方へ統一を提案 */
+  [["コンピュータ","コンピューター"],["サーバ","サーバー"],["ユーザ","ユーザー"],["さまざま","様々"],["および","及び"],["あらかじめ","予め"],["いわゆる","所謂"]]
+  .forEach(function(pair){
+    var c0 = text.split(pair[0]).length-1, c1 = text.split(pair[1]).length-1;
+    if (c0>0 && c1>0){
+      var dom = c0>=c1? pair[0]: pair[1], sub = c0>=c1? pair[1]: pair[0];
+      scanAll(text, new RegExp(sub.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "g"), function(m){
+        addSug(text, m.index, m.index+m[0].length, dom, "表記ゆれ", "同じ文書内で「"+pair[0]+"」と「"+pair[1]+"」が混在しています。多い方（"+dom+"）への統一を提案します。");
+      });
+    }
+  });
+  /* 文体・長文は注意喚起のみ（自動修正しない） */
+  var desu = (text.match(/です|ます/g)||[]).length;
+  var dearu = (text.match(/である|であった|ではない/g)||[]).length;
+  if (desu>0 && dearu>0) warnings.push({cat:"文体", msg:"「です・ます」調（"+desu+"箇所）と「だ・である」調（"+dearu+"箇所）が混在しています。どちらかに統一してください。"});
+  var sentences = text.split(/(?<=。)/).map(function(s){ return s.trim();}).filter(Boolean);
+  sentences.forEach(function(s, i){
+    if (s.length>120) warnings.push({cat:"長文", msg:"文"+(i+1)+"は"+s.length+"字あります。120字を超える文は分割を検討してください："+s.slice(0,50)+"…"});
+    var commas = (s.match(/、/g)||[]).length;
+    if (commas>=6) warnings.push({cat:"読点", msg:"文"+(i+1)+"は読点が"+commas+"個あります。文の分割や列挙の見直しを検討してください。"});
+  });
+  suggestions.sort(function(a,b){ return a.start-b.start; });
+}
+function renderResult(text){
+  var out = $("#pfOut");
+  var nums = text.match(/[0-9]+(?:[.,][0-9]+)?\s*(?:%|名|例|歳|kg|cm|mm|分|秒|回|点)?/g) || [];
+  var html = '<div class="card"><h3 style="margin-top:0">修正候補（'+suggestions.length+'件）― 適用するものを選んでください</h3>';
+  if (suggestions.length){
+    html += suggestions.map(function(s, i){
+      return '<div class="listitem"><span class="grow"><b>［'+esc(s.cat)+'］</b><br>' +
+        '<span class="small">修正前：</span>'+esc(s.before)+'<br><span class="small">修正後：</span><b>'+esc(s.after)+'</b><br>' +
+        '<span class="small">'+esc(s.reason)+'</span></span>' +
+        '<button type="button" class="btn '+(s.selected? "": "sub")+' sm" data-pfsel="'+i+'" aria-pressed="'+(s.selected? "true": "false")+'">'+(s.selected? "適用する（選択中）": "適用しない")+'</button></div>';
+    }).join("");
+    html += '<p><button type="button" class="btn" id="pfApply">選択した修正を適用する</button> ' +
+      '<button type="button" class="btn sub" id="pfSelAll">すべて選択</button> ' +
+      '<button type="button" class="btn ghost" id="pfSelNone">すべて解除</button></p><div id="pfApplied"></div>';
+  } else {
+    html += '<p>ルールで検出できる修正候補はありませんでした。</p>';
+  }
+  if (warnings.length) html += '<h3>注意（自動修正はしません）</h3><ul class="check">'+warnings.map(function(w){ return '<li><b>［'+esc(w.cat)+'］</b>'+esc(w.msg)+'</li>'; }).join("")+'</ul>';
+  html += '<h3>原文の数値（書き換えていません）</h3><p class="small">' + (nums.length? nums.map(esc).join("、"): "数値は検出されませんでした。") + '</p>';
+  html += '<div id="pfRel"><p class="small">根拠になる教科書ページを検索中…</p></div></div>';
+  out.innerHTML = html;
+  $$("[data-pfsel]", out).forEach(function(b){ b.addEventListener("click", function(){
+    var s = suggestions[parseInt(b.dataset.pfsel,10)]; s.selected = !s.selected; renderResult(text);
+  }); });
+  var sa = $("#pfSelAll"); if (sa) sa.addEventListener("click", function(){ suggestions.forEach(function(s){ s.selected = true; }); renderResult(text); });
+  var sn = $("#pfSelNone"); if (sn) sn.addEventListener("click", function(){ suggestions.forEach(function(s){ s.selected = false; }); renderResult(text); });
+  var ap = $("#pfApply"); if (ap) ap.addEventListener("click", function(){
+    var chosen = suggestions.filter(function(s){ return s.selected; });
+    var box = $("#pfApplied");
+    if (!chosen.length){ box.innerHTML = '<div class="notice warnbox">適用する修正が選ばれていません。</div>'; return; }
+    var result = text, offset = 0;
+    chosen.slice().sort(function(a,b){ return a.start-b.start; }).forEach(function(s){
+      result = result.slice(0, s.start+offset) + s.after + result.slice(s.end+offset);
+      offset += s.after.length - (s.end - s.start);
+    });
+    box.innerHTML = '<h3>修正後の文章（'+chosen.length+'件を適用）</h3>' +
+      '<textarea id="pfResult" rows="8">'+esc(result)+'</textarea>' +
+      '<p><button type="button" class="btn sub" id="pfToInput">入力欄に反映する</button> ' +
+      '<button type="button" class="btn sub" id="pfDl">テキストで書き出す</button></p>' +
+      '<p class="small">適用した修正：'+chosen.map(function(s){ return esc(s.before)+"→"+esc(s.after); }).join("、")+'</p>';
+    $("#pfToInput").addEventListener("click", function(){ $("#pfText").value = $("#pfResult").value; window.scrollTo({top:0, behavior:"smooth"}); });
+    $("#pfDl").addEventListener("click", function(){ download("添削後.txt", $("#pfResult").value); });
+  });
+  relatedPages(keywordsFrom(text), 6).then(function(hits){
+    var box = $("#pfRel"); if (!box) return;
+    if (!hits.length){ box.innerHTML = '<p class="small">関連する教科書ページは見つかりませんでした。</p>'; return;}
+    box.innerHTML = '<h3>添削の根拠になる教科書ページ（全文献から自動選択）</h3>' + hits.map(function(h){
+      return '<button type="button" class="hit" data-book="'+h.book.id+'" data-page="'+h.page+'"><span class="hb">'+esc(h.book.title)+' p.'+h.page+'</span><br><span class="hs">'+h.snip+'</span></button>';
+    }).join("");
+    $$(".hit", box).forEach(function(b){ b.addEventListener("click", function(){ switchTab("library"); openReader(parseInt(b.dataset.book,10), parseInt(b.dataset.page,10));});});
+  });
+}
 $("#pfRun").addEventListener("click", function(){
-var text = $("#pfText").value; var out = $("#pfOut");
-if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">文章を入力してください。</div>'; return;}
-var issues = [];
-var desu = (text.match(/です|ます/g)||[]).length;
-var dearu = (text.match(/である|であった|ではない/g)||[]).length;
-if (desu>0 && dearu>0) issues.push({cat:"文体", msg:"「です・ます」調（"+desu+"箇所）と「だ・である」調（"+dearu+"箇所）が混在しています。どちらかに統一してください。"});
-var sentences = text.split(/(?<=。)/).map(function(s){ return s.trim();}).filter(Boolean);
-sentences.forEach(function(s, i){
-if (s.length>120) issues.push({cat:"長文", msg:"文"+(i+1)+"は"+s.length+"字あります。120字を超える文は分割を検討してください："+s.slice(0,50)+"…"});
-var commas = (s.match(/、/g)||[]).length;
-if (commas>=6) issues.push({cat:"読点", msg:"文"+(i+1)+"は読点が"+commas+"個あります。文の分割や列挙の見直しを検討してください。"});
-});
-[["することができる","冗長表現：「できる」への置き換えを検討してください。"],
-["において","多用に注意：「で」「では」で置き換えられる場合があります。"],
-["ということが","冗長表現：削除または簡潔な表現を検討してください。"],
-["思われる","主体が曖昧になる場合があります。誰の判断か明示を検討してください。"]]
-.forEach(function(pair){
-var c = text.split(pair[0]).length-1;
-if (c>0) issues.push({cat:"表現", msg:"「"+pair[0]+"」が"+c+"箇所あります。"+pair[1]});
-});
-if (/[Ａ-Ｚａ-ｚ０-９]/.test(text)) issues.push({cat:"表記", msg:"全角の英数字が含まれています。半角への統一を検討してください。"});
-if (/ /.test(text)) issues.push({cat:"表記", msg:"連続した空白があります。"});
-var nums = text.match(/[0-9０-９]+(?:[.,．][0-9０-９]+)?\s*(?:%|％|名|例|歳|kg|cm|mm|分|秒|回|点|p\s*[<=>]|p値)?/g) || [];
-var html = '<div class="card"><h3 style="margin-top:0">チェック結果（'+issues.length+'件）</h3>';
-html += issues.length? '<ul class="check">'+issues.map(function(it){ return '<li><b>［'+esc(it.cat)+'］</b>'+esc(it.msg)+'</li>';}).join("")+'</ul>': '<p>形式面の問題は検出されませんでした。</p>';
-html += '<h3>原文の数値（書き換えていません）</h3><p class="small">' + (nums.length? nums.map(esc).join("、"): "数値は検出されませんでした。") + '</p>';
-html += '<div id="pfRel"><p class="small">根拠になる教科書ページを検索中…</p></div></div>';
-out.innerHTML = html;
-relatedPages(keywordsFrom(text), 6).then(function(hits){
-var box = $("#pfRel"); if (!box) return;
-if (!hits.length){ box.innerHTML = '<p class="small">関連する教科書ページは見つかりませんでした。</p>'; return;}
-box.innerHTML = '<h3>添削の根拠になる教科書ページ（全文献から自動選択）</h3>' + hits.map(function(h){
-return '<button type="button" class="hit" data-book="'+h.book.id+'" data-page="'+h.page+'"><span class="hb">'+esc(h.book.title)+' p.'+h.page+'</span><br><span class="hs">'+h.snip+'</span></button>';
-}).join("");
-$$(".hit", box).forEach(function(b){ b.addEventListener("click", function(){ switchTab("library"); openReader(parseInt(b.dataset.book,10), parseInt(b.dataset.page,10));});});
-});
+  var text = $("#pfText").value; var out = $("#pfOut");
+  if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">文章を入力してください。</div>'; return;}
+  detect(text);
+  renderResult(text);
 });
 }
 </script>
@@ -2591,7 +3105,12 @@ function ovPlanning(body){
   '<div><label for="ddUnit">単位・選択肢</label><input type="text" id="ddUnit" placeholder="例：歳／0=なし,1=あり"></div></div>' +
   '<label for="ddDesc">説明</label><input type="text" id="ddDesc">' +
   '<p><button type="button" class="btn sub" id="ddAdd">変数を追加</button></p><div id="ddList"></div>' +
-  '<h2>先行研究マップ・助成金申請</h2>' + aiNote("先行研究のギャップマップ作成と助成金申請書");
+  '<h2>先行研究マップ（基礎集計）</h2>' +
+  '<p class="small">これはAI解析ではなく、端末内の全文検索による基礎集計です。テーマ（キーワード）を入れると、全収録資料から関連ページ・頻出語・資料ごとの該当箇所を集計して一覧化します。ギャップの解釈や助成金申請書の作成は、この集計をもとにご自身で行ってください。</p>' +
+  '<div class="row"><div><label for="pmKw">テーマ（キーワード）</label><input type="text" id="pmKw" placeholder="例：脳卒中 歩行"></div>' +
+  '<div class="fixed"><button type="button" class="btn" id="pmRun">集計する</button></div></div>' +
+  '<progress id="pmProg" value="0" max="16" style="display:none"></progress><div id="pmOut"></div>' +
+  '<h2>助成金申請</h2>' + aiNote("助成金申請書の作成");
   var pico = store.data.pico;
   $("#picoP").value = pico.p||""; $("#picoI").value = pico.i||""; $("#picoC").value = pico.c||""; $("#picoO").value = pico.o||""; $("#picoQ").value = pico.question||"";
   $("#picoSave").addEventListener("click", function(){
@@ -2614,6 +3133,48 @@ function ovPlanning(body){
     store.save(); $("#ddName").value=""; $("#ddUnit").value=""; $("#ddDesc").value=""; ddRender();
   });
   ddRender();
+  $("#pmRun").addEventListener("click", function(){
+    var kwText = $("#pmKw").value.trim(); var out = $("#pmOut"); var prog = $("#pmProg");
+    var kws = kwText.split(/[\s　]+/).filter(Boolean);
+    if (!kws.length){ out.innerHTML = '<div class="notice warnbox">テーマ（キーワード）を入力してください。</div>'; return; }
+    prog.style.display = "block"; prog.value = 0;
+    out.innerHTML = '<p class="small">全資料を集計中…</p>';
+    var done = 0, perBook = [], wordCount = {};
+    var chain = Promise.resolve();
+    BOOKS.forEach(function(b){
+      chain = chain.then(function(){
+        return loadBookText(b.id).then(function(pages){
+          done++; prog.value = done;
+          var hitPages = [];
+          pages.forEach(function(t, idx){
+            if (!t) return;
+            var score = 0; kws.forEach(function(k){ score += t.split(k).length-1; });
+            if (score>0){
+              hitPages.push({page:idx+1, score:score, snip:snippet(t, kws[0])});
+              keywordsFrom(t).forEach(function(w){ if (kws.indexOf(w)<0) wordCount[w]=(wordCount[w]||0)+1; });
+            }
+          });
+          hitPages.sort(function(a,b2){ return b2.score-a.score; });
+          if (hitPages.length) perBook.push({book:b, pages:hitPages.length, total:hitPages.reduce(function(s,h){ return s+h.score; },0), top:hitPages.slice(0,3)});
+        }).catch(function(){ done++; prog.value = done; });
+      });
+    });
+    chain.then(function(){
+      prog.style.display = "none";
+      if (!perBook.length){ out.innerHTML = '<p class="small">キーワードに一致するページは見つかりませんでした。</p>'; return; }
+      perBook.sort(function(a,b2){ return b2.total-a.total; });
+      var topWords = Object.keys(wordCount).sort(function(a,b2){ return wordCount[b2]-wordCount[a]; }).slice(0,15);
+      var html = '<div class="card"><h3 style="margin-top:0">先行研究マップの下地（基礎集計）</h3>' +
+        '<p class="small">キーワード：'+kws.map(esc).join("、")+' ／ 該当資料 '+perBook.length+'冊 ／ 関連ページの頻出語：'+(topWords.length? topWords.map(esc).join("、"): "なし")+'</p>' +
+        perBook.map(function(r){
+          return '<h3>'+esc(r.book.title)+'（該当 '+r.pages+'ページ・出現 '+r.total+'回）</h3>' + r.top.map(function(h){
+            return '<button type="button" class="hit" data-book="'+r.book.id+'" data-page="'+h.page+'"><span class="hb">p.'+h.page+'</span><br><span class="hs">'+h.snip+'</span></button>';
+          }).join("");
+        }).join("") + '</div>';
+      out.innerHTML = html;
+      $$(".hit", out).forEach(function(btn){ btn.addEventListener("click", function(){ switchTab("library"); openReader(parseInt(btn.dataset.book,10), parseInt(btn.dataset.page,10)); }); });
+    });
+  });
 }
 
 /* ---- サンプルサイズ計算（2群の平均値比較・正規近似） ---- */
@@ -3023,12 +3584,44 @@ function ovWriting(body){
 /* ---- 査読回答支援 ---- */
 function ovReviewer(body){
   body.innerHTML =
-  '<p class="small">査読コメントごとに、回答文と修正対応箇所を記録し、修正対応表として書き出します。回答文のAI生成は独立版では実行できないため、文章はご自身で入力してください（各コメントへの丁寧な回答と、修正箇所の明示が基本です）。</p>' +
-  '<label for="rvComment">査読コメント</label><textarea id="rvComment" rows="3"></textarea>' +
-  '<label for="rvResponse">回答文</label><textarea id="rvResponse" rows="3"></textarea>' +
+  '<p class="small">査読コメントごとに、回答文と修正対応箇所を記録し、修正対応表として書き出します。回答文の下書きはAIではなく端末内のルール処理で、コメントをキーワードで分類し、種類ごとの定型テンプレートを提示します。具体的な対応内容は【　】の空欄にご自身で記入してください（事実の創作はしません）。</p>' +
+  '<label for="rvComment">査読コメント（複数ある場合は空行で区切って貼り付け）</label><textarea id="rvComment" rows="4"></textarea>' +
+  '<p><button type="button" class="btn" id="rvClassify">分類して回答文の下書きを作る</button></p><div id="rvDrafts"></div>' +
+  '<label for="rvResponse">回答文（手入力・下書きの編集用）</label><textarea id="rvResponse" rows="3"></textarea>' +
   '<label for="rvLoc">修正対応箇所（ページ・行など）</label><input type="text" id="rvLoc">' +
   '<p><button type="button" class="btn" id="rvAdd">対応表に追加</button> ' +
   '<button type="button" class="btn sub" id="rvExp">対応表をテキストで書き出す</button></p><div id="rvList"></div>';
+  var RV_CATS = [
+    { key:"size", label:"サンプルサイズ・検出力", re:/サンプルサイズ|症例数|検出力|検定力|power/i, mid:"サンプルサイズの根拠について、【設定した効果量・有意水準・検出力：＿＿】を方法の項に明記しました。" },
+    { key:"stats", label:"統計手法", re:/統計|検定|p値|有意水準|多重比較|回帰|相関|分散分析|ノンパラメトリック/, mid:"ご指摘の統計手法について、【見直し内容：＿＿】を行い、解析方法と結果の記載を修正しました。" },
+    { key:"extra", label:"追加解析の要求", re:/追加解析|感度分析|サブグループ|層別|追加で|再解析/, mid:"ご提案いただいた追加解析（【解析内容：＿＿】）を実施し、結果を【追加箇所：＿＿】に記載しました。" },
+    { key:"method", label:"方法の妥当性", re:/方法|デザイン|バイアス|交絡|ランダム|盲検|選択基準|除外基準|妥当性|再現性/, mid:"研究方法の妥当性について、【対応内容：＿＿】を方法の項に追記・修正しました。" },
+    { key:"ethics", label:"倫理・個人情報", re:/倫理|同意|個人情報|プライバシー|匿名/, mid:"倫理的配慮について、【対応内容：＿＿】を明記しました。" },
+    { key:"writing", label:"表現・記載", re:/表現|誤字|用語|表記|図|表|引用|参考文献|書式|体裁/, mid:"ご指摘の箇所について、記載を【修正内容：＿＿】に改めました。" }
+  ];
+  function rvClassify(text){
+    for (var i=0;i<RV_CATS.length;i++) if (RV_CATS[i].re.test(text)) return RV_CATS[i];
+    return { key:"other", label:"その他", mid:"ご指摘の点について、【対応内容：＿＿】を行いました。" };
+  }
+  $("#rvClassify").addEventListener("click", function(){
+    var raw = $("#rvComment").value.trim(); var box = $("#rvDrafts");
+    if (!raw){ box.innerHTML = '<div class="notice warnbox">査読コメントを入力してください。</div>'; return; }
+    var parts = raw.split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (parts.length===1) parts = raw.split(/\n/).map(function(s){ return s.replace(/^\s*(コメント\s*)?\d+[\.．、）)]\s*/, "").trim(); }).filter(Boolean);
+    box.innerHTML = '<h2>回答文の下書き（分類結果）</h2>' + parts.map(function(c, i){
+      var cat = rvClassify(c);
+      var draft = "ご指摘ありがとうございます。" + cat.mid + "修正箇所は【p.＿＿ ＿＿行目】です。";
+      return '<div class="card"><p><span class="badge">'+esc(cat.label)+'</span></p><p class="small">'+esc(c)+'</p>' +
+        '<label for="rvD'+i+'">回答文の下書き（編集できます）</label><textarea id="rvD'+i+'" rows="4">'+esc(draft)+'</textarea>' +
+        '<label for="rvL'+i+'">修正対応箇所</label><input type="text" id="rvL'+i+'" placeholder="例：p.5 12行目">' +
+        '<p><button type="button" class="btn sub sm" data-rvadd="'+i+'">この回答を対応表に追加</button></p></div>';
+    }).join("");
+    $$("[data-rvadd]", box).forEach(function(b){ b.addEventListener("click", function(){
+      var i = parseInt(b.dataset.rvadd,10);
+      store.data.reviewer.push({ id: uid(), comment: parts[i], response: $("#rvD"+i).value, loc: $("#rvL"+i).value });
+      store.save(); b.textContent = "追加しました"; b.disabled = true; render();
+    }); });
+  });
   function render(){
     $("#rvList").innerHTML = store.data.reviewer.length ?
       store.data.reviewer.map(function(r, i){
@@ -3056,8 +3649,11 @@ function ovReviewer(body){
 
 /* ---- 発表の想定質問 ---- */
 function ovQa(body){
-  var pres = store.data.presentations;
-  body.innerHTML = aiNote("発表資料からの想定質問の自動作成") +
+  body.innerHTML =
+  '<p class="small">想定質問はAIではなく端末内のルール処理で生成します。選んだ資料の方法・対象・統計・結果の数値を読み取り、定番の質問に「根拠となる箇所」を付けて一覧化します。</p>' +
+  '<div class="row"><div><label for="qaSrc">元の資料</label><select id="qaSrc"></select></div>' +
+  '<div class="fixed"><button type="button" class="btn" id="qaGen">想定質問を生成</button></div></div>' +
+  '<div id="qaOut"></div>' +
   '<h2>練習用の一般的な想定質問</h2>' +
   '<ul class="check">' +
   '<li>この研究の新規性・独自性はどこにありますか。</li>' +
@@ -3065,10 +3661,37 @@ function ovQa(body){
   '<li>対象者の選択バイアスの可能性をどう考えますか。</li>' +
   '<li>この結果を臨床にどう活かせますか。</li>' +
   '<li>研究の限界と、今後の課題は何ですか。</li>' +
-  '<li>統計手法の選択理由を説明してください。</li></ul>' +
-  '<h2>保存済みの発表資料</h2>' +
-  (pres.length ? pres.map(function(p){ return '<div class="listitem"><span class="badge">'+(p.kind==="slide"?"スライド":"ポスター")+'</span><span class="grow">'+esc(p.title||"無題")+'</span></div>'; }).join("")
-               : '<p class="small">発表資料はまだありません。「発表資料」タブで作成できます。</p>');
+  '<li>統計手法の選択理由を説明してください。</li></ul>';
+  var srcs = [];
+  store.data.drafts.forEach(function(d){ srcs.push({kind:"論文下書き", title:d.title||"（無題）", sections:d.sections||{}}); });
+  store.data.abstracts.forEach(function(d){ srcs.push({kind:"抄録", title:d.title||"（無題）", sections:d.sections||{}}); });
+  store.data.presentations.forEach(function(p){ srcs.push({kind:(p.kind==="slide"?"スライド":"ポスター"), title:p.title||"（無題）", text:p.text||""}); });
+  $("#qaSrc").innerHTML = srcs.length? srcs.map(function(s,i){ return '<option value="'+i+'">'+esc(s.kind)+"："+esc(s.title)+'</option>'; }).join("") : '<option value="">（資料がありません）</option>';
+  $("#qaGen").addEventListener("click", function(){
+    var out = $("#qaOut");
+    var s = srcs[parseInt($("#qaSrc").value,10)];
+    if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。先に論文・抄録・発表資料を保存してください。</div>'; return; }
+    var sec = s.sections || {};
+    var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
+    var nums = (String(sec.results || allText).match(/[0-9]+(?:\.[0-9]+)?\s*(?:%|名|例|歳|点|mm|cm|kg)?|p\s*[<=>]\s*[0-9.]+/g) || []).slice(0,10);
+    var qs = [];
+    function add(q, basis){ qs.push({q:q, basis:basis}); }
+    add("この研究の新規性・独自性はどこにありますか。", "資料「"+s.title+"」の背景・目的"+(sec.intro? "（記載あり）": "（資料内の該当箇所）"));
+    add("なぜその研究デザイン・手法を選んだのですか。", "方法の項"+(sec.methods? "：「"+String(sec.methods).slice(0,60)+"…」": ""));
+    add("サンプルサイズの根拠を教えてください。", "方法の項（サンプルサイズの記載を確認してください）");
+    add("対象者の選び方と、選択バイアスへの対応を教えてください。", "方法の項の対象に関する記載");
+    add("交絡への対応はどのようにしましたか。", "方法の項（統計解析方法の記載）");
+    (store.data.analyses||[]).slice().reverse().forEach(function(a){
+      add("統計手法として"+(METHOD_LABELS[a.method]||a.method)+"を選んだ理由を説明してください。", "保存済み解析「"+(a.datasetName||"")+"」（"+(a.at||"")+"）の自動選択の根拠");
+    });
+    if (nums.length) add("結果の主要な数値（"+nums.slice(0,4).join("、")+"）の解釈を教えてください。", "結果の項に記載の数値");
+    add("この結果は他の施設や対象にも一般化できますか。", "対象と実施施設に関する記載（方法の項）");
+    add("研究の限界と今後の課題は何ですか。", "考察の項"+(sec.discussion? "（記載あり）": "（資料内の該当箇所）"));
+    add("この結果を臨床にどう活かせますか。", "結論の項"+(sec.conclusion? "：「"+String(sec.conclusion).slice(0,60)+"…」": ""));
+    out.innerHTML = '<div class="card"><h3 style="margin-top:0">想定質問（'+esc(s.kind)+'「'+esc(s.title)+'」から生成）</h3>' +
+      (nums.length? '<p class="small">結果から読み取った主な数値：'+nums.map(esc).join("、")+'</p>': '<p class="small">結果の数値は読み取れませんでした。</p>') +
+      qs.map(function(x,i){ return '<div class="listitem"><span class="grow"><b>Q'+(i+1)+'.</b> '+esc(x.q)+'<br><span class="small">根拠となる箇所：'+esc(x.basis)+'</span></span></div>'; }).join("") + '</div>';
+  });
 }
 
 /* ---- 記録・管理 ---- */
