@@ -278,7 +278,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 /* ===== 共通の資料入力パネル（AIチャットの入力欄と同じ操作感） =====
    どの画面でも「大きな欄に貼り付ける／ファイルを追加／保存済みから選ぶ」で
    資料を入れられ、追加した資料はチップで並び、読み取った内容が要約表示される。 */
-.inpanel{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
+.inpanel{position:relative;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0;box-shadow:var(--shadow)}
 .inpanel.dragover{border-color:var(--accent);border-style:dashed;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
 .inguide{margin:0 0 .6rem;font-size:.92rem;color:var(--ink2)}
 .inguide b{color:var(--ink)}
@@ -293,6 +293,19 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .ipsaved{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .ipsaved label{margin:0}
 .ipsaved select{width:auto;min-width:9rem;max-width:100%}
+/* ドラッグ中の全面案内（パネルにファイルを重ねたときだけ浮かび上がる） */
+.ipdrop{position:absolute;inset:6px;border:2px dashed var(--accent);border-radius:calc(var(--radius) - 2px);background:color-mix(in srgb,var(--accent) 10%,var(--surface));display:none;align-items:center;justify-content:center;flex-direction:column;gap:.3rem;pointer-events:none;z-index:5;text-align:center;padding:1rem}
+.inpanel.dragover .ipdrop{display:flex}
+.ipdrop-t{font-size:1.15rem;font-weight:800;color:var(--accent)}
+.ipdrop-s{font-size:.85rem;color:var(--ink2)}
+/* 丸い「＋」ボタンと追加方法メニュー（AIチャットの添付ボタンと同じ操作感） */
+.ipwrap{position:relative;display:inline-flex}
+.ipplus{width:42px;height:42px;min-height:42px;border-radius:50%;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-size:1.45rem;font-weight:400;line-height:1;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ipplus:hover{filter:brightness(1.08)}
+.ipmenu{position:absolute;left:0;bottom:calc(100% + 8px);min-width:14rem;max-width:78vw;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.35rem;z-index:30;display:flex;flex-direction:column}
+.ipmenu[hidden]{display:none}
+.ipmenu button{border:0;background:transparent;text-align:left;padding:.55rem .7rem;border-radius:7px;cursor:pointer;font-size:.95rem;color:var(--ink);min-height:40px;width:100%}
+.ipmenu button:hover,.ipmenu button:focus-visible{background:var(--chip)}
 </style>
 </head>
 <body>
@@ -319,7 +332,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、画面上部の「研究計画書を取り込む」で研究計画書を選ぶと全書類へ一括で反映できます。</li>
-<li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。ファイルを枠にドラッグ＆ドロップしても追加できます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。</li>
+<li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。</li>
 <li><b>その他</b>：研究計画書、計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の15項目。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。</li>
 </ol>
 <p class="small">この独立版は外部AIを呼び出さないため、自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決定的なテンプレートと判定ルール）」で実行します。通常版のAI生成とは結果が異なる場合があります。数値は入力・保存されたものだけを使い、捏造しません。</p>
@@ -442,20 +455,68 @@ function ipReadFiles(files, cb){
 }
 function ipDrop(panel, cb){
   if (!panel) return;
-  panel.addEventListener("dragover", function(e){ e.preventDefault(); panel.classList.add("dragover"); });
-  panel.addEventListener("dragleave", function(e){ if (e.target===panel) panel.classList.remove("dragover"); });
+  if (!panel.querySelector(".ipdrop")){
+    var ov = document.createElement("div");
+    ov.className = "ipdrop"; ov.setAttribute("aria-hidden","true");
+    ov.innerHTML = '<span class="ipdrop-t">ここにドロップして追加</span><span class="ipdrop-s">ファイルを離すと、そのまま取り込みます</span>';
+    panel.appendChild(ov);
+  }
+  var depth = 0;
+  panel.addEventListener("dragenter", function(e){ e.preventDefault(); depth++; panel.classList.add("dragover"); });
+  panel.addEventListener("dragover", function(e){ e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "copy"; panel.classList.add("dragover"); });
+  panel.addEventListener("dragleave", function(){ depth--; if (depth<=0){ depth = 0; panel.classList.remove("dragover"); } });
   panel.addEventListener("drop", function(e){
-    e.preventDefault(); panel.classList.remove("dragover");
+    e.preventDefault(); depth = 0; panel.classList.remove("dragover");
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) ipReadFiles(e.dataTransfer.files, cb);
+  });
+}
+/* パネル外へのドロップでブラウザがファイルを開いてしまうのを防ぐ */
+window.addEventListener("dragover", function(e){ e.preventDefault(); });
+window.addEventListener("drop", function(e){ e.preventDefault(); });
+/* ===== 丸い「＋」ボタン＋追加方法メニュー =====
+   メニュー項目は data-ipact で動作を指定する：
+   file＝そのパネルのファイル入力（#<id>File）を開く／paste＝貼り付け追加ボタン（#<id>Add）を押す／
+   click＝data-target の要素をクリック／focus＝data-target の要素へ移動する。 */
+function ipPlusHtml(id, itemsHtml){
+  return '<span class="ipwrap"><button type="button" class="ipplus" id="'+id+'Plus" aria-haspopup="true" aria-expanded="false" aria-label="追加方法を選ぶ" title="追加する">＋</button>' +
+  '<span class="ipmenu" id="'+id+'Menu" role="menu" hidden>'+itemsHtml+'</span></span>';
+}
+function ipMenuItem(act, target, label){
+  return '<button type="button" role="menuitem" data-ipact="'+act+'"'+(target? ' data-target="'+target+'"': "")+'>'+label+'</button>';
+}
+function ipCloseMenus(){
+  $$(".ipmenu").forEach(function(m){ m.hidden = true; });
+  $$(".ipplus").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+}
+document.addEventListener("click", function(e){ if (!e.target.closest || !e.target.closest(".ipwrap")) ipCloseMenus(); });
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") ipCloseMenus(); });
+function ipWirePlus(id){
+  var btn = $("#"+id+"Plus"), menu = $("#"+id+"Menu");
+  if (!btn || !menu) return;
+  btn.addEventListener("click", function(){
+    var willOpen = menu.hidden;
+    ipCloseMenus();
+    if (willOpen){ menu.hidden = false; btn.setAttribute("aria-expanded","true"); }
+  });
+  $$("[data-ipact]", menu).forEach(function(it){
+    it.addEventListener("click", function(){
+      var act = it.dataset.ipact, target = it.dataset.target;
+      ipCloseMenus();
+      if (act==="file"){ var f = $("#"+id+"File"); if (f) f.click(); }
+      else if (act==="paste"){ var a = $("#"+id+"Add"); if (a) a.click(); }
+      else if (act==="click"){ var t = target && document.getElementById(target); if (t) t.click(); }
+      else if (act==="focus"){ var t2 = target && document.getElementById(target); if (t2){ t2.focus(); t2.scrollIntoView({block:"nearest"}); } }
+    });
   });
 }
 function ipPanelHtml(p, opts){
   opts = opts||{};
   return '<div class="inpanel" id="'+p+'Panel">' +
-  '<p class="inguide">'+(opts.guide||"貼り付けるか、ファイルを選ぶだけで大丈夫です。資料は1件ずつ追加でき、あとから外せます。ファイルをこの枠にドラッグ＆ドロップでも追加できます。")+'</p>' +
+  '<p class="inguide">'+(opts.guide||"貼り付けるか、ファイルを選ぶだけで大丈夫です。資料は1件ずつ追加でき、あとから外せます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。")+'</p>' +
   '<label for="'+p+'Text">'+(opts.label||"資料を貼り付け")+'</label>' +
   '<textarea id="'+p+'Text" rows="5" placeholder="'+(opts.placeholder||"ここに資料の文章を貼り付けます")+'"></textarea>' +
   '<div class="intoolbar">' +
+  ipPlusHtml(p, ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("paste","","貼り付けた内容を追加")) +
   '<button type="button" class="btn" id="'+p+'Add">この内容を追加</button>' +
   '<label class="btn sub" for="'+p+'File">ファイルを追加</label>' +
   '<input type="file" id="'+p+'File" hidden multiple accept=".txt,.csv,.tsv,.md">' +
@@ -475,6 +536,7 @@ function ipWire(p, opts){
   var f = $("#"+p+"File");
   if (f) f.addEventListener("change", function(){ ipReadFiles(f.files, function(n, t){ ipAdd(p, n, t); }); f.value = ""; });
   ipDrop($("#"+p+"Panel"), function(n, t){ ipAdd(p, n, t); });
+  ipWirePlus(p);
 }
 /* 貼り付け文章を「背景・目的／方法／結果／考察／結論」の見出しで分割する（倫理・抄録・論文・発表で共用） */
 function splitSections(text){
@@ -1117,7 +1179,7 @@ function renderQuant(){
   '<h2>調べたいことから自動解析</h2>' +
   '<h3>ステップ1　データを取り込む</h3>' +
   '<div class="inpanel" id="qPanel">' +
-  '<p class="inguide"><b>データの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。保存済みのデータセットから選ぶこともできます。ファイルをこの枠にドラッグ＆ドロップでも追加できます。</p>' +
+  '<p class="inguide"><b>データの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。保存済みのデータセットから選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。</p>' +
   '<label for="qInput">CSV／TSVを貼り付け（1行目＝見出し）</label>' +
   '<textarea id="qInput" class="tall" placeholder="group,age,score&#10;A,72,18&#10;A,68,21&#10;B,75,25"></textarea>' +
   '<label>データの扱い</label>' +
@@ -1126,6 +1188,7 @@ function renderQuant(){
   '<button type="button" data-qmode="cleaned" aria-pressed="false">クリーニング済み（そのまま）</button></div>' +
   '<p class="small">生データは、欠測表記の統一・空行の除去・全角数字の半角化などのクリーニングをしてから取り込みます。クリーニング済みは、内容を変えずそのまま取り込みます（解析時は、数値として読めるセルだけを数値として扱います）。</p>' +
   '<div class="intoolbar">' +
+  ipPlusHtml("q", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qParse","貼り付けた内容を取り込む") + ipMenuItem("click","qSample","サンプルデータを入れる") + ipMenuItem("focus","qSavedPick","保存済みデータセットから選ぶ")) +
   '<button type="button" class="btn" id="qParse">読み込んで取り込む</button>' +
   '<label class="btn sub" for="qFile">ファイルを追加</label><input type="file" id="qFile" accept=".csv,.tsv,.txt" hidden>' +
   '<button type="button" class="btn sub" id="qSample">サンプルデータを入れる</button>' +
@@ -1194,6 +1257,7 @@ function renderQuant(){
   ipInit("q", { onAdd: function(item){ $("#qInput").value = item.text; parseQuant(); },
     onRemove: function(item){ if ($("#qInput").value === item.text) $("#qInput").value = ""; } });
   ipDrop($("#qPanel"), function(name, text){ ipAdd("q", name, text); });
+  ipWirePlus("q");
   refreshQSavedPick();
   $("#qSavedPick").addEventListener("change", function(){
     var id = this.value; if (!id) return;
@@ -1876,10 +1940,11 @@ function renderQual(){
   '<p class="small">コーパス（面接逐語録・自由記述など）をこの端末内で解析します。形態素解析は簡易実装（ブラウザの単語分割）です。本格的な解析には書き出したファイルを KH Coder でご利用ください。</p>' +
   '<h2>1. コーパス登録</h2>' +
   '<div class="inpanel" id="qlPanel">' +
-  '<p class="inguide"><b>テキストの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。量的タブで保存したデータセットから選ぶこともできます。ファイルをこの枠にドラッグ＆ドロップでも追加できます（追加したファイルは貼り付け欄に合体します）。</p>' +
+  '<p class="inguide"><b>テキストの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。量的タブで保存したデータセットから選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます（追加したファイルは貼り付け欄に合体します）。</p>' +
   '<label for="qlText">テキスト（貼り付け）</label>' +
   '<textarea id="qlText" class="tall" placeholder="ここにテキストを貼り付けます。分け方で「1行＝1文書」か「空行区切り」を選んでください。Word／Excelからは、対象の文章をコピーして貼り付けてください。"></textarea>' +
   '<div class="intoolbar">' +
+  ipPlusHtml("ql", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qlSample","サンプルを入れる") + ipMenuItem("focus","qlSavedPick","保存済みデータセットから選ぶ")) +
   '<label class="btn sub" for="qlFile">ファイルを追加</label><input type="file" id="qlFile" accept=".txt,.csv,.tsv,.md" hidden multiple>' +
   '<button type="button" class="btn sub" id="qlSample">サンプルを入れる</button>' +
   '<span class="ipsaved"><label for="qlSavedPick">保存済みから選ぶ</label><select id="qlSavedPick"></select></span>' +
@@ -1944,6 +2009,7 @@ function renderQual(){
     } });
   $("#qlFile").addEventListener("change", function(){ var inp = this; ipReadFiles(inp.files, function(n,t){ ipAdd("ql", n, t); }); inp.value = ""; });
   ipDrop($("#qlPanel"), function(n,t){ ipAdd("ql", n, t); });
+  ipWirePlus("ql");
   var qlPick = $("#qlSavedPick");
   qlPick.innerHTML = '<option value="">データセットを選ぶ</option>' + store.data.datasets.map(function(d){ return '<option value="'+d.id+'">'+esc(d.name)+'</option>'; }).join("");
   qlPick.addEventListener("change", function(){
@@ -2275,7 +2341,7 @@ box.innerHTML =
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
 '<label for="'+cfg.tab+'AutoSrc">'+(isPaper? "抄録（結論などの取り込み元）": "論文下書き（結論などの取り込み元）")+'</label><select id="'+cfg.tab+'AutoSrc"></select>' +
 (isPaper? '<h3>引用文献スロット</h3><p class="small">参考文献として扱うのは、ここで選んだ文献だけです。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません。</p><div id="'+cfg.tab+'Refs"></div><div id="'+cfg.tab+'RefCand" style="margin-top:.4rem"></div>' : '') +
-ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>追加した資料は、上の保存済み資料と同じように組み立ての材料になります。", pasteName:"貼り付けた資料" }) +
+ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料は、上の保存済み資料と同じように組み立ての材料になります。", pasteName:"貼り付けた資料" }) +
 '<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button></p>' +
 '<div id="'+cfg.tab+'AutoOut"></div>';
 var planSel = $("#"+cfg.tab+"AutoPlan");
@@ -2370,9 +2436,11 @@ el.innerHTML =
 '<h1>添削</h1>' +
 '<div class="notice">これはAIではなく端末内のルール処理による添削です（通常版のAI添削とは結果が異なる場合があります）。表記ゆれ・誤字脱字の定型パターン・句読点／括弧／単位／数字表記の不統一・冗長な定型表現を検出し、修正前／修正後・分類・理由を一覧表示します。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。適用されるのは、下の一覧で自分が選んだ修正だけです。</div>' +
 '<div class="inpanel" id="pfPanel">' +
-'<p class="inguide"><b>文章の入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。保存済みの論文・抄録から選ぶこともできます。ファイルをこの枠にドラッグ＆ドロップでも追加できます。</p>' +
+'<p class="inguide"><b>文章の入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。保存済みの論文・抄録から選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。</p>' +
 '<label for="pfText">添削する文章</label><textarea id="pfText" class="tall" placeholder="ここに文章を貼り付けます"></textarea>' +
-'<div class="intoolbar"><label class="btn sub" for="pfFile">ファイルを追加</label><input type="file" id="pfFile" accept=".txt,.md" hidden multiple>' +
+'<div class="intoolbar">' +
+ipPlusHtml("pf", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("focus","pfSaved","保存済みから選ぶ（論文・抄録）")) +
+'<label class="btn sub" for="pfFile">ファイルを追加</label><input type="file" id="pfFile" accept=".txt,.md" hidden multiple>' +
 '<span class="ipsaved"><label for="pfSaved">保存済みから選ぶ</label><select id="pfSaved"></select></span></div>' +
 '<div class="atchips" id="pfChips"></div><div id="pfSum"></div>' +
 '</div>' +
@@ -2507,6 +2575,7 @@ $("#pfRun").addEventListener("click", function(){
 ipInit("pf", { onChange: function(){ $("#pfText").value = ipCombined("pf"); } });
 $("#pfFile").addEventListener("change", function(){ var inp = this; ipReadFiles(inp.files, function(n,t){ ipAdd("pf", n, t); }); inp.value = ""; });
 ipDrop($("#pfPanel"), function(n,t){ ipAdd("pf", n, t); });
+ipWirePlus("pf");
 function pfFullText(d){ return (d.title? d.title+"\n\n": "") + ["intro","methods","results","discussion","conclusion"].map(function(k){ return (d.sections||{})[k]||""; }).filter(Boolean).join("\n\n"); }
 var pfSaved = $("#pfSaved");
 var pfOpts = ['<option value="">下書きを選ぶ</option>'];
@@ -2539,7 +2608,7 @@ el.innerHTML =
 '<p class="small fieldhint" id="prCustomHint" style="display:none">学会の指定サイズなど、規格にない寸法は上の「幅」「高さ」に数値で入力してください。縦向きは幅＜高さ、横向きは幅＞高さで入力します。</p>' +
 '<div class="formgrid c2"><div><label for="prConf">学会・提出先</label><input type="text" id="prConf"></div>' +
 '<div><label for="prPresenter">発表者・所属</label><input type="text" id="prPresenter"></div></div>' +
-ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
+ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
 '<p><button type="button" class="btn" id="prGen">保存済みの下書きから構成案を作成</button> ' +
 '<button type="button" class="btn sub" id="prGenPaste">追加した資料から構成案を作成</button></p><div id="prOut"></div>' +
 '<h2>保存済みの構成案</h2><div id="prList"></div>';
@@ -2925,7 +2994,7 @@ el.innerHTML =
 '<p style="margin:.7rem 0 0"><button type="button" class="btn" id="plImport">この書類に反映する</button> ' +
 '<button type="button" class="btn sub" id="plReflectAll">全書類へ一括再反映</button></p>' +
 '<p class="small" style="margin:.5rem 0 0">計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。論文・抄録の下書きから取り込むこともできます。</p>' +
-ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿など）", placeholder:"例：\n研究課題名：○○の検討\n背景・目的：…\nのように「項目名：内容」の形で貼ると、項目ごとに振り分けて反映します。項目名がない文章は、全体を「実施計画／背景・目的」に入れます。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"アプリ内で作った計画書がなくても、手元の資料をここから追加すれば、上の「取り込む研究計画書」から選んで反映できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>資料は複数ためておけ、1件ずつ選んで使えます（この画面を離れると追加した資料は消えます）。", pasteName:"貼り付け資料" }) +
+ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿など）", placeholder:"例：\n研究課題名：○○の検討\n背景・目的：…\nのように「項目名：内容」の形で貼ると、項目ごとに振り分けて反映します。項目名がない文章は、全体を「実施計画／背景・目的」に入れます。Wordの原稿は、文章をコピーしてここに貼ってください。", guide:"アプリ内で作った計画書がなくても、手元の資料をここから追加すれば、上の「取り込む研究計画書」から選んで反映できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。資料は複数ためておけ、1件ずつ選んで使えます（この画面を離れると追加した資料は消えます）。", pasteName:"貼り付け資料" }) +
 '</div>' +
 '<div><label for="plFormat">書式（倫理審査の様式）</label><select id="plFormat"></select></div>' +
 '<div class="formgrid c3"><div><label for="plApplyDate">申請日</label><input type="date" id="plApplyDate"></div>' +
