@@ -182,30 +182,30 @@ main{max-width:1240px}
 @media (max-width:560px){.bookgrid{grid-template-columns:1fr}}
 .bookcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;cursor:pointer;box-shadow:var(--shadow)}
 .bookcard:hover{border-color:var(--accent)}
-.bookcard.bt{font-weight:700;line-height:1.4}
-.bookcard.ba{font-size:.85rem;color:var(--ink2)}
+.bookcard .bt{font-weight:700;line-height:1.4}
+.bookcard .ba{font-size:.85rem;color:var(--ink2)}
 .finding{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:.65rem.9rem;margin:.55rem 0}
-.finding.pg{font-weight:700;color:var(--accent);font-size:.85rem}
+.finding .pg{font-weight:700;color:var(--accent);font-size:.85rem}
 
 /* reader */
 .readerbar{position:sticky;top:calc(var(--header-h) + 6px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
 padding:.6rem.8rem;box-shadow:var(--shadow)}
 .pageblock{margin:1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.pageblock.phead{display:flex;justify-content:space-between;align-items:center;padding:.35rem.8rem;background:var(--surface2);
+.pageblock .phead{display:flex;justify-content:space-between;align-items:center;padding:.35rem.8rem;background:var(--surface2);
 font-weight:700;font-size:.88rem;color:var(--ink2)}
-.pageblock.ptext{padding:.8rem.95rem;white-space:pre-wrap;word-break:break-word;font-size:.95rem}
-.pageblock.pimg-missing{padding:1rem.95rem;color:var(--ink2)}
+.pageblock .ptext{padding:.8rem.95rem;white-space:pre-wrap;word-break:break-word;font-size:.95rem}
+.pageblock .pimg-missing{padding:1rem.95rem;color:var(--ink2)}
 .hit{border:1px solid var(--line);border-radius:10px;padding:.55rem.8rem;margin:.45rem 0;background:var(--surface);cursor:pointer;width:100%;text-align:left;color:var(--ink)}
 .hit:hover{border-color:var(--accent)}
-.hit.hb{font-weight:700;font-size:.9rem}
-.hit.hs{font-size:.88rem;color:var(--ink2);word-break:break-word}
+.hit .hb{font-weight:700;font-size:.9rem}
+.hit .hs{font-size:.88rem;color:var(--ink2);word-break:break-word}
 .badge{display:inline-block;border-radius:999px;padding:.1rem.6rem;font-size:.78rem;font-weight:700;color:#fff;background:var(--accent)}
 .badge.soon{background:var(--bad)}.badge.mid{background:var(--warn)}.badge.past{background:#8a9a9e}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 .chips button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.3rem.85rem;cursor:pointer;font-weight:600}
 .chips button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .listitem{display:flex;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.7rem.9rem;margin:.5rem 0;background:var(--surface)}
-.listitem.grow{flex:1;min-width:0}
+.listitem .grow{flex:1;min-width:0}
 .check li{margin:.3rem 0}
 .featgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
 @media (max-width:560px){.featgrid{grid-template-columns:1fr}}
@@ -220,7 +220,7 @@ font-weight:700;font-size:.88rem;color:var(--ink2)}
 .diff-add{background:#dcf2e3}
 .modal{position:fixed;inset:0;background:rgba(6,24,28,.55);display:none;z-index:80;padding:calc(1rem + var(--sat)) calc(1rem + var(--sar)) calc(1rem + var(--sab)) calc(1rem + var(--sal));overflow:auto}
 .modal.open{display:block}
-.modal.box{background:var(--surface);color:var(--ink);max-width:640px;margin:4vh auto;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.modal .box{background:var(--surface);color:var(--ink);max-width:640px;margin:4vh auto;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 progress{width:100%;height:10px}
 .kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:.05em.4em}
 /* ===== 発表プレビュー（通常版の修正済み方式）=====
@@ -271,7 +271,9 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .pl-num{display:inline-block;border-radius:8px;padding:.12rem.55rem;font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-meta{font-size:.82rem;color:var(--ink2)}
 /* 倫理申請：研究計画書の取り込み場所をひと目で分かるよう枠で囲んで示す */
-.srcbox{border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0}
+.srcbox{position:relative;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0}
+.srcbox.dragover{border-style:dashed;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.srcbox.dragover .ipdrop{display:flex}
 .srcbox h2{margin:0 0 .35rem;font-size:1.08rem}
 .srcbox label{font-weight:700}
 .srcbox select{font-size:1rem;padding:.55rem .6rem}
@@ -306,6 +308,11 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .ipmenu[hidden]{display:none}
 .ipmenu button{border:0;background:transparent;text-align:left;padding:.55rem .7rem;border-radius:7px;cursor:pointer;font-size:.95rem;color:var(--ink);min-height:40px;width:100%}
 .ipmenu button:hover,.ipmenu button:focus-visible{background:var(--chip)}
+/* ファイル入力は display:none（hidden属性）にせず「見えないが描画される」状態にする。
+   iOS Safari / iPadOS Safari では、display:none のファイル入力に対して
+   JavaScriptから click() を呼んでも（「＋」メニューの「ファイルを選ぶ」経由）
+   ピッカーが開かないことがあるため。全画面のファイル入力に共通で使う。 */
+.filevh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0!important;opacity:0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -318,7 +325,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <nav class="tabbar" id="tabbar" aria-label="機能タブ"></nav>
 <main id="main"></main>
 <footer>
-<p>独立版（スタティックWebアプリ）：サーバー送信・同期は一切行いません。下書きやデータはこの端末のブラウザ内（localStorage）にのみ保存されます。ブラウザのデータを消去すると下書きも消えるため、「その他」タブのバックアップ書き出しを定期的にご利用ください。</p>
+<p>独立版（スタティックWebアプリ）：標準ではサーバー送信・同期は行いません（「設定」で自分のAPIキーを登録した場合のみ、AI生成の対象文章が選んだ提供先へ直接送信されます）。下書きやデータはこの端末のブラウザ内（localStorage）にのみ保存されます。ブラウザのデータを消去すると下書きも消えるため、「その他」タブのバックアップ書き出しを定期的にご利用ください。</p>
 </footer>
 
 <div class="modal" id="modalGuide" role="dialog" aria-modal="true" aria-label="使い方">
@@ -331,11 +338,11 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、保存済みの研究計画書・解析結果・論文下書きから構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることもできます（数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。関連する教科書ページも自動で探して案内します。</li>
 <li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
-<li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定でき、画面上部の「研究計画書を取り込む」で研究計画書を選ぶと全書類へ一括で反映できます。</li>
+<li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
 <li><b>その他</b>：研究計画書、計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の15項目。端末内で動く簡易版として実装し、AIが必要な部分には制限を注記しています。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。</li>
 </ol>
-<p class="small">この独立版は外部AIを呼び出さないため、自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決定的なテンプレートと判定ルール）」で実行します。通常版のAI生成とは結果が異なる場合があります。数値は入力・保存されたものだけを使い、捏造しません。</p>
+<p class="small">この独立版は、標準では外部AIを呼び出さないため、自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決定的なテンプレートと判定ルール）」で実行します。通常版のAI生成とは結果が異なる場合があります。数値は入力・保存されたものだけを使い、捏造しません。なお、「設定」から自分のAPIキー（OpenAI／Anthropic／Google Gemini）を任意で登録すると、統計解析（量的・質的）・抄録作成・論文組み立て・添削・文献要約・先行研究マップ・査読回答・想定質問・発表資料・研究計画書・倫理書類で、その提供先のAIによる生成も選べます（統計の数値計算はAIモードでも端末内の計算エンジンが行い、AIは文章化と提案だけを担当します。キーはこの端末にのみ保存され、バックアップには含まれません。仕組みと手順は「設定」画面に詳しく書いてあります）。AIの生成文についても、入力資料や計算結果にない数値が混ざっていないかを自動でチェックします。</p>
 <p class="small">ホーム画面に追加すると、アイコンからフルスクリーンで起動できます（App Storeアプリではありません）。</p>
 <button type="button" class="btn" data-close>閉じる</button>
 </div>
@@ -356,10 +363,48 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <option value="wide">ワイド固定（PC／iPad向け）</option>
 <option value="narrow">1カラム固定（iPhone向け）</option>
 </select>
+<h3>AI連携（任意・自分のAPIキー）</h3>
+<p class="small">このアプリ自体にはAIは入っていません。標準では、すべての生成機能は端末内のルール処理で動きます。<b>自分のAPIキーを登録した場合だけ</b>、あなたの端末から、あなたが選んだ提供先（OpenAI／Anthropic／Google Gemini）のAIへ<b>直接</b>つながり、AI生成が選べるようになります。このアプリ側のサーバーは介在しません（当アプリにはサーバー自体がありません）。そのため、AI生成を実行すると、対象の文章（添削する文章、組み立て元の資料など）が、選んだ提供先に送信されます。患者情報など、外部に出してはいけない内容を含む文章ではAI生成を使わないでください。</p>
+<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（教科書タブ）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問（その他）／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
+<label for="aiProvider">提供先</label>
+<select id="aiProvider">
+<option value="openai">OpenAI（ChatGPTのAPI）</option>
+<option value="anthropic">Anthropic（ClaudeのAPI）</option>
+<option value="gemini">Google Gemini（GeminiのAPI）</option>
+</select>
+<label for="aiModel">モデル名（空欄なら標準モデル）</label>
+<input type="text" id="aiModel" placeholder="例：gpt-4o-mini ／ claude-3-5-haiku-latest ／ gemini-1.5-flash" autocomplete="off">
+<label for="aiKey">APIキー</label>
+<input type="password" id="aiKey" placeholder="自分のAPIキーを貼り付け" autocomplete="off">
+<p><button type="button" class="btn" id="aiSaveBtn">キーを保存して連携する</button> <button type="button" class="btn ghost" id="aiClearBtn">連携を解除（キーを削除）</button></p>
+<p id="aiStatus" class="small">—</p>
+<h4>キーの入手手順</h4>
+<ol class="small">
+<li><b>OpenAI</b>：<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a> でアカウントを作成し、支払い方法を登録して「Create new secret key」でキーを発行します（キーは発行時に一度だけ表示されます）。</li>
+<li><b>Anthropic</b>：<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> でアカウントを作成し、Settings → API Keys からキーを発行します。利用にはクレジット（残高）の購入が必要な場合があります。</li>
+<li><b>Google Gemini</b>：<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> でGoogleアカウントでログインし、「APIキーを作成」から発行します。無料枠の範囲でも試せます。</li>
+</ol>
+<p class="small">料金はすべてキー所有者ご本人の負担で、提供先の従量課金（使った分だけ課金）です。このアプリへの支払いはありません。モデル名は各提供先の案内で利用可能なものを指定してください。</p>
+<h4>設定と保存について</h4>
+<p class="small">提供先を選び、必要ならモデル名を入れ、キーを上の欄に貼り付けて「キーを保存して連携する」を押すだけです。キーは<b>この端末のブラウザ内（localStorageの専用領域）にだけ</b>保存され、アプリ本体のデータとは分けて管理します。<b>バックアップ書き出しには絶対に含まれません</b>（書き出したJSONにキーが混ざることはありません）。解除は「連携を解除（キーを削除）」でいつでもでき、削除するとAI生成は選べなくなり、ルール処理に戻ります。端末を替えた場合は、新しい端末でキーを入れ直してください。</p>
+<h4>注意点</h4>
+<ul class="small">
+<li>APIキーはパスワードと同じです。他人に見せたり共有したりしないでください。漏れたと思ったら、提供先のページでそのキーを無効化（削除）して新しいキーを発行してください。</li>
+<li>公共の端末や他人の端末ではキーを登録しないでください。</li>
+<li>AIの生成文に含まれる数値は、このアプリ側でも「入力した資料に存在する数値か」を自動チェックし、資料にない数値が混ざっていたら警告して、そのまま確定できないようにします。それでも最終確認は必ずご本人が行ってください。</li>
+<li>キー未設定でも、ルール処理で全機能が従来通り使えます。AI連携はあくまで任意の追加機能です。</li>
+</ul>
+<h4>よくあるエラーと対処</h4>
+<ul class="small">
+<li><b>「キーが正しくない／認証エラー（401）」</b>：キーの貼り間違い、提供先の選び間違い、キーの無効化が原因です。提供先とキーを確認し直してください。</li>
+<li><b>「上限・残高エラー（429・quota）」</b>：提供先側の利用上限や残高不足です。提供先のページで残高・上限を確認してください。時間をおくと回復する場合もあります。</li>
+<li><b>「通信に失敗」</b>：電波状況や提供先側の一時的な障害です。通信環境を確認して再試行してください。</li>
+<li>いずれの場合も、画面に理由が表示され、<b>通常のボタン（ルール処理）でそのまま作業を続けられます</b>。AI生成をやめたいときは、上の「連携を解除」を押すか、通常の生成ボタンを使ってください。</li>
+</ul>
 <h3>登録件数</h3>
 <p id="settingsCounts" class="small">—</p>
 <h3>収録データの検証値</h3>
-<p class="small">書籍16冊・3,258ページ・OCRテキスト合計3,903,734字（冊ごとのページ数・文字数はビルド時に manifest と照合済み）。</p>
+<p class="small">書籍16冊・3,258ページ・OCRテキスト合計3,686,655字（冊ごとのページ数・文字数はビルド時に manifest と照合済み）。</p>
 <button type="button" class="btn" data-close>閉じる</button>
 </div>
 </div>
@@ -813,7 +858,7 @@ function ipPanelHtml(p, opts){
   ipPlusHtml(p, ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("paste","","貼り付けた内容を追加")) +
   '<button type="button" class="btn" id="'+p+'Add">この内容を追加</button>' +
   '<label class="btn sub" for="'+p+'File">ファイルを追加</label>' +
-  '<input type="file" id="'+p+'File" hidden multiple accept=".txt,.csv,.tsv,.md,.docx,.doc,.xlsx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">' +
+  '<input type="file" class="filevh" id="'+p+'File" multiple accept=".txt,.csv,.tsv,.md,.docx,.doc,.xlsx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">' +
   (opts.extraTools||"") +
   '</div>' +
   '<div class="atchips" id="'+p+'Chips"></div><div id="'+p+'Sum"></div></div>';
@@ -853,6 +898,30 @@ function splitSections(text){
   });
   flush();
   return out;
+}
+/* ================= 数値ガード（生成文の数値が入力資料に実在するか検証） =================
+   ルール処理・AI生成のどちらにも使う。生成文中の数値トークンを抽出し、
+   入力資料に存在しない数値（＝捏造の疑い）を列挙する。表記ゆれ（全角・カンマ・
+   末尾の%・小数末尾の0）は正規化して同一視する。 */
+function numNormText(t){
+  return String(t||"").replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/，/g, ",").replace(/．/g, ".");
+}
+function numTokensOf(t){
+  var m = numNormText(t).replace(/(\d),(\d)/g, "$1$2").match(/\d+(?:\.\d+)?/g) || [];
+  return m.map(function(x){ var v = parseFloat(x); return isNaN(v)? x: String(v); });
+}
+function foreignNumbers(sourceText, outputText){
+  var src = {};
+  numTokensOf(sourceText).forEach(function(v){ src[v] = true; });
+  var seen = {}, out = [];
+  numTokensOf(outputText).forEach(function(v){ if (!src[v] && !seen[v]){ seen[v] = true; out.push(v); } });
+  return out;
+}
+function verifyNumbersHtml(sourceText, outputText, label){
+  var f = foreignNumbers(sourceText, outputText);
+  if (f.length) return '<div class="notice warnbox">数値チェック：'+esc(label||"生成文")+'の中に、入力資料に存在しない数値が '+f.length+' 件あります（'+f.map(esc).join("、")+'）。資料を確認してください。</div>';
+  var n = numTokensOf(outputText).length;
+  return '<p class="small">数値チェック済み：'+esc(label||"生成文")+'中の数値 '+n+' 件は、すべて入力資料に存在する数値です（資料にない数値は含まれていません）。</p>';
 }
 var store = (function(){
   var data = {};
@@ -929,7 +998,7 @@ function renderCounts(){
 }
 
 /* ================= data loading ================= */
-var BOOKS = [], CONFS = [], MANIFEST_TOTAL = {books:16, pages:3258, chars:3903734};
+var BOOKS = [], CONFS = [], MANIFEST_TOTAL = {books:16, pages:3258, chars:3686655};
 var textCache = {}; /* id -> pages array */
 function loadBookText(id){
   if (textCache[id]) return Promise.resolve(textCache[id]);
@@ -1037,11 +1106,11 @@ function renderHome(){
   el.dataset.done = "1";
   el.innerHTML =
   '<h1>研究の道具箱（独立版）</h1>' +
-  '<p>教科書16冊すべての全文テキスト（全3,258ページ分）をこの1つのアプリに収録。統計計算、下書き作成も含め、この端末の中だけで使える独立版です。サーバー送信・同期はありません。</p>' +
+  '<p>教科書16冊すべての全文テキスト（全3,258ページ分）をこの1つのアプリに収録。統計計算、下書き作成も含め、標準ではこの端末の中だけで使える独立版です（設定で自分のAPIキーを登録した場合のみ、選んだ提供先のAIへ直接つながります）。</p>' +
   '<div class="pills">' +
     '<span class="pill">収録書籍 <b>16冊</b></span>' +
     '<span class="pill">総ページ <b>3,258ページ</b></span>' +
-    '<span class="pill">OCRテキスト <b>3,903,734字</b></span>' +
+    '<span class="pill">OCRテキスト <b>3,686,655字</b></span>' +
     '<span class="pill">学会予定 <b>12件</b></span>' +
   '</div>' +
   '<div class="card"><h3 style="margin-top:0">登録データ</h3>' +
@@ -1059,7 +1128,7 @@ function renderHome(){
   '<div class="cols2"><div>' +
   '<h2>収録について</h2>' +
   '<div class="notice"><p><b>本文テキストは、16冊すべてをこのアプリ内に収録</b>しています（欠落なし。冊ごとのページ数・文字数は検証済み）。どの本もこのアプリの中でそのまま読めます。検索・関連ページ案内も全冊が対象です。</p>' +
-  '<p>リーダーはOCRテキストで表示します。検索もこのテキストが対象です。読み取り誤りが含まれる場合があります。</p></div>' +
+  '<p>リーダーはOCRテキストで表示します。検索もこのテキストが対象です。記号・句読点・空白などの系統的な読み取り誤りは自動補正済みですが、文字の読み取り誤りが残る場合があります。</p></div>' +
   '<h2>はじめ方</h2>' +
   '<ol><li>「教科書・論文」から本を選ぶか、上の全体検索で語句を探します。</li>' +
   '<li>解析したいデータがあれば「統計（量的）」「統計（質的）」に貼り付けます。</li>' +
@@ -1187,7 +1256,7 @@ function renderLibrary(){
     '<div class="row"><div><label for="exBook">対象の資料</label><select id="exBook"></select></div>' +
     '<div><label for="exKw">キーワード（任意・スペース区切りで複数可）</label><input type="text" id="exKw" placeholder="例：効果量 検定"></div>' +
     '<div class="fixed"><button type="button" class="btn" id="exRun">要約と所見を抽出</button></div></div>' +
-    '<div id="exOut"></div></div>' +
+    '<div id="exOut"></div><div id="exAiSlot"></div></div>' +
   '<div class="card"><h3 style="margin-top:0">資料を追加して調べる（貼り付け・ファイル）</h3>' +
     '<p class="small">手元の資料（論文の抜粋、メモ、Wordからコピーした文章など）を追加すると、読み取った内容の要約と要点の抽出ができます。追加した資料はこの画面の中だけで使い、保存はされません。</p>' +
     ipPanelHtml("libIp", { label:"資料を貼り付け", placeholder:"ここに資料の文章を貼り付けます（Word（.docx）ファイルは「ファイルを追加」からそのまま取り込めます）", pasteName:"貼り付けた資料" }) +
@@ -1196,6 +1265,7 @@ function renderLibrary(){
   '<div id="bookArea"></div><div id="readerArea"></div>';
   $("#exBook").innerHTML = BOOKS.map(function(b){ return '<option value="'+b.id+'">'+esc(b.title)+'</option>'; }).join("");
   $("#exRun").addEventListener("click", function(){ libExtract(parseInt($("#exBook").value,10), $("#exKw").value.trim()); });
+  if (typeof aiMountExtract==="function") aiMountExtract();
   $("#libSearchBtn").addEventListener("click", libSearch);
   $("#libQ").addEventListener("keydown", function(e){ if(e.key==="Enter") libSearch(); });
   ipInit("libIp"); ipWire("libIp");
@@ -1251,7 +1321,7 @@ function openBookDetail(id){
   '<h2>本のように読む</h2>' +
   '<div class="row"><div><label for="startPage">読み始めるページ</label><input type="number" id="startPage" min="1" max="'+b.pages+'" value="1"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="openReaderBtn">リーダーを開く</button></div></div>' +
-  '<p class="small">OCRテキストで表示します。読み取り誤りが含まれる場合があります。</p>' +
+  '<p class="small">OCRテキストで表示します。記号・句読点・空白などの系統的な読み取り誤りは自動補正済みですが、文字の読み取り誤りが残る場合があります。</p>' +
   '<div class="row"><div><input type="search" id="inBookQ" placeholder="この本の中で検索" aria-label="本の中を検索"></div>' +
   '<div class="fixed"><button type="button" class="btn sub" id="inBookBtn">本内検索</button></div></div>' +
   '<div id="inBookOut"></div>';
@@ -1340,7 +1410,7 @@ function libExtract(id, kwText){
       '<h3>重要所見リスト（出典ページ付き）</h3>' +
       picked.map(function(p){
         return '<button type="button" class="hit" data-page="'+p.page+'"><span class="hb">'+esc(b.title)+' p.'+p.page+'（スコア '+p.score+'）</span><br><span class="hs">'+esc(p.text)+'</span></button>';
-      }).join("");
+      }).join("") + verifyNumbersHtml(full, picked.map(function(p){ return p.text; }).join(""), "抽出要約・所見");
     $$(".hit", out).forEach(function(btn){ btn.addEventListener("click", function(){ openReader(id, parseInt(btn.dataset.page,10)); }); });
   }).catch(function(){ out.innerHTML = '<p class="small">テキストの読み込みに失敗しました。</p>'; });
 }
@@ -1353,7 +1423,7 @@ function openReader(id, startPage){
     '<div><b>'+esc(b.title)+'</b><br><span class="small">全'+b.pages+'ページ ／ p.<span id="rdNow">'+startPage+'</span> から表示</span></div>' +
     '<div class="fixed"><button type="button" class="btn ghost sm" id="rdClose">リーダーを閉じる</button></div>' +
   '</div>' +
-  '<p class="small" style="margin:.4rem 0 0">OCRテキストには読み取り誤り（文字化けのように見える箇所）が含まれる場合があります。</p>' +
+  '<p class="small" style="margin:.4rem 0 0">OCRテキストは、記号（＝・％・±など）の読み取り誤り、英字化けした句読点、単語の途中の空白、図表の読み取りノイズを自動補正済みです。それでも文字の読み取り誤りが残る場合があります。とくに図表のまわりでは、元の図や表を文字として読み取った判読できない断片が残ることがあります。</p>' +
   '</div><div id="rdPages"></div>' +
   '<p style="text-align:center"><button type="button" class="btn sub" id="rdMore">続きを読み込む（次の8ページ）</button></p>';
   $("#rdClose").addEventListener("click", function(){ area.innerHTML=""; });
@@ -1485,7 +1555,7 @@ function renderQuant(){
   '<div class="intoolbar">' +
   ipPlusHtml("q", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qParse","貼り付けた内容を取り込む") + ipMenuItem("click","qSample","サンプルデータを入れる") + ipMenuItem("focus","qSavedPick","保存済みデータセットから選ぶ")) +
   '<button type="button" class="btn" id="qParse">読み込んで取り込む</button>' +
-  '<label class="btn sub" for="qFile">ファイルを追加</label><input type="file" id="qFile" accept=".csv,.tsv,.txt,.xlsx,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>' +
+  '<label class="btn sub" for="qFile">ファイルを追加</label><input type="file" class="filevh" id="qFile" accept=".csv,.tsv,.txt,.xlsx,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document">' +
   '<button type="button" class="btn sub" id="qSample">サンプルデータを入れる</button>' +
   '<span class="ipsaved"><label for="qSavedPick">保存済みから選ぶ</label><select id="qSavedPick"></select></span>' +
   '</div>' +
@@ -1504,6 +1574,7 @@ function renderQuant(){
   '<textarea id="qQuestion" rows="3" placeholder="例：群間でスコアに差があるか知りたい／年齢とスコアの相関を見たい／介入前後で変化したか知りたい"></textarea>' +
   '<p><button type="button" class="btn" id="qAutoRun">自動で解析する</button></p>' +
   '<div id="qAutoOut"></div>' +
+  '<div id="qAiSlot"></div>' +
   '<h2>手動で解析する</h2>' +
   '<p class="small">現在の解析対象のデータに対して、方法を自分で選んで実行します。</p>' +
   '<div class="row">' +
@@ -1569,6 +1640,7 @@ function renderQuant(){
     else if (v){ loadDataset(v); }
   });
   $("#qAutoRun").addEventListener("click", runAutoAnalysis);
+  if (typeof aiMountQuant==="function") aiMountQuant();
   $("#qMethod").addEventListener("change", quantHint);
   $("#qRun").addEventListener("click", runQuant);
   $("#qCode").addEventListener("click", quantCode);
@@ -1779,7 +1851,19 @@ function autoSelect(question){
   var numIdx = H.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="num"; });
   var catIdx = H.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="cat"; });
   var why = [];
-  var namedNum = numIdx.filter(function(i){ return H[i] && q.indexOf(H[i])>=0; }); /* 質問文に列名が含まれていれば優先 */
+  var qLow = q.toLowerCase();
+  /* 質問文の日本語の言い換え（スコア・年齢など）と英語列名（score・ageなど）の対応表 */
+  var COL_ALIAS = [["スコア","score","point","total"],["得点","score","point"],["点数","score","point"],["年齢","age"],["性別","sex","gender"],["身長","height"],["体重","weight"],["収縮期","sbp"],["拡張期","dbp"],["歩行","gait","walk"],["握力","grip"],["時間","time"],["回数","count"],["介入前","before"],["介入後","after"],["群","group"],["グループ","group"]];
+  function enHit(hl, kw){ return hl===kw || hl.indexOf(kw+"_")===0 || hl.indexOf("_"+kw)>=0 || (kw.length>=4 && hl.indexOf(kw)>=0); }
+  function headerHit(h){
+    if (!h) return false;
+    var hl = String(h).toLowerCase();
+    if (qLow.indexOf(hl)>=0) return true;
+    for (var a=0;a<COL_ALIAS.length;a++){ if (q.indexOf(COL_ALIAS[a][0])>=0){ for (var b=1;b<COL_ALIAS[a].length;b++){ if (enHit(hl, COL_ALIAS[a][b])) return true; } } }
+    return false;
+  }
+  var namedNum = numIdx.filter(function(i){ return headerHit(H[i]); }); /* 質問文で指定された列（日本語の言い換え含む）を優先 */
+  var namedCat = catIdx.filter(function(i){ return headerHit(H[i]); });
   if (/重回帰|多変量|予測|影響|要因|説明変数/.test(q) && numIdx.length>=3){
     var rA = namedNum.length ? namedNum[0] : numIdx[numIdx.length-1];
     why.push("質問に「予測・影響要因・多変量」の意図が読み取れるため");
@@ -1800,15 +1884,17 @@ function autoSelect(question){
     return { method:"corr", A:cA, B:cB, G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
   }
   if (/対応|前後|ペア|介入前|介入後/.test(q) && numIdx.length>=2){
+    var pA = namedNum.length>=1 ? namedNum[0] : numIdx[0];
+    var pB = namedNum.length>=2 ? namedNum[1] : (numIdx[0]===pA ? numIdx[1] : numIdx[0]);
     why.push("質問に「対応のある2時点・ペア」の意図が読み取れるため");
-    why.push("数値変数が2つあるため（「"+H[numIdx[0]]+"」と「"+H[numIdx[1]]+"」の差を検定）");
-    var dsk = pairDiffSkew(numIdx[0], numIdx[1]);
+    why.push("数値変数が2つあるため（「"+H[pA]+"」と「"+H[pB]+"」の差を検定）"+(namedNum.length? "（質問文で指定された列を優先）": ""));
+    var dsk = pairDiffSkew(pA, pB);
     if (/中央値|ノンパラ|順位/.test(q) || Math.abs(dsk) > 1.5){
       why.push("差の分布の歪みが大きい（歪度 "+fmt(dsk,2)+"）か、ノンパラメトリックな指定があるため、Wilcoxon符号付順位検定を選んだ");
-      return { method:"wilcoxon", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["Wilcoxon","検定の選び方"] };
+      return { method:"wilcoxon", A:pA, B:pB, G:catIdx[0]||0, why:why, kw:["Wilcoxon","検定の選び方"] };
     }
     why.push("差の分布の歪みは大きくない（歪度 "+fmt(dsk,2)+"）ため、対応のあるt検定を選んだ");
-    return { method:"paired", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["t検定","検定の選び方"] };
+    return { method:"paired", A:pA, B:pB, G:catIdx[0]||0, why:why, kw:["t検定","検定の選び方"] };
   }
   if (/カイ二乗|分割表|クロス|割合の差|割合/.test(q) && catIdx.length>=2){
     why.push("質問に「割合・分割表」の意図が読み取れるため");
@@ -1830,7 +1916,7 @@ function autoSelect(question){
     return { method:"chi2", A:catIdx[0], B:numIdx[0]||0, G:catIdx[1], why:why, kw:["カイ二乗","検定の選び方"] };
   }
   if (catIdx.length>=1 && numIdx.length>=1){
-    var G = catIdx[0], A = namedNum.length ? namedNum[0] : numIdx[0];
+    var G = namedCat.length ? namedCat[0] : catIdx[0], A = namedNum.length ? namedNum[0] : numIdx[0];
     var levels = [];
     qdata.rows.forEach(function(r){ if (r[G]!=="" && levels.indexOf(r[G])<0) levels.push(r[G]); });
     if (levels.length===2){
@@ -2240,7 +2326,7 @@ function renderQual(){
   '<textarea id="qlText" class="tall" placeholder="ここにテキストを貼り付けます。分け方で「1行＝1文書」か「空行区切り」を選んでください。Word（.docx）／Excel（.xlsx）ファイルは「ファイルを追加」からそのまま取り込めます。"></textarea>' +
   '<div class="intoolbar">' +
   ipPlusHtml("ql", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qlSample","サンプルを入れる") + ipMenuItem("focus","qlSavedPick","保存済みデータセットから選ぶ")) +
-  '<label class="btn sub" for="qlFile">ファイルを追加</label><input type="file" id="qlFile" accept=".txt,.csv,.tsv,.md,.docx,.doc,.xlsx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden multiple>' +
+  '<label class="btn sub" for="qlFile">ファイルを追加</label><input type="file" class="filevh" id="qlFile" accept=".txt,.csv,.tsv,.md,.docx,.doc,.xlsx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple>' +
   '<button type="button" class="btn sub" id="qlSample">サンプルを入れる</button>' +
   '<span class="ipsaved"><label for="qlSavedPick">保存済みから選ぶ</label><select id="qlSavedPick"></select></span>' +
   '</div>' +
@@ -2273,7 +2359,7 @@ function renderQual(){
   '<button type="button" class="btn sub" id="qlExpCsv">文書×語彙 行列CSVをダウンロード</button></p>' +
   '<h2>5. コーディング候補（端末内のルール処理）</h2>' +
   '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の提案</b>です。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
-  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div>';
+  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div><div id="qlAiSlot"></div>';
   var mode = "freq";
   $$("[data-qa]", el).forEach(function(b){ b.addEventListener("click", function(){ mode = b.dataset.qa; $$("[data-qa]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); }); });
   $("#qlSample").addEventListener("click", function(){
@@ -2408,6 +2494,7 @@ function renderQual(){
     download("doc_term_matrix.csv", csv, "text/csv");
   });
   var codeCandidates = []; /* {code, basis, count, example, selected} */
+  if (typeof aiMountQual==="function") aiMountQual();
   $("#qlCodeGen").addEventListener("click", function(){
     var out = $("#qlCodeOut");
     if (!qualDocs.length){ out.innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
@@ -2638,7 +2725,7 @@ box.innerHTML =
 (isPaper? '<h3>引用文献スロット</h3><p class="small">参考文献として扱うのは、ここで選んだ文献だけです。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません。</p><div id="'+cfg.tab+'Refs"></div><div id="'+cfg.tab+'RefCand" style="margin-top:.4rem"></div>' : '') +
 ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料は、上の保存済み資料と同じように組み立ての材料になります。", pasteName:"貼り付けた資料" }) +
 '<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button></p>' +
-'<div id="'+cfg.tab+'AutoOut"></div>';
+'<div id="'+cfg.tab+'AutoOut"></div><div id="'+cfg.tab+'AiSlot"></div>';
 var planSel = $("#"+cfg.tab+"AutoPlan");
 planSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.researchPlans||[]).map(function(p){ return '<option value="'+p.id+'">'+esc(p.title||"（無題）")+'</option>'; }).join("");
 var anSel = $("#"+cfg.tab+"AutoAn");
@@ -2649,6 +2736,7 @@ srcSel.innerHTML = '<option value="">（使わない）</option>' + srcList.map(
 if (isPaper) renderAutoRefs();
 ipInit(cfg.tab+"Ip"); ipWire(cfg.tab+"Ip");
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
+if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, isPaper);
 }
 function runAutoAssembly(){
 var out = $("#"+cfg.tab+"AutoOut");
@@ -2709,7 +2797,10 @@ var refHtml = "";
 if (isPaper){
 refHtml = '<h3>参考文献（引用文献スロットで選択）</h3>' + (autoRefs.length? '<ul class="check">'+autoRefs.map(function(id){ var b = bookById(id); return b? '<li>'+esc(b.title)+(b.authors? '　'+esc(b.authors): '')+'（'+esc(b.year)+'）</li>': ""; }).join("")+'</ul>' : '<p class="small">選ばれた文献はありません。教科書は参考文献に含めず、書き方の土台としてのみ使います。</p>');
 }
-out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+(pasteText? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+'内容を確認・編集してから「保存する」を押してください。</div>' + refHtml;
+var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)): "", src? Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"): "", pasteText||""].join("\n");
+var filledAllText = cfg.sections.map(function(s){ var ta2 = $("#"+cfg.tab+"-"+s.key); return ta2? ta2.value: ""; }).join("\n");
+var verifyHtml = verifyNumbersHtml(srcAllText, filledAllText, "組み立てた文章");
+out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+(pasteText? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + refHtml;
 }
 if (cfg.autoKind) buildAutoPanel();
 refreshSel();
@@ -2735,11 +2826,11 @@ el.innerHTML =
 '<label for="pfText">添削する文章</label><textarea id="pfText" class="tall" placeholder="ここに文章を貼り付けます"></textarea>' +
 '<div class="intoolbar">' +
 ipPlusHtml("pf", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("focus","pfSaved","保存済みから選ぶ（論文・抄録）")) +
-'<label class="btn sub" for="pfFile">ファイルを追加</label><input type="file" id="pfFile" accept=".txt,.md,.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden multiple>' +
+'<label class="btn sub" for="pfFile">ファイルを追加</label><input type="file" class="filevh" id="pfFile" accept=".txt,.md,.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>' +
 '<span class="ipsaved"><label for="pfSaved">保存済みから選ぶ</label><select id="pfSaved"></select></span></div>' +
 '<div class="atchips" id="pfChips"></div><div id="pfSum"></div>' +
 '</div>' +
-'<p><button type="button" class="btn" id="pfRun">添削候補を検出する</button></p><div id="pfOut"></div>';
+'<p><button type="button" class="btn" id="pfRun">添削候補を検出する</button></p><div id="pfOut"></div><div id="pfAiSlot"></div>';
 var suggestions = []; /* {start,end,before,after,cat,reason,selected} */
 var warnings = [];
 function digitSeq(s){ return String(s).replace(/[^0-9]/g,""); }
@@ -2780,14 +2871,18 @@ function detect(text){
    ["行なう","行う","誤字・表記","「行なう」は現代仮名遣いでは「行う」と書きます。"],
    ["下さい","ください","表記","補助動詞の「ください」は平仮名で書くのが一般的です。"],
    ["致します","いたします","表記","補助動詞の「いたします」は平仮名で書くのが一般的です。"],
-   ["出来る","できる","表記","「できる」は平仮名で書くのが一般的です。"]]
+   ["出来る","できる","表記","「できる」は平仮名で書くのが一般的です。"],
+   ["まず最初に","最初に","冗長表現","「まず」と「最初に」は意味が重なるため、「最初に」と簡潔にできます。"],
+   ["今現在","現在","冗長表現","「今」と「現在」は意味が重なるため、「現在」と簡潔にできます。"],
+   ["最も最適","最適","冗長表現","「最適」自体に最上級の意味が含まれるため、「最も」は重なります。"],
+   ["必ず必要","必要","冗長表現","「必ず」と「必要」は意味が重なる場合があります。文意を確認して適用してください。"]]
   .forEach(function(rule){
     scanAll(text, new RegExp(rule[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "g"), function(m){
       addSug(text, m.index, m.index+m[0].length, rule[1], rule[2], rule[3]);
     });
   });
   /* 表記ゆれ：同一文書内で両方の表記が使われている場合、多い方へ統一を提案 */
-  [["コンピュータ","コンピューター"],["サーバ","サーバー"],["ユーザ","ユーザー"],["さまざま","様々"],["および","及び"],["あらかじめ","予め"],["いわゆる","所謂"]]
+  [["コンピュータ","コンピューター"],["サーバ","サーバー"],["ユーザ","ユーザー"],["さまざま","様々"],["および","及び"],["あらかじめ","予め"],["いわゆる","所謂"],["とともに","と共に"],["とおり","通り"],["うえで","上で"],["か月","ヶ月"],["か所","ヶ所"]]
   .forEach(function(pair){
     var c0 = text.split(pair[0]).length-1, c1 = text.split(pair[1]).length-1;
     if (c0>0 && c1>0){
@@ -2861,6 +2956,7 @@ function renderResult(text){
     $$(".hit", box).forEach(function(b){ b.addEventListener("click", function(){ switchTab("library"); openReader(parseInt(b.dataset.book,10), parseInt(b.dataset.page,10));});});
   });
 }
+if (typeof aiMountProof==="function") aiMountProof();
 $("#pfRun").addEventListener("click", function(){
   var text = $("#pfText").value; var out = $("#pfOut");
   if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">文章を入力してください。</div>'; return;}
@@ -2905,7 +3001,7 @@ el.innerHTML =
 '<div><label for="prPresenter">発表者・所属</label><input type="text" id="prPresenter"></div></div>' +
 ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
 '<p><button type="button" class="btn" id="prGen">保存済みの下書きから構成案を作成</button> ' +
-'<button type="button" class="btn sub" id="prGenPaste">追加した資料から構成案を作成</button></p><div id="prOut"></div>' +
+'<button type="button" class="btn sub" id="prGenPaste">追加した資料から構成案を作成</button></p><div id="prOut"></div><div id="prAiSlot"></div>' +
 '<h2>保存済みの構成案</h2><div id="prList"></div>';
 /* サイズ候補は種別ごとに分ける：スライドは画面比率、ポスターは用紙規格（JIS）のみ表示する */
 var SLIDE_SIZES = [
@@ -2959,6 +3055,7 @@ var label = String(Math.round(w*10)/10)+"×"+String(Math.round(h*10)/10)+"mm（�
 return { ok:true, size: label };
 }
 $("#prKind").addEventListener("change", refreshSizes);
+if (typeof aiMountPres==="function") aiMountPres();
 $("#prSize").addEventListener("change", updateSizeUI);
 function refreshSrc(){
 var sel = $("#prSrc"); var opts = [];
@@ -3282,15 +3379,23 @@ migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
 '<h1>倫理審査申請書類</h1>' +
-'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8.0001号」のドット形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」で行います。</p>' +
-'<div class="srcbox"><h2>研究計画書を取り込む</h2>' +
-'<p class="small" style="margin:.2rem 0 .5rem">ここで研究計画書を選ぶと、その内容が下の申請書類の全項目に自動で入ります。研究計画書は「その他」タブの「研究計画書」で作成・編集します。</p>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8.0001号」のドット形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。</p>' +
+'<div class="srcbox" id="plSrcBox"><h2>ステップ1　研究計画書のWordを取り込む（基本）</h2>' +
+'<p class="small" style="margin:.2rem 0 .5rem">倫理審査申請書類は、<b>研究計画書のWordファイル（.docx）を取り込んで作成します</b>。下のボタンでファイルを選ぶか、この枠の中にファイルをドロップすると、計画書の内容を読み取って、ステップ2の申請書類の各項目へ自動で反映します。読み取りはこの端末の中だけで行い、ファイルが外部に送信されることはありません。</p>' +
+'<p style="margin:.6rem 0 0"><label class="btn" for="plWordFile" style="margin:0;cursor:pointer">研究計画書のWordファイルを選ぶ（.docx）</label>' +
+'<input type="file" class="filevh" id="plWordFile" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document">' +
+' <button type="button" class="btn ghost" id="plManual">取り込まずに手入力する</button></p>' +
+'<div id="plWordStatus"></div>' +
+'<p class="small" style="margin:.6rem 0 0">取り込めたら、そのままステップ2へ進んでください（書式・日付・各項目を確認し、「保存する」を押すと受付番号が付きます）。研究計画書のWordがない場合は「取り込まずに手入力する」か、下の「保存済みから選ぶ」を使ってください。Wordの旧形式（.doc）は、Wordで.docxに保存し直してから選んでください（このアプリが書き出した.docはそのまま読めます）。</p>' +
+'<h3 style="margin:1rem 0 .3rem">保存済みから選ぶ（Wordを取り込まない場合）</h3>' +
+'<p class="small" style="margin:.2rem 0 .5rem">アプリ内で作成した研究計画書（「その他」タブで作成）や、論文・抄録の下書きから取り込む場合はこちらです。研究計画書は「その他」タブの「研究計画書」で作成・編集します。</p>' +
 '<label for="plSrc">取り込む研究計画書</label><select id="plSrc"></select>' +
 '<p style="margin:.7rem 0 0"><button type="button" class="btn" id="plImport">この書類に反映する</button> ' +
 '<button type="button" class="btn sub" id="plReflectAll">全書類へ一括再反映</button></p>' +
-'<p class="small" style="margin:.5rem 0 0">計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。論文・抄録の下書きから取り込むこともできます。</p>' +
-ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿など）", placeholder:"例：\n研究課題名：○○の検討\n背景・目的：…\nのように「項目名：内容」の形で貼ると、項目ごとに振り分けて反映します。項目名がない文章は、全体を「実施計画／背景・目的」に入れます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"アプリ内で作った計画書がなくても、手元の資料をここから追加すれば、上の「取り込む研究計画書」から選んで反映できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。資料は複数ためておけ、1件ずつ選んで使えます（この画面を離れると追加した資料は消えます）。", pasteName:"貼り付け資料" }) +
+'<p class="small" style="margin:.5rem 0 0">計画書を直した後は「全書類へ一括再反映」で、番号順の全書類を最新の内容にそろえられます。上のボタンで取り込んだWordも、ここに選んだ状態になるので、一括再反映にそのまま使えます。</p>' +
+ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿など）", placeholder:"例：\n研究課題名：○○の検討\n背景・目的：…\nのように「項目名：内容」の形で貼ると、項目ごとに振り分けて反映します。項目名がない文章は、全体を「実施計画／背景・目的」に入れます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"基本は上のボタンからの<b>研究計画書のWord取り込み</b>です。Wordファイルがない場合は、ここに文章を貼り付ける／ファイルを追加しても、上の「取り込む研究計画書」から選んで反映できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。資料は複数ためておけ、1件ずつ選んで使えます（この画面を離れると追加した資料は消えます）。", pasteName:"貼り付け資料" }) +
 '</div>' +
+'<h2>ステップ2　書式・日付・内容を確認して保存</h2>' +
 '<div><label for="plFormat">書式（倫理審査の様式）</label><select id="plFormat"></select></div>' +
 '<div class="formgrid c3"><div><label for="plApplyDate">申請日</label><input type="date" id="plApplyDate"></div>' +
 '<div><label for="plPeriodStart">研究期間（開始）</label><input type="date" id="plPeriodStart"></div>' +
@@ -3302,6 +3407,7 @@ ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿な
 '<button type="button" class="btn sub" id="plDoc">Word（.doc）で書き出す</button> ' +
 '<button type="button" class="btn sub" id="plTxt">テキストで書き出す</button></p>' +
 '<div id="plMsg"></div>' +
+'<div id="plAiSlot"></div>' +
 '<h2>書式の登録・編集</h2>' +
 '<label for="plFmtName">書式名</label><input type="text" id="plFmtName" placeholder="例：○○病院 倫理委員会書式">' +
 '<label for="plFmtItems">項目（1行に1項目）</label><textarea id="plFmtItems" rows="6"></textarea>' +
@@ -3313,6 +3419,9 @@ var currentReceipt = null;
 var legacyFmt = null;
 /* 貼り付け・ファイルで追加した反映元資料（この画面内のみ・保存形式は変えない） */
 var pasteSrcs = [];
+/* ステップ1で取り込んだ研究計画書のWord（この画面内のみ）。values は計画書の
+   項目名→内容に読み替えたもので、保存済み計画書と同じ形で反映に使う。 */
+var wordSrcs = [];
 function activeFormat(){
 if (legacyFmt) return legacyFmt;
 return formats()[parseInt($("#plFormat").value,10)||0];
@@ -3329,6 +3438,7 @@ $("#plFormat").innerHTML = formats().map(function(f,i){ return '<option value="'
 }
 function refreshSrc(){
 var opts = ['<option value="">選択してください（取り込まない）</option>'];
+wordSrcs.forEach(function(w){ opts.push('<option value="word:'+w.id+'">研究計画書（Word）：'+esc(w.name)+'</option>');});
 (store.data.researchPlans||[]).forEach(function(p){ opts.push('<option value="plan:'+p.id+'">研究計画書：'+esc(p.title||"無題")+'</option>');});
 sortedPlans().forEach(function(p){ opts.push('<option value="plan:'+p.id+'">申請書類：'+esc(p.receiptNo||"番号なし")+" "+esc(p.title||"無題")+'</option>');});
 store.data.drafts.forEach(function(d){ opts.push('<option value="paper:'+d.id+'">論文：'+esc(d.title||"無題")+'</option>');});
@@ -3340,10 +3450,99 @@ function findSource(){
 var v = $("#plSrc").value; if (!v) return null;
 var parts = v.split(":");
 if (parts[0]==="plan"){ var p = findPlanById(parts[1]); return p? {kind:"plan", obj:p}: null; }
+if (parts[0]==="word"){ var w = wordSrcs.filter(function(x){ return x.id===parts[1]; })[0]; return w? {kind:"plan", obj:w}: null; }
 if (parts[0]==="paste"){ var pit = pasteSrcs.filter(function(x){ return x.id===parts[1]; })[0]; return pit? {kind:"paste", obj:pit}: null; }
 var coll = parts[0]==="abs"? store.data.abstracts: store.data.drafts;
 var d = coll.filter(function(x){ return x.id===parts[1];})[0];
 return d? {kind:parts[0], obj:d}: null;
+}
+/* ---- 研究計画書のWord本文 → 計画書の項目（項目名→内容）への読み替え ----
+   Wordから取り出した文章は段落ごとに1行になる前提で、
+   ・「項目名：内容」の行
+   ・項目名だけの行（見出し）のあとに続く文章
+   の2形式を拾う。項目名の表記ゆれは計画書の16項目名に寄せる。
+   値が（未入力）の項目は取り込まない（空欄として扱う）。 */
+function parsePlanDoc(text){
+var canon = {
+"課題名":"研究課題名","タイトル":"研究課題名","題名":"研究課題名",
+"研究責任者":"研究責任者・所属","研究実施代表者":"研究責任者・所属",
+"背景":"背景・目的","目的":"背景・目的","医学からみた客観的意義":"背景・目的","客観的意義":"背景・目的",
+"対象者":"対象者（選択・除外基準）","対象":"対象者（選択・除外基準）",
+"サンプルサイズ":"サンプルサイズと根拠",
+"統計解析":"統計解析方法",
+"倫理的配慮":"倫理的配慮（同意取得）","実施事項等における倫理的配慮について":"倫理的配慮（同意取得）",
+"期間":"研究期間",
+"データ管理":"データ管理・保管"};
+var known = {};
+GENERIC_FORMAT.forEach(function(it){ known[it] = it; });
+KOTO_ITEMS_AB.concat(KOTO_ITEMS_CD).forEach(function(it){ if (!known[it]) known[it] = it; });
+["実施計画","実施事項等の概要","研究課題名"].forEach(function(it){ known[it] = it; });
+Object.keys(canon).forEach(function(k){ known[k] = canon[k]; });
+function normHead(s){
+return String(s||"").trim().replace(/^【/,"").replace(/】$/,"")
+.replace(/^[0-9０-９]+[.．、)）]\s*/,"").replace(/^[（(][0-9０-９]+[）)]\s*/,"")
+.replace(/[：:]\s*$/,"").trim();
+}
+var dict = {}, cur = null, buf = [];
+function put(key, val){
+val = String(val||"").trim();
+if (!key || !val || val === UNFILLED) return;
+if (dict[key]) dict[key] += "\n" + val; else dict[key] = val;
+}
+function flush(){ if (cur) put(cur, buf.join("\n")); buf = []; }
+String(text||"").split(/\n/).forEach(function(line){
+var raw = line.trim();
+if (!raw){ if (cur) buf.push(""); return; }
+var m = /^([^：:]{2,24})[：:]\s*(.+)$/.exec(raw);
+if (m && known[normHead(m[1])]){ flush(); cur = null; put(known[normHead(m[1])], m[2]); return; }
+var head = normHead(raw);
+if (raw.length <= 30 && known[head]){ flush(); cur = known[head]; return; }
+if (cur) buf.push(line);
+});
+flush();
+return dict;
+}
+/* 研究期間の文章から開始・終了日を取り出す（YYYY年M月D日／令和表記／YYYY-MM-DD） */
+function parsePeriodDates(periodVal){
+var v = String(periodVal||""); if (!v) return null;
+var re = /(?:令和\s*(\d{1,2})|(\d{4}))\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日|(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/g, m, ds = [];
+function pad(n){ return String(n).padStart(2,"0"); }
+while ((m = re.exec(v))){
+if (m[5]) ds.push(m[5]+"-"+pad(m[6])+"-"+pad(m[7]));
+else ds.push(((m[1]? 2018 + parseInt(m[1],10): parseInt(m[2],10)))+"-"+pad(m[3])+"-"+pad(m[4]));
+}
+if (!ds.length) return null;
+return { start: ds[0], end: ds[1] || "" };
+}
+/* ステップ1：研究計画書のWordを取り込み、そのまま申請書類へ反映する（基本の作成方法） */
+function applyWordPlan(name, text){
+var dict = parsePlanDoc(text);
+var keys = Object.keys(dict);
+if (!keys.length){
+/* 項目名が読み取れないWordは、本文全体を「実施計画」に入れて反映する（内容は失わない） */
+var firstLine = String(text||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0] || "";
+dict = { "実施計画": String(text||"") };
+if (firstLine && firstLine !== "研究計画書" && firstLine.length <= 60) dict["研究課題名"] = firstLine;
+keys = Object.keys(dict);
+}
+var per = parsePeriodDates(dict["研究期間"]);
+var entry = { id: uid(), name: name || "研究計画書（Word）", text: String(text||""),
+values: dict, title: dict["研究課題名"] || "",
+periodStart: per? per.start: "", periodEnd: per? per.end: "" };
+wordSrcs.push(entry);
+refreshSrc();
+$("#plSrc").value = "word:" + entry.id;
+if (entry.periodStart) $("#plPeriodStart").value = entry.periodStart;
+if (entry.periodEnd) $("#plPeriodEnd").value = entry.periodEnd;
+var f = activeFormat();
+var vals = sourceValues({kind:"plan", obj:entry}, f.items);
+buildFields(vals);
+var filled = Object.keys(vals).filter(function(k){ return vals[k] && String(vals[k]).trim(); }).length;
+var chars = String(text||"").replace(/\s/g,"").length;
+var msg = '研究計画書のWord「'+esc(entry.name)+'」を取り込みました（'+chars.toLocaleString()+'字）。計画書の'+keys.length+'項目を読み取り、書式「'+esc(f.name)+'」の'+filled+'項目に反映しました。ステップ2で内容を確認し、必要なら直してから「保存する」を押してください。';
+$("#plWordStatus").innerHTML = '<div class="notice">'+msg+'</div>';
+$("#plMsg").innerHTML = '<div class="notice">'+msg+'</div>';
+var fmtSel = $("#plFormat"); if (fmtSel) fmtSel.scrollIntoView({block:"nearest"});
 }
 /* 元の資料 → 対象書式の項目名に合わせた値の対応表を作る */
 function sourceValues(src, items){
@@ -3470,7 +3669,7 @@ window.scrollTo({top:0, behavior:"smooth"});
 $$("[data-refl]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
 var p = store.data.plans.filter(function(x){ return x.id===b.dataset.refl;})[0]; if (!p) return;
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に上の「研究計画書を取り込む」で研究計画書などを選んでください。</div>'; window.scrollTo({top:0, behavior:"smooth"}); return; }
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先にステップ1で研究計画書のWordを取り込むか、「保存済みから選ぶ」で研究計画書などを選んでください。</div>'; window.scrollTo({top:0, behavior:"smooth"}); return; }
 var items = null;
 formats().forEach(function(f){ if (f.name===p.format) items = f.items; });
 if (!items) items = Object.keys(p.values||{});
@@ -3492,12 +3691,35 @@ $("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(gone && gone.rec
 });});
 }
 $("#plFormat").addEventListener("change", function(){ legacyFmt = null; buildFields(null);});
+/* ステップ1の配線：Wordファイルを選ぶ／枠へドロップ → そのまま反映。手入力ボタンは取り込みをやめて下の項目への直接入力を案内する */
+$("#plWordFile").addEventListener("change", function(){
+var inp = this;
+ipReadFiles(inp.files, function(n, t){ applyWordPlan(n, t); }, function(n, m){ $("#plWordStatus").innerHTML = '<div class="notice warnbox">「'+esc(n)+'」を取り込めませんでした：'+esc(m)+'</div>'; });
+inp.value = "";
+});
+$("#plManual").addEventListener("click", function(){
+$("#plSrc").value = "";
+$("#plWordStatus").innerHTML = '<div class="notice">研究計画書は取り込まず、手入力で作成します。ステップ2の書式・日付を選び、各項目に直接入力して「保存する」を押してください。</div>';
+var first = $("#plF0"); if (first) first.focus();
+});
+ipDrop($("#plSrcBox"), function(n, t){
+/* 内側の貼り付けパネルへのドロップはパネル側が処理するので、ここでは扱わない */
+}, function(){});
+(function(){
+var box = $("#plSrcBox"); if (!box) return;
+box.addEventListener("drop", function(e){
+if (e.target.closest && e.target.closest("#plIpPanel")) return;
+if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+ipReadFiles(e.dataTransfer.files, function(n, t){ applyWordPlan(n, t); }, function(n, m){ $("#plWordStatus").innerHTML = '<div class="notice warnbox">「'+esc(n)+'」を取り込めませんでした：'+esc(m)+'</div>'; });
+}
+});
+})();
 ["plApplyDate","plPeriodStart","plPeriodEnd"].forEach(function(id){
 $("#"+id).addEventListener("change", function(){ updateReceiptLabel(); prefillPeriod(); });
 });
 $("#plImport").addEventListener("click", function(){
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">上の「研究計画書を取り込む」で、取り込む研究計画書を選んでください。</div>'; return; }
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">ステップ1で研究計画書のWordを取り込むか、「保存済みから選ぶ」で取り込む研究計画書を選んでください。</div>'; return; }
 var f = activeFormat();
 var vals = sourceValues(src, f.items);
 if (src.kind==="plan"){
@@ -3509,7 +3731,7 @@ $("#plMsg").innerHTML = '<div class="notice">選んだ資料から反映しま�
 });
 $("#plReflectAll").addEventListener("click", function(){
 var src = findSource();
-if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先に上の「研究計画書を取り込む」で研究計画書などを選んでください。</div>'; return; }
+if (!src){ $("#plMsg").innerHTML = '<div class="notice warnbox">先にステップ1で研究計画書のWordを取り込むか、「保存済みから選ぶ」で研究計画書などを選んでください。</div>'; return; }
 var targets = sortedPlans();
 if (!targets.length){ $("#plMsg").innerHTML = '<div class="notice warnbox">保存済みの申請書類がありません。</div>'; return; }
 var i = 0;
@@ -3541,6 +3763,7 @@ setMeta(null); buildFields(null); updateReceiptLabel();
 $("#plMsg").innerHTML = '<div class="notice">新規の申請書類を作成します。保存すると受付番号が自動で割り振られます。</div>';
 window.scrollTo({top:0, behavior:"smooth"});
 });
+if (typeof aiMountEthics==="function") aiMountEthics();
 $("#plSave").addEventListener("click", function(){
 var c = collect();
 var title = c.values["研究課題名"] || c.values[c.items[0]] || "";
@@ -3704,13 +3927,14 @@ function ovResearchPlan(body){
   migrateResearchPlans();
   var currentId = null;
   body.innerHTML =
-  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」タブ（倫理審査申請書類）の「研究計画書を取り込む」で選ぶと、申請書類の全項目に自動で反映されます。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」タブ（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理タブでの作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
   '<div id="rpFields"></div>' +
   '<p><button type="button" class="btn" id="rpSave">保存する</button> ' +
   '<button type="button" class="btn sub" id="rpNew">新規作成</button> ' +
   '<button type="button" class="btn sub" id="rpDoc">Word（.doc）で書き出す</button> ' +
   '<button type="button" class="btn sub" id="rpTxt">テキストで書き出す</button></p>' +
   '<div id="rpMsg"></div>' +
+  '<div id="rpAiSlot"></div>' +
   '<h2>保存済みの研究計画書</h2><div id="rpList"></div>';
   function buildFields(values){
     $("#rpFields").innerHTML = GENERIC_FORMAT.map(function(it, i){
@@ -3771,6 +3995,7 @@ function ovResearchPlan(body){
     download("研究計画書.doc", wordDocHtml("研究計画書", bodyHtml), "application/msword");
   });
   buildFields(null); refreshList();
+  if (typeof aiMountPlan==="function") aiMountPlan();
 }
 
 /* ---- 計画支援：PICO＋データ辞書（先行研究マップ・助成金申請はAI生成のため注記） ---- */
@@ -3794,7 +4019,7 @@ function ovPlanning(body){
   '<p class="small">これはAI解析ではなく、端末内の全文検索による基礎集計です。テーマ（キーワード）を入れると、全収録資料から関連ページ・頻出語・資料ごとの該当箇所を集計して一覧化します。ギャップの解釈や助成金申請書の作成は、この集計をもとにご自身で行ってください。</p>' +
   '<div class="row"><div><label for="pmKw">テーマ（キーワード）</label><input type="text" id="pmKw" placeholder="例：脳卒中 歩行"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="pmRun">集計する</button></div></div>' +
-  '<progress id="pmProg" value="0" max="16" style="display:none"></progress><div id="pmOut"></div>' +
+  '<progress id="pmProg" value="0" max="16" style="display:none"></progress><div id="pmOut"></div><div id="pmAiSlot"></div>' +
   '<h2>助成金申請</h2>' + aiNote("助成金申請書の作成");
   var pico = store.data.pico;
   $("#picoP").value = pico.p||""; $("#picoI").value = pico.i||""; $("#picoC").value = pico.c||""; $("#picoO").value = pico.o||""; $("#picoQ").value = pico.question||"";
@@ -3818,6 +4043,7 @@ function ovPlanning(body){
     store.save(); $("#ddName").value=""; $("#ddUnit").value=""; $("#ddDesc").value=""; ddRender();
   });
   ddRender();
+  if (typeof aiMountResMap==="function") aiMountResMap();
   $("#pmRun").addEventListener("click", function(){
     var kwText = $("#pmKw").value.trim(); var out = $("#pmOut"); var prog = $("#pmProg");
     var kws = kwText.split(/[\s　]+/).filter(Boolean);
@@ -4271,7 +4497,7 @@ function ovReviewer(body){
   body.innerHTML =
   '<p class="small">査読コメントごとに、回答文と修正対応箇所を記録し、修正対応表として書き出します。回答文の下書きはAIではなく端末内のルール処理で、コメントをキーワードで分類し、種類ごとの定型テンプレートを提示します。具体的な対応内容は【　】の空欄にご自身で記入してください（事実の創作はしません）。</p>' +
   '<label for="rvComment">査読コメント（複数ある場合は空行で区切って貼り付け）</label><textarea id="rvComment" rows="4"></textarea>' +
-  '<p><button type="button" class="btn" id="rvClassify">分類して回答文の下書きを作る</button></p><div id="rvDrafts"></div>' +
+  '<p><button type="button" class="btn" id="rvClassify">分類して回答文の下書きを作る</button></p><div id="rvDrafts"></div><div id="rvAiSlot"></div>' +
   '<label for="rvResponse">回答文（手入力・下書きの編集用）</label><textarea id="rvResponse" rows="3"></textarea>' +
   '<label for="rvLoc">修正対応箇所（ページ・行など）</label><input type="text" id="rvLoc">' +
   '<p><button type="button" class="btn" id="rvAdd">対応表に追加</button> ' +
@@ -4282,12 +4508,17 @@ function ovReviewer(body){
     { key:"extra", label:"追加解析の要求", re:/追加解析|感度分析|サブグループ|層別|追加で|再解析/, mid:"ご提案いただいた追加解析（【解析内容：＿＿】）を実施し、結果を【追加箇所：＿＿】に記載しました。" },
     { key:"method", label:"方法の妥当性", re:/方法|デザイン|バイアス|交絡|ランダム|盲検|選択基準|除外基準|妥当性|再現性/, mid:"研究方法の妥当性について、【対応内容：＿＿】を方法の項に追記・修正しました。" },
     { key:"ethics", label:"倫理・個人情報", re:/倫理|同意|個人情報|プライバシー|匿名/, mid:"倫理的配慮について、【対応内容：＿＿】を明記しました。" },
+    { key:"fig", label:"図表", re:/図表|グラフ|figure|table|図\d|表\d/i, mid:"図表について、【対応内容：＿＿】を修正しました（差し替え・追記の別と箇所を明記してください）。" },
+    { key:"limit", label:"限界・考察", re:/限界|limitation|考察が|解釈|過大|一般化可能性/, mid:"研究の限界と結果の解釈について、【追記内容：＿＿】を考察の項に追記しました。" },
+    { key:"novel", label:"新規性・意義", re:/新規性|意義|独創|先行研究との/, mid:"先行研究との位置づけと本研究の意義について、【追記内容：＿＿】を背景・考察の項に追記しました。" },
+    { key:"concl", label:"結論の表現", re:/結論|断定|言い過ぎ|断言|トーン/, mid:"結論の表現について、ご指摘を踏まえ【修正内容：＿＿】に改め、断定し過ぎない表現にしました。" },
     { key:"writing", label:"表現・記載", re:/表現|誤字|用語|表記|図|表|引用|参考文献|書式|体裁/, mid:"ご指摘の箇所について、記載を【修正内容：＿＿】に改めました。" }
   ];
   function rvClassify(text){
     for (var i=0;i<RV_CATS.length;i++) if (RV_CATS[i].re.test(text)) return RV_CATS[i];
     return { key:"other", label:"その他", mid:"ご指摘の点について、【対応内容：＿＿】を行いました。" };
   }
+  if (typeof aiMountReviewer==="function") aiMountReviewer();
   $("#rvClassify").addEventListener("click", function(){
     var raw = $("#rvComment").value.trim(); var box = $("#rvDrafts");
     if (!raw){ box.innerHTML = '<div class="notice warnbox">査読コメントを入力してください。</div>'; return; }
@@ -4339,6 +4570,7 @@ function ovQa(body){
   '<div class="row"><div><label for="qaSrc">元の資料</label><select id="qaSrc"></select></div>' +
   '<div class="fixed"><button type="button" class="btn" id="qaGen">想定質問を生成</button></div></div>' +
   '<div id="qaOut"></div>' +
+  '<div id="qaAiSlot"></div>' +
   '<h2>練習用の一般的な想定質問</h2>' +
   '<ul class="check">' +
   '<li>この研究の新規性・独自性はどこにありますか。</li>' +
@@ -4352,6 +4584,7 @@ function ovQa(body){
   store.data.abstracts.forEach(function(d){ srcs.push({kind:"抄録", title:d.title||"（無題）", sections:d.sections||{}}); });
   store.data.presentations.forEach(function(p){ srcs.push({kind:(p.kind==="slide"?"スライド":"ポスター"), title:p.title||"（無題）", text:p.text||""}); });
   $("#qaSrc").innerHTML = srcs.length? srcs.map(function(s,i){ return '<option value="'+i+'">'+esc(s.kind)+"："+esc(s.title)+'</option>'; }).join("") : '<option value="">（資料がありません）</option>';
+  if (typeof aiMountQa==="function") aiMountQa(srcs);
   $("#qaGen").addEventListener("click", function(){
     var out = $("#qaOut");
     var s = srcs[parseInt($("#qaSrc").value,10)];
@@ -4375,7 +4608,8 @@ function ovQa(body){
     add("この結果を臨床にどう活かせますか。", "結論の項"+(sec.conclusion? "：「"+String(sec.conclusion).slice(0,60)+"…」": ""));
     out.innerHTML = '<div class="card"><h3 style="margin-top:0">想定質問（'+esc(s.kind)+'「'+esc(s.title)+'」から生成）</h3>' +
       (nums.length? '<p class="small">結果から読み取った主な数値：'+nums.map(esc).join("、")+'</p>': '<p class="small">結果の数値は読み取れませんでした。</p>') +
-      qs.map(function(x,i){ return '<div class="listitem"><span class="grow"><b>Q'+(i+1)+'.</b> '+esc(x.q)+'<br><span class="small">根拠となる箇所：'+esc(x.basis)+'</span></span></div>'; }).join("") + '</div>';
+      qs.map(function(x,i){ return '<div class="listitem"><span class="grow"><b>Q'+(i+1)+'.</b> '+esc(x.q)+'<br><span class="small">根拠となる箇所：'+esc(x.basis)+'</span></span></div>'; }).join("") + '</div>' +
+      verifyNumbersHtml(allText + "\n" + (store.data.analyses||[]).map(function(a){ return (a.datasetName||"")+" "+(a.at||"")+" "+(METHOD_LABELS[a.method]||a.method); }).join("\n"), qs.map(function(x){ return x.q+" "+x.basis; }).join("\n"), "想定質問");
   });
 }
 
@@ -4401,7 +4635,7 @@ function ovRecords(body){
   '<div class="notice">下書き・抄録・ノート・研究計画書・倫理申請書類・PICO・辞書・設定など、この端末に保存された個人データをすべてJSONで書き出します。本体の新しいバージョンに置き換えても、同じ保存領域を使うため個人データは消えません。端末を替える場合は、書き出したJSONを新しい端末で復元してください。</div>' +
   '<p><button type="button" class="btn" id="bkExp">バックアップを書き出す</button> ' +
   '<label for="bkFile" class="btn sub" style="cursor:pointer">バックアップから復元</label>' +
-  '<input type="file" id="bkFile" accept=".json" style="display:none"></p><div id="bkMsg"></div>';
+  '<input type="file" class="filevh" id="bkFile" accept=".json"></p><div id="bkMsg"></div>';
   function rhRender(){
     $("#rhList").innerHTML = store.data.rehearsals.length ?
       store.data.rehearsals.slice().reverse().map(function(r){ return '<div class="listitem"><span class="grow"><b>'+esc(r.date)+'</b>　'+esc(r.min)+'分<br><span class="small">'+esc(r.memo)+'</span></span><button type="button" class="btn ghost sm" data-rhdel="'+r.id+'">削除</button></div>'; }).join("")
@@ -4482,6 +4716,469 @@ function init(){
   });
 }
 document.addEventListener("DOMContentLoaded", init);
+</script>
+<script>
+"use strict";
+/* ================= 任意のAI連携（自分のAPIキー） =================
+キーは store.data とは別の localStorage キー（PREFIX+"ai-config"）に保存する。
+バックアップ書き出しは store.data のみを対象とするため、キーが書き出しJSONに
+含まれることは構造的にない。通信は端末から提供先APIへ直接行い、当アプリの
+サーバーは介在しない（サーバー自体が存在しない）。 */
+var AI_LS_KEY = PREFIX + "ai-config";
+var AI_PROVIDERS = {
+openai: { label: "OpenAI", defModel: "gpt-4o-mini"},
+anthropic: { label: "Anthropic", defModel: "claude-3-5-haiku-latest"},
+gemini: { label: "Google Gemini", defModel: "gemini-1.5-flash"}
+};
+function aiConfig(){ try { var c = JSON.parse(localStorage.getItem(AI_LS_KEY) || "null"); return (c && AI_PROVIDERS[c.provider] && c.key)? c: null;} catch(e){ return null;}}
+function aiConfigured(){ return!!aiConfig();}
+function aiModelOf(c){ return (c.model && String(c.model).trim()) || AI_PROVIDERS[c.provider].defModel;}
+function aiSaveConfig(provider, key, model){ try { localStorage.setItem(AI_LS_KEY, JSON.stringify({ provider: provider, key: key, model: model || ""}));} catch(e){}}
+function aiClearConfig(){ try { localStorage.removeItem(AI_LS_KEY);} catch(e){}}
+function aiHttpErr(status, bodyText){
+var detail = "";
+try { var j = JSON.parse(bodyText); if (j && j.error) detail = j.error.message || j.error.status || "";} catch(e){}
+var reason;
+if (status===401 || status===403) reason = "キーが正しくないか、権限がありません（認証エラー：" + status + "）。提供先とキーを確認してください";
+else if (status===429) reason = "提供先の利用上限・残高に達しています（429）。時間をおくか、提供先のページで残高・上限を確認してください";
+else if (status===404) reason = "指定したモデルが見つかりません（404）。「設定」でモデル名を確認してください";
+else if (status>=500) reason = "提供先のサーバーエラーです（" + status + "）。時間をおいて再試行してください";
+else reason = "提供先からエラーが返りました（" + status + "）";
+var err = new Error(reason + (detail? "（詳細：" + String(detail).slice(0, 140) + "）": ""));
+err.isAiHttp = true;
+return err;
+}
+function aiFetchJson(url, opts, parse){
+return fetch(url, opts).then(function(r){
+return r.text().then(function(t){
+if (!r.ok) throw aiHttpErr(r.status, t);
+var j; try { j = JSON.parse(t);} catch(e){ throw new Error("提供先の応答を読み取れませんでした。");}
+var txt = parse(j);
+if (!txt) throw new Error("提供先から本文が返りませんでした。モデル名を確認してください。");
+return txt;
+});
+}).catch(function(e){
+if (e && e.isAiHttp) throw e;
+if (e && e.name==="TypeError") throw new Error("通信に失敗しました。ネットワーク接続を確認して再試行してください。");
+throw e;
+});
+}
+function aiCall(system, user){
+var c = aiConfig();
+if (!c) return Promise.reject(new Error("AI連携が未設定です。「設定」でAPIキーを登録してください。"));
+var model = aiModelOf(c);
+if (c.provider==="openai"){
+return aiFetchJson("https://api.openai.com/v1/chat/completions", { method: "POST",
+headers: { "Content-Type": "application/json", "Authorization": "Bearer " + c.key},
+body: JSON.stringify({ model: model, temperature: 0.2, messages: [{ role: "system", content: system}, { role: "user", content: user}]})},
+function(j){ var ch = j.choices && j.choices[0]; return ch && ch.message? (ch.message.content || ""): "";});
+}
+if (c.provider==="anthropic"){
+return aiFetchJson("https://api.anthropic.com/v1/messages", { method: "POST",
+headers: { "Content-Type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
+body: JSON.stringify({ model: model, max_tokens: 3000, temperature: 0.2, system: system, messages: [{ role: "user", content: user}]})},
+function(j){ if (!j.content) return ""; return j.content.filter(function(b){ return b.type==="text";}).map(function(b){ return b.text || "";}).join("");});
+}
+return aiFetchJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", { method: "POST",
+headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
+body: JSON.stringify({ system_instruction: { parts: [{ text: system}]}, contents: [{ role: "user", parts: [{ text: user}]}], generationConfig: { temperature: 0.2}})},
+function(j){ var cd = j.candidates && j.candidates[0]; if (!cd ||!cd.content ||!cd.content.parts) return ""; return cd.content.parts.map(function(p){ return p.text || "";}).join("");});
+}
+var AI_SYS = "あなたは医学・リハビリテーション研究の文章支援AIです。厳守事項：(1)入力された資料に書かれていない事実・数値・統計量・固有名詞を新たに作らない。(2)数値・統計量は資料にある表記のまま逐語で使う（自分で計算・換算・丸めをしない）。(3)資料にない項目は「未記載」と書く。(4)指定された形式以外（前置き・挨拶・説明）を付けない。";
+/* AI生成を実行し、数値ガードを通った場合だけ onPass を呼ぶ共通ランナー。
+opts: {system, user, source, strictSource, onPass} */
+function aiRunInto(outEl, opts){
+if (!outEl) return Promise.resolve(false);
+outEl.innerHTML = '<p class="small">AIで生成中…（提供先に接続しています）</p>';
+return aiCall(opts.system, opts.user).then(function(txt){
+var foreign = foreignNumbers(opts.source || "", txt);
+var strictMsg = "";
+if (opts.strictSource){
+var a = numTokensOf(opts.strictSource).slice().sort().join(" "), b = numTokensOf(txt).slice().sort().join(" ");
+if (a!== b) strictMsg = "数値の並び（出現する数値とその回数）が原文と一致しません。";
+}
+if (foreign.length || strictMsg){
+outEl.innerHTML = '<div class="notice warnbox"><b>数値ガードが作動しました。</b>' +
+(foreign.length? "生成文の中に、入力資料に存在しない数値（" + foreign.map(esc).join("、") + "）が含まれています。": "") +
+(strictMsg? esc(strictMsg): "") +
+'この生成文はそのまま確定できません。</div>' +
+'<label>AIの生成文（参考表示・確定できません）</label><textarea rows="8" readonly>' + esc(txt) + '</textarea>' +
+(opts.fallback? '<div class="notice">数値ガードが作動したため、ルール処理で実行しました。結果は通常の出力欄に表示しています。</div>': '<p class="small">資料を確認するか、この機能のルール処理で実行してください。</p>');
+if (opts.fallback) opts.fallback();
+return false;
+}
+opts.onPass(txt);
+return true;
+}).catch(function(e){
+var msg = (e && e.message) || String(e);
+if (opts.fallback){
+outEl.innerHTML = '<div class="notice warnbox">AI生成に失敗したため、ルール処理で実行しました（理由：' + esc(msg) + '）。結果は通常の出力欄に表示しています。</div>';
+opts.fallback();
+} else {
+outEl.innerHTML = '<div class="notice warnbox">AI生成に失敗しました：' + esc(msg) + '<br>この機能はルール処理でも実行できます。通常のボタンからそのまま作業を続けてください。</div>';
+}
+return false;
+});
+}
+/* 各画面に差し込む統一パネル。未設定時は「ルール処理モード」表示のみ。 */
+function aiPanelHtml(bodyId){
+var c = aiConfig();
+if (!c) return '<div class="inpanel"><h3 style="margin-top:0">実行モード：ルール処理</h3><p class="small">AI連携は未設定です。「設定」で自分のAPIキーを登録すると、この機能でも<b>AIモード</b>が選べるようになります。未設定でもルール処理で全機能が使えます。</p></div>';
+return '<div class="inpanel"><h3 style="margin-top:0">実行モード：AI連携（' + esc(AI_PROVIDERS[c.provider].label) + '／' + esc(aiModelOf(c)) + '）</h3>' +
+'<p class="small">下の「AIで…」ボタンはAIで生成します（対象の文章が提供先に送信されます）。通常のボタンはルール処理です。AIの生成文は数値ガードでチェックし、資料や計算結果にない数値が混ざった場合は警告して確定できません。</p><div id="' + bodyId + '"></div></div>';
+}
+function aiStripHtml(html){ var d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").replace(/\s+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();}
+
+/* ---- 設定画面のAI連携フォーム ---- */
+function aiSettingsInit(){
+var prov = $("#aiProvider"), keyIn = $("#aiKey"), modelIn = $("#aiModel"), st = $("#aiStatus");
+if (!prov ||!keyIn ||!st) return;
+function refresh(note){
+var c = aiConfig();
+if (c){
+prov.value = c.provider; modelIn.value = c.model || ""; keyIn.value = ""; keyIn.placeholder = "連携中（変更する場合だけ新しいキーを入力）";
+st.innerHTML = "現在、<b>" + esc(AI_PROVIDERS[c.provider].label) + "</b> と連携中です（モデル：" + esc(aiModelOf(c)) + "）。キーはこの端末のブラウザ内にのみ保存されています。" + (note? "<br>" + esc(note): "");
+} else {
+keyIn.placeholder = "自分のAPIキーを貼り付け";
+st.textContent = "AI連携は未設定です。キーを登録すると対象機能でAI生成が選べます。未設定でもルール処理で全機能が使えます。" + (note? " " + note: "");
+}
+}
+$("#aiSaveBtn").addEventListener("click", function(){
+var k = keyIn.value.trim(); var c = aiConfig();
+if (!k){
+if (c && prov.value===c.provider){ aiSaveConfig(prov.value, c.key, modelIn.value.trim()); refresh("モデル名を更新しました。");}
+else st.innerHTML = '<span style="color:#b00020">キーを入力してください。</span>';
+return;
+}
+aiSaveConfig(prov.value, k, modelIn.value.trim());
+refresh("保存しました。各機能の画面を開くとAIモードが選べます。");
+});
+$("#aiClearBtn").addEventListener("click", function(){ aiClearConfig(); keyIn.value = ""; modelIn.value = ""; refresh("連携を解除しました（キーを削除済み）。");});
+refresh("");
+}
+aiSettingsInit();
+
+/* ---- 統計解析（量的）：AIは手法選択の相談と解釈の文章化のみ。数値は必ず端末の計算エンジンが計算する ---- */
+function aiMountQuant(){
+var slot = $("#qAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("qAiBody");
+if (!aiConfigured()) return;
+$("#qAiBody").innerHTML = '<p><button type="button" class="btn" id="qAiPick">AIに手法選択を相談する</button> ' +
+'<button type="button" class="btn sub" id="qAiInterp">AIに結果の解釈・下書きを作らせる</button></p><div id="qAiOut"></div>';
+$("#qAiPick").addEventListener("click", function(){
+var out = $("#qAiOut");
+if (!qdata){ out.innerHTML = '<div class="notice warnbox">先にステップ1でデータを取り込んでください。</div>'; return;}
+var question = $("#qQuestion").value.trim();
+var lines = ["データの列構成（数値計算は端末側で行うため、列の要約のみを渡します）："];
+qdata.headers.forEach(function(h, i){
+if (qdata.types[i]==="num"){ var v = colNums(i); lines.push("- 列" + i + "「" + h + "」（数値） n=" + v.length + " 平均=" + fmt(mean(v), 2) + " SD=" + fmt(sd(v), 2) + " 歪度=" + fmt(colSkew(i), 2));}
+else { var lv = []; qdata.rows.forEach(function(r){ if (r[i]!=="" && lv.indexOf(r[i])<0) lv.push(r[i]);}); lines.push("- 列" + i + "「" + h + "」（カテゴリ） 水準数=" + lv.length + "（" + lv.slice(0, 8).join("、") + "）");}
+});
+var methods = Object.keys(METHOD_LABELS).map(function(k){ return k + "＝" + METHOD_LABELS[k];}).join(" / ");
+var user = "研究者の質問：「" + (question || "（未入力）") + "」\n" + lines.join("\n") + "\n\n使える手法（キー＝名称）：" + methods + "\n\n最適な手法を1つ選び、必ず次のJSON形式だけを出力してください（理由はJSONのreasonの中に書くこと）：\n{\"method\":\"キー\",\"A\":列番号,\"B\":列番号,\"G\":列番号,\"reason\":\"選んだ理由\"}\nAは値・目的変数の列番号、Bは2番目の数値列、Gは群変数の列番号です。不要な場合は0としてください。統計量は自分で計算しないでください（計算は端末側のエンジンが行います）。";
+out.innerHTML = '<p class="small">AIに相談中…</p>';
+aiCall(AI_SYS, user).then(function(txt){
+var m = /\{[\s\S]*\}/.exec(txt); var sel = null;
+if (m){ try { sel = JSON.parse(m[0]);} catch(e){ sel = null;}}
+function validIdx(v){ v = parseInt(v, 10); return (!isNaN(v) && v>=0 && v<qdata.headers.length)? v: null;}
+var A = null, B = null, G = null, ok =!!(sel && METHOD_LABELS[sel.method]);
+if (ok){
+A = validIdx(sel.A); B = validIdx(sel.B); G = validIdx(sel.G);
+if (["welch", "mw", "anova", "kruskal"].indexOf(sel.method)>=0) ok = (A!==null && qdata.types[A]==="num" && G!==null && qdata.types[G]==="cat");
+else if (["paired", "wilcoxon", "corr", "spearman"].indexOf(sel.method)>=0) ok = (A!==null && B!==null && qdata.types[A]==="num" && qdata.types[B]==="num");
+else if (["chi2", "fisher"].indexOf(sel.method)>=0) ok = (A!==null && G!==null && qdata.types[A]==="cat" && qdata.types[G]==="cat");
+else if (sel.method==="reg") ok = (A!==null && qdata.types[A]==="num");
+}
+if (!ok){
+out.innerHTML = '<div class="notice warnbox">AIの提案をこのデータに適用できなかったため、ルール処理で自動解析を実行しました（手法または列の指定が不正です）。結果は上の「自動選択の結果」に表示しています。</div>' +
+'<label>AIの応答（参考表示）</label><textarea rows="5" readonly>' + esc(txt) + '</textarea>';
+runAutoAnalysis();
+return;
+}
+$("#qMethod").value = sel.method;
+if (A!==null) $("#qColA").value = String(A);
+if (B!==null) $("#qColB").value = String(B);
+if (G!==null) $("#qColG").value = String(G);
+if (typeof quantHint==="function") quantHint();
+runQuant();
+out.innerHTML = '<div class="notice">AIの提案：<b>' + esc(METHOD_LABELS[sel.method]) + '</b>' + (sel.reason? "（理由：" + esc(String(sel.reason)) + "）": "") + '<br>統計量・p値などの数値は、端末内の計算エンジンが計算し、下の結果欄に表示しました。AIは数値を計算・変更していません。</div>';
+}).catch(function(e){
+out.innerHTML = '<div class="notice warnbox">AIへの相談に失敗したため、ルール処理で自動解析を実行しました（理由：' + esc((e && e.message) || String(e)) + '）。結果は上の「自動選択の結果」に表示しています。</div>';
+runAutoAnalysis();
+});
+});
+$("#qAiInterp").addEventListener("click", function(){
+var out = $("#qAiOut");
+var resText = "";
+var ra = $("#qAutoResult"), rm = $("#qResult");
+if (ra && ra.textContent.trim()) resText = ra.textContent.trim();
+else if (rm && rm.textContent.trim()) resText = rm.textContent.trim();
+else if (store.data.analyses.length) resText = aiStripHtml(store.data.analyses[store.data.analyses.length - 1].html);
+if (!resText){ out.innerHTML = '<div class="notice warnbox">先に「自動で解析する」か「解析を実行」で結果を出してください。</div>'; return;}
+var user = "次は端末内の統計計算エンジンが出した結果です。この数値をそのまま使って、(1)結果の解釈、(2)論文の「結果」セクションの下書き（2段落程度）を作成してください。数値を変えたり、新しい数値を足したりしないでください。\n\n" + resText.slice(0, 6000);
+aiRunInto(out, { system: AI_SYS, user: user, source: resText, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる解釈・結果の下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて計算エンジンの結果に存在する数値です（AIは数値を計算・変更していません）。</p><textarea rows="10">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
+/* ---- 統計解析（質的）：コード候補・テーマ案・解釈の下書き ---- */
+function aiMountQual(){
+var slot = $("#qlAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("qlAiBody");
+if (!aiConfigured()) return;
+$("#qlAiBody").innerHTML = '<p><button type="button" class="btn" id="qlAiRun">AIにコード候補・テーマ案・解釈の下書きを作らせる</button></p><div id="qlAiOut"></div>';
+$("#qlAiRun").addEventListener("click", function(){
+var out = $("#qlAiOut");
+if (!qualDocs.length){ out.innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return;}
+var freq = {};
+qualDocs.forEach(function(doc){ tokenizeJa(doc).forEach(function(w){ if (w.length>=2) freq[w] = (freq[w] || 0) + 1;});});
+var top = Object.keys(freq).sort(function(a, b){ return freq[b] - freq[a];}).slice(0, 30);
+var freqText = top.map(function(w){ return w + "（" + freq[w] + "回）";}).join("、");
+var corpus = qualDocs.join("\n").slice(0, 12000);
+var source = corpus + "\n頻出語：" + freqText;
+var user = "次は質的研究のコーパス（インタビュー等のテキスト）と、端末で集計した頻出語です。\n\n" + freqText + "\n\n\n" + corpus + "\n\n作成してください：(1)コード候補（コード名と、根拠となる原文の語句・一文の引用）、(2)テーマ案（コードを束ねた上位テーマ）、(3)解釈の下書き（原文に根拠のある範囲で）。原文にないエピソードや数値を作らないでください。出現回数を書く場合は頻出語リストの数値だけを使ってください。";
+aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById("qlCodeGen"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIのコード候補・テーマ案・解釈の下書き</h3><p class="small">数値チェック済み：下書き中の数値はコーパス・頻出語リストに存在する数値だけです。コードの採否は研究者が判断してください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
+/* ---- 抄録作成・論文組み立て ---- */
+function aiMountAssembly(tab, isPaper){
+var slot = document.getElementById(tab + "AiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml(tab + "AiBody");
+if (!aiConfigured()) return;
+var body = document.getElementById(tab + "AiBody");
+body.innerHTML = '<p><button type="button" class="btn" id="' + tab + 'AiRun">AIで組み立てる</button></p><div id="' + tab + 'AiOut"></div>';
+document.getElementById(tab + "AiRun").addEventListener("click", function(){
+var out = document.getElementById(tab + "AiOut");
+var plan = (store.data.researchPlans || []).filter(function(x){ return x.id===document.getElementById(tab + "AutoPlan").value;})[0];
+var an = (store.data.analyses || []).filter(function(x){ return x.id===document.getElementById(tab + "AutoAn").value;})[0];
+var srcList = isPaper? store.data.abstracts: store.data.drafts;
+var src = srcList.filter(function(x){ return x.id===document.getElementById(tab + "AutoSrc").value;})[0];
+var pasteText = ipCombined(tab + "Ip");
+if (!plan &&!an &&!src &&!pasteText){ out.innerHTML = '<div class="notice warnbox">組み立て元の資料を少なくとも1つ選ぶか、資料を追加してください。</div>'; return;}
+var parts = [];
+if (plan) parts.push("\n" + Object.keys(plan.values || {}).map(function(k){ return k + "：" + plan.values[k];}).join("\n"));
+if (an) parts.push("手法：" + (METHOD_LABELS[an.method] || an.method) + (an.question? "／調べたいこと：" + an.question: "") + "\n" + aiStripHtml(an.html));
+if (src) parts.push("\n" + Object.keys(src.sections || {}).map(function(k){ return src.sections[k];}).join("\n"));
+if (pasteText) parts.push("\n" + pasteText);
+var source = parts.join("\n\n");
+var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。各項目は、見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、その後に本文を続けてください。資料にない項目は本文を「未記載」としてください。数値は資料の表記のまま使ってください。\n\n" + source.slice(0, 12000);
+aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
+var p = splitSections(txt);
+var filled = [];
+[["intro", "背景・目的"], ["methods", "方法"], ["results", "結果"], ["discussion", "考察"], ["conclusion", "結論"]].forEach(function(pr){
+var ta = document.getElementById(tab + "-" + pr[0]);
+if (ta && p[pr[0]]){ ta.value = p[pr[0]]; filled.push(pr[1]);}
+});
+if (!filled.length){ out.innerHTML = '<div class="notice warnbox">AIの応答を見出しごとに振り分けられませんでした。全文をそのまま表示します。</div><label>AIの生成文</label><textarea rows="10">' + esc(txt) + '</textarea>'; return;}
+out.innerHTML = '<div class="notice">AIで組み立て、各欄に反映しました（' + filled.map(esc).join("、") + '）。数値チェック済み：生成文の数値はすべて資料に存在する数値です。内容を確認・編集してから「保存する」を押してください。</div>';
+}});
+});
+}
+
+/* ---- 添削（数値の並びが原文と完全一致しない生成文は確定不可） ---- */
+function aiMountProof(){
+var slot = $("#pfAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("pfAiBody");
+if (!aiConfigured()) return;
+$("#pfAiBody").innerHTML = '<p><button type="button" class="btn" id="pfAiRun">AIで添削する</button></p><div id="pfAiOut"></div>';
+$("#pfAiRun").addEventListener("click", function(){
+var out = $("#pfAiOut");
+var text = $("#pfText").value;
+if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">添削する文章を入力してください。</div>'; return;}
+aiRunInto(out, { system: AI_SYS + "あなたは日本語の校正者です。誤字脱字・表記ゆれ・句読点・冗長表現を修正し、修正後の全文だけを出力してください。数値・統計量・単位・固有名詞は一字も変えないでください。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI添削の結果</h3><p class="small">数値チェック済み：数値の並びは原文と完全一致しています。</p><label for="pfAiResult">添削後の文章（編集できます）</label><textarea id="pfAiResult" rows="8">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="pfAiApply">入力欄に反映する</button></p></div>';
+$("#pfAiApply").addEventListener("click", function(){ $("#pfText").value = $("#pfAiResult").value; out.innerHTML = '<div class="notice">入力欄に反映しました。</div>';});
+}});
+});
+}
+
+/* ---- 文献要約・重要所見抽出（出典ページ必須） ---- */
+function aiMountExtract(){
+var slot = $("#exAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("exAiBody");
+if (!aiConfigured()) return;
+$("#exAiBody").innerHTML = '<p><button type="button" class="btn" id="exAiRun">AIで要約・重要所見を作成</button></p><div id="exAiOut"></div>';
+$("#exAiRun").addEventListener("click", function(){
+var out = $("#exAiOut");
+var id = parseInt($("#exBook").value, 10); var b = bookById(id);
+if (!b){ out.innerHTML = '<div class="notice warnbox">資料を選んでください。</div>'; return;}
+var kwText = $("#exKw").value.trim(); var kws = kwText? kwText.split(/[\s　]+/).filter(Boolean): [];
+out.innerHTML = '<p class="small">対象ページを集めています…</p>';
+loadBookText(id).then(function(pages){
+var scored = [];
+pages.forEach(function(t, idx){
+if (!t) return;
+var score = 0;
+if (kws.length) kws.forEach(function(k){ score += (t.split(k).length - 1) * 3;});
+if (/結論|重要|示唆|明らか|有効|有意|推奨|必要/.test(t)) score += 1;
+if (score>0) scored.push({ page: idx + 1, score: score, text: t});
+});
+scored.sort(function(a, b2){ return b2.score - a.score;});
+var picked = scored.slice(0, 8).sort(function(a, b2){ return a.page - b2.page;});
+if (!picked.length) picked = pages.slice(0, 6).map(function(t, i){ return { page: i + 1, text: t || ""};}).filter(function(p){ return p.text;});
+if (!picked.length){ out.innerHTML = '<div class="notice warnbox">対象テキストが読み込めませんでした。</div>'; return;}
+var source = picked.map(function(p){ return "" + p.text.slice(0, 1500);}).join("\n");
+var user = "次は書籍『" + b.title + "』の抜粋です（各抜粋の先頭にページ番号があります）。\n\n" + source + "\n\n作成してください：(1)要約（300字程度）、(2)重要所見のリスト（各所見に必ず出典ページ「p.N」を付ける）。抜粋に書かれていない内容は書かないでください。";
+aiRunInto(out, { system: AI_SYS + "各所見には必ず出典ページ（p.N）を付けること。資料にない内容の生成は禁止。", user: user, source: source, fallback: function(){ var b = document.getElementById("exRun"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI要約・重要所見（' + esc(b.title) + '）</h3><p class="small">数値チェック済み：文章中の数値はすべて抜粋に存在する数値です。出典ページは抜粋の範囲（' + picked.map(function(p){ return "p." + p.page;}).join("、") + '）です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+}).catch(function(){ out.innerHTML = '<div class="notice warnbox">テキストの読み込みに失敗しました。</div>';});
+});
+}
+
+/* ---- 先行研究マップの下書き（計画支援） ---- */
+function aiMountResMap(){
+var slot = $("#pmAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("pmAiBody");
+if (!aiConfigured()) return;
+$("#pmAiBody").innerHTML = '<p><button type="button" class="btn" id="pmAiRun">AIに先行研究マップの下書きを作らせる</button></p><div id="pmAiOut"></div>';
+$("#pmAiRun").addEventListener("click", function(){
+var out = $("#pmAiOut");
+var kwText = $("#pmKw").value.trim(); var kws = kwText.split(/[\s　]+/).filter(Boolean);
+if (!kws.length){ out.innerHTML = '<div class="notice warnbox">テーマ（キーワード）を入力してください。</div>'; return;}
+out.innerHTML = '<p class="small">全資料を集計中…</p>';
+var perBook = [];
+var chain = Promise.resolve();
+BOOKS.forEach(function(b){
+chain = chain.then(function(){
+return loadBookText(b.id).then(function(pages){
+var hits = [];
+pages.forEach(function(t, idx){ if (!t) return; var s = 0; kws.forEach(function(k){ s += t.split(k).length - 1;}); if (s>0) hits.push({ page: idx + 1, score: s, snip: snippet(t, kws[0])});});
+hits.sort(function(a, b2){ return b2.score - a.score;});
+if (hits.length) perBook.push({ title: b.title, count: hits.length, top: hits.slice(0, 2)});
+}).catch(function(){});
+});
+});
+chain.then(function(){
+if (!perBook.length){ out.innerHTML = '<div class="notice warnbox">キーワードに一致するページが見つかりませんでした。</div>'; return;}
+var source = perBook.map(function(r){ return "資料『" + r.title + "』：該当 " + r.count + " ページ\n" + r.top.map(function(h){ return " p." + h.page + "：" + h.snip;}).join("\n");}).join("\n\n");
+var user = "テーマ：「" + kwText + "」について、全収録資料の全文検索の集計結果は次の通りです。\n\n" + source + "\n\nこの集計だけに基づいて、先行研究マップの下書きを作成してください：(1)テーマについて資料ごとに何が述べられているかの整理、(2)資料の間で不足していそうな論点（研究ギャップの候補。あくまで集計範囲内の推測として書き、集計範囲外は不明と明記すること）。集計にない研究・数値・著者名を作らないでください。";
+aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById("pmRun"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる先行研究マップの下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて集計結果に存在する数値です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+});
+});
+}
+
+/* ---- 査読回答の下書き ---- */
+function aiMountReviewer(){
+var slot = $("#rvAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("rvAiBody");
+if (!aiConfigured()) return;
+$("#rvAiBody").innerHTML = '<p><button type="button" class="btn" id="rvAiRun">AIに回答文の下書きを作らせる</button></p><div id="rvAiOut"></div>';
+$("#rvAiRun").addEventListener("click", function(){
+var out = $("#rvAiOut");
+var raw = $("#rvComment").value.trim();
+if (!raw){ out.innerHTML = '<div class="notice warnbox">査読コメントを入力してください。</div>'; return;}
+var user = "次の査読コメントへの回答文の下書きを作成してください。コメントごとに「コメントNへの回答」として分け、丁寧な文体で、指摘への感謝→対応内容→修正箇所の順に書いてください。具体的な対応内容や数値は事実を作らず、の空欄で示してください。コメントに書かれていない数値・結果を新たに書かないでください。\n\n" + raw;
+aiRunInto(out, { system: AI_SYS, user: user, source: raw, fallback: function(){ var b = document.getElementById("rvClassify"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる回答文の下書き</h3><p class="small">数値チェック済み：下書き中の数値はコメントに存在する数値だけです。の空欄に実際の対応内容を記入してください。</p><label for="rvAiText">下書き（編集できます）</label><textarea id="rvAiText" rows="10">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="rvAiToResp">「回答文（手入力・編集用）」の欄に反映する</button></p></div>';
+$("#rvAiToResp").addEventListener("click", function(){ $("#rvResponse").value = $("#rvAiText").value;});
+}});
+});
+}
+
+/* ---- 発表の想定質問 ---- */
+function aiMountQa(srcs){
+var slot = $("#qaAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("qaAiBody");
+if (!aiConfigured()) return;
+$("#qaAiBody").innerHTML = '<p><button type="button" class="btn" id="qaAiRun">AIに想定質問を作らせる</button></p><div id="qaAiOut"></div>';
+$("#qaAiRun").addEventListener("click", function(){
+var out = $("#qaAiOut");
+var s = srcs[parseInt($("#qaSrc").value, 10)];
+if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。先に論文・抄録・発表資料を保存してください。</div>'; return;}
+var sec = s.sections || {};
+var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
+if (!allText.trim()){ out.innerHTML = '<div class="notice warnbox">資料の文章が読み取れませんでした。</div>'; return;}
+var user = "次の発表資料について、学会発表で想定される質問を8問作成してください。各質問には「根拠：資料のどの記載に基づくか」を1行で付けてください。資料に書かれていない数値・事実を作らないでください。\n\n\n" + allText.slice(0, 10000);
+aiRunInto(out, { system: AI_SYS, user: user, source: allText, fallback: function(){ var b = document.getElementById("qaGen"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる想定質問</h3><p class="small">数値チェック済み：質問中の数値はすべて資料に存在する数値です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
+/* ---- 発表資料の文章下書き ---- */
+function aiMountPres(){
+var slot = $("#prAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("prAiBody");
+if (!aiConfigured()) return;
+$("#prAiBody").innerHTML = '<p><button type="button" class="btn" id="prAiRun">AIに発表資料の文章下書きを作らせる</button></p><div id="prAiOut"></div>';
+$("#prAiRun").addEventListener("click", function(){
+var out = $("#prAiOut");
+var kind = $("#prKind").value;
+var pasteText = ipCombined("prIp");
+var srcText = "", srcTitle = "";
+var v = $("#prSrc").value;
+if (v){
+var parts = v.split(":"); var list = parts[0]==="paper"? store.data.drafts: store.data.abstracts;
+var d = list.filter(function(x){ return x.id===parts[1];})[0];
+if (d){ srcTitle = d.title || ""; srcText = Object.keys(d.sections || {}).map(function(k){ return d.sections[k];}).join("\n");}
+}
+if (!srcText.trim() && pasteText) srcText = pasteText;
+if (!srcText.trim()){ out.innerHTML = '<div class="notice warnbox">元の下書きを選ぶか、資料を追加してください。</div>'; return;}
+var user = "次の原稿をもとに、" + (kind==="slide"? "発表スライド": "ポスター") + "の文章下書きを作成してください。セクションごとに見出し（背景・目的／方法／結果／考察／結論）を付け、各セクションは箇条書き中心の簡潔な文にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+aiRunInto(out, { system: AI_SYS, user: user, source: srcText, fallback: function(){ var b = document.getElementById(document.getElementById("prSrc").value? "prGen": "prGenPaste"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる発表資料の文章下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて原稿に存在する数値です。構成案の作成・保存は通常のボタンから行ってください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
+/* ---- 文章の下書き補助（研究計画書・倫理書類で共用） ---- */
+function aiDraftAssist(opts){
+var slot = document.getElementById(opts.slotId); if (!slot) return;
+slot.innerHTML = aiPanelHtml(opts.bodyId);
+if (!aiConfigured()) return;
+var body = document.getElementById(opts.bodyId);
+body.innerHTML = '<div class="row"><div><label>下書きを作る項目</label><select id="' + opts.bodyId + 'Item"></select></div></div>' +
+'<label>メモ（下書きに入れたい要点・キーワード）</label><textarea id="' + opts.bodyId + 'Memo" rows="3" placeholder="例：対象は回復期リハ病棟の脳卒中患者。主要評価項目はFIM。"></textarea>' +
+'<p><button type="button" class="btn" id="' + opts.bodyId + 'Run">AIに下書きを作らせる</button></p><div id="' + opts.bodyId + 'Out"></div>';
+var sel = document.getElementById(opts.bodyId + "Item");
+function fillItems(){ var items = opts.items(); sel.innerHTML = items.map(function(it){ return '<option value="' + esc(it) + '">' + esc(it) + '</option>';}).join("");}
+fillItems();
+sel.addEventListener("focus", fillItems);
+document.getElementById(opts.bodyId + "Run").addEventListener("click", function(){
+var out = document.getElementById(opts.bodyId + "Out");
+var items = opts.items(); var item = sel.value; var idx = items.indexOf(item);
+if (idx<0 ||!item){ out.innerHTML = '<div class="notice warnbox">項目が取得できませんでした。画面を開き直してください。</div>'; return;}
+var memo = document.getElementById(opts.bodyId + "Memo").value.trim();
+var source = (opts.getSource() || "") + (memo? "\n" + memo: "");
+if (!source.trim()){ out.innerHTML = '<div class="notice warnbox">先に資料を取り込むか、メモを入力してください。</div>'; return;}
+var user = "研究計画・倫理申請の項目「" + item + "」の下書きを作成してください。次の資料とメモにある情報だけを使い、ない情報はの空欄で示してください。数値・固有名詞を新たに作らないでください。\n\n\n" + source.slice(0, 9000);
+aiRunInto(out, { system: AI_SYS, user: user, source: source, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIの下書き（項目：' + esc(item) + '）</h3><p class="small">数値チェック済み：下書き中の数値はすべて資料・メモに存在する数値です。</p><textarea id="' + opts.bodyId + 'Text" rows="8">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="' + opts.bodyId + 'Apply">この項目の欄に反映する</button></p></div>';
+document.getElementById(opts.bodyId + "Apply").addEventListener("click", function(){
+opts.insert(idx, document.getElementById(opts.bodyId + "Text").value);
+out.innerHTML = '<div class="notice">項目「' + esc(item) + '」の欄に反映しました。内容を確認してから保存してください。</div>';
+});
+}});
+});
+}
+function aiMountPlan(){
+aiDraftAssist({ slotId: "rpAiSlot", bodyId: "rpAiBody",
+items: function(){ return GENERIC_FORMAT.slice();},
+getSource: function(){ var parts = []; GENERIC_FORMAT.forEach(function(it, i){ var ta = document.getElementById("rpF" + i); if (ta && ta.value.trim()) parts.push(it + "：" + ta.value);}); return parts.join("\n");},
+insert: function(idx, text){ var ta = document.getElementById("rpF" + idx); if (ta) ta.value = text;}
+});
+}
+function aiMountEthics(){
+aiDraftAssist({ slotId: "plAiSlot", bodyId: "plAiBody",
+items: function(){ var out = []; $$("#plFields label").forEach(function(l){ out.push(l.textContent);}); return out;},
+getSource: function(){
+var parts = [];
+var srcSel = $("#plSrc"); var plan = (store.data.researchPlans || []).filter(function(x){ return srcSel && x.id===srcSel.value;})[0];
+if (plan) parts.push(Object.keys(plan.values || {}).map(function(k){ return k + "：" + plan.values[k];}).join("\n"));
+$$("#plFields textarea").forEach(function(ta){ if (ta.value.trim()) parts.push(ta.value);});
+return parts.join("\n");
+},
+insert: function(idx, text){ var ta = document.getElementById("plF" + idx); if (ta) ta.value = text;}
+});
+}
+
 </script>
 </body>
 </html>
