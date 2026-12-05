@@ -373,10 +373,11 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <option value="gemini">Google Gemini（GeminiのAPI）</option>
 </select>
 <label for="aiModel">モデル名（空欄なら標準モデル）</label>
-<input type="text" id="aiModel" placeholder="例：gpt-4o-mini ／ claude-3-5-haiku-latest ／ gemini-1.5-flash" autocomplete="off">
+<input type="text" id="aiModel" placeholder="例：gpt-4o-mini ／ claude-haiku-4-5 ／ gemini-2.5-flash" autocomplete="off">
 <label for="aiKey">APIキー</label>
 <input type="password" id="aiKey" placeholder="自分のAPIキーを貼り付け" autocomplete="off">
-<p><button type="button" class="btn" id="aiSaveBtn">キーを保存して連携する</button> <button type="button" class="btn ghost" id="aiClearBtn">連携を解除（キーを削除）</button></p>
+<p><button type="button" class="btn" id="aiSaveBtn">キーを保存して連携する</button> <button type="button" class="btn sub" id="aiTestBtn">接続テスト</button> <button type="button" class="btn ghost" id="aiClearBtn">連携を解除（キーを削除）</button></p>
+<p class="small">保存すると、その場で実際に提供先へ小さなテスト通信を行い、つながるかどうかを下の欄に表示します。「連携中」の表示だけでは通信の可否は分からないため、失敗した場合は理由も表示します。</p>
 <p id="aiStatus" class="small">—</p>
 <h4>キーの入手手順</h4>
 <ol class="small">
@@ -399,6 +400,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <li><b>「キーが正しくない／認証エラー（401）」</b>：キーの貼り間違い、提供先の選び間違い、キーの無効化が原因です。提供先とキーを確認し直してください。</li>
 <li><b>「上限・残高エラー（429・quota）」</b>：提供先側の利用上限や残高不足です。提供先のページで残高・上限を確認してください。時間をおくと回復する場合もあります。</li>
 <li><b>「通信に失敗」</b>：電波状況や提供先側の一時的な障害です。通信環境を確認して再試行してください。</li>
+<li><b>「モデルが見つかりません（404）」</b>：モデル名が古く、提供終了している場合に起こります。モデル名を空欄にすると現行の標準モデルが使われます（旧モデル名が保存されていても、現行モデルへ自動で置き換えます）。まずは上の「接続テスト」で確認してください。</li>
 <li>いずれの場合も、画面に理由が表示され、<b>通常のボタン（ルール処理）でそのまま作業を続けられます</b>。AI生成をやめたいときは、上の「連携を解除」を押すか、通常の生成ボタンを使ってください。</li>
 </ul>
 <h3>登録件数</h3>
@@ -4727,12 +4729,25 @@ document.addEventListener("DOMContentLoaded", init);
 var AI_LS_KEY = PREFIX + "ai-config";
 var AI_PROVIDERS = {
 openai: { label: "OpenAI", defModel: "gpt-4o-mini"},
-anthropic: { label: "Anthropic", defModel: "claude-3-5-haiku-latest"},
-gemini: { label: "Google Gemini", defModel: "gemini-1.5-flash"}
+anthropic: { label: "Anthropic", defModel: "claude-haiku-4-5"},
+gemini: { label: "Google Gemini", defModel: "gemini-2.5-flash"}
+};
+/* 提供終了した旧モデル名が保存・入力されていても、現行モデルへ自動で置き換える
+（旧モデルのままだと提供先が404を返し、すべてのAI生成が失敗する）。 */
+var AI_RETIRED_MODELS = {
+"gemini-1.5-flash": "gemini-2.5-flash",
+"gemini-1.5-flash-8b": "gemini-2.5-flash",
+"gemini-1.5-pro": "gemini-2.5-pro",
+"gemini-2.0-flash": "gemini-2.5-flash",
+"gemini-2.0-flash-lite": "gemini-2.5-flash",
+"claude-3-5-haiku-latest": "claude-haiku-4-5",
+"claude-3-5-sonnet-latest": "claude-sonnet-4-5",
+"claude-3-haiku-20240307": "claude-haiku-4-5",
+"claude-3-sonnet-20240229": "claude-sonnet-4-5"
 };
 function aiConfig(){ try { var c = JSON.parse(localStorage.getItem(AI_LS_KEY) || "null"); return (c && AI_PROVIDERS[c.provider] && c.key)? c: null;} catch(e){ return null;}}
 function aiConfigured(){ return!!aiConfig();}
-function aiModelOf(c){ return (c.model && String(c.model).trim()) || AI_PROVIDERS[c.provider].defModel;}
+function aiModelOf(c){ var m = (c.model && String(c.model).trim()) || AI_PROVIDERS[c.provider].defModel; return AI_RETIRED_MODELS[m] || m;}
 function aiSaveConfig(provider, key, model){ try { localStorage.setItem(AI_LS_KEY, JSON.stringify({ provider: provider, key: key, model: model || ""}));} catch(e){}}
 function aiClearConfig(){ try { localStorage.removeItem(AI_LS_KEY);} catch(e){}}
 function aiHttpErr(status, bodyText){
@@ -4741,7 +4756,7 @@ try { var j = JSON.parse(bodyText); if (j && j.error) detail = j.error.message |
 var reason;
 if (status===401 || status===403) reason = "キーが正しくないか、権限がありません（認証エラー：" + status + "）。提供先とキーを確認してください";
 else if (status===429) reason = "提供先の利用上限・残高に達しています（429）。時間をおくか、提供先のページで残高・上限を確認してください";
-else if (status===404) reason = "指定したモデルが見つかりません（404）。「設定」でモデル名を確認してください";
+else if (status===404) reason = "指定したモデルが見つかりません（404）。モデル名が古い（提供終了した）可能性があります。「設定」のモデル名を空欄にする（現行の標準モデルが使われます）か、現行のモデル名に変えてください";
 else if (status>=500) reason = "提供先のサーバーエラーです（" + status + "）。時間をおいて再試行してください";
 else reason = "提供先からエラーが返りました（" + status + "）";
 var err = new Error(reason + (detail? "（詳細：" + String(detail).slice(0, 140) + "）": ""));
@@ -4790,7 +4805,8 @@ opts: {system, user, source, strictSource, onPass} */
 function aiRunInto(outEl, opts){
 if (!outEl) return Promise.resolve(false);
 outEl.innerHTML = '<p class="small">AIで生成中…（提供先に接続しています）</p>';
-return aiCall(opts.system, opts.user).then(function(txt){
+function attempt(userText, isRetry){
+return aiCall(opts.system, userText).then(function(txt){
 var foreign = foreignNumbers(opts.source || "", txt);
 var strictMsg = "";
 if (opts.strictSource){
@@ -4798,6 +4814,10 @@ var a = numTokensOf(opts.strictSource).slice().sort().join(" "), b = numTokensOf
 if (a!== b) strictMsg = "数値の並び（出現する数値とその回数）が原文と一致しません。";
 }
 if (foreign.length || strictMsg){
+if (opts.guardRetry && !isRetry){
+outEl.innerHTML = '<p class="small">生成文の数値が資料と一致しなかったため、数値を資料どおりに保つよう強く指示して、もう一度生成しています…</p>';
+return attempt(opts.user + "\n\n【再試行の厳守事項】前回の出力は、数値の並びが原文・資料と一致せず使えませんでした。原文・資料に現れるすべての数値を、表記・桁・出現回数のまま一字も変えずに含めてください。数値を漢数字に変えること、数値を省くこと、新しい数値を足すことは禁止です。", true);
+}
 outEl.innerHTML = '<div class="notice warnbox"><b>数値ガードが作動しました。</b>' +
 (foreign.length? "生成文の中に、入力資料に存在しない数値（" + foreign.map(esc).join("、") + "）が含まれています。": "") +
 (strictMsg? esc(strictMsg): "") +
@@ -4819,6 +4839,8 @@ outEl.innerHTML = '<div class="notice warnbox">AI生成に失敗しました：'
 }
 return false;
 });
+}
+return attempt(opts.user, false);
 }
 /* 各画面に差し込む統一パネル。未設定時は「ルール処理モード」表示のみ。 */
 function aiPanelHtml(bodyId){
@@ -4843,15 +4865,33 @@ keyIn.placeholder = "自分のAPIキーを貼り付け";
 st.textContent = "AI連携は未設定です。キーを登録すると対象機能でAI生成が選べます。未設定でもルール処理で全機能が使えます。" + (note? " " + note: "");
 }
 }
+function runTest(){
+var c = aiConfig();
+if (!c){ st.innerHTML = '<span style="color:#b00020">先にキーを保存してください。</span>'; return;}
+st.innerHTML = "接続テスト中…（" + esc(AI_PROVIDERS[c.provider].label) + "／" + esc(aiModelOf(c)) + " へ実際に接続しています）";
+aiCall("あなたは接続テスト用のアシスタントです。", "接続テストです。「OK」とだけ返してください。").then(function(txt){
+var c2 = aiConfig(); if (!c2) return;
+st.innerHTML = "接続テスト<b>成功</b>：<b>" + esc(AI_PROVIDERS[c2.provider].label) + "</b>（モデル：" + esc(aiModelOf(c2)) + "）と実際に通信できました。各機能でAIモードが使えます。" + (txt? "（応答：" + esc(String(txt).slice(0, 30)) + "）": "");
+}).catch(function(e){
+st.innerHTML = '<span style="color:#b00020">接続テスト<b>失敗</b>：' + esc((e && e.message) || String(e)) + '</span><br>キーは保存されていますが、このままではAI生成は失敗します。提供先・キー・モデル名を確認してください（モデル名は空欄にすると現行の標準モデルになります）。';
+});
+}
 $("#aiSaveBtn").addEventListener("click", function(){
 var k = keyIn.value.trim(); var c = aiConfig();
 if (!k){
-if (c && prov.value===c.provider){ aiSaveConfig(prov.value, c.key, modelIn.value.trim()); refresh("モデル名を更新しました。");}
+if (c && prov.value===c.provider){ aiSaveConfig(prov.value, c.key, modelIn.value.trim()); refresh("モデル名を更新しました。接続テストを行います。"); runTest();}
 else st.innerHTML = '<span style="color:#b00020">キーを入力してください。</span>';
 return;
 }
 aiSaveConfig(prov.value, k, modelIn.value.trim());
-refresh("保存しました。各機能の画面を開くとAIモードが選べます。");
+refresh("保存しました。接続テストを行います。");
+runTest();
+});
+var testBtn = $("#aiTestBtn");
+if (testBtn) testBtn.addEventListener("click", function(){
+var k = keyIn.value.trim();
+if (k){ aiSaveConfig(prov.value, k, modelIn.value.trim()); keyIn.value = ""; refresh("入力されたキーを保存しました。接続テストを行います。");}
+runTest();
 });
 $("#aiClearBtn").addEventListener("click", function(){ aiClearConfig(); keyIn.value = ""; modelIn.value = ""; refresh("連携を解除しました（キーを削除済み）。");});
 refresh("");
@@ -4989,7 +5029,7 @@ $("#pfAiRun").addEventListener("click", function(){
 var out = $("#pfAiOut");
 var text = $("#pfText").value;
 if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">添削する文章を入力してください。</div>'; return;}
-aiRunInto(out, { system: AI_SYS + "あなたは日本語の校正者です。誤字脱字・表記ゆれ・句読点・冗長表現を修正し、修正後の全文だけを出力してください。数値・統計量・単位・固有名詞は一字も変えないでください。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
+aiRunInto(out, { system: AI_SYS + "あなたは日本語の校正者です。誤字脱字・表記ゆれ・句読点・冗長表現を修正し、修正後の全文だけを出力してください。数値・統計量・単位・固有名詞は一字も変えないでください。数字は原文の表記（半角・全角・桁・出現回数）のまま保持し、漢数字への変換、数値の追加・削除は絶対にしないでください。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, guardRetry: true, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
 out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI添削の結果</h3><p class="small">数値チェック済み：数値の並びは原文と完全一致しています。</p><label for="pfAiResult">添削後の文章（編集できます）</label><textarea id="pfAiResult" rows="8">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="pfAiApply">入力欄に反映する</button></p></div>';
 $("#pfAiApply").addEventListener("click", function(){ $("#pfText").value = $("#pfAiResult").value; out.innerHTML = '<div class="notice">入力欄に反映しました。</div>';});
 }});
