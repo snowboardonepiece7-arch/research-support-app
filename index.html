@@ -365,7 +365,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 </select>
 <h3>AI連携（任意・自分のAPIキー）</h3>
 <p class="small">このアプリ自体にはAIは入っていません。標準では、すべての生成機能は端末内のルール処理で動きます。<b>自分のAPIキーを登録した場合だけ</b>、あなたの端末から、あなたが選んだ提供先（OpenAI／Anthropic／Google Gemini）のAIへ<b>直接</b>つながり、AI生成が選べるようになります。このアプリ側のサーバーは介在しません（当アプリにはサーバー自体がありません）。そのため、AI生成を実行すると、対象の文章（添削する文章、組み立て元の資料など）が、選んだ提供先に送信されます。患者情報など、外部に出してはいけない内容を含む文章ではAI生成を使わないでください。</p>
-<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（教科書タブ）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問（その他）／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
+<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（教科書タブ）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問（その他）／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
 <label for="aiProvider">提供先</label>
 <select id="aiProvider">
 <option value="openai">OpenAI（ChatGPTのAPI）</option>
@@ -889,16 +889,19 @@ function splitSections(text){
     {key:"discussion", names:["考察","検討","考察と限界","限界"]},
     {key:"conclusion", names:["結論","まとめ","おわりに"]}
   ];
-  var out = {}, cur = null, buf = [];
+  var out = {}, cur = null, buf = [], pre = [], sawHeading = false;
   function flush(){ if (cur){ var t = buf.join("\n").trim(); if (t) out[cur] = out[cur]? out[cur]+"\n"+t: t; } buf = []; }
   String(text||"").split(/\n/).forEach(function(l){
-    var t = l.trim().replace(/^【/,"").replace(/】$/,"").replace(/[：:]$/,"");
+    var t = l.trim().replace(/^【/,"").replace(/】$/,"").replace(/[：:]$/,"").replace(/[\s　]*[（(]文章[）)]$/,"");
     var hit = null;
     if (t.length<=14 && t){ defs.forEach(function(d){ if (d.names.indexOf(t)>=0) hit = d.key; }); }
-    if (hit){ flush(); cur = hit; }
+    if (hit){ flush(); cur = hit; sawHeading = true; }
     else if (cur) buf.push(l);
+    else pre.push(l);
   });
   flush();
+  /* 見出しが1つも無い文章は、案内文どおり全文を「背景・目的」に入れる */
+  if (!sawHeading){ var pt = pre.join("\n").trim(); if (pt && !out.intro) out.intro = pt; }
   return out;
 }
 /* ================= 数値ガード（生成文の数値が入力資料に実在するか検証） =================
@@ -3920,10 +3923,6 @@ function renderOtherView(el){
      table1:ovTable1, merge:ovMerge, writing:ovWriting, reviewer:ovReviewer, qa:ovQa, records:ovRecords
   })[otherView](body);
 }
-function aiNote(what){
-  return '<div class="notice">この独立版では、'+esc(what)+'のAIによる自動生成は実行できません（サーバーが必要なため）。通常版アプリでは利用できます。ここでは、端末内でできる範囲の支援を用意しています。</div>';
-}
-
 /* ---- 研究計画書（16項目）：倫理審査申請書類への取り込み元 ---- */
 function ovResearchPlan(body){
   migrateResearchPlans();
@@ -4022,7 +4021,7 @@ function ovPlanning(body){
   '<div class="row"><div><label for="pmKw">テーマ（キーワード）</label><input type="text" id="pmKw" placeholder="例：脳卒中 歩行"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="pmRun">集計する</button></div></div>' +
   '<progress id="pmProg" value="0" max="16" style="display:none"></progress><div id="pmOut"></div><div id="pmAiSlot"></div>' +
-  '<h2>助成金申請</h2>' + aiNote("助成金申請書の作成");
+  '<h2>助成金申請</h2><div id="grAiSlot"></div>';
   var pico = store.data.pico;
   $("#picoP").value = pico.p||""; $("#picoI").value = pico.i||""; $("#picoC").value = pico.c||""; $("#picoO").value = pico.o||""; $("#picoQ").value = pico.question||"";
   $("#picoSave").addEventListener("click", function(){
@@ -4046,6 +4045,7 @@ function ovPlanning(body){
   });
   ddRender();
   if (typeof aiMountResMap==="function") aiMountResMap();
+  if (typeof aiMountGrant==="function") aiMountGrant();
   $("#pmRun").addEventListener("click", function(){
     var kwText = $("#pmKw").value.trim(); var out = $("#pmOut"); var prog = $("#pmProg");
     var kws = kwText.split(/[\s　]+/).filter(Boolean);
@@ -4150,13 +4150,125 @@ function ovScreening(body){
   render();
 }
 
-/* ---- アウトカム指標ライブラリ ---- */
+/* ---- アウトカム指標ライブラリ ----
+   通常版と同じ方式：指標名（と別名）で収録教科書16冊の全文を検索し、ヒットした
+   ページから「意味・スコア範囲・解釈・MCID」を端末内のルールで文単位に抽出して
+   出典ページ付きで表示する。教科書に記載がない項目は「記載なし」と表示し、
+   数値は作らない。AIキーを登録している場合は、同じ根拠ページからAI抽出も選べる。 */
+var OC_ALIASES = {
+  fim: ["FIM", "機能的自立度"],
+  barthel: ["Barthel", "バーセル"],
+  copm: ["COPM", "カナダ作業遂行測定"],
+  mmse: ["MMSE"],
+  mrs: ["modified Rankin", "Rankin Scale", "ランキン"],
+  eq5d: ["EQ-5D"],
+  sf36: ["SF-36"],
+  vas: ["VAS", "視覚的アナログ"],
+  nrs: ["NRS"],
+  grip: ["握力"],
+  tmt: ["TMT", "Trail Making"],
+  fuglmeyer: ["Fugl-Meyer", "FMA"],
+  boxandblock: ["Box and Block", "ボックスアンドブロック"],
+  arat: ["ARAT", "Action Research Arm Test"],
+  berg: ["Berg Balance", "BBS", "バーグ"],
+  tuget: ["Timed Up and Go", "TUG"],
+  walk: ["10m歩行", "6分間歩行", "歩行速度"]
+};
+var OC_PRESETS = ["FIM", "Barthel Index", "COPM", "MMSE", "mRS", "EQ-5D", "Berg Balance Scale", "Timed Up and Go", "握力"];
 function ovOutcomes(body){
   body.innerHTML =
-  '<div class="notice">独立版には、アウトカム指標ライブラリのデータベース（指標の意味・範囲・出典の一覧）は収録していません。そのため、この画面での出典付き一覧表示はできません。</div>' +
-  '<p class="small">代わりに、収録教科書の全文検索で指標名（例：FIM、Barthel Index、TUG）を調べると、該当ページをリーダーで確認できます。</p>' +
-  '<p><button type="button" class="btn sub" id="ovToLib">教科書・論文タブで検索する</button></p>';
-  $("#ovToLib").addEventListener("click", function(){ switchTab("library"); });
+  '<p class="small">FIM・Barthel Index・COPMなどの評価指標を、収録教科書16冊の本文から根拠ページ付きで引きます。表示される数値・MCIDは教科書の記載に基づくものだけです。教科書に記載がない指標・項目は、その旨を表示します（根拠のない数値は表示しません）。</p>' +
+  '<div class="row"><div><label for="ocName">評価指標名</label><input type="text" id="ocName" placeholder="例：FIM / Barthel Index / COPM"></div>' +
+  '<div class="fixed"><button type="button" class="btn" id="ocRun">ライブラリで引く</button></div></div>' +
+  '<div class="chips">' + OC_PRESETS.map(function(p){ return '<button type="button" data-ocpreset="'+esc(p)+'">'+esc(p)+'</button>'; }).join("") + '</div>' +
+  '<div id="ocOut"></div><div id="ocAiSlot"></div>';
+  var lastResult = null;
+  function sentencesOf(text){
+    return String(text || "").replace(/\s+/g, " ").split(/(?<=。)/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220; });
+  }
+  function extractInfo(matches, terms){
+    var info = { meaning: [], range: [], interp: [], mcid: [] };
+    var seen = {};
+    function push(cat, s, m){
+      var key = cat + "|" + s.slice(0, 40);
+      if (seen[key] || info[cat].length >= 2) return;
+      seen[key] = true;
+      info[cat].push({ text: s, book: m.title, page: m.page });
+    }
+    matches.slice(0, 8).forEach(function(m){
+      sentencesOf(m.text).forEach(function(s){
+        var hasTerm = terms.some(function(t){ return s.toLowerCase().indexOf(t.toLowerCase()) >= 0; });
+        if (/MCID|MDC|最小臨床重要差|臨床的に意味のある変化|意味のある変化量/.test(s)) push("mcid", s, m);
+        else if (hasTerm && /\d/.test(s) && /(点|満点|段階|項目|〜|～|から|合計|スコア)/.test(s)) push("range", s, m);
+        else if (hasTerm && /(カットオフ|以上|未満|以下|高いほど|低いほど|重症|軽症|正常|判定|解釈)/.test(s)) push("interp", s, m);
+        else if (hasTerm && /(である|をいう|評価する|測定する|指標|尺度|テスト)/.test(s)) push("meaning", s, m);
+      });
+    });
+    return info;
+  }
+  function renderResult(q, matches, terms){
+    var out = $("#ocOut");
+    if (!matches.length){
+      lastResult = null; $("#ocAiSlot").innerHTML = "";
+      out.innerHTML = '<div class="notice warnbox">「' + esc(q) + '」についての記載は、収録教科書16冊の中には見つかりませんでした。関連する教科書が収録されれば、ここで引けるようになります（根拠のない数値は表示しません）。</div>';
+      return;
+    }
+    var info = extractInfo(matches, terms);
+    function rows(label, arr){
+      return '<h3>' + label + '</h3>' + (arr.length ? arr.map(function(r){
+        return '<p style="margin:4px 0">' + esc(r.text) + '<br><span class="small">出典：' + esc(r.book) + ' p.' + r.page + '</span></p>';
+      }).join("") : '<p class="small">（収録教科書のヒットページに、この項目の明記はありませんでした）</p>');
+    }
+    out.innerHTML = '<div class="card"><h3 style="margin-top:0">「' + esc(q) + '」の抽出結果（教科書の記載からの文単位の抜き出し）</h3>' +
+      rows("意味・何を測るか", info.meaning) +
+      rows("スコア範囲・構成", info.range) +
+      rows("解釈", info.interp) +
+      rows("MCID・変化の解釈", info.mcid) +
+      '<h3>根拠（教科書内の記載ページ）</h3>' +
+      matches.map(function(m){
+        return '<button type="button" class="hit" data-book="' + m.bookId + '" data-page="' + m.page + '"><span class="hb">' + esc(m.title) + ' p.' + m.page + '</span><br><span class="hs">' + m.snip + '</span></button>';
+      }).join("") + '</div>';
+    $$(".hit", out).forEach(function(btn){ btn.addEventListener("click", function(){ switchTab("library"); openReader(parseInt(btn.dataset.book, 10), parseInt(btn.dataset.page, 10)); }); });
+    lastResult = { q: q, matches: matches };
+    if (typeof aiMountOutcome === "function") aiMountOutcome(function(){ return lastResult; });
+  }
+  function run(qRaw){
+    var q = String(qRaw || "").trim();
+    if (!q) return;
+    $("#ocName").value = q;
+    var out = $("#ocOut");
+    out.innerHTML = '<p class="small">収録教科書16冊を検索しています…</p>';
+    $("#ocAiSlot").innerHTML = "";
+    var key = Object.keys(OC_ALIASES).filter(function(k){
+      return q.toLowerCase().indexOf(k) >= 0 || OC_ALIASES[k].some(function(a){ return a.toLowerCase() === q.toLowerCase(); });
+    })[0];
+    var terms = key ? OC_ALIASES[key].slice() : [q];
+    if (terms.map(function(t){ return t.toLowerCase(); }).indexOf(q.toLowerCase()) < 0) terms.push(q);
+    var matches = [], seenPage = {};
+    var chain = Promise.resolve();
+    terms.forEach(function(term){
+      BOOKS.forEach(function(b){
+        chain = chain.then(function(){
+          if (matches.length >= 12) return;
+          return loadBookText(b.id).then(function(pages){
+            pages.forEach(function(t, idx){
+              if (!t || matches.length >= 12) return;
+              if (t.toLowerCase().indexOf(term.toLowerCase()) < 0) return;
+              var dk = b.id + ":" + (idx + 1);
+              if (seenPage[dk]) return;
+              seenPage[dk] = true;
+              matches.push({ bookId: b.id, title: b.title, page: idx + 1, snip: snippet(t, term), text: t });
+            });
+          }).catch(function(){});
+        });
+      });
+    });
+    chain.then(function(){ renderResult(q, matches, terms); })
+      .catch(function(){ out.innerHTML = '<div class="notice warnbox">教科書テキストの読み込みに失敗しました。</div>'; });
+  }
+  $("#ocRun").addEventListener("click", function(){ run($("#ocName").value); });
+  $("#ocName").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); run(this.value); } });
+  $$("[data-ocpreset]", body).forEach(function(b){ b.addEventListener("click", function(){ run(b.dataset.ocpreset); }); });
 }
 
 /* ---- 研究スケジュール ---- */
@@ -4445,7 +4557,9 @@ function ovMerge(body){
 /* ---- 執筆支援 ---- */
 function ovWriting(body){
   body.innerHTML =
-  '<h2>英文翻訳・ジャーナル選定</h2>' + aiNote("英文翻訳とジャーナル選定") +
+  '<h2>英文翻訳</h2><div id="wrAiSlot"></div>' +
+  '<h2>ジャーナル選定</h2>' +
+  '<div class="notice">投稿先ジャーナルの選定には、最新の投稿規定・スコープ・採択状況といった外部の最新情報が必要です。この独立版にはジャーナルのデータベースを収録していないため、候補の自動提示は行いません（古い情報や根拠のない候補を示すより安全なためです）。各ジャーナルの公式サイトで最新の投稿規定を確認してください。</div>' +
   '<h2>投稿前チェックリスト</h2>' +
   '<ul class="check">' +
   '<li>タイトルが研究内容（対象・介入・デザイン）を正確に表している</li>' +
@@ -4491,6 +4605,7 @@ function ovWriting(body){
       '<p><button type="button" class="btn sub" id="clDl">Word（.doc）で書き出す</button></p></div>';
     $("#clDl").addEventListener("click", function(){ download("カバーレター.doc", wordDocHtml("カバーレター", "<p>"+esc(text).replace(/\n/g,"<br>")+"</p>"), "application/msword"); });
   });
+  if (typeof aiMountTranslate==="function") aiMountTranslate();
   auRender();
 }
 
@@ -5070,6 +5185,24 @@ out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI要約・重要所
 });
 }
 
+/* ---- アウトカム指標：AIによる意味・範囲・解釈・MCIDの抽出（通常版のAI抽出と同じ役割） ---- */
+function aiMountOutcome(getResult){
+var slot = $("#ocAiSlot"); if (!slot) return;
+slot.innerHTML = aiPanelHtml("ocAiBody");
+if (!aiConfigured()) return;
+$("#ocAiBody").innerHTML = '<p><button type="button" class="btn" id="ocAiRun">AIで意味・範囲・解釈・MCIDを抽出する</button></p><div id="ocAiOut"></div>';
+$("#ocAiRun").addEventListener("click", function(){
+var out = $("#ocAiOut");
+var r = getResult();
+if (!r || !r.matches.length){ out.innerHTML = '<div class="notice warnbox">先に「ライブラリで引く」で指標を検索してください。</div>'; return;}
+var source = r.matches.slice(0, 8).map(function(m){ return "【" + m.title + " p." + m.page + "】\n" + m.text.slice(0, 3500); }).join("\n\n");
+var user = "以下は教科書ライブラリから「" + r.q + "」で検索してヒットしたページのテキストです。この評価指標について、(1)意味・何を測るか、(2)スコア範囲・構成、(3)解釈、(4)MCID・変化の解釈 を、テキストに書かれている範囲でのみ抽出してください。テキストに記載がない項目は「記載なし」と書いてください。テキストにない数値を創作してはいけません。\n\n" + source.slice(0, 14000);
+aiRunInto(out, { system: AI_SYS, user: user, source: source, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる抽出（' + esc(r.q) + '）</h3><p class="small">数値チェック済み：文章中の数値はすべて根拠ページに存在する数値です。上のルール抽出（文単位の抜き出し）とあわせて確認してください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
 /* ---- 先行研究マップの下書き（計画支援） ---- */
 function aiMountResMap(){
 var slot = $("#pmAiSlot"); if (!slot) return;
@@ -5101,6 +5234,57 @@ aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(
 out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる先行研究マップの下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて集計結果に存在する数値です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
 }});
 });
+});
+}
+
+/* ---- 英文翻訳（執筆支援） ---- */
+function aiMountTranslate(){
+var slot = $("#wrAiSlot"); if (!slot) return;
+if (!aiConfigured()){
+slot.innerHTML = '<div class="notice">英文翻訳は文章生成が必要なため、自分のAPIキーによるAI連携でのみ使えます。「設定」でキーを登録すると、日本語の抄録・本文を学術英語に翻訳できます。</div>';
+return;
+}
+var c = aiConfig();
+slot.innerHTML = '<div class="inpanel"><h3 style="margin-top:0">AIで英文翻訳する（' + esc(AI_PROVIDERS[c.provider].label) + '／' + esc(aiModelOf(c)) + '）</h3>' +
+'<label for="wrText">翻訳する日本語の文章（抄録・本文など）</label><textarea id="wrText" rows="6"></textarea>' +
+'<p><button type="button" class="btn" id="wrAiRun">AIで英訳する</button></p><div id="wrAiOut"></div></div>';
+$("#wrAiRun").addEventListener("click", function(){
+var out = $("#wrAiOut");
+var text = $("#wrText").value;
+if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">翻訳する文章を入力してください。</div>'; return;}
+aiRunInto(out, { system: "あなたは医学・リハビリテーション分野の学術翻訳者です。日本語の学術文章を、学術英語に正確に翻訳してください。数値・統計量・単位・固有名詞は原文の表記のまま一字も変えず、数値を追加・削除・換算しないでください。訳文だけを出力し、前置きや説明は付けないでください。", user: "次の日本語を学術英語に翻訳してください。\n\n" + text, source: text, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">英訳</h3><p class="small">数値チェック済み：訳文中の数値はすべて原文に存在する数値です。</p><textarea rows="10">' + esc(txt) + '</textarea></div>';
+}});
+});
+}
+
+/* ---- 助成金申請書の下書き（計画支援） ---- */
+function aiMountGrant(){
+var slot = $("#grAiSlot"); if (!slot) return;
+if (!aiConfigured()){
+slot.innerHTML = '<div class="notice">助成金申請書の下書き作成は文章生成が必要なため、自分のAPIキーによるAI連携でのみ使えます。「設定」でキーを登録すると、保存済みのPICO・研究計画書をもとに下書きを作れます。キー未登録でも、上の先行研究マップ（基礎集計）と「研究計画書」の内容をもとに、申請書へ手書きで転記できます。</div>';
+return;
+}
+var c = aiConfig();
+slot.innerHTML = '<div class="inpanel"><h3 style="margin-top:0">AIで助成金申請書の下書きを作る（' + esc(AI_PROVIDERS[c.provider].label) + '／' + esc(aiModelOf(c)) + '）</h3>' +
+'<p class="small">保存済みのPICO・研究計画書の内容だけをもとに下書きします。資料にない実績・数値は作らず、【　】の空欄で示します。</p>' +
+'<label for="grMemo">メモ（応募先・研究費の使途など、下書きに入れたい要点）</label><textarea id="grMemo" rows="3"></textarea>' +
+'<p><button type="button" class="btn" id="grAiRun">AIに下書きを作らせる</button></p><div id="grAiOut"></div></div>';
+$("#grAiRun").addEventListener("click", function(){
+var out = $("#grAiOut");
+var parts = [];
+var pico = store.data.pico || {};
+var picoText = ["P：" + (pico.p || ""), "I：" + (pico.i || ""), "C：" + (pico.c || ""), "O：" + (pico.o || ""), "リサーチクエスチョン：" + (pico.question || "")].filter(function(s){ return s.replace(/^[A-Z]：/, "").replace(/^リサーチクエスチョン：/, "").trim(); }).join("\n");
+if (picoText) parts.push("【PICO】\n" + picoText);
+(store.data.researchPlans || []).forEach(function(p){ parts.push("【研究計画書：" + (p.title || "") + "】\n" + Object.keys(p.values || {}).map(function(k){ return k + "：" + p.values[k]; }).join("\n")); });
+var memo = $("#grMemo").value.trim();
+if (memo) parts.push("【メモ】\n" + memo);
+var source = parts.join("\n\n");
+if (!source.trim()){ out.innerHTML = '<div class="notice warnbox">先にPICOを保存するか、研究計画書を作成するか、メモを入力してください。</div>'; return;}
+var user = "次の資料だけを使って、助成金申請書の研究計画の下書き（研究の背景と目的／研究方法／期待される成果／研究計画・経費の概要）を作成してください。資料にない実績・数値・固有名詞は作らず、必要な箇所は【　】の空欄で示してください。\n\n" + source.slice(0, 10000);
+aiRunInto(out, { system: AI_SYS, user: user, source: source, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる助成金申請書の下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて資料に存在する数値です。【　】の空欄に実際の内容を記入し、応募先の様式に合わせて調整してください。</p><textarea rows="14">' + esc(txt) + '</textarea></div>';
+}});
 });
 }
 
