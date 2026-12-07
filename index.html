@@ -132,12 +132,19 @@ mark{background:#ffe58a;color:#333;padding:0.1em;border-radius:2px}
 @media (prefers-color-scheme: dark){mark{background:#8a6d1a;color:#fff}}
 
 /* ===== layout: header + tabs ===== */
-/* Portrait fix: the top bar reserves the status-bar / notch height
-   (safe-area inset) at the top, never wraps its buttons onto a second
-   line, and the tab bar sticks directly under its *measured* height
-   (--topbar-h, set by JS) instead of a hard-coded 56px that drifted
-   whenever the bar wrapped or the safe area was non-zero. */
-.topbar{position:sticky;top:0;z-index:40;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);
+/* The whole header (top bar + tab bar) is ONE sticky unit (.apphead).
+   The two bars used to stick separately, the tab bar at a JS-measured
+   offset (--topbar-h); whenever that measurement drifted from the real
+   top-bar height (safe-area inset settling late, a larger font-size
+   setting, the tab bar wrapping), the tab bar slid a few px under the
+   top bar and the top of the app overlapped the 使い方／設定 row.
+   As a single sticky wrapper the two bars can never overlap, at any
+   inset or font size; --header-h is still measured (from the wrapper)
+   for scroll padding and the reader bar. The top bar itself reserves
+   the status-bar / notch height (safe-area inset) at the top and never
+   wraps its buttons onto a second line. */
+.apphead{position:sticky;top:0;z-index:40;background:var(--surface)}
+.topbar{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);
 padding:calc(.5rem + var(--sat)) calc(.9rem + var(--sar)) .5rem calc(.9rem + var(--sal));
 display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap}
 .topbar .ttl{font-weight:700;font-size:1rem;letter-spacing:.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -149,7 +156,7 @@ padding:.35rem.85rem;min-height:40px;cursor:pointer;font-weight:700;flex:0 0 aut
 .topbar .ttl{font-size:.86rem}
 .topbar button{padding:.3rem.6rem;font-size:.88rem}
 }
-.tabbar{position:sticky;top:var(--topbar-h);z-index:39;background:var(--surface);border-bottom:1px solid var(--line);
+.tabbar{background:var(--surface);border-bottom:1px solid var(--line);
 display:flex;flex-wrap:wrap;gap:2px;padding:.4rem calc(.5rem + var(--sar)) .4rem calc(.5rem + var(--sal))}
 .tabbar button{flex:1 1 18%;min-height:56px;border:0;background:transparent;color:var(--ink2);cursor:pointer;
 border-radius:10px;font-size:.8rem;font-weight:600;padding:.3rem.1rem;line-height:1.25}
@@ -178,6 +185,26 @@ main{max-width:1240px}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}
 .bookgrid{grid-template-columns:repeat(3,1fr)!important}
 }
+/* ===== レイアウト設定（設定＞レイアウト）の実反映 =====
+   以前は main の max-width だけを切り替えていたため、画面幅が
+   640px 以下の端末（iPhone等）では「ワイド」「1カラム固定」の
+   どちらを選んでも見た目が変わらなかった。body のクラスで本文幅と
+   カラム構成そのものを切り替え、どの端末でも選択が目に見えて
+   効くようにする。「自動」は従来どおり画面幅・向きのメディアクエリ
+   に任せる。 */
+body.layout-wide main,body.layout-wide footer{max-width:1240px}
+body.layout-narrow main,body.layout-narrow footer{max-width:640px}
+@media (min-width:700px){
+body.layout-wide .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;align-items:start}
+body.layout-wide .bookgrid{grid-template-columns:repeat(3,1fr)}
+body.layout-wide .featgrid{grid-template-columns:repeat(3,1fr)}
+body.layout-wide .statgrid{grid-template-columns:repeat(5,1fr)}
+}
+body.layout-narrow .cols2{display:block}
+body.layout-narrow .bookgrid{grid-template-columns:1fr!important}
+body.layout-narrow .featgrid{grid-template-columns:1fr}
+body.layout-narrow .statgrid{grid-template-columns:repeat(2,1fr)}
+body.layout-narrow .formgrid.c2,body.layout-narrow .formgrid.c3{grid-template-columns:minmax(0,1fr)}
 .bookgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
 @media (max-width:560px){.bookgrid{grid-template-columns:1fr}}
 .bookcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;cursor:pointer;box-shadow:var(--shadow)}
@@ -246,6 +273,11 @@ progress{width:100%;height:10px}
 .pv-nums button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .pv-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.55rem}
 .pv-nav .btn{white-space:nowrap}
+/* 発表者ノート（スライドプレビューの下に表示し、その場で編集・保存できる） */
+.pv-note{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.7rem}
+.pv-note h4{margin:0 0 .3rem;font-size:.95rem}
+.pv-note textarea{width:100%}
+.pv-sum{font-size:.82rem;color:var(--ink2);margin-top:.35rem}
 .pv-phead{background:var(--accent);color:#fff;text-align:center;padding:2.2rem 2.5rem}
 .pv-ptitle{font-size:42px;font-weight:700;line-height:1.35;margin:0}
 .pv-pauth{font-size:23px;margin:.7rem 0 0;opacity:.88}
@@ -270,6 +302,13 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .fieldhint{margin:.35rem 0 0;color:var(--ink2)}
 .pl-num{display:inline-block;border-radius:8px;padding:.12rem.55rem;font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pl-meta{font-size:.82rem;color:var(--ink2)}
+/* 倫理申請セット（様式第1〜4号を同じ番号でまとめた1件）の見出しとメンバー行 */
+.pl-sethead{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;border:1px solid var(--accent);border-radius:12px;padding:.7rem .9rem;margin:.9rem 0 .5rem;background:var(--surface2)}
+.pl-sethead .grow{flex:1;min-width:12rem}
+.pl-setbadge{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:700;color:#fff;background:var(--accent)}
+.pl-member{margin-left:1.1rem}
+.pl-setnav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.55rem 0 .2rem}
+.pl-setnav .lb{font-size:.85rem;font-weight:700;color:var(--ink2)}
 /* 倫理申請：研究計画書の取り込み場所をひと目で分かるよう枠で囲んで示す */
 .srcbox{position:relative;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem;margin:.9rem 0}
 .srcbox.dragover{border-style:dashed;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
@@ -316,6 +355,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 </style>
 </head>
 <body>
+<div class="apphead">
 <header class="topbar">
 <span class="ttl">医学研究支援アプリ</span>
 <span class="sp"></span>
@@ -323,6 +363,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <button type="button" id="btnSettings"><svg class="luc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg>設定</button>
 </header>
 <nav class="tabbar" id="tabbar" aria-label="機能タブ"></nav>
+</div>
 <main id="main"></main>
 <footer>
 <p>このアプリは、あなたの端末の中だけで動きます。データがサーバーへ送信されたり、他の端末と同期されたりすることはありません（「設定」で自分のAPIキーを登録した場合のみ、AI生成の対象文章が選んだ提供先へ直接送信されます）。下書きやデータはこの端末のブラウザ内（localStorage）にのみ保存されます。ブラウザのデータを消去すると下書きも消えるため、「その他」タブのバックアップ書き出しを定期的にご利用ください。</p>
@@ -335,10 +376,10 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <li><b>教科書・論文</b>：16冊の書誌・要約・ページ付き要点と、OCRテキストで読めるリーダー。全文検索は全冊横断です。</li>
 <li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と教科書の参照ページ）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
-<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、保存済みの研究計画書・解析結果・論文下書きから構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることもできます（数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。関連する教科書ページも自動で探して案内します。</li>
+<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（学会・文字数・強調したい点など）を指定して、構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する教科書ページも自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は収録教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
-<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。</li>
-<li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。</li>
+<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
+<li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
 <li><b>その他</b>：研究計画書、計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、学会予定、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、発表の想定質問、記録・管理の15項目。すべてこの端末内で動きます。各機能の使い方と制限は、それぞれの画面に注記しています。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。</li>
 </ol>
@@ -972,24 +1013,44 @@ function ensureData(){
    them as CSS variables, so every sticky element below sticks exactly
    under the header instead of a hard-coded pixel value. */
 function updateStickyOffsets(){
-  var tb = document.querySelector(".topbar"), nav = $("#tabbar");
+  var tb = document.querySelector(".topbar"), nav = $("#tabbar"), head = document.querySelector(".apphead");
   if (!tb) return;
-  var th = tb.offsetHeight || 57;
-  var hh = th + (nav ? (nav.offsetHeight || 71) : 71);
+  /* 小数点以下は切り上げる。切り捨てると sticky の貼り付き位置が
+     実寸より僅かに小さくなり、バー同士が数px重なって見える。 */
+  var th = Math.ceil(tb.getBoundingClientRect().height) || 57;
+  var nh = nav ? Math.ceil(nav.getBoundingClientRect().height) : 71;
+  var hh = head ? Math.ceil(head.getBoundingClientRect().height) : (th + nh);
+  hh = Math.max(hh, th + nh);
   var root = document.documentElement.style;
   root.setProperty("--topbar-h", th + "px");
   root.setProperty("--header-h", hh + "px");
 }
 window.addEventListener("resize", updateStickyOffsets);
+window.addEventListener("load", updateStickyOffsets);
 window.addEventListener("orientationchange", function(){ setTimeout(updateStickyOffsets, 60); setTimeout(updateStickyOffsets, 350); });
+/* ヘッダーの高さが変わるたび（タブバーの折り返し、文字サイズ変更、
+   セーフエリアの確定など）に自動で測り直し、--header-h を常に実寸に
+   保つ（アンカー位置とリーダーバーの貼り付き位置のズレ・重なり防止）。 */
+if (window.ResizeObserver){
+  var headRO = new ResizeObserver(function(){ updateStickyOffsets(); });
+  [".apphead", ".topbar", "#tabbar"].forEach(function(sel){
+    var n = document.querySelector(sel); if (n) headRO.observe(n);
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ updateStickyOffsets(); });
 function applySettings(){
   var s = store.data.settings;
+  if (["normal","large","xlarge"].indexOf(s.font) < 0) s.font = "normal";
+  if (["auto","wide","narrow"].indexOf(s.layout) < 0) s.layout = "auto";
   document.body.classList.toggle("font-large", s.font==="large");
   document.body.classList.toggle("font-xlarge", s.font==="xlarge");
+  /* レイアウトは body のクラスで切り替える（CSS側で本文幅とカラム
+     構成が変わる）。以前は main の max-width だけを変えていたため、
+     画面幅の小さい端末では選んでも見た目が変わらなかった。 */
+  document.body.classList.toggle("layout-wide", s.layout==="wide");
+  document.body.classList.toggle("layout-narrow", s.layout==="narrow");
   var main = $("#main");
-  if (s.layout==="wide"){ main.style.maxWidth="1240px"; }
-  else if (s.layout==="narrow"){ main.style.maxWidth="640px"; }
-  else { main.style.maxWidth=""; }
+  if (main) main.style.maxWidth = "";
   $("#setFont").value = s.font; $("#setLayout").value = s.layout;
   renderCounts();
   updateStickyOffsets();
@@ -1913,8 +1974,9 @@ function autoSelect(question){
       var cS = lvB.map(function(b){ return lvA.reduce(function(s,a){ return s+(cnt[a+"\u0001"+b]||0); },0); });
       var minE = Infinity;
       rS.forEach(function(rs){ cS.forEach(function(cs){ minE = Math.min(minE, rs*cs/NN); }); });
-      if (minE < 5){
-        why.push("2×2分割表で期待度数の最小値が "+fmt(minE,1)+" と5未満のため、カイ二乗検定ではなくFisherの正確検定を選んだ");
+      var hasZero = lvA.some(function(a){ return lvB.some(function(b){ return !(cnt[a+"\u0001"+b]>0); }); });
+      if (minE < 5 || hasZero){
+        why.push("2×2分割表で"+(minE<5? "期待度数の最小値が "+fmt(minE,1)+" と5未満": "観測度数が0のセルがある")+"ため、カイ二乗検定ではなくFisherの正確検定を選んだ（教科書の目安：期待度数5未満のセルが20%以上、または度数0のセルがある場合はFisherの正確確率検定）");
         return { method:"fisher", A:catIdx[0], B:numIdx[0]||0, G:catIdx[1], why:why, kw:["カイ二乗","検定の選び方"] };
       }
     }
@@ -2079,14 +2141,20 @@ function executeAnalysis(m, A, B, G, out){
       var table = rk2.map(function(){ return ck.map(function(){ return 0; }); });
       var N=0;
       qdata.rows.forEach(function(r){ if(r[A]!==""&&r[G]!==""){ table[rk2.indexOf(r[A])][ck.indexOf(r[G])]++; N++; } });
-      var chi=0;
+      var chi=0, lowE=0, cellN=0;
       var rowSum = table.map(function(row){ return row.reduce(function(s,v){return s+v;},0); });
       var colSum = ck.map(function(_,j){ return table.reduce(function(s,row){ return s+row[j]; },0); });
-      table.forEach(function(row,i){ row.forEach(function(o,j){ var e = rowSum[i]*colSum[j]/N; chi += (o-e)*(o-e)/e; }); });
+      table.forEach(function(row,i){ row.forEach(function(o,j){ var e = rowSum[i]*colSum[j]/N; chi += (o-e)*(o-e)/e; cellN++; if (e<5) lowE++; }); });
       var dfc = (rk2.length-1)*(ck.length-1), pc = chi2Pval(chi, dfc);
+      /* 教科書の目安：期待度数5未満のセルが全セルの20%以上ある場合はFisherの正確確率検定を用いる（『リハビリテーション統計学』『ひと目で選ぶ統計手法』） */
+      var chiWarn = "";
+      if (cellN>0 && lowE/cellN >= 0.2){
+        chiWarn = '注意：期待度数が5未満のセルが '+lowE+'／'+cellN+' セルあります。教科書では、この割合が20%以上ある場合はFisherの正確確率検定を用いるとされています' +
+          (rk2.length===2 && ck.length===2 ? '（この表は2×2なので、手法を「Fisherの正確検定（2×2）」に変えて実行してください）。' : '。カテゴリの統合や、正確確率検定（Fisher-Freeman-Halton法など）の使用を検討し、この結果の解釈には注意してください。');
+      }
       var head = '<tr><th>'+esc(H[A])+' ＼ '+esc(H[G])+'</th>' + ck.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join("") + '</tr>';
       var body = table.map(function(row,i){ return '<tr><td>'+esc(rk2[i])+'</td>' + row.map(function(v){ return '<td class="num">'+v+'</td>'; }).join("") + '</tr>'; }).join("");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">カイ二乗検定（分割表）</h3><table>'+head+body+'</table><p>χ² = '+fmt(chi,3)+'、df = '+dfc+'、<b>p = '+fmtP(pc)+'</b>、Cramér\'s V = '+fmt(Math.sqrt(chi/(N*Math.min(rk2.length-1,ck.length-1))),3)+'</p><p class="small">'+sigSentence(pc)+'</p></div>';
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">カイ二乗検定（分割表）</h3><table>'+head+body+'</table><p>χ² = '+fmt(chi,3)+'、df = '+dfc+'、<b>p = '+fmtP(pc)+'</b>、Cramér\'s V = '+fmt(Math.sqrt(chi/(N*Math.min(rk2.length-1,ck.length-1))),3)+'</p><p class="small">'+sigSentence(pc)+(chiWarn? '<br>'+esc(chiWarn): '')+'</p></div>';
     }
     else if (m==="corr"){
       var xs=[], ys=[];
@@ -2573,8 +2641,196 @@ function renderQual(){
 <script>
 "use strict";
 /* ================= writing drafts （論文・抄録） ================= */
+/* 論文・抄録の自動組み立てパネルの選択肢リフレッシュ関数（タブを開くたびに呼ぶ） */
+var AUTO_PANEL_REFRESH = {};
+/* ================= 研究デザインの選択（自動判定／手動選択） =================
+   分類は収録教科書の分け方に沿う。
+   ・『作業療法研究法マニュアル』：量的研究＝実験的研究（真の実験的デザイン／前実験デザイン／
+     擬似的実験デザイン）・計量的単一事例研究法・関係性研究・記述的研究／
+     質的研究＝質的記述的研究・現象学的研究・グラウンデッド・セオリー・質的事例研究
+   ・『症例・事例報告から始める PT・OTのための臨床研究実践法』：ケースレポート／ケースシリーズ／
+     観察研究（横断研究・ケースコントロール研究・前向き／後ろ向きコホート研究）
+   ・『シングルケースデザイン』：反転デザイン（AB・ABA・ABAB・BAB）／マルチベースラインデザイン／操作交代デザイン
+   ・『作業で創るエビデンス』：質的研究の方法論（M-GTA・SCAT・TEA・事例コード・マトリックス・
+     コンセンサスメソッド・KJ法・エスノグラフィー）と混合研究法 */
+var DESIGN_GROUPS = [
+{ name:"症例・事例の研究", items:[
+  { key:"case-report", label:"ケースレポート（症例報告）", guide:"CAREガイドライン（事例報告）", points:"1例の経過を構造的に記述する。症例の基本情報、評価・介入の経過、転帰を時系列で示し、同様の症例への示唆を考察する（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" },
+  { key:"case-series", label:"ケースシリーズ（症例集積研究）", guide:"CAREガイドライン（事例報告）", points:"複数例を集積し、共通点と相違点を整理する。各症例の経過に加え、症例全体の傾向を表などで示す（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" }
+]},
+{ name:"シングルケースデザイン", items:[
+  { key:"scd-reversal", label:"シングルケースデザイン（反転デザイン：AB／ABA／ABAB／BAB）", points:"ベースライン期（A期）と介入期（B期）を設定し、同じ指標を継続して測定する。各期のデータ点数と、効果判定の方法（目視法・統計的手法）を方法に明記する（『シングルケースデザイン』）。" },
+  { key:"scd-mbd", label:"シングルケースデザイン（マルチベースラインデザイン）", points:"複数の対象・行動・場面に介入の開始時期をずらして導入し、介入した対象から変化が現れることで効果を示す。介入を引く（反転）ことが難しい場合に適する（『シングルケースデザイン』）。" },
+  { key:"scd-atd", label:"シングルケースデザイン（操作交代デザイン）", points:"2つ以上の介入を短い間隔で交代して提示し、条件ごとの測定値の違いから効果を比較する（『シングルケースデザイン』）。" },
+  { key:"scd", label:"シングルケースデザイン（計量的単一事例研究法）", points:"1事例を対象に、介入を行わないベースライン期（A期）と介入期（B期）を設け、指標の変化で効果を判定する。ベースラインの期間と指標の選定を十分に検討することが重要（『作業療法研究法マニュアル』）。" }
+]},
+{ name:"量的研究（介入研究）", items:[
+  { key:"rct", label:"ランダム化比較試験（真の実験的デザイン）", guide:"CONSORT声明（ランダム化比較試験）", points:"対象者をランダムに割り付け、介入群と対照群で介入前後の結果を比較する。割付の方法・盲検の有無・主要評価項目を方法に明記する（『作業療法研究法マニュアル』）。" },
+  { key:"quasi", label:"準実験デザイン（擬似的実験デザイン）", guide:"TREND声明（非ランダム化デザインの評価研究）", points:"ランダム割付は行わず、介入群と対照群で介入前後の差を検討する。介入前に群間で差がないことの確認と、交絡への配慮を方法・考察に書く（『作業療法研究法マニュアル』）。" },
+  { key:"pre-post", label:"前実験デザイン（単群の前後比較など）", points:"対照群を設けず、介入前後の測定値の変化を検討する。自然治癒や他の要因の影響を除外できない点に触れ、結果は慎重に解釈する（『作業療法研究法マニュアル』）。" }
+]},
+{ name:"量的研究（観察研究）", items:[
+  { key:"cohort", label:"コホート研究（前向き／後ろ向き）", guide:"STROBE声明（観察研究）", points:"要因の有無で集団を分けて転帰の発生を追跡し、比較する。前向きか後ろ向き（既存の記録を用いる）かと、追跡期間を方法に明記する（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" },
+  { key:"case-control", label:"症例対照研究（ケースコントロール研究）", guide:"STROBE声明（観察研究）", points:"転帰のある群（症例）とない群（対照）を集め、過去の要因への曝露を振り返って比較する。対照の選び方と、想起バイアスへの配慮を書く（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" },
+  { key:"cross-sectional", label:"横断研究", guide:"STROBE声明（観察研究）", points:"ある1時点で要因と転帰を同時に測定し、集団の状況や関連を明らかにする。1時点の測定では因果関係は論じられない点に触れる（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" }
+]},
+{ name:"量的研究（そのほか）", items:[
+  { key:"correlational", label:"関係性研究（相関研究）", guide:"STROBE声明（観察研究）", points:"変数同士の関連の強さと向きを検討する。用いた相関係数とその解釈（相関は因果関係を示さない）を結果・考察に書く（『作業療法研究法マニュアル』）。" },
+  { key:"descriptive", label:"記述的研究（アンケート調査など）", points:"対象とする集団の状況を明らかにする。調査の方法・回収率・集計の方法を方法に明記する（『作業療法研究法マニュアル』）。" },
+  { key:"scale-dev", label:"尺度開発・信頼性／妥当性の研究", guide:"COSMIN（測定特性の評価）", points:"測定指標の信頼性（再検査法・内的一貫性など）と妥当性（内容的・基準関連・構成概念）を検討する。検討した種類と得られた係数を結果に示す（『作業療法研究法マニュアル』）。" }
+]},
+{ name:"質的研究", items:[
+  { key:"qual-desc", label:"質的記述的研究", guide:"COREQ（質的研究：インタビュー／フォーカスグループ）", points:"インタビューや観察のデータを、参加者の言葉に沿って記述的に分析する。データ収集の方法と、コード化など分析の手順を方法に書く（『作業療法研究法マニュアル』）。" },
+  { key:"phenomenology", label:"現象学的研究", guide:"COREQ（質的研究：インタビュー／フォーカスグループ）", points:"体験の意味や本質を、参加者の語りから明らかにする。研究者の先入観を括弧に入れる姿勢と、体験の厚い記述が重要（『作業療法研究法マニュアル』）。" },
+  { key:"gta", label:"グラウンデッド・セオリー・アプローチ（M-GTAを含む）", guide:"COREQ（質的研究：インタビュー／フォーカスグループ）", points:"データから概念を生成し、概念同士の関係を理論として構成する。GTAでは切片化→概念生成→カテゴリー化の手順をとるが、M-GTAでは切片化を行わず、分析テーマに照らしてデータを読み解きながら概念を生成する点が異なる。ストーリーラインと結果図を結果に示す（『作業で創るエビデンス』）。" },
+  { key:"scat", label:"SCAT（質的データ分析法）", points:"データを分割し、着目すべき語句の抽出→言い換え→テキスト外の語句→テーマ・構成概念の順に分析する。小規模なデータにも使える（『作業で創るエビデンス』）。" },
+  { key:"tea", label:"TEA（複線径路等至性アプローチ）", points:"時間の流れのなかで人と環境の関係を描き出す。等至点と両極化した等至点の設定と、歴史的・文化的・社会的状況への位置づけを意識する（『作業で創るエビデンス』）。" },
+  { key:"ethnography", label:"エスノグラフィー", points:"人間集団の日常生活を観察とインタビューで捉え、予測可能なパターンを解明する。フィールドでの参与観察と記録の方法を方法に書く（『作業で創るエビデンス』）。" },
+  { key:"qual-case", label:"質的事例研究", guide:"COREQ（質的研究：インタビュー／フォーカスグループ）", points:"事例をその文脈を含めて深く理解する。事例の選択理由と、複数の情報源からの裏づけ（トライアンギュレーション）を書く（『作業療法研究法マニュアル』）。" },
+  { key:"consensus", label:"コンセンサスメソッド（デルファイ法・NGT）", points:"ある論点について専門家の合意形成を図る。匿名性・反復・フィードバック・統計処理の手順と、合意の基準を方法に明記する（『作業で創るエビデンス』）。" },
+  { key:"kj", label:"KJ法による質的分析", points:"データをカード化し、グループ編成と図解化・叙述化を通して全体像を構成する。分析の手順を追えるように書く（『作業で創るエビデンス』）。" }
+]},
+{ name:"混合・統合", items:[
+  { key:"mixed", label:"混合研究法", points:"量的研究と質的研究を組み合わせ、互いの弱点を補い合う。両者をどう組み合わせ、どこで統合したかを方法に明記する（『作業で創るエビデンス』）。" },
+  { key:"review", label:"システマティックレビュー／メタアナリシス", guide:"PRISMA声明（システマティックレビュー／メタアナリシス）", points:"検索式・データベース・文献の採択基準を明記し、対象研究を系統的に集めて統合する。研究の質の評価方法も書く（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" },
+  { key:"other", label:"その他", points:"上の分類に当てはまらないデザインは、「方法」に手続きを第三者が再現できるよう具体的に記述する。" }
+]}
+];
+function designByKey(key){
+  if (!key) return null;
+  for (var i=0;i<DESIGN_GROUPS.length;i++){ var items = DESIGN_GROUPS[i].items;
+    for (var j=0;j<items.length;j++) if (items[j].key===key) return items[j];
+  }
+  return null;
+}
+/* 資料・文章の内容から研究デザインを判定する（端末内のキーワード判定。判定は目安） */
+function detectDesign(text){
+  var t = String(text||"");
+  if (!t.trim()) return null;
+  function hit(re, key, reason){ return re.test(t)? { key:key, reason:reason }: null; }
+  var r;
+  if (r = hit(/マルチベースライン|多層ベースライン|多重ベースライン/, "scd-mbd", "「マルチベースラインデザイン」への言及")) return r;
+  if (r = hit(/操作交代デザイン|交代処理デザイン/, "scd-atd", "「操作交代デザイン」への言及")) return r;
+  if (r = hit(/ABAB|ABAデザイン|ABA法|BABデザイン|ABデザイン|AB法/, "scd-reversal", "反転デザイン（AB／ABA／ABAB等）への言及")) return r;
+  if (r = hit(/シングルケース|単一事例|シングルサブジェクト/, "scd", "シングルケースデザインへの言及")) return r;
+  if (r = hit(/ランダム化|無作為化|無作為割付|ランダム割付|\bRCT\b/, "rct", "ランダム割付への言及")) return r;
+  if (r = hit(/準実験|擬似的実験|疑似実験/, "quasi", "準実験デザインへの言及")) return r;
+  if (r = hit(/症例対照|ケースコントロール|ケース・コントロール/, "case-control", "症例対照研究への言及")) return r;
+  if (r = hit(/コホート/, "cohort", "コホート研究への言及")) return r;
+  if (r = hit(/横断研究|横断的調査|横断調査/, "cross-sectional", "横断研究への言及")) return r;
+  if (r = hit(/M-GTA|グラウンデッド/, "gta", "グラウンデッド・セオリーへの言及")) return r;
+  if (r = hit(/\bSCAT\b/, "scat", "SCATへの言及")) return r;
+  if (r = hit(/複線径路|トランスビュー/, "tea", "TEA（複線径路等至性アプローチ）への言及")) return r;
+  if (r = hit(/現象学/, "phenomenology", "現象学への言及")) return r;
+  if (r = hit(/エスノグラフィ|参与観察/, "ethnography", "エスノグラフィーへの言及")) return r;
+  if (r = hit(/デルファイ|コンセンサスメソッド|ノミナルグループ|名目集団法/, "consensus", "コンセンサスメソッドへの言及")) return r;
+  if (r = hit(/KJ法/, "kj", "KJ法への言及")) return r;
+  if (r = hit(/混合研究法/, "mixed", "混合研究法への言及")) return r;
+  if (r = hit(/システマティックレビュー|メタアナリシス|メタ分析/, "review", "システマティックレビュー／メタアナリシスへの言及")) return r;
+  if (r = hit(/ケースシリーズ|症例集積/, "case-series", "複数例の集積（ケースシリーズ）への言及")) return r;
+  if (r = hit(/症例報告|ケースレポート/, "case-report", "症例報告（ケースレポート）への言及")) return r;
+  if (r = hit(/尺度開発|信頼性と妥当性|信頼性・妥当性|信頼性および妥当性/, "scale-dev", "尺度の信頼性・妥当性への言及")) return r;
+  if (r = hit(/質的事例研究|ケーススタディ/, "qual-case", "事例研究への言及")) return r;
+  if (r = hit(/インタビュー|フォーカスグループ|質的データ|質的研究/, "qual-desc", "質的データ（インタビュー等）への言及")) return r;
+  if (r = hit(/相関係数|相関関係|相関を検討|相関分析/, "correlational", "相関の検討への言及")) return r;
+  if (r = hit(/前後比較|単群/, "pre-post", "対照群のない前後比較への言及")) return r;
+  if (r = hit(/アンケート調査|質問紙調査|実態調査/, "descriptive", "調査による実態把握への言及")) return r;
+  return null;
+}
+/* 計画書などに書かれたデザイン名の文章から、分類キーを逆引きする */
+function designKeyFromLabelText(t){
+  t = String(t||"");
+  if (!t.trim()) return "";
+  var i, j, items;
+  for (i=0;i<DESIGN_GROUPS.length;i++){ items = DESIGN_GROUPS[i].items;
+    for (j=0;j<items.length;j++){ if (items[j].label && t.indexOf(items[j].label)>=0) return items[j].key; }
+  }
+  for (i=0;i<DESIGN_GROUPS.length;i++){ items = DESIGN_GROUPS[i].items;
+    for (j=0;j<items.length;j++){ var core = items[j].label.split("（")[0]; if (core && t.indexOf(core)>=0) return items[j].key; }
+  }
+  var d = detectDesign(t);
+  return d? d.key: "";
+}
+var DESIGN_STATE = {};
+function designState(pfx){ if (!DESIGN_STATE[pfx]) DESIGN_STATE[pfx] = { mode:"auto", key:"", autoKey:"", autoReason:"", detected:false, getText:null, onResolve:null }; return DESIGN_STATE[pfx]; }
+function designOptionsHtml(selKey){
+  return DESIGN_GROUPS.map(function(g){
+    return '<optgroup label="'+esc(g.name)+'">' + g.items.map(function(d){
+      return '<option value="'+d.key+'"'+(d.key===selKey? " selected": "")+'>'+esc(d.label)+'</option>';
+    }).join("") + '</optgroup>';
+  }).join("");
+}
+function designPickerHtml(pfx){
+  return '<div style="border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;margin:.7rem 0">' +
+  '<h3 style="margin:.1rem 0 .3rem">研究デザイン</h3>' +
+  '<p class="small">デザインの分け方は、収録教科書（『作業療法研究法マニュアル』『症例・事例報告から始める PT・OTのための臨床研究実践法』『シングルケースデザイン』『作業で創るエビデンス』）の分類に沿っています。デザインが決まると、報告ガイドラインの候補（『この一冊でわかる！セラピストのための研究論文の書き方ガイド』の対応表に基づく）も表示します。「自動」では、選んだ資料・入力内容の文章から該当しそうなデザインを判定します（判定は目安です。違う場合は「手動で選ぶ」に切り替えて選び直してください）。</p>' +
+  '<div class="row"><div><label for="'+pfx+'DesignMode">決め方</label><select id="'+pfx+'DesignMode"><option value="auto">自動で判定する</option><option value="manual">手動で選ぶ</option></select></div>' +
+  '<div class="grow"><label for="'+pfx+'DesignSel">研究デザイン</label><select id="'+pfx+'DesignSel"></select></div>' +
+  '<div class="fixed"><button type="button" class="btn sub" id="'+pfx+'DesignBtn">内容から判定する</button></div></div>' +
+  '<p class="small" id="'+pfx+'DesignInfo" style="margin:.45rem 0 0"></p></div>';
+}
+function designPickerPaint(pfx){
+  var st = designState(pfx);
+  var modeEl = document.getElementById(pfx+"DesignMode"), sel = document.getElementById(pfx+"DesignSel"),
+      info = document.getElementById(pfx+"DesignInfo"), btn = document.getElementById(pfx+"DesignBtn");
+  if (!sel) return;
+  if (modeEl) modeEl.value = st.mode;
+  var curKey = st.mode==="manual"? st.key: st.autoKey;
+  sel.innerHTML = (st.mode==="auto" && !st.autoKey? '<option value="">（自動判定：まだ判定していません）</option>': '<option value="">（選んでください）</option>') + designOptionsHtml(curKey);
+  sel.value = curKey || "";
+  sel.disabled = st.mode!=="manual";
+  if (btn) btn.style.display = st.mode==="auto"? "": "none";
+  if (!info) return;
+  var d = designByKey(curKey);
+  var guideHtml = d && d.guide? '<br>報告ガイドラインの候補：<b>'+esc(d.guide)+'</b>（対応は『この一冊でわかる！セラピストのための研究論文の書き方ガイド』に基づきます。投稿先の規定もあわせて確認してください）' : '';
+  if (st.mode==="auto"){
+    info.innerHTML = d? '自動判定：<b>'+esc(d.label)+'</b>（根拠：'+esc(st.autoReason||"入力内容")+'）。違う場合は「手動で選ぶ」に切り替えてください。<br>確認ポイント：'+esc(d.points)+guideHtml
+      : (st.detected? '入力内容からは判定できませんでした。「手動で選ぶ」に切り替えて選んでください。' : 'まだ判定していません。「内容から判定する」か、組み立てを実行すると判定します。');
+  } else {
+    info.innerHTML = d? '確認ポイント：'+esc(d.points)+guideHtml : 'デザインを選んでください。';
+  }
+}
+function designDetectNow(pfx){
+  var st = designState(pfx); st.detected = true;
+  var d = detectDesign(st.getText? st.getText(): "");
+  st.autoKey = d? d.key: ""; st.autoReason = d? d.reason: "";
+  designPickerPaint(pfx);
+  return d;
+}
+/* 現在の選択（自動なら必要に応じて判定）を {key,label,points,how,reason} で返す */
+function designResolve(pfx){
+  var st = designState(pfx);
+  if (st.mode==="manual"){ var d0 = designByKey(st.key); return d0? { key:d0.key, label:d0.label, points:d0.points, guide:d0.guide||"", how:"manual", reason:"" }: null; }
+  if (!st.autoKey && !st.detected) designDetectNow(pfx);
+  var d = designByKey(st.autoKey);
+  return d? { key:d.key, label:d.label, points:d.points, guide:d.guide||"", how:"auto", reason:st.autoReason||"" }: null;
+}
+function designPickerWire(pfx, opts){
+  opts = opts || {};
+  var st = designState(pfx);
+  st.getText = opts.getText || null; st.onResolve = opts.onResolve || null;
+  var modeEl = document.getElementById(pfx+"DesignMode"), sel = document.getElementById(pfx+"DesignSel"), btn = document.getElementById(pfx+"DesignBtn");
+  function emit(){ if (st.onResolve) st.onResolve(designResolve(pfx)); }
+  if (modeEl) modeEl.addEventListener("change", function(){ st.mode = this.value; designPickerPaint(pfx); emit(); });
+  if (sel) sel.addEventListener("change", function(){ st.key = this.value; designPickerPaint(pfx); emit(); });
+  if (btn) btn.addEventListener("click", function(){ designDetectNow(pfx); emit(); });
+  designPickerPaint(pfx);
+}
+/* 保存済み下書きのデザイン指定をピッカーに復元する */
+function designPickerSet(pfx, saved){
+  var st = designState(pfx);
+  st.mode = saved && saved.mode==="manual"? "manual": "auto";
+  st.key = saved && st.mode==="manual"? (saved.key||""): "";
+  st.autoKey = saved && st.mode==="auto"? (saved.key||""): "";
+  st.autoReason = saved && saved.reason? saved.reason: (st.autoKey? "保存済みの判定結果": "");
+  st.detected = !!st.autoKey;
+  designPickerPaint(pfx);
+}
+
 function draftEditor(cfg){
-var el = $("#tab-"+cfg.tab); if (el.dataset.done) return; el.dataset.done="1";
+var el = $("#tab-"+cfg.tab);
+if (el.dataset.done){ if (cfg.autoKind && AUTO_PANEL_REFRESH[cfg.tab]) AUTO_PANEL_REFRESH[cfg.tab](); return; }
+el.dataset.done="1";
 el.innerHTML =
 '<h1>'+cfg.heading+'</h1>' +
 '<div class="notice">自動組み立てはAIではなく端末内のルール処理（テンプレート）です。保存済みの資料から数値をそのまま転記し、ない項目は「未記載」と明示して創作しません。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません（参考文献に入るのは引用文献スロットで選んだ文献だけです）。</div>' +
@@ -2634,6 +2890,8 @@ $("#"+cfg.tab+"TgtTitle").value = d && d.targets? (d.targets.title||""): "";
 $("#"+cfg.tab+"TgtTotal").value = d && d.targets? (d.targets.total||""): "";
 }
 if (cfg.autoKind==="paper"){ autoRefs = d && d.refs? d.refs.slice(): []; renderAutoRefs(); }
+if (cfg.autoKind==="abstract"){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; }
+if (cfg.autoKind) designPickerSet(cfg.tab, d? (d.design||null): null);
 counts();
 }
 function counts(){
@@ -2670,10 +2928,12 @@ if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) |
 var title = $("#"+cfg.tab+"Title").value;
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
-if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); d.updated = new Date().toISOString();}
+if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind==="abstract"){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; } if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
 } else {
 var nd = { id: uid(), title: title, sections: sections, targets: targets, updated: new Date().toISOString()};
 if (cfg.autoKind==="paper") nd.refs = autoRefs.slice();
+if (cfg.autoKind==="abstract"){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; }
+if (cfg.autoKind) nd.design = designSaveObj();
 list().push(nd); currentId = nd.id;
 }
 store.save(); refreshSel(); renderCounts(); renderHomeRecent();
@@ -2718,28 +2978,121 @@ function stripHtml(html){
 var div = document.createElement("div"); div.innerHTML = html||"";
 return (div.textContent||"").replace(/\s+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
 }
+/* Excel等から読み取った「表データ」らしいテキストかどうか（行の半数以上がタブ区切り、またはカンマ2つ以上）。
+   抄録作成では、表データは文章として振り分けず「結果」へそのまま転記する。 */
+function isTableText(t){
+var lines = String(t||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+if (lines.length < 2) return false;
+var sep = 0;
+lines.forEach(function(l){ if (l.indexOf("\t")>=0 || (l.match(/,/g)||[]).length>=2) sep++; });
+return sep >= Math.ceil(lines.length/2);
+}
+/* 「研究計画書／解析結果／取り込み元」の選択肢を最新の保存内容で作り直す（選択中の値は保持する）。
+   タブを開くたびに呼ばれるので、他画面で保存した計画書・解析・下書きも再読み込みなしで選べる。 */
+function refreshAutoSelects(){
+var planSel = $("#"+cfg.tab+"AutoPlan"); if (!planSel) return;
+var anSel = $("#"+cfg.tab+"AutoAn"), srcSel = $("#"+cfg.tab+"AutoSrc");
+var pv = planSel.value, av = anSel? anSel.value: "", sv = srcSel? srcSel.value: "";
+var isPaper = cfg.autoKind==="paper";
+planSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.researchPlans||[]).map(function(p){ return '<option value="'+p.id+'">'+esc(p.title||"（無題）")+'</option>'; }).join("");
+if (anSel) anSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.analyses||[]).slice().reverse().map(function(a){ return '<option value="'+a.id+'">'+esc((METHOD_LABELS[a.method]||a.method)+"／"+(a.datasetName||"")+"／"+(a.at||""))+'</option>'; }).join("");
+if (srcSel){ var srcList = isPaper? store.data.abstracts: store.data.drafts; srcSel.innerHTML = '<option value="">（使わない）</option>' + srcList.map(function(d){ return '<option value="'+d.id+'">'+esc(d.title||"（無題）")+'</option>'; }).join(""); }
+planSel.value = pv; if (anSel) anSel.value = av; if (srcSel) srcSel.value = sv;
+}
+AUTO_PANEL_REFRESH[cfg.tab] = refreshAutoSelects;
+/* 資料欄に追加されたWordファイル（.docx／.doc）を研究計画書として保存し、
+   上の「研究計画書」の欄で選べるようにする。読み取りは倫理タブと同じ parsePlanDoc を使う。
+   同じ題名・同じ内容の計画書がすでに保存済みなら、重複保存せずそれを選ぶ。 */
+function saveWordAsPlan(item){
+if (!/\.docx?$/i.test(item.name||"")) return;
+var dict = parsePlanDoc(item.text);
+var values = {};
+Object.keys(dict).forEach(function(k){ values[k] = dict[k]; });
+var hasGeneric = GENERIC_FORMAT.some(function(k){ return values[k]; });
+var firstLine = String(item.text||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0] || "";
+if (!hasGeneric){
+/* 項目名が読み取れないWordは、本文全体を「背景・目的」に入れて保存する（内容は失わない） */
+if (firstLine && firstLine!=="研究計画書" && firstLine.length<=60) values["研究課題名"] = firstLine;
+values["背景・目的"] = String(item.text||"");
+}
+var title = values["研究課題名"] || (firstLine && firstLine.length<=60? firstLine: "") || String(item.name).replace(/\.docx?$/i,"");
+if (!values["研究課題名"]) values["研究課題名"] = title;
+var sig = JSON.stringify(values);
+var plan = (store.data.researchPlans||[]).filter(function(p){ return (p.title||"")===title && JSON.stringify(p.values||{})===sig; })[0];
+var reused = !!plan;
+if (!plan){
+if (!Array.isArray(store.data.researchPlans)) store.data.researchPlans = [];
+plan = { id: uid(), format: RESEARCH_FORMAT_NAME, title: title, values: values, updated: new Date().toISOString() };
+store.data.researchPlans.push(plan);
+store.save(); renderCounts();
+}
+refreshAutoSelects();
+var sel = $("#"+cfg.tab+"AutoPlan"); if (sel) sel.value = plan.id;
+var out = $("#"+cfg.tab+"AutoOut");
+if (out) out.innerHTML = '<div class="notice">Wordファイル「'+esc(item.name)+'」を研究計画書「'+esc(title)+'」として'+(reused? "保存済みの一覧から選びました": "保存し")+'、上の「研究計画書」の欄で選択しました。このまま「自動で組み立てる」を押せます。内容の確認・修正は「その他」タブの「研究計画書」からもできます。</div>';
+}
+/* 研究デザインの自動判定に使う材料テキスト（選択中の計画書・解析・追加資料・入力済み本文） */
+function designSourceText(){
+var parts = [];
+var planSel = $("#"+cfg.tab+"AutoPlan");
+var plan = planSel? (store.data.researchPlans||[]).filter(function(x){ return x.id===planSel.value; })[0]: null;
+if (plan) parts.push(Object.keys(plan.values||{}).map(function(k){ return k+"："+plan.values[k]; }).join("\n"));
+var anSel = $("#"+cfg.tab+"AutoAn");
+var an = anSel? (store.data.analyses||[]).filter(function(x){ return x.id===anSel.value; })[0]: null;
+if (an) parts.push((an.question||"")+"\n"+stripHtml(an.html||""));
+var ttl = $("#"+cfg.tab+"Title"); if (ttl && ttl.value) parts.push(ttl.value);
+parts.push(ipCombined(cfg.tab+"Ip"));
+cfg.sections.forEach(function(s){ var ta = $("#"+cfg.tab+"-"+s.key); if (ta && ta.value) parts.push(ta.value); });
+return parts.filter(Boolean).join("\n");
+}
+/* 下書きへ保存するデザイン指定（決め方＋選ばれたデザイン） */
+function designSaveObj(){
+var st = designState(cfg.tab);
+var key = st.mode==="manual"? st.key: st.autoKey;
+return { mode: st.mode, key: key || "", reason: st.autoReason || "" };
+}
 function buildAutoPanel(){
 var box = $("#"+cfg.tab+"Auto"); if (!box) return;
 var isPaper = cfg.autoKind==="paper";
+if (!isPaper){
+/* 抄録：データはExcel／Wordファイルで入れ、「作ってほしい内容」を指定して作成する流れ */
+box.innerHTML =
+'<h3 style="margin-top:0">抄録を自動で組み立てる</h3>' +
+'<p class="small">データはExcel（.xlsx）またはWord（.docx）のファイルで入れてください。下の資料欄にファイルを追加（またはドラッグ）すると、中の文章や表をそのまま読み取ります。あわせて「作ってほしい内容」を書くと、その指定に沿って組み立てます。数値はデータからそのまま転記し、データにない項目は「未記載」と表示して創作しません。組み立て後は各欄を編集してから保存してください。</p>' +
+ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル、または貼り付け）", placeholder:"データの文章や表を貼り付けても使えます。見出し（背景・目的／方法／結果／結論）ごとに分けて貼ると、そのまま各欄に振り分けます。Excelの表データは「ファイルを追加」から入れるほうが確実です。", guide:"<b>データの入れ方</b>：Excel（.xlsx）かWord（.docx）のファイルを「ファイルを追加」から選ぶか、この枠にドラッグしてください。表はそのまま読み取り、数値はそのまま転記します。文章を直接貼り付けても大丈夫です。左下の丸い「＋」ボタンからも追加方法を選べます。計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、下の「研究計画書」の欄で選べるようになります（追加した時点で自動で選ばれます）。", pasteName:"貼り付けたデータ・資料" }) +
+'<label for="'+cfg.tab+'Brief">作ってほしい内容（どんな抄録にするか）</label><textarea id="'+cfg.tab+'Brief" rows="3" placeholder="例：第○回○○学会向け。対象と介入の概要を中心に、結果は主要評価項目の数値を必ず入れて、全体800字以内で。／症例報告として、経過と転帰が分かる構成で。"></textarea>' +
+'<p class="small">学会・提出先、文字数、強調したい点、構成の希望などを自由に書いてください。「800字」のように数字＋「字」と書くと、全体の目標文字数として反映します。自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
+designPickerHtml(cfg.tab) +
+'<h3 style="margin:.9rem 0 .2rem">追加の材料（任意・保存済みから）</h3>' +
+'<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
+'<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
+'<label for="'+cfg.tab+'AutoSrc">論文下書き（結論などの取り込み元）</label><select id="'+cfg.tab+'AutoSrc"></select>' +
+'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">データと指定内容から抄録を作成</button></p>' +
+'<div id="'+cfg.tab+'AutoOut"></div><div id="'+cfg.tab+'AiSlot"></div>';
+refreshAutoSelects();
+ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
+ipWire(cfg.tab+"Ip");
+designPickerWire(cfg.tab, { getText: designSourceText });
+$("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
+if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, false);
+return;
+}
 box.innerHTML =
 '<h3 style="margin-top:0">'+(isPaper? "論文の下書きを自動で組み立てる（IMRAD）": "抄録を自動で組み立てる")+'</h3>' +
-'<p class="small">AIではなく端末内のテンプレート処理です。選んだ資料の文章と数値をそのまま転記し、資料にない項目は「未記載」と表示します。組み立て後は各欄を編集してから保存してください。</p>' +
+'<p class="small">AIではなく端末内のテンプレート処理です。選んだ資料の文章と数値をそのまま転記し、資料にない項目は「未記載」と表示します。組み立て後は各欄を編集してから保存してください。「研究計画書」の欄には保存済みの計画書が並びます。計画書のWordファイル（.docx／.doc）を下の資料欄に追加すると、その場で研究計画書として保存され、この欄で選べるようになります（追加した時点で自動で選ばれます）。</p>' +
+designPickerHtml(cfg.tab) +
 '<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
 '<label for="'+cfg.tab+'AutoSrc">'+(isPaper? "抄録（結論などの取り込み元）": "論文下書き（結論などの取り込み元）")+'</label><select id="'+cfg.tab+'AutoSrc"></select>' +
 (isPaper? '<h3>引用文献スロット</h3><p class="small">参考文献として扱うのは、ここで選んだ文献だけです。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません。</p><div id="'+cfg.tab+'Refs"></div><div id="'+cfg.tab+'RefCand" style="margin-top:.4rem"></div>' : '') +
-ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料は、上の保存済み資料と同じように組み立ての材料になります。", pasteName:"貼り付けた資料" }) +
+ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料は、上の保存済み資料と同じように組み立ての材料になります。<b>計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、上の「研究計画書」の欄で選べるようになります</b>（追加した時点で自動で選ばれます）。", pasteName:"貼り付けた資料" }) +
 '<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button></p>' +
 '<div id="'+cfg.tab+'AutoOut"></div><div id="'+cfg.tab+'AiSlot"></div>';
-var planSel = $("#"+cfg.tab+"AutoPlan");
-planSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.researchPlans||[]).map(function(p){ return '<option value="'+p.id+'">'+esc(p.title||"（無題）")+'</option>'; }).join("");
-var anSel = $("#"+cfg.tab+"AutoAn");
-anSel.innerHTML = '<option value="">（使わない）</option>' + (store.data.analyses||[]).slice().reverse().map(function(a){ return '<option value="'+a.id+'">'+esc((METHOD_LABELS[a.method]||a.method)+"／"+(a.datasetName||"")+"／"+(a.at||""))+'</option>'; }).join("");
-var srcSel = $("#"+cfg.tab+"AutoSrc");
-var srcList = isPaper? store.data.abstracts: store.data.drafts;
-srcSel.innerHTML = '<option value="">（使わない）</option>' + srcList.map(function(d){ return '<option value="'+d.id+'">'+esc(d.title||"（無題）")+'</option>'; }).join("");
+refreshAutoSelects();
 if (isPaper) renderAutoRefs();
-ipInit(cfg.tab+"Ip"); ipWire(cfg.tab+"Ip");
+ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
+ipWire(cfg.tab+"Ip");
+designPickerWire(cfg.tab, { getText: designSourceText });
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
 if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, isPaper);
 }
@@ -2750,11 +3103,29 @@ var plan = (store.data.researchPlans||[]).filter(function(x){ return x.id===$("#
 var an = (store.data.analyses||[]).filter(function(x){ return x.id===$("#"+cfg.tab+"AutoAn").value; })[0];
 var srcList = isPaper? store.data.abstracts: store.data.drafts;
 var src = srcList.filter(function(x){ return x.id===$("#"+cfg.tab+"AutoSrc").value; })[0];
+var isAbs = cfg.autoKind==="abstract";
+var brief = "", dataText = "";
 var pasteText = ipCombined(cfg.tab+"Ip");
+if (isAbs){
+var bEl = $("#"+cfg.tab+"Brief"); brief = bEl? bEl.value.trim(): "";
+var docParts = [];
+ipItems(cfg.tab+"Ip").forEach(function(it){
+if (isTableText(it.text)) dataText = dataText? dataText+"\n\n"+it.text: it.text;
+else docParts.push(it.text);
+});
+pasteText = docParts.join("\n\n");
+}
 var psec = pasteText? splitSections(pasteText): {};
-if (!plan && !an && !src && !pasteText){ out.innerHTML = '<div class="notice warnbox">組み立て元の資料を少なくとも1つ選ぶか、下の欄から資料を追加してください。資料がない場合は、先に研究計画書の作成や統計解析を行ってください。</div>'; return; }
+if (!plan && !an && !src && !pasteText && !dataText){ out.innerHTML = '<div class="notice warnbox">'+(isAbs? "データが入っていません。Excel（.xlsx）またはWord（.docx）のファイルを上の資料欄に追加するか、文章を貼り付けるか、下の「追加の材料」から保存済みの資料を選んでください。": "組み立て元の資料を少なくとも1つ選ぶか、下の欄から資料を追加してください。資料がない場合は、計画書のWordファイルを下の資料欄に追加するか、先に研究計画書の作成や統計解析を行ってください。")+'</div>'; return; }
 var pv = plan? (plan.values||{}): {};
 var sec = src? (src.sections||{}): {};
+/* 研究デザイン：ピッカーの選択（自動判定／手動）を優先し、計画書にデザイン名の記載があればそれに合わせる */
+var dsn = designResolve(cfg.tab);
+if (pv["研究デザイン"] && String(pv["研究デザイン"]).trim()){
+var pk = designKeyFromLabelText(pv["研究デザイン"]);
+var pd = designByKey(pk);
+if (pd) dsn = { key: pd.key, label: pd.label, points: pd.points, guide: pd.guide||"", how: "plan", reason: "" };
+}
 var used = [], missing = [];
 function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
 var pasteTitle = "";
@@ -2769,12 +3140,20 @@ var methodParts = [];
 [["研究デザイン", pv["研究デザイン"]], ["対象", pv["対象者（選択・除外基準）"]], ["介入・観察内容", pv["介入・観察内容"]], ["主要評価項目", pv["主要評価項目"]], ["副次評価項目", pv["副次評価項目"]], ["統計解析方法", pv["統計解析方法"]]].forEach(function(pr){
 if (pr[1] && String(pr[1]).trim()) methodParts.push(pr[0]+"："+String(pr[1]).trim());
 });
+/* 計画書にデザインの記載がなければ、選択されたデザイン名を「方法」の先頭に入れる */
+if (dsn && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim())) methodParts.unshift("研究デザイン："+dsn.label);
 var methods = methodParts.length? methodParts.join("\n") : pick(psec.methods, sec.methods);
+if (methods && dsn && !methodParts.length && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim())) methods = "研究デザイン："+dsn.label+"\n"+methods;
 if (methods){ $("#"+cfg.tab+"-methods").value = methods; used.push("方法"); } else missing.push("方法");
-/* 結果：解析結果のテキストをそのまま転記 */
+/* 結果：解析結果のテキストをそのまま転記。抄録ではExcel等の表データも「結果」へ転記する */
 var results = "";
 if (an){ results = "【解析結果より転記】手法："+(METHOD_LABELS[an.method]||an.method)+(an.question? "／調べたいこと："+an.question: "")+"\n"+stripHtml(an.html); }
-if (!results) results = pick(psec.results, sec.results);
+if (!results){
+var resParts = [];
+if (psec.results) resParts.push(psec.results);
+if (dataText) resParts.push("【データファイルより転記】\n"+dataText);
+results = resParts.length? resParts.join("\n") : pick(sec.results);
+}
 if (results){ $("#"+cfg.tab+"-results").value = results; used.push("結果"); } else missing.push("結果");
 if (isPaper){
 var disc = pick(psec.discussion, sec.discussion);
@@ -2797,15 +3176,23 @@ cfg.sections.forEach(function(s){
 var ta = $("#"+cfg.tab+"-"+s.key);
 if (ta && !ta.value.trim()) ta.value = "未記載";
 });
+/* 抄録：「作ってほしい内容」に「○○字」とあれば、全体の目標文字数として反映する */
+var briefNote = "";
+if (isAbs && brief){
+var bm = brief.match(/(\d{2,4})\s*字/);
+if (bm && cfg.targets){ $("#"+cfg.tab+"TgtTotal").value = bm[1]; briefNote = "指定内容にあった全体の目標文字数（"+bm[1]+"字）を目標欄に反映しました。"; }
+}
 counts();
 var refHtml = "";
 if (isPaper){
 refHtml = '<h3>参考文献（引用文献スロットで選択）</h3>' + (autoRefs.length? '<ul class="check">'+autoRefs.map(function(id){ var b = bookById(id); return b? '<li>'+esc(b.title)+(b.authors? '　'+esc(b.authors): '')+'（'+esc(b.year)+'）</li>': ""; }).join("")+'</ul>' : '<p class="small">選ばれた文献はありません。教科書は参考文献に含めず、書き方の土台としてのみ使います。</p>');
 }
-var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)): "", src? Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"): "", pasteText||""].join("\n");
+var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)): "", src? Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"): "", pasteText||"", dataText||""].join("\n");
 var filledAllText = cfg.sections.map(function(s){ var ta2 = $("#"+cfg.tab+"-"+s.key); return ta2? ta2.value: ""; }).join("\n");
 var verifyHtml = verifyNumbersHtml(srcAllText, filledAllText, "組み立てた文章");
-out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+(pasteText? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + refHtml;
+var designHtml = dsn? '<div class="card"><h3 style="margin-top:0">研究デザイン：'+esc(dsn.label)+'</h3><p class="small">'+(dsn.how==="auto"? "資料・入力内容から自動判定しました"+(dsn.reason? "（根拠："+esc(dsn.reason)+"）": "")+"。違う場合は、上の「研究デザイン」で「手動で選ぶ」に切り替えて選び直し、もう一度組み立ててください。": dsn.how==="plan"? "研究計画書の「研究デザイン」の記載に合わせました。": "上の「研究デザイン」で手動で選んだデザインです。")+'<br>このデザインで書くときの確認ポイント（教科書より）：'+esc(dsn.points)+(dsn.guide? '<br>報告ガイドラインの候補：'+esc(dsn.guide)+'（対応は『この一冊でわかる！セラピストのための研究論文の書き方ガイド』に基づきます）': '')+'</p></div>'
+: '<div class="notice warnbox">研究デザインは判定できませんでした。上の「研究デザイン」で「手動で選ぶ」に切り替えて選ぶと、「方法」への反映と確認ポイントの表示ができます。</div>';
+out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+((pasteText||dataText)? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+(dataText? 'Excel／Wordの表データは「結果」に転記しました。': "")+briefNote+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + designHtml + refHtml;
 }
 if (cfg.autoKind) buildAutoPanel();
 refreshSel();
@@ -2994,7 +3381,7 @@ function renderPres(){
 var el = $("#tab-pres"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
 '<h1>発表資料</h1>' +
-'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。</p>' +
+'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
 '<div class="formgrid c3"><div><label for="prKind">種別</label><select id="prKind"><option value="slide">スライド</option><option value="poster">ポスター</option></select></div>' +
 '<div><label for="prSize">サイズ</label><select id="prSize"></select></div>' +
 '<div><label for="prSrc">元の下書き</label><select id="prSrc"></select></div></div>' +
@@ -3004,6 +3391,9 @@ el.innerHTML =
 '<p class="small fieldhint" id="prCustomHint" style="display:none">学会の指定サイズなど、規格にない寸法は上の「幅」「高さ」に数値で入力してください。縦向きは幅＜高さ、横向きは幅＞高さで入力します。</p>' +
 '<div class="formgrid c2"><div><label for="prConf">学会・提出先</label><input type="text" id="prConf"></div>' +
 '<div><label for="prPresenter">発表者・所属</label><input type="text" id="prPresenter"></div></div>' +
+'<div class="formgrid c2" id="prSlideOpts"><div><label for="prSlides">スライド枚数</label><input type="number" id="prSlides" min="3" max="30" step="1" value="11"></div>' +
+'<div><label for="prMinutes">発表時間（分）</label><input type="number" id="prMinutes" min="1" max="60" step="1" value="10"></div></div>' +
+'<p class="small fieldhint" id="prTimeHint" aria-live="polite"></p>' +
 ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
 '<p><button type="button" class="btn" id="prGen">保存済みの下書きから構成案を作成</button> ' +
 '<button type="button" class="btn sub" id="prGenPaste">追加した資料から構成案を作成</button></p><div id="prOut"></div><div id="prAiSlot"></div>' +
@@ -3028,7 +3418,9 @@ var POSTER_SIZES = [
 {label:"B1（縦）", dims:"幅728×高さ1030mm"},
 {label:"B1（横）", dims:"幅1030×高さ728mm"},
 {label:"B2（縦）", dims:"幅515×高さ728mm"},
-{label:"B2（横）", dims:"幅728×高さ515mm"}
+{label:"B2（横）", dims:"幅728×高さ515mm"},
+{label:"B3（縦）", dims:"幅364×高さ515mm"},
+{label:"B3（横）", dims:"幅515×高さ364mm"}
 ];
 function sizeListFor(kind){ return kind==="poster"? POSTER_SIZES: SLIDE_SIZES; }
 function refreshSizes(){
@@ -3037,7 +3429,7 @@ var sel = $("#prSize");
 var list = sizeListFor(kind);
 sel.innerHTML = list.map(function(s){ return '<option value="'+esc(s.label)+'">'+esc(s.label)+'</option>'; }).join("") +
 '<option value="__custom">カスタム（数値で入力）</option>';
-updateSizeUI();
+updateSizeUI(); updateKindUI();
 }
 function updateSizeUI(){
 var kind = $("#prKind").value;
@@ -3059,9 +3451,141 @@ if (!(w>0) || !(h>0)) return { ok:false };
 var label = String(Math.round(w*10)/10)+"×"+String(Math.round(h*10)/10)+"mm（カスタム）";
 return { ok:true, size: label };
 }
+/* ---- スライド枚数・発表時間・発表者ノート ----
+   枚数は指定に合わせて構成を組み替える（少ない場合は項目を統合し、
+   多い場合は結果スライド等を増やす）。時間は内容の重みで各スライドに
+   配分し、ノートは各スライドの本文から作る（新しい数値は作らない）。 */
+function slideCountVal(){
+var n = parseInt($("#prSlides").value, 10);
+if (!(n>=3)) n = 3; if (n>30) n = 30;
+return n;
+}
+function minutesVal(){
+var m = parseInt($("#prMinutes").value, 10);
+if (!(m>=1)) m = 1; if (m>60) m = 60;
+return m;
+}
+function fmtDur(sec){
+sec = Math.max(0, Math.round(sec));
+if (sec<60) return sec+"秒";
+var m = Math.floor(sec/60), s = sec%60;
+return s? m+"分"+s+"秒": m+"分";
+}
+function updateKindUI(){
+var isSlide = $("#prKind").value==="slide";
+$("#prSlideOpts").style.display = isSlide? "": "none";
+var hint = $("#prTimeHint");
+if (!isSlide){ hint.textContent = "ポスターでは、枚数と発表時間の指定はありません。"; return; }
+var n = slideCountVal(), m = minutesVal();
+hint.textContent = "全"+n+"枚・合計"+m+"分（1枚あたり平均 約"+fmtDur(m*60/n)+"）。全スライドに発表者ノートも一緒に作成します。";
+}
+function slideWeight(label){
+if (label==="タイトル") return 0.5;
+if (label.indexOf("結果")===0) return 1.5;
+if (label==="謝辞・利益相反") return 0.3;
+if (label==="質疑応答") return 0;
+return 1;
+}
+function allocateSecs(plan, minutes){
+var total = Math.round(minutes*60);
+var ws = plan.map(function(s){ return slideWeight(s.label); });
+var sum = 0; ws.forEach(function(w){ sum += w; });
+if (!(sum>0)) return plan.map(function(){ return 0; });
+var secs = ws.map(function(w){ return Math.round(total*w/sum); });
+var got = 0; secs.forEach(function(s){ got += s; });
+var diff = total - got;
+if (diff!==0){ var bi = 0; ws.forEach(function(w, i){ if (w>ws[bi]) bi = i; }); secs[bi] += diff; }
+return secs;
+}
+function buildSlidePlan(n, S, title){
+var base = [
+{label:"タイトル", body:title},
+{label:"背景", body:S("intro")},
+{label:"目的", body:S("intro")},
+{label:"方法", body:S("methods")},
+{label:"対象", body:S("methods")},
+{label:"結果１", body:S("results")},
+{label:"結果２", body:S("results")},
+{label:"考察", body:S("discussion")},
+{label:"結論", body:S("conclusion")},
+{label:"限界と今後の課題", body:S("discussion")},
+{label:"謝辞・利益相反", body:"未記載"}
+];
+if (n===base.length) return base;
+if (n<base.length){
+var removable = ["謝辞・利益相反","限界と今後の課題","対象","目的","結果２","考察","方法","背景"];
+var plan = base.slice();
+for (var i=0; i<removable.length && plan.length>n; i++){
+var idx = -1;
+plan.forEach(function(s, j){ if (s.label===removable[i]) idx = j; });
+if (idx>0) plan.splice(idx, 1);
+}
+var resCount = 0;
+plan.forEach(function(s){ if (s.label.indexOf("結果")===0) resCount++; });
+if (resCount===1) plan.forEach(function(s){ if (s.label==="結果１") s.label = "結果"; });
+return plan;
+}
+var plan2 = base.slice();
+var extra = n - base.length;
+var resNum = 3, addedQa = false, addedMethod = false, discNum = 1;
+while (extra>0){
+var ci = -1;
+plan2.forEach(function(s, j){ if (s.label==="考察") ci = j; });
+plan2.splice(ci, 0, {label:"結果"+resNum, body:S("results")});
+resNum++; extra--;
+if (extra>0 && !addedMethod){
+var mi = -1;
+plan2.forEach(function(s, j){ if (s.label==="方法") mi = j; });
+plan2.splice(mi+1, 0, {label:"方法（詳細）", body:S("methods")});
+addedMethod = true; extra--;
+}
+if (extra>0){ var dl = discNum===1? "考察（補足）": "考察（補足"+discNum+"）"; discNum++; plan2.splice(plan2.length-1, 0, {label:dl, body:S("discussion")}); extra--; }
+if (extra>0 && !addedQa){ plan2.push({label:"質疑応答", body:"ご清聴ありがとうございました。ご質問をお願いいたします。"}); addedQa = true; extra--; }
+}
+return plan2;
+}
+function noteGuide(label){
+if (label==="タイトル") return "発表の冒頭です。タイトルと所属・氏名を述べ、研究のテーマを一言で伝えます。";
+if (label==="背景") return "なぜこの研究が必要なのか、聞き手が課題を共有できるように説明します。";
+if (label==="目的") return "研究の目的を、明確に一文で述べます。";
+if (label==="方法" || label==="方法（詳細）") return "方法の要点を、再現に必要な情報に絞って説明します。";
+if (label==="対象") return "対象者の選び方と主な特徴を説明します。";
+if (label.indexOf("結果")===0) return "主要な結果から順に述べ、数値はスライドの表記どおりに読み上げます。図表がある場合は、まず全体の傾向を示してから個別の値に触れます。結果のスライドが複数ある場合は、図表を分けて1枚に1つの要点に絞ります。";
+if (label==="考察" || label==="考察（補足）") return "結果の解釈と先行研究との関係を述べます。資料にない解釈は断定せず、発表者自身の見解として区別して話します。";
+if (label==="結論") return "結論を短く言い切ります。目的への答えになっているか確認してから話します。";
+if (label==="限界と今後の課題") return "研究の限界と今後の課題を、正直に述べます。";
+if (label==="謝辞・利益相反") return "謝辞と利益相反の開示を述べます。";
+if (label==="質疑応答") return "質疑応答の時間です。質問への回答は、資料に記載のある範囲で答えます。";
+return "このスライドの要点を説明します。";
+}
+function makeNote(label, body){
+var g = noteGuide(label);
+var b = (body||"").replace(/\s+/g, " ").trim();
+if (!b || b==="未記載") return g + "\nこのスライドの内容は未記載です。発表前に要点を書き足してください。";
+if (b.length>300) b = b.slice(0, 300) + "…";
+return g + "\n伝える内容：" + b;
+}
+/* 構成案レコードから書き出し用テキストを組み立てる（ノート保存時にも再利用） */
+function presText(rec){
+var head = (rec.kind==="slide"? "スライド": "ポスター")+"構成案（"+rec.size+"）\n学会・提出先："+(rec.conf||"未記載")+"\n発表者・所属："+(rec.presenter||"未記載");
+if (rec.kind==="slide" && rec.minutes) head += "\nスライド枚数："+rec.sections.length+"枚／発表時間："+rec.minutes+"分";
+var body = rec.sections.map(function(t, i){ return (rec.kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1]; }).join("\n\n");
+var out = head + "\n\n" + body;
+if (rec.kind==="slide" && rec.notes && rec.notes.some(function(x){ return x && x.trim(); })){
+out += "\n\n■ 発表者ノート（全"+rec.sections.length+"枚・発表時間"+(rec.minutes? rec.minutes+"分": "未指定")+"）\n\n" +
+rec.sections.map(function(t, i){
+var sec = rec.slideSecs? rec.slideSecs[i]: null;
+var time = sec===null || sec===undefined? "": (sec>0? "［目安 約"+fmtDur(sec)+"］": "［質疑応答用］");
+return "スライド"+(i+1)+"（"+t[0]+"）"+time+"\n"+(rec.notes[i]||"");
+}).join("\n\n");
+}
+return out;
+}
 $("#prKind").addEventListener("change", refreshSizes);
 if (typeof aiMountPres==="function") aiMountPres();
 $("#prSize").addEventListener("change", updateSizeUI);
+$("#prSlides").addEventListener("input", updateKindUI);
+$("#prMinutes").addEventListener("input", updateKindUI);
 function refreshSrc(){
 var sel = $("#prSrc"); var opts = [];
 store.data.drafts.forEach(function(d){ opts.push('<option value="paper:'+d.id+'">論文：'+esc(d.title||"無題")+'</option>');});
@@ -3070,7 +3594,13 @@ sel.innerHTML = opts.join("") || '<option value="">（下書きがありませ�
 }
 function refreshList(){
 $("#prList").innerHTML = store.data.presentations.map(function(p){
-return '<div class="listitem"><span class="badge">'+(p.kind==="slide"?"スライド":"ポスター")+'</span><span class="grow">'+esc(p.title||"無題")+'（'+esc(p.size)+'）</span>'+(p.sections? '<button type="button" class="btn sub sm" data-pv="'+p.id+'">プレビュー</button>': "")+'<button type="button" class="btn sub sm" data-exp="'+p.id+'">テキスト書き出し</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
+var meta = "";
+if (p.kind==="slide" && p.sections){
+meta = "・"+p.sections.length+"枚";
+if (p.minutes) meta += "・"+p.minutes+"分";
+if (p.notes && p.notes.some(function(x){ return x && x.trim(); })) meta += "・ノート付き";
+}
+return '<div class="listitem"><span class="badge">'+(p.kind==="slide"?"スライド":"ポスター")+'</span><span class="grow">'+esc(p.title||"無題")+'（'+esc(p.size)+esc(meta)+'）</span>'+(p.sections? '<button type="button" class="btn sub sm" data-pv="'+p.id+'">プレビュー</button>': "")+'<button type="button" class="btn sub sm" data-exp="'+p.id+'">テキスト書き出し</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
 }).join("") || '<p class="small">まだ構成案はありません。</p>';
 $$("[data-exp]", $("#prList")).forEach(function(b){ b.addEventListener("click", function(){
 var p = store.data.presentations.filter(function(x){ return x.id===b.dataset.exp;})[0]; if (p) download((p.title||"発表資料")+"_構成案.txt", p.text);
@@ -3150,12 +3680,54 @@ box.innerHTML = '<div class="card"><div class="pv-head"><h3>スライドプレ�
 rec.sections.map(function(s, i){ return '<button type="button" data-pvn="'+i+'" class="'+(i===idx?"on":"")+'" aria-label="スライド'+(i+1)+'「'+esc(s[0])+'」を表示" aria-current="'+(i===idx?"true":"false")+'">'+(i+1)+'</button>'; }).join("") +
 '</div>' +
 '<div class="pv-nav"><button type="button" class="btn sub sm" id="pvPrev"'+(idx<=0?" disabled":"")+'>← 前へ</button>' +
-'<button type="button" class="btn sub sm" id="pvNext"'+(idx>=n-1?" disabled":"")+'>次へ →</button></div></div>';
+'<button type="button" class="btn sub sm" id="pvNext"'+(idx>=n-1?" disabled":"")+'>次へ →</button></div>' +
+pvSummaryHtml(rec) + pvNoteHtml(rec, idx) + '</div>';
 $$("[data-pvn]", box).forEach(function(b){ b.addEventListener("click", function(){ pvState.idx = parseInt(b.dataset.pvn,10); renderSlidePv(); });});
 var pv = $("#pvPrev"), nx = $("#pvNext");
 if (pv) pv.addEventListener("click", function(){ pvState.idx = Math.max(0, pvState.idx-1); renderSlidePv(); });
 if (nx) nx.addEventListener("click", function(){ pvState.idx = Math.min(n-1, pvState.idx+1); renderSlidePv(); });
+var ns = $("#pvNoteSave");
+if (ns) ns.addEventListener("click", function(){
+var rec2 = pvState.rec;
+if (!Array.isArray(rec2.notes) || rec2.notes.length!==rec2.sections.length){
+rec2.notes = rec2.sections.map(function(){ return ""; });
+}
+rec2.notes[pvState.idx] = $("#pvNoteText").value;
+rec2.text = presText(rec2);
+store.save(); refreshList();
+var msg = $("#pvNoteMsg"); if (msg) msg.textContent = "保存しました。";
+var sum = $("#pvSum"); if (sum) sum.innerHTML = pvSummaryInner(rec2);
+});
 fitPvStage(); requestAnimationFrame(fitPvStage); observePvStage();
+}
+function pvSummaryInner(rec){
+var n = rec.sections.length;
+var withNotes = 0;
+if (Array.isArray(rec.notes)) rec.notes.forEach(function(x){ if (x && x.trim()) withNotes++; });
+var total = 0;
+if (Array.isArray(rec.slideSecs)) rec.slideSecs.forEach(function(s){ total += s||0; });
+var parts = ["全"+n+"枚"];
+if (rec.minutes) parts.push("指定 "+rec.minutes+"分");
+if (total>0) parts.push("ノートの目安時間の合計 約"+fmtDur(total));
+parts.push("ノート入力済み "+withNotes+" / "+n+"枚");
+return esc(parts.join(" ・ "));
+}
+function pvSummaryHtml(rec){
+return '<p class="pv-sum" id="pvSum">'+pvSummaryInner(rec)+'</p>';
+}
+function pvNoteHtml(rec, idx){
+var has = Array.isArray(rec.notes);
+var note = has && rec.notes[idx]? rec.notes[idx]: "";
+var sec = Array.isArray(rec.slideSecs)? rec.slideSecs[idx]: null;
+var timeLine = "";
+if (sec!==null && sec!==undefined) timeLine = sec>0? "このスライドの目安時間：約"+fmtDur(sec): "このスライドは質疑応答用です（発表時間には含みません）。";
+else if (rec.minutes) timeLine = "1枚あたりの目安時間：約"+fmtDur(rec.minutes*60/rec.sections.length);
+var head = '<h4>発表者ノート（スライド'+(idx+1)+'「'+esc(rec.sections[idx][0])+'」）</h4>';
+var lead = has? "": '<p class="small">この構成案にはノートが保存されていません。下の欄に書いて保存できます。</p>';
+return '<div class="pv-note">'+head+
+(timeLine? '<p class="small">'+esc(timeLine)+'</p>': "")+lead+
+'<textarea id="pvNoteText" rows="5" aria-label="発表者ノート" placeholder="このスライドで話す内容を書きます">'+esc(note)+'</textarea>'+
+'<p><button type="button" class="btn sub sm" id="pvNoteSave">ノートを保存</button> <span class="small" id="pvNoteMsg" aria-live="polite"></span></p></div>';
 }
 function renderPosterPv(){
 var rec = pvState.rec;
@@ -3187,19 +3759,23 @@ if (!sizeRes.ok){ out.innerHTML = '<div class="notice warnbox">カスタムサ�
 var size = sizeRes.size;
 var sec = d.sections || {};
 function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var slideTpl = [
-["タイトル", d.title || "未記載"], ["背景", S("intro")], ["目的", S("intro")], ["方法", S("methods")],
-["対象", S("methods")], ["結果１", S("results")], ["結果２", S("results")], ["考察", S("discussion")],
-["結論", S("conclusion")], ["限界と今後の課題", S("discussion")], ["謝辞・利益相反", "未記載"]];
 var posterTpl = [
 ["タイトル・著者", (d.title||"未記載")], ["背景・目的", S("intro")], ["方法", S("methods")],
 ["結果", S("results")], ["考察", S("discussion")], ["結論", S("conclusion")], ["参考文献・謝辞", "未記載"]];
-var tpl = kind==="slide"? slideTpl: posterTpl;
-var text = (kind==="slide"?"スライド":"ポスター")+"構成案（"+size+"）\n学会・提出先："+($("#prConf").value||"未記載")+"\n発表者・所属："+($("#prPresenter").value||"未記載")+"\n\n" +
-tpl.map(function(t, i){ return (kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1];}).join("\n\n");
-var rec = { id: uid(), kind: kind, size: size, title: d.title||"", text: text, sections: tpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+var rec;
+if (kind==="slide"){
+var plan = buildSlidePlan(slideCountVal(), S, d.title || "未記載");
+var minutes = minutesVal();
+var secs = allocateSecs(plan, minutes);
+var tplS = plan.map(function(s){ return [s.label, s.body]; });
+var notes = plan.map(function(s){ return makeNote(s.label, s.body); });
+rec = { id: uid(), kind: kind, size: size, title: d.title||"", sections: tplS, notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+} else {
+rec = { id: uid(), kind: kind, size: size, title: d.title||"", sections: posterTpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+}
+rec.text = presText(rec);
 store.data.presentations.push(rec); store.save(); refreshList();
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案</h3><textarea readonly class="tall">'+esc(text)+'</textarea>' +
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' +
 '<p class="small">デザイン確認の目安：文字は詰め込みすぎず、図表は元の数値をそのまま使うこと。詳細は『伝わるデザインの基本』『流れがわかる学会発表・論文作成』をリーダーで確認してください。</p></div>' +
 '<div id="prPv"></div>';
 showPreview(rec);
@@ -3217,19 +3793,23 @@ var sec = splitSections(text);
 var fl = text.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0]||"";
 var ttl = fl.length<=60 && fl? fl: "追加した資料";
 function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var slideTpl = [
-["タイトル", ttl], ["背景", S("intro")], ["目的", S("intro")], ["方法", S("methods")],
-["対象", S("methods")], ["結果１", S("results")], ["結果２", S("results")], ["考察", S("discussion")],
-["結論", S("conclusion")], ["限界と今後の課題", S("discussion")], ["謝辞・利益相反", "未記載"]];
 var posterTpl = [
 ["タイトル・著者", ttl], ["背景・目的", S("intro")], ["方法", S("methods")],
 ["結果", S("results")], ["考察", S("discussion")], ["結論", S("conclusion")], ["参考文献・謝辞", "未記載"]];
-var tpl = kind==="slide"? slideTpl: posterTpl;
-var text2 = (kind==="slide"?"スライド":"ポスター")+"構成案（"+size+"）\n学会・提出先："+($("#prConf").value||"未記載")+"\n発表者・所属："+($("#prPresenter").value||"未記載")+"\n\n" +
-tpl.map(function(t, i){ return (kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1];}).join("\n\n");
-var rec = { id: uid(), kind: kind, size: size, title: ttl, text: text2, sections: tpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+var rec;
+if (kind==="slide"){
+var plan = buildSlidePlan(slideCountVal(), S, ttl);
+var minutes = minutesVal();
+var secs = allocateSecs(plan, minutes);
+var tplS = plan.map(function(s){ return [s.label, s.body]; });
+var notes = plan.map(function(s){ return makeNote(s.label, s.body); });
+rec = { id: uid(), kind: kind, size: size, title: ttl, sections: tplS, notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+} else {
+rec = { id: uid(), kind: kind, size: size, title: ttl, sections: posterTpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
+}
+rec.text = presText(rec);
 store.data.presentations.push(rec); store.save(); refreshList();
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案（追加した資料から作成）</h3><textarea readonly class="tall">'+esc(text2)+'</textarea>' +
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案（追加した資料から作成）</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' +
 '<p class="small">見出し（背景・目的／方法／結果／考察／結論）で振り分けました。見出しが見つからない項目は「未記載」と表示しています。数値は元の資料からそのまま転記しています。</p></div>' +
 '<div id="prPv"></div>';
 showPreview(rec);
@@ -3371,12 +3951,40 @@ function ensurePlanNumbers(){
   if (changed) store.save();
   return changed;
 }
+/* 様式の並び順（様式第1号→第4号）。同じ受付番号のセット内ではこの順に並べる */
+function formatOrder(name){
+  for (var i=0;i<KOTO_FORMATS.length;i++) if (KOTO_FORMATS[i].name===name) return i;
+  return 99;
+}
+function fmtShort(name){
+  var m = /様式第(\d+)号/.exec(String(name||""));
+  return m? "様式第"+m[1]+"号": String(name||"書式");
+}
 function sortedPlans(){
   return store.data.plans.slice().sort(function(a,b){
     var d = receiptSortKey(a.receiptNo) - receiptSortKey(b.receiptNo);
     if (d!==0) return d;
+    var fo = formatOrder(a.format) - formatOrder(b.format);
+    if (fo!==0) return fo;
     return String(a.updated||"") < String(b.updated||"")? -1: 1;
   });
+}
+/* セット（setId）でまとめた申請書類のグループ一覧。setId のない書類は単独グループ */
+function planGroups(){
+  var groups = [], bySet = {};
+  sortedPlans().forEach(function(p){
+    if (p.setId){
+      if (!bySet[p.setId]){ bySet[p.setId] = { setId: p.setId, members: [] }; groups.push(bySet[p.setId]); }
+      bySet[p.setId].members.push(p);
+    } else groups.push({ setId: null, members: [p] });
+  });
+  groups.forEach(function(g){ g.members.sort(function(a,b){ return formatOrder(a.format) - formatOrder(b.format); }); });
+  return groups;
+}
+function setMembers(setId){
+  if (!setId) return [];
+  return store.data.plans.filter(function(p){ return p.setId===setId; })
+    .sort(function(a,b){ return formatOrder(a.format) - formatOrder(b.format); });
 }
 function renderPlan(){
 var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
@@ -3384,7 +3992,7 @@ migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
 '<h1>倫理審査申請書類</h1>' +
-'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8-0001号」の形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。</p>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8-0001号」の形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。倫理審査では様式第1号〜第4号が同時に必要になるため、ステップ2の下にある「様式第1号〜第4号をまとめて作成」から、1つの計画書で<b>同じ受付番号のまま4書類を一括作成</b>できます。作成した書類は下の一覧で1件のセットとしてまとめて管理でき、共通項目（課題名・申請日・研究期間）の一括修正やセットごとの削除ができます。</p>' +
 '<div class="srcbox" id="plSrcBox"><h2>ステップ1　研究計画書のWordを取り込む（基本）</h2>' +
 '<p class="small" style="margin:.2rem 0 .5rem">倫理審査申請書類は、<b>研究計画書のWordファイル（.docx）を取り込んで作成します</b>。下のボタンでファイルを選ぶか、この枠の中にファイルをドロップすると、計画書の内容を読み取って、ステップ2の申請書類の各項目へ自動で反映します。読み取りはこの端末の中だけで行い、ファイルが外部に送信されることはありません。</p>' +
 '<p style="margin:.6rem 0 0"><label class="btn" for="plWordFile" style="margin:0;cursor:pointer">研究計画書のWordファイルを選ぶ（.docx）</label>' +
@@ -3406,6 +4014,7 @@ ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿な
 '<div><label for="plPeriodStart">研究期間（開始）</label><input type="date" id="plPeriodStart"></div>' +
 '<div><label for="plPeriodEnd">研究期間（終了）</label><input type="date" id="plPeriodEnd"></div></div>' +
 '<p style="margin:.6rem 0 0">受付番号：<span class="pl-num" id="plReceiptNo"></span> <span class="small">番号は作成時に決まり、あとから変更されません。研究期間は、書式の「研究期間」の項目が空欄のとき自動で入ります。</span></p>' +
+'<div id="plSetNav"></div>' +
 '<div id="plFields"></div>' +
 '<p><button type="button" class="btn" id="plSave">保存する</button> ' +
 '<button type="button" class="btn sub" id="plNew">新規作成</button> ' +
@@ -3413,10 +4022,16 @@ ipPanelHtml("plIp", { label:"資料を貼り付け（研究計画書・原稿な
 '<button type="button" class="btn sub" id="plTxt">テキストで書き出す</button></p>' +
 '<div id="plMsg"></div>' +
 '<div id="plAiSlot"></div>' +
+'<h2>様式第1号〜第4号をまとめて作成（1セット）</h2>' +
+'<p class="small">ステップ1で取り込んだ計画書（取り込んでいない場合は、上の「保存済みから選ぶ」で選んだ資料、またはステップ2で入力中の内容）から、選んだ書式を<b>すべて同じ受付番号で一括作成</b>します。受付番号は1つだけ新しく割り振られます。様式第1・2号には計画書の内容が反映され、様式第3・4号（審査結果通知書）はこれまで通り研究課題名だけが反映され、判定・条件・理由は初期値のままになります。作成した書類は、下の一覧で1件のセットとしてまとめて管理できます。</p>' +
+'<div class="chips" id="plBulkChips" role="group" aria-label="一括作成する書式"></div>' +
+'<p><button type="button" class="btn" id="plBulkCreate">選んだ書式を同じ番号で一括作成する</button></p>' +
+'<div id="plBulkMsg"></div>' +
 '<h2>書式の登録・編集</h2>' +
 '<label for="plFmtName">書式名</label><input type="text" id="plFmtName" placeholder="例：○○病院 倫理委員会書式">' +
 '<label for="plFmtItems">項目（1行に1項目）</label><textarea id="plFmtItems" rows="6"></textarea>' +
 '<p><button type="button" class="btn sub" id="plFmtAdd">書式を登録</button></p>' +
+'<div id="plSetEdit"></div>' +
 '<h2>保存済みの申請書類（受付番号順）</h2><div id="plList"></div>';
 var currentId = null;
 var currentReceipt = null;
@@ -3648,19 +4263,8 @@ $("#plApplyDate").value = (p && p.applyDate) || todayStr();
 $("#plPeriodStart").value = (p && p.periodStart) || "";
 $("#plPeriodEnd").value = (p && p.periodEnd) || "";
 }
-function refreshList(){
-ensurePlanNumbers();
-var list = sortedPlans();
-$("#plList").innerHTML = list.map(function(p){
-var meta = [];
-if (p.applyDate) meta.push("申請日 "+warekiDate(p.applyDate));
-var per = warekiPeriod(p.periodStart, p.periodEnd);
-if (per) meta.push("研究期間 "+per);
-meta.push(esc(p.format));
-return '<div class="listitem"><span class="pl-num">'+esc(p.receiptNo||"番号なし")+'</span><span class="grow">'+esc(p.title||"（無題）")+'<br><span class="pl-meta">'+meta.join(" ／ ")+'</span></span><button type="button" class="btn sub sm" data-load="'+p.id+'">開く</button><button type="button" class="btn sub sm" data-refl="'+p.id+'">再反映</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
-}).join("") || '<p class="small">まだ保存はありません。</p>';
-$$("[data-load]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
-var p = store.data.plans.filter(function(x){ return x.id===b.dataset.load;})[0]; if (!p) return;
+/* 書類をエディタに開く（一覧・セット内切り替えで共用） */
+function loadPlan(p){
 currentId = p.id; currentReceipt = p.receiptNo || null;
 var idx = formats().findIndex(function(f){ return f.name===p.format;});
 if (idx>=0){ legacyFmt = null; $("#plFormat").value = idx; }
@@ -3668,6 +4272,108 @@ else legacyFmt = { name: p.format, items: Object.keys(p.values||{}) };
 setMeta(p);
 buildFields(p.values);
 updateReceiptLabel();
+renderSetNav();
+}
+/* 編集中の書類がセットに属するとき、同じセットの他の書類への切り替えボタンを出す */
+function renderSetNav(){
+var nav = $("#plSetNav"); if (!nav) return;
+var cur = currentId? store.data.plans.filter(function(x){ return x.id===currentId;})[0]: null;
+if (!cur || !cur.setId){ nav.innerHTML = ""; return; }
+var members = setMembers(cur.setId);
+if (members.length < 2){ nav.innerHTML = ""; return; }
+nav.innerHTML = '<div class="pl-setnav"><span class="lb">同じセット（'+esc(cur.receiptNo||"")+'）の書類：</span>' +
+members.map(function(m){
+var on = m.id===cur.id;
+return '<button type="button" class="btn '+(on? "": "sub ")+'sm" data-setgo="'+m.id+'"'+(on? ' aria-current="true"': "")+'>'+esc(fmtShort(m.format))+'</button>';
+}).join("") + '</div>';
+$$("[data-setgo]", nav).forEach(function(b){ b.addEventListener("click", function(){
+var p = store.data.plans.filter(function(x){ return x.id===b.dataset.setgo;})[0]; if (!p) return;
+loadPlan(p);
+$("#plMsg").innerHTML = '<div class="notice">同じセットの'+esc(fmtShort(p.format))+'（受付番号 '+esc(p.receiptNo||"")+'）に切り替えました。</div>';
+var navEl = $("#plSetNav"); if (navEl) navEl.scrollIntoView({block:"nearest"});
+});});
+}
+/* セットの共通項目（課題名・申請日・研究期間）を全書類へまとめて修正するフォーム */
+var editingSetId = null;
+function showSetEdit(setId){
+var members = setMembers(setId);
+if (!members.length) return;
+editingSetId = setId;
+var p0 = members[0];
+$("#plSetEdit").innerHTML =
+'<div class="card"><h3 style="margin-top:0">セットの共通項目を修正（受付番号 '+esc(p0.receiptNo||"")+'・全'+members.length+'書類）</h3>' +
+'<p class="small">課題名・申請日・研究期間を、セット内の全書類にまとめて反映します。各書類固有の項目（判定・条件など）は変わりません。</p>' +
+'<label for="seTitle">研究課題名（共通）</label><input type="text" id="seTitle" value="'+esc(p0.title||"")+'">' +
+'<div class="formgrid c3"><div><label for="seApplyDate">申請日</label><input type="date" id="seApplyDate" value="'+esc(p0.applyDate||"")+'"></div>' +
+'<div><label for="sePeriodStart">研究期間（開始）</label><input type="date" id="sePeriodStart" value="'+esc(p0.periodStart||"")+'"></div>' +
+'<div><label for="sePeriodEnd">研究期間（終了）</label><input type="date" id="sePeriodEnd" value="'+esc(p0.periodEnd||"")+'"></div></div>' +
+'<p style="margin:.7rem 0 0"><button type="button" class="btn" id="seSave">全書類に反映して保存</button> <button type="button" class="btn ghost" id="seCancel">キャンセル</button></p></div>';
+$("#seCancel").addEventListener("click", function(){ editingSetId = null; $("#plSetEdit").innerHTML = ""; });
+$("#seSave").addEventListener("click", function(){
+var title = $("#seTitle").value.trim();
+var ad = $("#seApplyDate").value || todayStr();
+var ps = $("#sePeriodStart").value || "";
+var pe = $("#sePeriodEnd").value || "";
+var per = warekiPeriod(ps, pe);
+setMembers(editingSetId).forEach(function(p){
+p.title = title; p.applyDate = ad; p.periodStart = ps; p.periodEnd = pe;
+p.updated = new Date().toISOString();
+Object.keys(p.values||{}).forEach(function(k){
+if (k==="課題名" || k==="研究課題名") p.values[k] = title;
+else if (/研究期間/.test(k)) p.values[k] = per;
+else if (k==="実施計画" && /(^|\n)期間：/.test(p.values[k])) p.values[k] = p.values[k].replace(/(^|\n)期間：[^\n]*/, "$1期間："+per);
+});
+});
+store.save();
+var sid = editingSetId; editingSetId = null; $("#plSetEdit").innerHTML = "";
+refreshList(); refreshSrc(); renderCounts();
+var cur = currentId? store.data.plans.filter(function(x){ return x.id===currentId;})[0]: null;
+if (cur && cur.setId===sid){ setMeta(cur); buildFields(cur.values); }
+$("#plMsg").innerHTML = '<div class="notice">セットの共通項目を全書類に反映しました。</div>';
+window.scrollTo({top:0, behavior:"smooth"});
+});
+var card = $("#plSetEdit .card"); if (card) card.scrollIntoView({block:"nearest"});
+}
+function refreshList(){
+ensurePlanNumbers();
+var groups = planGroups();
+function metaOf(p, withFormat){
+var meta = [];
+if (p.applyDate) meta.push("申請日 "+warekiDate(p.applyDate));
+var per = warekiPeriod(p.periodStart, p.periodEnd);
+if (per) meta.push("研究期間 "+per);
+if (withFormat) meta.push(esc(p.format));
+return meta;
+}
+function memberRow(p, inSet){
+var main = inSet? esc(fmtShort(p.format))+"（"+esc(p.format)+"）": esc(p.title||"（無題）");
+var sub = inSet? esc(p.title||"（無題）"): metaOf(p, true).join(" ／ ");
+return '<div class="listitem'+(inSet? " pl-member": "")+'">'+(inSet? "": '<span class="pl-num">'+esc(p.receiptNo||"番号なし")+'</span>')+'<span class="grow">'+main+'<br><span class="pl-meta">'+sub+'</span></span><button type="button" class="btn sub sm" data-load="'+p.id+'">開く</button><button type="button" class="btn sub sm" data-refl="'+p.id+'">再反映</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
+}
+$("#plList").innerHTML = groups.map(function(g){
+if (g.setId && g.members.length >= 2){
+var p0 = g.members[0];
+var head = '<div class="pl-sethead"><span class="pl-num">'+esc(p0.receiptNo||"番号なし")+'</span><span class="pl-setbadge">セット（'+g.members.length+'書類）</span><span class="grow">'+esc(p0.title||"（無題）")+'<br><span class="pl-meta">'+metaOf(p0, false).join(" ／ ")+'</span></span><button type="button" class="btn sub sm" data-setedit="'+g.setId+'">共通項目を修正</button><button type="button" class="btn ghost sm" data-setdel="'+g.setId+'">セットを削除</button></div>';
+return head + g.members.map(function(p){ return memberRow(p, true); }).join("");
+}
+return g.members.map(function(p){ return memberRow(p, false); }).join("");
+}).join("") || '<p class="small">まだ保存はありません。</p>';
+$$("[data-setedit]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){ showSetEdit(b.dataset.setedit); });});
+$$("[data-setdel]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
+var sid = b.dataset.setdel;
+var members = setMembers(sid);
+var no = members.length? members[0].receiptNo: "";
+var wasCurrent = currentId && members.some(function(m){ return m.id===currentId; });
+store.data.plans = store.data.plans.filter(function(x){ return x.setId!==sid; });
+store.save();
+if (editingSetId===sid){ editingSetId = null; $("#plSetEdit").innerHTML = ""; }
+if (wasCurrent){ currentId = null; currentReceipt = null; legacyFmt = null; setMeta(null); buildFields(null); }
+refreshList(); refreshSrc(); updateReceiptLabel(); renderCounts(); renderSetNav();
+$("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(no||"")+' のセット（'+members.length+'書類）を削除しました。この番号は再利用されません。</div>';
+});});
+$$("[data-load]", $("#plList")).forEach(function(b){ b.addEventListener("click", function(){
+var p = store.data.plans.filter(function(x){ return x.id===b.dataset.load;})[0]; if (!p) return;
+loadPlan(p);
 $("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(p.receiptNo||"")+' の書類を開きました。</div>';
 window.scrollTo({top:0, behavior:"smooth"});
 });});
@@ -3691,7 +4397,7 @@ var delId = b.dataset.del;
 var gone = store.data.plans.filter(function(x){ return x.id===delId;})[0];
 store.data.plans = store.data.plans.filter(function(x){ return x.id!==delId;}); store.save();
 if (currentId===delId){ currentId = null; currentReceipt = null; legacyFmt = null; setMeta(null); buildFields(null); }
-refreshList(); refreshSrc(); updateReceiptLabel(); renderCounts();
+refreshList(); refreshSrc(); updateReceiptLabel(); renderCounts(); renderSetNav();
 $("#plMsg").innerHTML = '<div class="notice">受付番号 '+esc(gone && gone.receiptNo? gone.receiptNo: "")+' の書類を削除しました。この番号は再利用されません。</div>';
 });});
 }
@@ -3764,7 +4470,7 @@ step();
 });
 $("#plNew").addEventListener("click", function(){
 currentId = null; currentReceipt = null; legacyFmt = null;
-setMeta(null); buildFields(null); updateReceiptLabel();
+setMeta(null); buildFields(null); updateReceiptLabel(); renderSetNav();
 $("#plMsg").innerHTML = '<div class="notice">新規の申請書類を作成します。保存すると受付番号が自動で割り振られます。</div>';
 window.scrollTo({top:0, behavior:"smooth"});
 });
@@ -3780,8 +4486,72 @@ var no = assignReceiptNo(c.applyDate);
 var np = { id: uid(), receiptNo: no, title: title, format: c.format, values: c.values, applyDate: c.applyDate, periodStart: c.periodStart, periodEnd: c.periodEnd, updated: new Date().toISOString()};
 store.data.plans.push(np); currentId = np.id; currentReceipt = no;
 }
-store.save(); refreshList(); refreshSrc(); renderCounts(); updateReceiptLabel();
+store.save(); refreshList(); refreshSrc(); renderCounts(); updateReceiptLabel(); renderSetNav();
 $("#plMsg").innerHTML = '<div class="notice">保存しました。受付番号は '+esc(currentReceipt||"")+' です。</div>';
+});
+/* ---- 様式第1号〜第4号の一括作成（同じ受付番号・1セット） ---- */
+var bulkSel = [true, true, true, true];
+function renderBulkChips(){
+var box = $("#plBulkChips"); if (!box) return;
+box.innerHTML = KOTO_FORMATS.map(function(f, i){
+return '<button type="button" data-bulk="'+i+'" aria-pressed="'+(bulkSel[i]? "true": "false")+'">'+esc(fmtShort(f.name))+"（"+esc(f.spec.title)+"）"+'</button>';
+}).join("");
+$$("[data-bulk]", box).forEach(function(b){ b.addEventListener("click", function(){
+var i = parseInt(b.dataset.bulk, 10);
+bulkSel[i] = !bulkSel[i];
+b.setAttribute("aria-pressed", bulkSel[i]? "true": "false");
+});});
+}
+$("#plBulkCreate").addEventListener("click", function(){
+var chosen = KOTO_FORMATS.filter(function(f, i){ return bulkSel[i]; });
+if (!chosen.length){ $("#plBulkMsg").innerHTML = '<div class="notice warnbox">作成する書式を少なくとも1つ選んでください。</div>'; return; }
+var c = collect();
+var pool = {};
+var src = findSource();
+if (src){
+var allItems = {};
+GENERIC_FORMAT.concat(KOTO_ITEMS_AB).forEach(function(it){ allItems[it] = 1; });
+var sv = sourceValues(src, Object.keys(allItems));
+Object.keys(sv).forEach(function(k){ if (sv[k]) pool[k] = sv[k]; });
+}
+Object.keys(c.values).forEach(function(k){ if (c.values[k] && String(c.values[k]).trim()) pool[k] = c.values[k]; });
+var title = pool["研究課題名"] || pool["課題名"] || c.values["研究課題名"] || c.values[c.items[0]] || "";
+if (title && !pool["研究課題名"]) pool["研究課題名"] = title;
+if (title && !pool["課題名"]) pool["課題名"] = title;
+var no = assignReceiptNo(c.applyDate);
+var setId = uid();
+var synth = { kind:"plan", obj:{ values: pool, title: title, periodStart: c.periodStart, periodEnd: c.periodEnd } };
+var pt = warekiPeriod(c.periodStart, c.periodEnd);
+var created = [];
+var i = 0;
+function step(){
+if (i >= chosen.length){
+store.save(); refreshList(); refreshSrc(); renderCounts(); updateReceiptLabel();
+if (created.length) loadPlan(created[0]);
+var msg = '一括作成が完了しました。受付番号 '+esc(no)+' で '+created.length+'書類（'+created.map(function(p){ return fmtShort(p.format); }).join("・")+'）を1件のセットとして保存しました（番号は1つだけ使用）。下の一覧でセットとしてまとめて管理でき、「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で直せます。';
+$("#plBulkMsg").innerHTML = '<div class="notice">'+msg+'</div>';
+$("#plMsg").innerHTML = '<div class="notice">'+msg+'</div>';
+return;
+}
+var f = chosen[i];
+var vals = {};
+if (f.defaults) Object.keys(f.defaults).forEach(function(k){ vals[k] = f.defaults[k]; });
+var mapped = sourceValues(synth, f.items);
+Object.keys(mapped).forEach(function(k){ if (mapped[k]) vals[k] = mapped[k]; });
+f.items.forEach(function(it){
+if (!String(vals[it]||"").trim() && pt){
+if (/研究期間/.test(it)) vals[it] = pt;
+else if (it==="実施計画") vals[it] = "対象：\n期間："+pt;
+}
+});
+var np = { id: uid(), setId: setId, receiptNo: no, title: title, format: f.name, values: vals,
+applyDate: c.applyDate, periodStart: c.periodStart, periodEnd: c.periodEnd, updated: new Date().toISOString() };
+store.data.plans.push(np); created.push(np);
+i++;
+$("#plBulkMsg").innerHTML = '<div class="notice">一括作成中… '+i+' / '+chosen.length+' 件（'+esc(fmtShort(f.name))+'・受付番号 '+esc(no)+'）</div>';
+setTimeout(step, 30);
+}
+step();
 });
 function planHeaderLines(c){
 var no = currentReceipt || "（保存時に自動で割り振ります）";
@@ -3860,7 +4630,7 @@ $("#plMsg").innerHTML = '<div class="notice">書式「'+esc(name)+'」を登録�
 });
 ipInit("plIp", { onChange: function(items){ pasteSrcs = items.slice(); var cur = $("#plSrc").value; refreshSrc(); if (cur) $("#plSrc").value = cur; } });
 ipWire("plIp");
-refreshFormats(); refreshSrc(); setMeta(null); buildFields(null); updateReceiptLabel(); refreshList();
+refreshFormats(); refreshSrc(); setMeta(null); buildFields(null); updateReceiptLabel(); refreshList(); renderBulkChips();
 }
 </script>
 <script>
@@ -3927,8 +4697,10 @@ function renderOtherView(el){
 function ovResearchPlan(body){
   migrateResearchPlans();
   var currentId = null;
+  var rpSt = designState("rp"); rpSt.mode = "auto"; rpSt.key = ""; rpSt.autoKey = ""; rpSt.autoReason = ""; rpSt.detected = false;
   body.innerHTML =
   '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」タブ（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理タブでの作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  designPickerHtml("rp") +
   '<div id="rpFields"></div>' +
   '<p><button type="button" class="btn" id="rpSave">保存する</button> ' +
   '<button type="button" class="btn sub" id="rpNew">新規作成</button> ' +
@@ -3955,6 +4727,10 @@ function ovResearchPlan(body){
     $$("[data-rload]", body).forEach(function(b){ b.addEventListener("click", function(){
       var p = store.data.researchPlans.filter(function(x){ return x.id===b.dataset.rload; })[0]; if (!p) return;
       currentId = p.id; buildFields(p.values);
+      var dk = designKeyFromLabelText(p.values && p.values["研究デザイン"]);
+      var st2 = designState("rp");
+      if (dk){ st2.mode = "manual"; st2.key = dk; } else { st2.mode = "auto"; st2.key = ""; st2.autoKey = ""; st2.autoReason = ""; st2.detected = false; }
+      designPickerPaint("rp");
       $("#rpMsg").innerHTML = '<div class="notice">研究計画書を開きました。</div>';
       window.scrollTo({top:0, behavior:"smooth"});
     }); });
@@ -3986,6 +4762,8 @@ function ovResearchPlan(body){
   });
   $("#rpNew").addEventListener("click", function(){
     currentId = null; buildFields(null);
+    var st3 = designState("rp"); st3.mode = "auto"; st3.key = ""; st3.autoKey = ""; st3.autoReason = ""; st3.detected = false;
+    designPickerPaint("rp");
     $("#rpMsg").innerHTML = '<div class="notice">新規の研究計画書を作成します。</div>';
     window.scrollTo({top:0, behavior:"smooth"});
   });
@@ -3996,6 +4774,10 @@ function ovResearchPlan(body){
     download("研究計画書.doc", wordDocHtml("研究計画書", bodyHtml), "application/msword");
   });
   buildFields(null); refreshList();
+  designPickerWire("rp", {
+    getText: function(){ return GENERIC_FORMAT.map(function(it, i){ var e = document.getElementById("rpF"+i); return e? (it+"："+e.value): ""; }).join("\n"); },
+    onResolve: function(d){ if (d){ var idx = GENERIC_FORMAT.indexOf("研究デザイン"); var ta = document.getElementById("rpF"+idx); if (ta && ta.value !== d.label) ta.value = d.label; } }
+  });
   if (typeof aiMountPlan==="function") aiMountPlan();
 }
 
@@ -4573,7 +5355,7 @@ function ovWriting(body){
   '<h2>著者管理（CRediT）</h2>' +
   '<div class="row"><div><label for="auName">著者名</label><input type="text" id="auName"></div>' +
   '<div><label for="auAff">所属</label><input type="text" id="auAff"></div>' +
-  '<div><label for="auRole">役割（CRediT）</label><select id="auRole"><option>Conceptualization（着想）</option><option>Methodology（方法論）</option><option>Formal analysis（解析）</option><option>Investigation（調査実施）</option><option>Data curation（データ整理）</option><option>Writing – original draft（原稿執筆）</option><option>Writing – review & editing（校閲・編集）</option><option>Supervision（指導）</option><option>Project administration（研究管理）</option><option>Funding acquisition（資金獲得）</option></select></div>' +
+  '<div><label for="auRole">役割（CRediT）</label><select id="auRole"><option>Conceptualization（着想）</option><option>Methodology（方法論）</option><option>Formal analysis（解析）</option><option>Investigation（調査実施）</option><option>Data curation（データ整理）</option><option>Writing – original draft（原稿執筆）</option><option>Writing – review & editing（校閲・編集）</option><option>Supervision（指導）</option><option>Project administration（研究管理）</option><option>Funding acquisition（資金獲得）</option><option>Resources（資源の提供）</option><option>Software（ソフトウェア）</option><option>Validation（検証）</option><option>Visualization（可視化）</option></select></div>' +
   '<div class="fixed"><button type="button" class="btn sub" id="auAdd">著者を追加</button></div></div><div id="auList"></div>' +
   '<h2>カバーレター</h2>' +
   '<div class="row"><div><label for="clJournal">投稿先ジャーナル名</label><input type="text" id="clJournal"></div>' +
@@ -5121,6 +5903,13 @@ if (src) parts.push("\n" + Object.keys(src.sections || {}).map(function(k){ retu
 if (pasteText) parts.push("\n" + pasteText);
 var source = parts.join("\n\n");
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。各項目は、見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、その後に本文を続けてください。資料にない項目は本文を「未記載」としてください。数値は資料の表記のまま使ってください。\n\n" + source.slice(0, 12000);
+if (!isPaper){
+var briefEl = document.getElementById(tab + "Brief");
+var briefTx = briefEl? briefEl.value.trim(): "";
+if (briefTx) user = "作成の希望（ユーザーの指定内容）：「" + briefTx + "」\nこの指定に沿って作成してください。ただし、資料にない数値・事実は書かないでください。\n\n" + user;
+}
+var dsnAi = (typeof designResolve==="function")? designResolve(tab): null;
+if (dsnAi) user = "研究デザイン：「" + dsnAi.label + "」（" + (dsnAi.how==="auto"? "自動判定": "手動選択") + "）。このデザインの分類と用語に沿って作成してください。\n\n" + user;
 aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
 var p = splitSections(txt);
 var filled = [];
@@ -5300,7 +6089,7 @@ var raw = $("#rvComment").value.trim();
 if (!raw){ out.innerHTML = '<div class="notice warnbox">査読コメントを入力してください。</div>'; return;}
 var user = "次の査読コメントへの回答文の下書きを作成してください。コメントごとに「コメントNへの回答」として分け、丁寧な文体で、指摘への感謝→対応内容→修正箇所の順に書いてください。具体的な対応内容や数値は事実を作らず、の空欄で示してください。コメントに書かれていない数値・結果を新たに書かないでください。\n\n" + raw;
 aiRunInto(out, { system: AI_SYS, user: user, source: raw, fallback: function(){ var b = document.getElementById("rvClassify"); if (b) b.click(); }, onPass: function(txt){
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる回答文の下書き</h3><p class="small">数値チェック済み：下書き中の数値はコメントに存在する数値だけです。の空欄に実際の対応内容を記入してください。</p><label for="rvAiText">下書き（編集できます）</label><textarea id="rvAiText" rows="10">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="rvAiToResp">「回答文（手入力・編集用）」の欄に反映する</button></p></div>';
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる回答文の下書き</h3><p class="small">数値チェック済み：下書き中の数値はコメントに存在する数値だけです。【　】の空欄に実際の対応内容を記入してください。</p><label for="rvAiText">下書き（編集できます）</label><textarea id="rvAiText" rows="10">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="rvAiToResp">「回答文（手入力・編集用）」の欄に反映する</button></p></div>';
 $("#rvAiToResp").addEventListener("click", function(){ $("#rvResponse").value = $("#rvAiText").value;});
 }});
 });
@@ -5345,7 +6134,15 @@ if (d){ srcTitle = d.title || ""; srcText = Object.keys(d.sections || {}).map(fu
 }
 if (!srcText.trim() && pasteText) srcText = pasteText;
 if (!srcText.trim()){ out.innerHTML = '<div class="notice warnbox">元の下書きを選ぶか、資料を追加してください。</div>'; return;}
-var user = "次の原稿をもとに、" + (kind==="slide"? "発表スライド": "ポスター") + "の文章下書きを作成してください。セクションごとに見出し（背景・目的／方法／結果／考察／結論）を付け、各セクションは箇条書き中心の簡潔な文にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+var user;
+if (kind==="slide"){
+var nEl = document.getElementById("prSlides"), mEl = document.getElementById("prMinutes");
+var n = nEl? Math.min(30, Math.max(3, parseInt(nEl.value, 10) || 11)): 11;
+var mins = mEl? Math.min(60, Math.max(1, parseInt(mEl.value, 10) || 10)): 10;
+user = "次の原稿をもとに、発表スライドの文章下書きを、指定のスライド枚数（" + n + "枚）と発表時間（合計" + mins + "分）に合わせて作成してください。スライドごとに「スライド番号・見出し・本文（箇条書き中心の簡潔な文）」と、そのスライドの「発表者ノート」（話す内容と目安時間。合計が" + mins + "分に収まるよう配分する）をセットで書いてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+} else {
+user = "次の原稿をもとに、ポスターの文章下書きを作成してください。セクションごとに見出し（背景・目的／方法／結果／考察／結論）を付け、各セクションは箇条書き中心の簡潔な文にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+}
 aiRunInto(out, { system: AI_SYS, user: user, source: srcText, fallback: function(){ var b = document.getElementById(document.getElementById("prSrc").value? "prGen": "prGenPaste"); if (b) b.click(); }, onPass: function(txt){
 out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる発表資料の文章下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて原稿に存在する数値です。構成案の作成・保存は通常のボタンから行ってください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
 }});
