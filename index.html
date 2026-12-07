@@ -31,7 +31,7 @@
 --sal:env(safe-area-inset-left,0px);
 --sar:env(safe-area-inset-right,0px);
 --topbar-h:57px;
---header-h:128px;
+--header-h:57px;
 /* Section colors (通常版と同一): each work area owns one color. */
 --c-home:#00854a; --c-home-strong:#00693a;
 --c-papers:#2563a8; --c-papers-strong:#1c4c84;
@@ -156,16 +156,27 @@ padding:.35rem.85rem;min-height:40px;cursor:pointer;font-weight:700;flex:0 0 aut
 .topbar .ttl{font-size:.86rem}
 .topbar button{padding:.3rem.6rem;font-size:.88rem}
 }
-.tabbar{background:var(--surface);border-bottom:1px solid var(--line);
-display:flex;flex-wrap:wrap;gap:2px;padding:.4rem calc(.5rem + var(--sar)) .4rem calc(.5rem + var(--sal))}
-.tabbar button{flex:1 1 18%;min-height:56px;border:0;background:transparent;color:var(--ink2);cursor:pointer;
-border-radius:10px;font-size:.8rem;font-weight:600;padding:.3rem.1rem;line-height:1.25}
-.tabbar button .ic{display:block;line-height:1.1;color:var(--tc,var(--ink2))}
-.tabbar button .ic svg{width:22px;height:22px}
-.tabbar button[aria-selected="true"] .ic{color:#fff}
 .topbar button svg{width:16px;height:16px;vertical-align:-3px;margin-right:.3rem}
 h1 svg.luc{width:22px;height:22px;vertical-align:-3px;margin-right:.15rem}
-.tabbar button[aria-selected="true"]{background:var(--tc,var(--accent));color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* 画面移動はホーム画面からのみ（上部タブバーは廃止）。各機能画面の
+   先頭に置く「ホームに戻る」ボタンでホームへ戻る。 */
+.home-back{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 .9rem;min-height:44px;
+padding:.45rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+color:var(--accent-strong,var(--accent));cursor:pointer;font-weight:700;font-size:.95rem}
+.home-back svg{width:18px;height:18px}
+/* AssistiveTouch風フローティング・ホームボタン：ドラッグで画面内の
+   どこへでも動かせ、位置は設定に保存されて次回も同じ場所に出る。
+   初期位置は画面右上。しばらく触らないと半透明になって作業の邪魔を
+   しない。モーダル（z-index:80）より下、ヘッダー（40）より上に置く。 */
+.fab-home{position:fixed;top:calc(var(--sat) + 70px);right:14px;left:auto;z-index:60;
+width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+background:var(--accent);color:#fff;cursor:grab;display:flex;align-items:center;justify-content:center;
+box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:.88;touch-action:none;-webkit-user-select:none;user-select:none;
+transition:opacity .35s ease;padding:0}
+.fab-home svg{width:26px;height:26px;pointer-events:none}
+.fab-home.idle{opacity:.45}
+.fab-home.dragging{cursor:grabbing;opacity:1;transition:none}
+@media (prefers-reduced-motion: reduce){.fab-home{transition:none}}
 main{max-width:1060px;margin:0 auto;padding:1.1rem calc(1rem + var(--sar)) calc(4rem + var(--sab)) calc(1rem + var(--sal))}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 @media (min-width:900px){.statgrid{grid-template-columns:repeat(5,1fr)}}
@@ -175,8 +186,6 @@ main{max-width:1060px;margin:0 auto;padding:1.1rem calc(1rem + var(--sar)) calc(
 section.tab{display:none}
 section.tab.active{display:block}
 @media (min-width:900px){
-.tabbar{flex-wrap:nowrap}
-.tabbar button{flex:1 1 0;font-size:.82rem}
 main{padding:1.2rem calc(1.4rem + var(--sar)) calc(4rem + var(--sab)) calc(1.4rem + var(--sal))}
 }
 /* landscape phones / tablets: two-column content where useful */
@@ -352,6 +361,87 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
    JavaScriptから click() を呼んでも（「＋」メニューの「ファイルを選ぶ」経由）
    ピッカーが開かないことがあるため。全画面のファイル入力に共通で使う。 */
 .filevh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0!important;opacity:0;white-space:nowrap}
+/* ===== ホーム画面（大手サービス型レイアウト） =====
+   楽天など大手サービスのホームと同じ考え方で、上から
+   「検索バー → 登録状況（ダッシュボード）→ よく使う機能の大きな
+   タイル → 全機能のアイコングリッド → 進め方 → 最近のもの」の順に
+   並べ、探す・状況を見る・機能へ進む、がすべて1〜2タップで済む
+   構成にする。色は従来どおり白基調＋銀行グリーン＋機能色。 */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.home-h{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:1.5rem 0 .55rem}
+.home-h h2{margin:0;font-size:1.12rem}
+.home-h .small{white-space:nowrap}
+/* 検索バー（最上部・大きめ） */
+.home-search{margin-top:0;padding:1rem 1.1rem}
+.home-search-label{display:block;font-weight:800;font-size:1.02rem;margin:0 0 .55rem}
+.home-search-row{display:flex;gap:.55rem;align-items:stretch}
+.home-search-row input[type="search"]{flex:1 1 auto;min-width:0;min-height:56px;font-size:1.02rem;border-radius:14px;border-width:1.5px}
+.home-search-row .btn{flex:0 0 auto;min-height:56px;padding:.6rem 1.5rem;border-radius:14px;font-size:1rem}
+.home-kw{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.65rem}
+.home-kw .lb{font-size:.82rem;color:var(--ink2);font-weight:700}
+.home-kw button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:.2rem .8rem;cursor:pointer;font-size:.86rem;font-weight:600}
+.home-kw button:hover{border-color:var(--accent);color:var(--accent-strong)}
+.home-search-note{margin:.6rem 0 0}
+/* 登録データ（ダッシュボード） */
+.home-dash-head{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.home-dash-head h3{margin:0}
+.home-total{font-size:.9rem;color:var(--ink2);font-weight:600}
+.home-total b{font-size:1.3rem;color:var(--accent-strong);font-variant-numeric:tabular-nums;margin:0 .1rem}
+.home-dash .statgrid{margin-top:.7rem}
+/* よく使う機能（大きなタイル） */
+.home-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.home-qtile{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;cursor:pointer;box-shadow:var(--shadow);text-align:left;color:var(--ink);font:inherit;min-height:128px;width:100%}
+.home-qtile:hover{border-color:var(--tc,var(--accent))}
+.home-qtile:active{transform:scale(.985)}
+.home-qtile .qic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--tc,var(--accent)) 13%,var(--surface));color:var(--tc-strong,var(--accent-strong))}
+.home-qtile .qic svg{width:25px;height:25px}
+.home-qtile .qt{font-weight:800;font-size:1rem;line-height:1.35}
+.home-qtile .qd{font-size:.82rem;color:var(--ink2);line-height:1.45}
+.home-qtile .qgo{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--tc-strong,var(--accent-strong))}
+/* すべての機能（アイコングリッド） */
+.home-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.home-stile{display:flex;flex-direction:column;align-items:center;gap:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.95rem .45rem .8rem;cursor:pointer;box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:center;min-height:118px}
+.home-stile:hover{border-color:var(--tc,var(--accent))}
+.home-stile:active{transform:scale(.97)}
+.home-stile .sic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--tc,var(--accent)) 13%,var(--surface));color:var(--tc-strong,var(--accent-strong))}
+.home-stile .sic svg{width:26px;height:26px}
+.home-stile .st{font-weight:700;font-size:.9rem;line-height:1.35}
+.home-stile .sd{font-size:.72rem;color:var(--ink2);line-height:1.4}
+/* 研究の進め方（ステップ） */
+.home-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.home-step{display:flex;gap:.65rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem .95rem;cursor:pointer;box-shadow:var(--shadow);text-align:left;color:var(--ink);font:inherit;width:100%}
+.home-step:hover{border-color:var(--accent)}
+.home-step .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-variant-numeric:tabular-nums}
+.home-step .st-t{font-weight:700;line-height:1.35}
+.home-step .st-d{font-size:.8rem;color:var(--ink2);line-height:1.45}
+/* 収録ライブラリ カード */
+.home-lib-stats{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+.home-recent-date{font-size:.78rem;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (min-width:700px){
+.home-svc{grid-template-columns:repeat(5,1fr)}
+.home-steps{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:900px){
+.home-quick{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:400px){
+.home-svc{grid-template-columns:repeat(3,1fr);gap:.45rem}
+.home-stile{min-height:108px;padding:.8rem .3rem .7rem}
+.home-search-row .btn{padding:.6rem 1rem}
+}
+/* レイアウト設定との連動：ワイド固定ではグリッドを広げ、1カラム固定では詰める */
+@media (min-width:700px){
+body.layout-wide .home-svc{grid-template-columns:repeat(5,1fr)}
+body.layout-wide .home-quick{grid-template-columns:repeat(4,1fr)}
+body.layout-wide .home-steps{grid-template-columns:repeat(4,1fr)}
+}
+body.layout-narrow .home-quick{grid-template-columns:repeat(2,1fr)}
+body.layout-narrow .home-svc{grid-template-columns:repeat(3,1fr)}
+body.layout-narrow .home-steps{grid-template-columns:1fr}
+body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
+@media (prefers-reduced-motion: reduce){
+.home-qtile:active,.home-stile:active{transform:none}
+}
 </style>
 </head>
 <body>
@@ -362,12 +452,13 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 <button type="button" id="btnGuide"><svg class="luc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>使い方</button>
 <button type="button" id="btnSettings"><svg class="luc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/></svg>設定</button>
 </header>
-<nav class="tabbar" id="tabbar" aria-label="機能タブ"></nav>
 </div>
 <main id="main"></main>
 <footer>
-<p>このアプリは、あなたの端末の中だけで動きます。データがサーバーへ送信されたり、他の端末と同期されたりすることはありません（「設定」で自分のAPIキーを登録した場合のみ、AI生成の対象文章が選んだ提供先へ直接送信されます）。下書きやデータはこの端末のブラウザ内（localStorage）にのみ保存されます。ブラウザのデータを消去すると下書きも消えるため、「その他」タブのバックアップ書き出しを定期的にご利用ください。</p>
+<p>このアプリは、あなたの端末の中だけで動きます。データがサーバーへ送信されたり、他の端末と同期されたりすることはありません（「設定」で自分のAPIキーを登録した場合のみ、AI生成の対象文章が選んだ提供先へ直接送信されます）。下書きやデータはこの端末のブラウザ内（localStorage）にのみ保存されます。ブラウザのデータを消去すると下書きも消えるため、ホーム画面の「その他」から開けるバックアップ書き出しを定期的にご利用ください。</p>
 </footer>
+
+<button type="button" class="fab-home" id="fabHome" aria-label="ホームに戻る（ドラッグで移動できます）" title="ホームに戻る（ドラッグで移動）"><svg class="luc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
 
 <div class="modal" id="modalGuide" role="dialog" aria-modal="true" aria-label="使い方">
 <div class="box">
@@ -406,7 +497,7 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 </select>
 <h3>AI連携（任意・自分のAPIキー）</h3>
 <p class="small">このアプリ自体にはAIは入っていません。標準では、すべての生成機能は端末内のルール処理で動きます。<b>自分のAPIキーを登録した場合だけ</b>、あなたの端末から、あなたが選んだ提供先（OpenAI／Anthropic／Google Gemini）のAIへ<b>直接</b>つながり、AI生成が選べるようになります。このアプリ側のサーバーは介在しません（当アプリにはサーバー自体がありません）。そのため、AI生成を実行すると、対象の文章（添削する文章、組み立て元の資料など）が、選んだ提供先に送信されます。患者情報など、外部に出してはいけない内容を含む文章ではAI生成を使わないでください。</p>
-<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（教科書タブ）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問（その他）／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
+<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（教科書・論文）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問（その他）／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
 <label for="aiProvider">提供先</label>
 <select id="aiProvider">
 <option value="openai">OpenAI（ChatGPTのAPI）</option>
@@ -996,7 +1087,7 @@ var store = (function(){
   if (!data.analyses) data.analyses = [];     /* 保存済み解析（自動解析の記録） */
   function save(){ try { localStorage.setItem(PREFIX+"store", JSON.stringify(data)); } catch(e){ alertSaveFail(); } }
   var warned=false;
-  function alertSaveFail(){ if(!warned){ warned=true; var d=document.createElement("div"); d.className="notice warnbox"; d.textContent="保存容量の上限に達した可能性があります。「その他」タブからバックアップを書き出し、不要な下書きを削除してください。"; document.querySelector("main").prepend(d); } }
+  function alertSaveFail(){ if(!warned){ warned=true; var d=document.createElement("div"); d.className="notice warnbox"; d.textContent="保存容量の上限に達した可能性があります。ホーム画面の「その他」からバックアップを書き出し、不要な下書きを削除してください。"; document.querySelector("main").prepend(d); } }
   return { data:data, save:save };
 })();
 function ensureData(){
@@ -1013,12 +1104,12 @@ function ensureData(){
    them as CSS variables, so every sticky element below sticks exactly
    under the header instead of a hard-coded pixel value. */
 function updateStickyOffsets(){
-  var tb = document.querySelector(".topbar"), nav = $("#tabbar"), head = document.querySelector(".apphead");
+  var tb = document.querySelector(".topbar"), nav = null, head = document.querySelector(".apphead");
   if (!tb) return;
   /* 小数点以下は切り上げる。切り捨てると sticky の貼り付き位置が
      実寸より僅かに小さくなり、バー同士が数px重なって見える。 */
   var th = Math.ceil(tb.getBoundingClientRect().height) || 57;
-  var nh = nav ? Math.ceil(nav.getBoundingClientRect().height) : 71;
+  var nh = nav ? Math.ceil(nav.getBoundingClientRect().height) : 0;
   var hh = head ? Math.ceil(head.getBoundingClientRect().height) : (th + nh);
   hh = Math.max(hh, th + nh);
   var root = document.documentElement.style;
@@ -1028,12 +1119,12 @@ function updateStickyOffsets(){
 window.addEventListener("resize", updateStickyOffsets);
 window.addEventListener("load", updateStickyOffsets);
 window.addEventListener("orientationchange", function(){ setTimeout(updateStickyOffsets, 60); setTimeout(updateStickyOffsets, 350); });
-/* ヘッダーの高さが変わるたび（タブバーの折り返し、文字サイズ変更、
+/* ヘッダーの高さが変わるたび（文字サイズ変更、
    セーフエリアの確定など）に自動で測り直し、--header-h を常に実寸に
    保つ（アンカー位置とリーダーバーの貼り付き位置のズレ・重なり防止）。 */
 if (window.ResizeObserver){
   var headRO = new ResizeObserver(function(){ updateStickyOffsets(); });
-  [".apphead", ".topbar", "#tabbar"].forEach(function(sel){
+  [".apphead", ".topbar"].forEach(function(sel){
     var n = document.querySelector(sel); if (n) headRO.observe(n);
   });
 }
@@ -1061,6 +1152,7 @@ function renderCounts(){
   var el = $("#settingsCounts"); if (el) el.textContent = t;
   var hc = [["#hcDrafts",d.drafts.length],["#hcAbstracts",d.abstracts.length],["#hcNotes",d.notes.length],["#hcPlans",d.plans.length],["#hcPres",d.presentations.length]];
   hc.forEach(function(p){ var n = $(p[0]); if (n) n.textContent = p[1]; });
+  var tot = $("#hcTotal"); if (tot) tot.textContent = d.drafts.length + d.abstracts.length + d.notes.length + d.plans.length + d.presentations.length;
 }
 
 /* ================= data loading ================= */
@@ -1119,14 +1211,10 @@ var TABS = [
 ];
 var currentTab = "home";
 function buildTabs(){
-  var bar = $("#tabbar"), main = $("#main");
+  /* 上部タブバーは廃止。画面移動はホーム画面のタイルからのみ行い、
+     各機能画面の先頭には「ホームに戻る」ボタンを置く。 */
+  var main = $("#main");
   TABS.forEach(function(t){
-    var b = document.createElement("button");
-    b.type="button"; b.setAttribute("role","tab"); b.dataset.tab=t.id; b.setAttribute("aria-label", t.long || t.name);
-    b.classList.add("tc-" + (t.tc || "home"));
-    b.innerHTML = '<span class="ic">'+iconSvg(t.icon)+'</span>'+esc(t.name);
-    b.addEventListener("click", function(){ switchTab(t.id); });
-    bar.appendChild(b);
     var sec = document.createElement("section");
     sec.className="tab"; sec.id="tab-"+t.id;
     main.appendChild(sec);
@@ -1135,7 +1223,6 @@ function buildTabs(){
 function switchTab(id){
   currentTab = id;
   document.body.dataset.tab = id;
-  $$("#tabbar button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab===id ? "true":"false"); });
   $$("section.tab").forEach(function(s){ s.classList.toggle("active", s.id==="tab-"+id); });
   window.scrollTo({top:0});
   if (id==="home") renderHome();
@@ -1148,7 +1235,20 @@ function switchTab(id){
   if (id==="pres") renderPres();
   if (id==="plan") renderPlan();
   if (id==="other") renderOther();
+  if (id !== "home") ensureHomeBack(id);
   renderCounts();
+}
+/* 各画面の描画は innerHTML で中身を作り直すため、「ホームに戻る」
+   ボタンは描画のたびに先頭へ差し込み直す（ホーム画面には置かない）。 */
+function ensureHomeBack(id){
+  var sec = $("#tab-"+id);
+  if (!sec || sec.querySelector(".home-back")) return;
+  var back = document.createElement("button");
+  back.type="button"; back.className="home-back";
+  back.innerHTML = iconSvg("home") + "ホームに戻る";
+  back.setAttribute("aria-label", "ホームに戻る");
+  back.addEventListener("click", function(){ switchTab("home"); });
+  sec.insertBefore(back, sec.firstChild);
 }
 
 /* ================= modals ================= */
@@ -1160,6 +1260,75 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeModals(); });
 $("#btnGuide").addEventListener("click", function(){ openModal("modalGuide"); });
+
+/* ===== AssistiveTouch風フローティング・ホームボタン =====
+   タップ＝ホームへ戻る／ドラッグ＝好きな場所へ移動。移動かタップかは
+   移動量（8px超でドラッグ）で区別する。位置は設定（端末内）に保存し、
+   次回起動時も同じ場所に出す。画面回転・リサイズ時は画面内に収める。 */
+(function(){
+  var fab = $("#fabHome"); if (!fab) return;
+  var SIZE = 52, EDGE = 6;
+  var idleTimer = null;
+  function wake(){
+    fab.classList.remove("idle");
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ fab.classList.add("idle"); }, 3500);
+  }
+  function clampPos(x, y){
+    var maxX = Math.max(EDGE, window.innerWidth - SIZE - EDGE);
+    var maxY = Math.max(EDGE, window.innerHeight - SIZE - EDGE);
+    return { x: Math.min(Math.max(EDGE, x), maxX), y: Math.min(Math.max(EDGE, y), maxY) };
+  }
+  function place(x, y){
+    var p = clampPos(x, y);
+    fab.style.left = p.x + "px"; fab.style.top = p.y + "px"; fab.style.right = "auto";
+    return p;
+  }
+  function restore(){
+    var s = store.data.settings;
+    if (s && s.fabPos && typeof s.fabPos.x === "number" && typeof s.fabPos.y === "number"){
+      var p = place(s.fabPos.x, s.fabPos.y);
+      s.fabPos = {x:p.x, y:p.y};
+    }
+    wake();
+  }
+  var drag = null;
+  fab.addEventListener("pointerdown", function(e){
+    wake();
+    var r = fab.getBoundingClientRect();
+    drag = { sx:e.clientX, sy:e.clientY, ox:r.left, oy:r.top, moved:false };
+    fab.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  fab.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) > 8){ drag.moved = true; fab.classList.add("dragging"); }
+    if (drag.moved) place(drag.ox + dx, drag.oy + dy);
+  });
+  function endDrag(e){
+    if (!drag) return;
+    var wasDrag = drag.moved; drag = null;
+    fab.classList.remove("dragging");
+    if (wasDrag){
+      var r = fab.getBoundingClientRect();
+      var p = place(r.left, r.top);
+      store.data.settings.fabPos = {x:p.x, y:p.y};
+      store.save();
+    } else {
+      switchTab("home");
+    }
+    wake();
+  }
+  fab.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); switchTab("home"); }
+  });
+  fab.addEventListener("pointerup", endDrag);
+  fab.addEventListener("pointercancel", function(){ drag = null; fab.classList.remove("dragging"); wake(); });
+  window.addEventListener("resize", restore);
+  window.addEventListener("orientationchange", function(){ setTimeout(restore, 120); });
+  restore();
+})();
 $("#btnSettings").addEventListener("click", function(){ renderCounts(); openModal("modalSettings"); });
 $("#setFont").addEventListener("change", function(){ store.data.settings.font=this.value; store.save(); applySettings(); });
 $("#setLayout").addEventListener("change", function(){ store.data.settings.layout=this.value; store.save(); applySettings(); });
@@ -1170,39 +1339,86 @@ $("#setLayout").addEventListener("change", function(){ store.data.settings.layou
 function renderHome(){
   var el = $("#tab-home"); if (el.dataset.done) { renderCounts(); return; }
   el.dataset.done = "1";
+  var SVC_DESC = {
+    library:"16冊を検索・リーダーで読む", quant:"自動解析・Table 1", qual:"頻出語・共起・コーディング",
+    paper:"下書きを作成・保存", abstract:"構造化抄録を自動作成", proof:"修正前後と理由を表示",
+    pres:"スライド・ポスター＋ノート", plan:"受付番号で一括管理", other:"計画書・想定質問など15機能"
+  };
+  var svcTiles = TABS.filter(function(t){ return t.id!=="home"; }).map(function(t){
+    return '<button type="button" class="home-stile tc-'+t.tc+'" data-goto="'+t.id+'">' +
+      '<span class="sic" aria-hidden="true">'+iconSvg(t.icon)+'</span>' +
+      '<span class="st">'+esc(t.long)+'</span>' +
+      '<span class="sd">'+esc(SVC_DESC[t.id]||"")+'</span></button>';
+  }).join("");
+  var QUICK = [
+    {id:"paper", tc:"drafts", icon:"pen", title:"論文を作成", desc:"テンプレートで下書きを作成・編集"},
+    {id:"abstract", tc:"abstracts", icon:"fileText", title:"抄録を作成", desc:"Excel・Wordから自動で組み立て"},
+    {id:"quant", tc:"stats", icon:"chart", title:"データを解析", desc:"調べたいことから自動解析"},
+    {id:"plan", tc:"protocols", icon:"shield", title:"倫理申請を作る", desc:"様式第1〜4号を同じ番号で一括作成"}
+  ];
+  var quickTiles = QUICK.map(function(q){
+    return '<button type="button" class="home-qtile tc-'+q.tc+'" data-goto="'+q.id+'">' +
+      '<span class="qic" aria-hidden="true">'+iconSvg(q.icon)+'</span>' +
+      '<span class="qt">'+esc(q.title)+'</span>' +
+      '<span class="qd">'+esc(q.desc)+'</span>' +
+      '<span class="qgo">はじめる ›</span></button>';
+  }).join("");
   el.innerHTML =
-  '<h1>研究の道具箱</h1>' +
-  '<p>教科書16冊すべての全文テキスト（全3,258ページ分）をこの1つのアプリに収録しています。統計計算も下書き作成も、この端末の中だけで完結します（設定で自分のAPIキーを登録した場合のみ、選んだ提供先のAIへ直接つながります）。</p>' +
-  '<div class="pills">' +
-    '<span class="pill">収録書籍 <b>16冊</b></span>' +
-    '<span class="pill">総ページ <b>3,258ページ</b></span>' +
-    '<span class="pill">OCRテキスト <b>3,686,655字</b></span>' +
-    '<span class="pill">学会予定 <b>12件</b></span>' +
+  '<h1 class="visually-hidden">ホーム</h1>' +
+  /* 1. 検索バー（最上部） */
+  '<div class="card home-search">' +
+    '<label class="home-search-label" for="homeQ">教科書・下書き・ノートから探す</label>' +
+    '<div class="home-search-row"><input type="search" id="homeQ" placeholder="例：Welch、対応分析、IMRAD" aria-label="全体検索の語句">' +
+    '<button type="button" class="btn" id="homeSearchBtn">検索</button></div>' +
+    '<div class="home-kw"><span class="lb">よく探される語句</span>' +
+      ["効果量","Welch","PRISMA","IMRAD","対応分析","質的研究"].map(function(k){ return '<button type="button" data-kw="'+esc(k)+'">'+esc(k)+'</button>'; }).join("") +
+    '</div>' +
+    '<div id="homeSearchOut"></div>' +
+    '<p class="small home-search-note">教科書16冊（全3,258ページ）の全文と、保存した下書き・ノートが検索対象です。</p>' +
   '</div>' +
-  '<div class="card"><h3 style="margin-top:0">登録データ</h3>' +
+  /* 2. 登録データ（ダッシュボード） */
+  '<div class="card home-dash"><div class="home-dash-head"><h3>登録データ</h3>' +
+  '<span class="home-total">合計<b id="hcTotal">0</b>件</span></div>' +
   '<div class="statgrid">' +
     '<button type="button" class="stat tc-drafts" data-goto="paper"><b id="hcDrafts">0</b><span>論文下書き</span></button>' +
     '<button type="button" class="stat tc-abstracts" data-goto="abstract"><b id="hcAbstracts">0</b><span>抄録</span></button>' +
     '<button type="button" class="stat tc-more" data-goto="other"><b id="hcNotes">0</b><span>研究ノート</span></button>' +
     '<button type="button" class="stat tc-protocols" data-goto="plan"><b id="hcPlans">0</b><span>倫理申請</span></button>' +
     '<button type="button" class="stat tc-presentations" data-goto="pres"><b id="hcPres">0</b><span>発表資料</span></button>' +
-  '</div></div>' +
-  '<div class="card"><h3 style="margin-top:0">全体検索（書籍全文・下書き・ノート）</h3>' +
-    '<div class="row"><div><input type="search" id="homeQ" placeholder="例：Welch、対応分析、IMRAD" aria-label="全体検索の語句"></div>' +
-    '<div class="fixed"><button type="button" class="btn" id="homeSearchBtn">検索する</button></div></div>' +
-    '<div id="homeSearchOut"></div></div>' +
+  '</div>' +
+  '<p class="small" style="margin:.6rem 0 0">件数をタップすると、その画面へ移動します。</p></div>' +
+  /* 3. よく使う機能 */
+  '<div class="home-h"><h2>よく使う機能</h2></div>' +
+  '<div class="home-quick">' + quickTiles + '</div>' +
+  /* 4. すべての機能 */
+  '<div class="home-h"><h2>すべての機能</h2><span class="small">全機能がここから開けます</span></div>' +
+  '<div class="home-svc">' + svcTiles + '</div>' +
+  /* 5. 研究の進め方 */
+  '<div class="home-h"><h2>研究の進め方</h2></div>' +
+  '<div class="home-steps">' +
+    '<button type="button" class="home-step" data-goto="other"><span class="no">1</span><span><span class="st-t">計画を立てる</span><br><span class="st-d">研究計画書を作成し、倫理申請へつなげます</span></span></button>' +
+    '<button type="button" class="home-step" data-goto="quant"><span class="no">2</span><span><span class="st-t">データを解析する</span><br><span class="st-d">量的・質的データを端末内で解析します</span></span></button>' +
+    '<button type="button" class="home-step" data-goto="paper"><span class="no">3</span><span><span class="st-t">論文・抄録を書く</span><br><span class="st-d">下書きを作成し、添削で仕上げます</span></span></button>' +
+    '<button type="button" class="home-step" data-goto="pres"><span class="no">4</span><span><span class="st-t">発表する</span><br><span class="st-d">スライド・ポスターと想定質問で準備します</span></span></button>' +
+  '</div>' +
+  /* 6. 最近の下書き ＋ 収録ライブラリ */
   '<div class="cols2"><div>' +
-  '<h2>収録について</h2>' +
-  '<div class="notice"><p><b>本文テキストは、16冊すべてをこのアプリ内に収録</b>しています（欠落なし。冊ごとのページ数・文字数は検証済み）。どの本もこのアプリの中でそのまま読めます。検索・関連ページ案内も全冊が対象です。</p>' +
-  '<p>リーダーはOCRテキストで表示します。検索もこのテキストが対象です。記号・句読点・空白などの系統的な読み取り誤りは自動補正済みですが、文字の読み取り誤りが残る場合があります。</p></div>' +
-  '<h2>はじめ方</h2>' +
-  '<ol><li>「教科書・論文」から本を選ぶか、上の全体検索で語句を探します。</li>' +
-  '<li>解析したいデータがあれば「統計（量的）」「統計（質的）」に貼り付けます。</li>' +
-  '<li>下書きは各タブで保存でき、この端末に残ります。大事な下書きは「その他」からバックアップを書き出してください。</li></ol>' +
+  '<div class="home-h"><h2>最近の下書き</h2><span class="small">新しい順</span></div><div id="homeRecent"></div>' +
   '</div><div>' +
-  '<h2>最近の下書き</h2><div id="homeRecent"></div>' +
+  '<div class="home-h"><h2>収録ライブラリ</h2></div>' +
+  '<div class="card" style="margin-top:0"><p style="margin-top:0"><b>教科書16冊すべての全文テキスト</b>をこのアプリ内に収録しています（欠落なし。冊ごとのページ数・文字数は検証済み）。どの本もこのアプリの中でそのまま読めます。</p>' +
+  '<div class="home-lib-stats">' +
+    '<span class="pill">収録書籍 <b>16冊</b></span>' +
+    '<span class="pill">総ページ <b>3,258ページ</b></span>' +
+    '<span class="pill">OCRテキスト <b>3,686,655字</b></span>' +
+    '<span class="pill">学会予定 <b>12件</b></span>' +
+  '</div>' +
+  '<p class="small">リーダーはOCRテキストで表示します。記号・句読点・空白などの系統的な読み取り誤りは自動補正済みですが、文字の読み取り誤りが残る場合があります。</p>' +
+  '<p class="small">統計計算も下書き作成も、この端末の中だけで完結します（設定で自分のAPIキーを登録した場合のみ、選んだ提供先のAIへ直接つながります）。大事な下書きは「その他」からバックアップを書き出してください。</p>' +
+  '<p style="margin-bottom:0"><button type="button" class="btn sub" data-goto="library">教科書・論文を開く</button></p></div>' +
   '</div></div>';
-  $$(".stat", el).forEach(function(b){ b.addEventListener("click", function(){ switchTab(b.dataset.goto); }); });
+  $$("[data-goto]", el).forEach(function(b){ b.addEventListener("click", function(){ switchTab(b.dataset.goto); }); });
+  $$("[data-kw]", el).forEach(function(b){ b.addEventListener("click", function(){ $("#homeQ").value = b.dataset.kw; homeSearch(); }); });
   $("#homeSearchBtn").addEventListener("click", function(){ homeSearch(); });
   $("#homeQ").addEventListener("keydown", function(e){ if(e.key==="Enter") homeSearch(); });
   renderHomeRecent(); renderCounts();
@@ -1213,10 +1429,13 @@ function renderHomeRecent(){
   store.data.drafts.forEach(function(d){ items.push({kind:"論文", title:d.title||"（無題）", tab:"paper", at:d.updated||""}); });
   store.data.abstracts.forEach(function(d){ items.push({kind:"抄録", title:d.title||"（無題）", tab:"abstract", at:d.updated||""}); });
   store.data.notes.forEach(function(d){ items.push({kind:"ノート", title:d.title||"（無題）", tab:"other", at:d.updated||""}); });
+  (store.data.presentations||[]).forEach(function(d){ items.push({kind:"発表", title:d.title||"（無題）", tab:"pres", at:d.updated||""}); });
+  (store.data.plans||[]).forEach(function(d){ items.push({kind:"倫理", title:d.title||"（無題）", tab:"plan", at:d.updated||""}); });
   items.sort(function(a,b){ return a.at<b.at?1:-1; });
-  if (!items.length){ box.innerHTML = '<p class="small">まだ下書きはありません。「論文作成」「抄録作成」タブから作成できます。</p>'; return; }
+  if (!items.length){ box.innerHTML = '<p class="small">まだ下書きはありません。上の「よく使う機能」から作成できます。</p>'; return; }
   box.innerHTML = items.slice(0,6).map(function(it){
-    return '<div class="listitem"><span class="badge">'+esc(it.kind)+'</span><span class="grow">'+esc(it.title)+'</span><button type="button" class="btn sub sm" data-goto="'+it.tab+'">開く</button></div>';
+    var dt = it.at? '<span class="home-recent-date">'+esc(it.at.slice(5,10).replace("-","/"))+'</span>' : '';
+    return '<div class="listitem"><span class="badge">'+esc(it.kind)+'</span><span class="grow">'+esc(it.title)+'</span>'+dt+'<button type="button" class="btn sub sm" data-goto="'+it.tab+'">開く</button></div>';
   }).join("");
   $$("[data-goto]", box).forEach(function(b){ b.addEventListener("click", function(){ switchTab(b.dataset.goto); }); });
 }
@@ -2394,7 +2613,7 @@ function renderQual(){
   '<p class="small">コーパス（面接逐語録・自由記述など）をこの端末内で解析します。形態素解析は簡易実装（ブラウザの単語分割）です。本格的な解析には書き出したファイルを KH Coder でご利用ください。</p>' +
   '<h2>1. コーパス登録</h2>' +
   '<div class="inpanel" id="qlPanel">' +
-  '<p class="inguide"><b>テキストの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。Word（.docx）／Excel（.xlsx）ファイルもそのまま追加できます。量的タブで保存したデータセットから選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます（追加したファイルは貼り付け欄に合体します）。</p>' +
+  '<p class="inguide"><b>テキストの入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。Word（.docx）／Excel（.xlsx）ファイルもそのまま追加できます。「量的」画面で保存したデータセットから選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます（追加したファイルは貼り付け欄に合体します）。</p>' +
   '<label for="qlText">テキスト（貼り付け）</label>' +
   '<textarea id="qlText" class="tall" placeholder="ここにテキストを貼り付けます。分け方で「1行＝1文書」か「空行区切り」を選んでください。Word（.docx）／Excel（.xlsx）ファイルは「ファイルを追加」からそのまま取り込めます。"></textarea>' +
   '<div class="intoolbar">' +
@@ -2411,7 +2630,7 @@ function renderQual(){
   '<div class="chips" role="group" aria-label="コーパスの登録方法">' +
   '<button type="button" data-qreg="raw" aria-pressed="true">原文のまま登録（生データ）</button>' +
   '<button type="button" data-qreg="formatted" aria-pressed="false">整形して登録</button></div>' +
-  '<p class="small">「整形して登録」は、全角→半角・空白・句読点の整形のみを行い、言葉自体は変えません。量的タブのデータセットから送る場合も、送る際に同じ選択ができます。</p>' +
+  '<p class="small">「整形して登録」は、全角→半角・空白・句読点の整形のみを行い、言葉自体は変えません。「量的」画面のデータセットから送る場合も、送る際に同じ選択ができます。</p>' +
   '</div>' +
   '<div id="qlInfo"></div>' +
   '<h2>2. 辞書（任意）</h2>' +
@@ -3029,7 +3248,7 @@ store.save(); renderCounts();
 refreshAutoSelects();
 var sel = $("#"+cfg.tab+"AutoPlan"); if (sel) sel.value = plan.id;
 var out = $("#"+cfg.tab+"AutoOut");
-if (out) out.innerHTML = '<div class="notice">Wordファイル「'+esc(item.name)+'」を研究計画書「'+esc(title)+'」として'+(reused? "保存済みの一覧から選びました": "保存し")+'、上の「研究計画書」の欄で選択しました。このまま「自動で組み立てる」を押せます。内容の確認・修正は「その他」タブの「研究計画書」からもできます。</div>';
+if (out) out.innerHTML = '<div class="notice">Wordファイル「'+esc(item.name)+'」を研究計画書「'+esc(title)+'」として'+(reused? "保存済みの一覧から選びました": "保存し")+'、上の「研究計画書」の欄で選択しました。このまま「自動で組み立てる」を押せます。内容の確認・修正はホーム画面の「その他」にある「研究計画書」からもできます。</div>';
 }
 /* 研究デザインの自動判定に使う材料テキスト（選択中の計画書・解析・追加資料・入力済み本文） */
 function designSourceText(){
@@ -3992,7 +4211,7 @@ migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
 '<h1>倫理審査申請書類</h1>' +
-'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8-0001号」の形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集は「その他」タブの「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。倫理審査では様式第1号〜第4号が同時に必要になるため、ステップ2の下にある「様式第1号〜第4号をまとめて作成」から、1つの計画書で<b>同じ受付番号のまま4書類を一括作成</b>できます。作成した書類は下の一覧で1件のセットとしてまとめて管理でき、共通項目（課題名・申請日・研究期間）の一括修正やセットごとの削除ができます。</p>' +
+'<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8-0001号」の形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集はホーム画面の「その他」にある「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。倫理審査では様式第1号〜第4号が同時に必要になるため、ステップ2の下にある「様式第1号〜第4号をまとめて作成」から、1つの計画書で<b>同じ受付番号のまま4書類を一括作成</b>できます。作成した書類は下の一覧で1件のセットとしてまとめて管理でき、共通項目（課題名・申請日・研究期間）の一括修正やセットごとの削除ができます。</p>' +
 '<div class="srcbox" id="plSrcBox"><h2>ステップ1　研究計画書のWordを取り込む（基本）</h2>' +
 '<p class="small" style="margin:.2rem 0 .5rem">倫理審査申請書類は、<b>研究計画書のWordファイル（.docx）を取り込んで作成します</b>。下のボタンでファイルを選ぶか、この枠の中にファイルをドロップすると、計画書の内容を読み取って、ステップ2の申請書類の各項目へ自動で反映します。読み取りはこの端末の中だけで行い、ファイルが外部に送信されることはありません。</p>' +
 '<p style="margin:.6rem 0 0"><label class="btn" for="plWordFile" style="margin:0;cursor:pointer">研究計画書のWordファイルを選ぶ（.docx）</label>' +
@@ -4001,7 +4220,7 @@ el.innerHTML =
 '<div id="plWordStatus"></div>' +
 '<p class="small" style="margin:.6rem 0 0">取り込めたら、そのままステップ2へ進んでください（書式・日付・各項目を確認し、「保存する」を押すと受付番号が付きます）。研究計画書のWordがない場合は「取り込まずに手入力する」か、下の「保存済みから選ぶ」を使ってください。Wordの旧形式（.doc）は、Wordで.docxに保存し直してから選んでください（このアプリが書き出した.docはそのまま読めます）。</p>' +
 '<h3 style="margin:1rem 0 .3rem">保存済みから選ぶ（Wordを取り込まない場合）</h3>' +
-'<p class="small" style="margin:.2rem 0 .5rem">アプリ内で作成した研究計画書（「その他」タブで作成）や、論文・抄録の下書きから取り込む場合はこちらです。研究計画書は「その他」タブの「研究計画書」で作成・編集します。</p>' +
+'<p class="small" style="margin:.2rem 0 .5rem">アプリ内で作成した研究計画書（ホーム画面の「その他」で作成）や、論文・抄録の下書きから取り込む場合はこちらです。研究計画書はホーム画面の「その他」にある「研究計画書」で作成・編集します。</p>' +
 '<label for="plSrc">取り込む研究計画書</label><select id="plSrc"></select>' +
 '<p style="margin:.7rem 0 0"><button type="button" class="btn" id="plImport">この書類に反映する</button> ' +
 '<button type="button" class="btn sub" id="plReflectAll">全書類へ一括再反映</button></p>' +
@@ -4680,12 +4899,14 @@ function renderOther(){
     }).join("") + '</div>';
   }).join("");
   $$("[data-oview]", el).forEach(function(b){ b.addEventListener("click", function(){ otherView = b.dataset.oview; renderOther(); window.scrollTo({top:0}); }); });
+  ensureHomeBack("other");
 }
 function renderOtherView(el){
   var it = otherItem(otherView); if (!it){ otherView=null; renderOther(); return; }
   var head = '<p><button type="button" class="btn ghost sm" id="ovBack">← その他の機能一覧</button></p>' +
     '<h1>'+iconSvg(it.icon)+' '+esc(it.title)+'</h1>';
   el.innerHTML = head + '<div id="ovBody"></div>';
+  ensureHomeBack("other");
   $("#ovBack").addEventListener("click", function(){ otherView=null; renderOther(); window.scrollTo({top:0}); });
   var body = $("#ovBody");
   ({ researchPlan:ovResearchPlan, planning:ovPlanning, sampleSize:ovSampleSize, screening:ovScreening, outcomes:ovOutcomes,
@@ -4699,7 +4920,7 @@ function ovResearchPlan(body){
   var currentId = null;
   var rpSt = designState("rp"); rpSt.mode = "auto"; rpSt.key = ""; rpSt.autoKey = ""; rpSt.autoReason = ""; rpSt.detected = false;
   body.innerHTML =
-  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」タブ（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理タブでの作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」画面（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理画面での作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
   designPickerHtml("rp") +
   '<div id="rpFields"></div>' +
   '<p><button type="button" class="btn" id="rpSave">保存する</button> ' +
@@ -4758,7 +4979,7 @@ function ovResearchPlan(body){
       store.data.researchPlans.push(np); currentId = np.id;
     }
     store.save(); refreshList(); renderCounts();
-    $("#rpMsg").innerHTML = '<div class="notice">研究計画書を保存しました。「倫理」タブの「研究計画書を取り込む」から申請書類へ反映できます。</div>';
+    $("#rpMsg").innerHTML = '<div class="notice">研究計画書を保存しました。「倫理」画面の「研究計画書を取り込む」から申請書類へ反映できます。</div>';
   });
   $("#rpNew").addEventListener("click", function(){
     currentId = null; buildFields(null);
@@ -4875,7 +5096,7 @@ function ovPlanning(body){
 /* ---- サンプルサイズ計算（2群の平均値比較・正規近似） ---- */
 function ovSampleSize(body){
   body.innerHTML =
-  '<p class="small">2群の平均値比較（両側検定・正規近似）で、1群あたりの必要症例数を計算します。「統計（量的）」タブのサンプルサイズ計算と同じ計算です。</p>' +
+  '<p class="small">2群の平均値比較（両側検定・正規近似）で、1群あたりの必要症例数を計算します。「統計（量的）」画面のサンプルサイズ計算と同じ計算です。</p>' +
   '<div class="row"><div><label for="ovDiff">想定する群間差</label><input type="number" id="ovDiff" step="any" value="5"></div>' +
   '<div><label for="ovSd">共通の標準偏差</label><input type="number" id="ovSd" step="any" value="10"></div>' +
   '<div><label for="ovAlpha">有意水準 α</label><input type="number" id="ovAlpha" step="any" value="0.05"></div>' +
@@ -5247,8 +5468,8 @@ function ovConduct(body){
   '<div><label for="ptStatus">状態</label><select id="ptStatus"><option>登録</option><option>評価中</option><option>完了</option><option>脱落</option></select></div>' +
   '<div class="fixed"><button type="button" class="btn" id="ptAdd">追加</button></div></div><div id="ptList"></div>' +
   '<h2>ランダム化・Table 1</h2>' +
-  '<p class="small">ランダム化リストの生成とTable 1の作成は「統計（量的）」タブで実行できます（シード指定で再現可能）。</p>' +
-  '<p><button type="button" class="btn sub" id="ovToQuant">統計（量的）タブを開く</button></p>' +
+  '<p class="small">ランダム化リストの生成とTable 1の作成は「統計（量的）」画面で実行できます（シード指定で再現可能）。</p>' +
+  '<p><button type="button" class="btn sub" id="ovToQuant">統計（量的）を開く</button></p>' +
   '<h2>二重チェック（二重入力の照合）</h2>' +
   '<p class="small">同じデータの2つの入力（CSV）を貼り付けると、セルの不一致箇所を数えます。</p>' +
   '<div class="row"><div><label for="dcA">入力1（CSV）</label><textarea id="dcA" rows="5"></textarea></div>' +
@@ -5292,8 +5513,8 @@ function ovConduct(body){
 /* ---- Table 1 ---- */
 function ovTable1(body){
   body.innerHTML =
-  '<p class="small">Table 1（患者背景表）の作成は「統計（量的）」タブの「Table 1（背景表）」で行います。データを読み込み、群変数（2群）を選んで作成すると、数値変数は平均±SDとWelchのt検定、カテゴリ変数は人数（%）とカイ二乗検定で論文形式にまとまります。</p>' +
-  '<p><button type="button" class="btn" id="ovToQuant2">統計（量的）タブを開く</button></p>';
+  '<p class="small">Table 1（患者背景表）の作成は「統計（量的）」画面の「Table 1（背景表）」で行います。データを読み込み、群変数（2群）を選んで作成すると、数値変数は平均±SDとWelchのt検定、カテゴリ変数は人数（%）とカイ二乗検定で論文形式にまとまります。</p>' +
+  '<p><button type="button" class="btn" id="ovToQuant2">統計（量的）を開く</button></p>';
   $("#ovToQuant2").addEventListener("click", function(){ switchTab("quant"); });
 }
 
@@ -5463,11 +5684,71 @@ function ovReviewer(body){
 }
 
 /* ---- 発表の想定質問 ---- */
+var qaSrcsLive = [];
+function qaSentences(text){
+  var t = String(text||"").replace(/\s+/g," ").replace(/(\d)[.．](\d)/g, "$1\u0001$2");
+  var parts = t.match(/[^。．.!！?？]+[。．.!！?？]?/g) || [];
+  return parts.map(function(s){
+    return s.trim().replace(/\u0001/g, ".").replace(/^(背景・目的|背景と目的|背景|目的|方法|対象と方法|対象・方法|結果|考察|結論|まとめ|緒言|はじめに|序論|限界)[\s　]+/, "");
+  }).filter(function(s){ return s.length>=6; });
+}
+function qaPick(text, keys, max){
+  var out = [];
+  qaSentences(text).forEach(function(s){
+    if (out.length>=max) return;
+    for (var i=0;i<keys.length;i++){ if (s.indexOf(keys[i])>=0){ out.push(s); break; } }
+  });
+  return out;
+}
+function qaBuildQA(s){
+  var sec = s.sections || {};
+  var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
+  var nums = (String(sec.results || allText).match(/[0-9]+(?:\.[0-9]+)?\s*(?:%|名|例|歳|点|mm|cm|kg)?|p\s*[<=>]\s*[0-9.]+/g) || []).slice(0,10);
+  var MISSING = "資料に記載がありません。当日までに確認して、自分の言葉で答えられるように準備してください。";
+  var qs = [];
+  function add(q, a, basis){ qs.push({q:q, a:a, basis:basis}); }
+  function ans(sentences, missing){ return (sentences && sentences.length)? sentences.join(""): (missing||MISSING); }
+  var nov = qaPick(sec.intro||allText, ["新規","初めて","未だ","明らか","報告がな","報告はな","検討されて"], 2);
+  if (!nov.length) nov = qaSentences(sec.intro||"").slice(0,2);
+  add("この研究の新規性・独自性はどこにありますか。", ans(nov), "背景・目的の項"+(sec.intro? "（記載あり）": "（資料内の該当箇所）"));
+  var mFirst = qaSentences(sec.methods||"").slice(0,2);
+  if (!mFirst.length) mFirst = qaPick(allText, ["研究デザイン","無作為","ランダム","比較試験","コホート","横断研究","症例対照"], 2);
+  add("なぜその研究デザイン・手法を選んだのですか。", ans(mFirst), "方法の項"+(sec.methods? "：「"+String(sec.methods).slice(0,60)+"…」": ""));
+  var ssHit = qaPick(allText, ["サンプルサイズ","必要症例数","症例数","検出力","例数"], 2);
+  add("サンプルサイズの根拠を教えてください。", ans(ssHit, "資料にサンプルサイズの算出根拠の記載がありません。当日までに、検出力・効果量・有意水準などの算出条件を確認して答えられるようにしてください。"), "資料内のサンプルサイズに関する記載（方法の項を中心に確認）");
+  var tgt = qaPick(sec.methods||allText, ["対象","組み入れ","適格基準","除外","連続症例","全例"], 2);
+  if (!tgt.length) tgt = mFirst;
+  add("対象者の選び方と、選択バイアスへの対応を教えてください。", ans(tgt), "方法の項の対象に関する記載");
+  var conf = qaPick(allText, ["交絡","調整","多変量","共変量","傾向スコア","マッチング"], 2);
+  add("交絡への対応はどのようにしましたか。", ans(conf, "資料に交絡への対応の記載がありません。調整した変数や解析方法を当日までに確認してください。"), "方法の項（統計解析方法の記載）");
+  (store.data.analyses||[]).slice().reverse().forEach(function(a){
+    add("統計手法として"+(METHOD_LABELS[a.method]||a.method)+"を選んだ理由を説明してください。",
+      "保存済み解析「"+(a.datasetName||"")+"」では、変数の型・対応の有無・分布に基づいて"+(METHOD_LABELS[a.method]||a.method)+"を自動選択しています。詳しい選択理由は、その解析結果の記録で確認してください。",
+      "保存済み解析「"+(a.datasetName||"")+"」（"+(a.at||"")+"）の自動選択の根拠");
+  });
+  if (nums.length){
+    var keys = [];
+    nums.forEach(function(n){ var k = n.replace(/\s*(%|名|例|歳|点|mm|cm|kg)$/,""); if (k.length>=2 || k.indexOf(".")>=0) keys.push(k); });
+    var resS = keys.length? qaPick(sec.results||allText, keys.slice(0,3), 3): [];
+    if (!resS.length) resS = qaSentences(sec.results||"").slice(0,2);
+    add("結果の主要な数値（"+nums.slice(0,4).join("、")+"）の解釈を教えてください。", ans(resS), "結果の項に記載の数値");
+  }
+  var gen = qaPick((sec.discussion||"")+"\n"+(sec.conclusion||""), ["一般化","単施設","多施設","対象者"], 2);
+  add("この結果は他の施設や対象にも一般化できますか。", ans(gen, "資料に一般化可能性への明示的な記載がありません。対象と実施施設の範囲（方法の項）をもとに、適用できる範囲とできない範囲を答えられるようにしてください。"), "対象と実施施設に関する記載（方法の項）");
+  var lim = qaPick(sec.discussion||allText, ["限界","今後の課題","今後は","今後の検討"], 2);
+  if (!lim.length) lim = qaSentences(sec.discussion||"").slice(-2);
+  add("研究の限界と今後の課題は何ですか。", ans(lim), "考察の項"+(sec.discussion? "（記載あり）": "（資料内の該当箇所）"));
+  var clin = qaSentences(sec.conclusion||"").slice(0,2);
+  if (!clin.length) clin = qaPick(allText, ["臨床","活用","示唆","寄与"], 2);
+  add("この結果を臨床にどう活かせますか。", ans(clin), "結論の項"+(sec.conclusion? "：「"+String(sec.conclusion).slice(0,60)+"…」": ""));
+  return { qs: qs, nums: nums, allText: allText };
+}
 function ovQa(body){
   body.innerHTML =
-  '<p class="small">想定質問はAIではなく端末内のルール処理で生成します。選んだ資料の方法・対象・統計・結果の数値を読み取り、定番の質問に「根拠となる箇所」を付けて一覧化します。</p>' +
+  '<p class="small">抄録や論文のWordファイル（.docx）を下の欄に追加すると、その内容から想定質問と回答例を自動で作成します。保存済みの論文下書き・抄録・発表資料からも作れます。作成は端末内のルール処理で行い、回答例は資料の文章と数値をそのまま使って組み立てます（数値は作り出しません）。資料に書かれていない点は回答例に「資料に記載がありません」と示すので、当日までに自分で確認してください。</p>' +
+  ipPanelHtml("qaIp", { label:"抄録・論文の資料を追加（Wordファイル／貼り付け）", placeholder:"抄録や論文の文章を貼り付けても使えます。見出し（背景・目的／方法／結果／結論）ごとに分けて貼ると、項目ごとに振り分けて回答例の材料にします。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"<b>資料の入れ方</b>：抄録や論文のWordファイル（.docx）を「ファイルを追加」から選ぶか、この枠にドラッグしてください。文章を直接貼り付けても大丈夫です。追加した資料は下の「元の資料」で選べるようになります。左下の丸い「＋」ボタンからも追加方法を選べます。", pasteName:"貼り付けた原稿" }) +
   '<div class="row"><div><label for="qaSrc">元の資料</label><select id="qaSrc"></select></div>' +
-  '<div class="fixed"><button type="button" class="btn" id="qaGen">想定質問を生成</button></div></div>' +
+  '<div class="fixed"><button type="button" class="btn" id="qaGen">想定質問と回答例を作成</button></div></div>' +
   '<div id="qaOut"></div>' +
   '<div id="qaAiSlot"></div>' +
   '<h2>練習用の一般的な想定質問</h2>' +
@@ -5478,37 +5759,44 @@ function ovQa(body){
   '<li>この結果を臨床にどう活かせますか。</li>' +
   '<li>研究の限界と、今後の課題は何ですか。</li>' +
   '<li>統計手法の選択理由を説明してください。</li></ul>';
-  var srcs = [];
-  store.data.drafts.forEach(function(d){ srcs.push({kind:"論文下書き", title:d.title||"（無題）", sections:d.sections||{}}); });
-  store.data.abstracts.forEach(function(d){ srcs.push({kind:"抄録", title:d.title||"（無題）", sections:d.sections||{}}); });
-  store.data.presentations.forEach(function(p){ srcs.push({kind:(p.kind==="slide"?"スライド":"ポスター"), title:p.title||"（無題）", text:p.text||""}); });
-  $("#qaSrc").innerHTML = srcs.length? srcs.map(function(s,i){ return '<option value="'+i+'">'+esc(s.kind)+"："+esc(s.title)+'</option>'; }).join("") : '<option value="">（資料がありません）</option>';
-  if (typeof aiMountQa==="function") aiMountQa(srcs);
+  function buildSrcs(){
+    var list = [];
+    store.data.drafts.forEach(function(d){ list.push({kind:"論文下書き", title:d.title||"（無題）", sections:d.sections||{}}); });
+    store.data.abstracts.forEach(function(d){ list.push({kind:"抄録", title:d.title||"（無題）", sections:d.sections||{}}); });
+    store.data.presentations.forEach(function(p){ list.push({kind:(p.kind==="slide"?"スライド":"ポスター"), title:p.title||"（無題）", text:p.text||""}); });
+    ipItems("qaIp").forEach(function(it){
+      list.push({ kind: /\.docx?$/i.test(it.name||"")? "Word文書": "追加資料", title: it.name||"（無題）", text: it.text, sections: splitSections(it.text) });
+    });
+    return list;
+  }
+  function refreshSrcs(){
+    var sel = $("#qaSrc");
+    var prev = sel.value;
+    qaSrcsLive = buildSrcs();
+    sel.innerHTML = qaSrcsLive.length? qaSrcsLive.map(function(s,i){ return '<option value="'+i+'">'+esc(s.kind)+"："+esc(s.title)+'</option>'; }).join("") : '<option value="">（資料がありません）</option>';
+    if (prev!=="" && qaSrcsLive[parseInt(prev,10)]) sel.value = prev;
+  }
+  ipInit("qaIp", { onChange: function(){ refreshSrcs(); } });
+  ipWire("qaIp");
+  refreshSrcs();
+  if (typeof aiMountQa==="function") aiMountQa(qaSrcsLive);
   $("#qaGen").addEventListener("click", function(){
     var out = $("#qaOut");
-    var s = srcs[parseInt($("#qaSrc").value,10)];
-    if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。先に論文・抄録・発表資料を保存してください。</div>'; return; }
-    var sec = s.sections || {};
-    var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
-    var nums = (String(sec.results || allText).match(/[0-9]+(?:\.[0-9]+)?\s*(?:%|名|例|歳|点|mm|cm|kg)?|p\s*[<=>]\s*[0-9.]+/g) || []).slice(0,10);
-    var qs = [];
-    function add(q, basis){ qs.push({q:q, basis:basis}); }
-    add("この研究の新規性・独自性はどこにありますか。", "資料「"+s.title+"」の背景・目的"+(sec.intro? "（記載あり）": "（資料内の該当箇所）"));
-    add("なぜその研究デザイン・手法を選んだのですか。", "方法の項"+(sec.methods? "：「"+String(sec.methods).slice(0,60)+"…」": ""));
-    add("サンプルサイズの根拠を教えてください。", "方法の項（サンプルサイズの記載を確認してください）");
-    add("対象者の選び方と、選択バイアスへの対応を教えてください。", "方法の項の対象に関する記載");
-    add("交絡への対応はどのようにしましたか。", "方法の項（統計解析方法の記載）");
-    (store.data.analyses||[]).slice().reverse().forEach(function(a){
-      add("統計手法として"+(METHOD_LABELS[a.method]||a.method)+"を選んだ理由を説明してください。", "保存済み解析「"+(a.datasetName||"")+"」（"+(a.at||"")+"）の自動選択の根拠");
-    });
-    if (nums.length) add("結果の主要な数値（"+nums.slice(0,4).join("、")+"）の解釈を教えてください。", "結果の項に記載の数値");
-    add("この結果は他の施設や対象にも一般化できますか。", "対象と実施施設に関する記載（方法の項）");
-    add("研究の限界と今後の課題は何ですか。", "考察の項"+(sec.discussion? "（記載あり）": "（資料内の該当箇所）"));
-    add("この結果を臨床にどう活かせますか。", "結論の項"+(sec.conclusion? "：「"+String(sec.conclusion).slice(0,60)+"…」": ""));
-    out.innerHTML = '<div class="card"><h3 style="margin-top:0">想定質問（'+esc(s.kind)+'「'+esc(s.title)+'」から生成）</h3>' +
+    var s = qaSrcsLive[parseInt($("#qaSrc").value,10)];
+    if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。上の欄に抄録や論文のWordファイルを追加するか、先に論文・抄録・発表資料を保存してください。</div>'; return; }
+    var built = qaBuildQA(s);
+    var qs = built.qs, nums = built.nums;
+    out.innerHTML = '<div class="card"><h3 style="margin-top:0">想定質問と回答例（'+esc(s.kind)+'「'+esc(s.title)+'」から作成）</h3>' +
       (nums.length? '<p class="small">結果から読み取った主な数値：'+nums.map(esc).join("、")+'</p>': '<p class="small">結果の数値は読み取れませんでした。</p>') +
-      qs.map(function(x,i){ return '<div class="listitem"><span class="grow"><b>Q'+(i+1)+'.</b> '+esc(x.q)+'<br><span class="small">根拠となる箇所：'+esc(x.basis)+'</span></span></div>'; }).join("") + '</div>' +
-      verifyNumbersHtml(allText + "\n" + (store.data.analyses||[]).map(function(a){ return (a.datasetName||"")+" "+(a.at||"")+" "+(METHOD_LABELS[a.method]||a.method); }).join("\n"), qs.map(function(x){ return x.q+" "+x.basis; }).join("\n"), "想定質問");
+      '<p class="small">回答例は資料の文章をそのまま使って組み立てています。発表前に自分の言葉で言い換え、資料にない点は確認してから臨んでください。</p>' +
+      qs.map(function(x,i){ return '<div class="listitem"><span class="grow"><b>Q'+(i+1)+'.</b> '+esc(x.q)+'<br><b>回答例：</b>'+esc(x.a)+'<br><span class="small">根拠となる箇所：'+esc(x.basis)+'</span></span></div>'; }).join("") +
+      '<p><button type="button" class="btn sub" id="qaDl">テキストで書き出す</button></p></div>' +
+      verifyNumbersHtml(built.allText + "\n" + (store.data.analyses||[]).map(function(a){ return (a.datasetName||"")+" "+(a.at||"")+" "+(METHOD_LABELS[a.method]||a.method); }).join("\n"), qs.map(function(x){ return x.q+" "+x.a+" "+x.basis; }).join("\n"), "想定質問と回答例");
+    $("#qaDl").addEventListener("click", function(){
+      var text = "想定質問と回答例（"+s.kind+"「"+s.title+"」から作成）\n\n" +
+        qs.map(function(x,i){ return "Q"+(i+1)+". "+x.q+"\n回答例："+x.a+"\n根拠となる箇所："+x.basis; }).join("\n\n");
+      download("想定質問と回答例.txt", text);
+    });
   });
 }
 
@@ -5582,7 +5870,7 @@ function ovRecords(body){
         store.data = j.data;
         ensureData();
         store.save(); applySettings();
-        $("#bkMsg").innerHTML = '<div class="notice">バックアップを復元しました。各タブを開き直すと内容が反映されます。</div>';
+        $("#bkMsg").innerHTML = '<div class="notice">バックアップを復元しました。各画面を開き直すと内容が反映されます。</div>';
       } catch(e){ $("#bkMsg").innerHTML = '<div class="notice warnbox">復元できませんでした。バックアップJSONファイルか確認してください。</div>'; }
     };
     r.readAsText(f);
@@ -6100,17 +6388,18 @@ function aiMountQa(srcs){
 var slot = $("#qaAiSlot"); if (!slot) return;
 slot.innerHTML = aiPanelHtml("qaAiBody");
 if (!aiConfigured()) return;
-$("#qaAiBody").innerHTML = '<p><button type="button" class="btn" id="qaAiRun">AIに想定質問を作らせる</button></p><div id="qaAiOut"></div>';
+$("#qaAiBody").innerHTML = '<p><button type="button" class="btn" id="qaAiRun">AIに想定質問と回答例を作らせる</button></p><div id="qaAiOut"></div>';
 $("#qaAiRun").addEventListener("click", function(){
 var out = $("#qaAiOut");
-var s = srcs[parseInt($("#qaSrc").value, 10)];
-if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。先に論文・抄録・発表資料を保存してください。</div>'; return;}
+var list = (typeof qaSrcsLive!=="undefined" && qaSrcsLive && qaSrcsLive.length)? qaSrcsLive: srcs;
+var s = list[parseInt($("#qaSrc").value, 10)];
+if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。上の欄に抄録や論文のWordファイルを追加するか、先に論文・抄録・発表資料を保存してください。</div>'; return;}
 var sec = s.sections || {};
 var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
 if (!allText.trim()){ out.innerHTML = '<div class="notice warnbox">資料の文章が読み取れませんでした。</div>'; return;}
-var user = "次の発表資料について、学会発表で想定される質問を8問作成してください。各質問には「根拠：資料のどの記載に基づくか」を1行で付けてください。資料に書かれていない数値・事実を作らないでください。\n\n\n" + allText.slice(0, 10000);
+var user = "次の発表資料について、学会発表で想定される質問を8問作成してください。各質問には、資料の記載に基づく「回答例」と「根拠：資料のどの記載に基づくか」を1行で付けてください。資料に書かれていない数値・事実を作らないでください。資料に記載がない点は、回答例に「資料に記載なし」と明記してください。\n\n\n" + allText.slice(0, 10000);
 aiRunInto(out, { system: AI_SYS, user: user, source: allText, fallback: function(){ var b = document.getElementById("qaGen"); if (b) b.click(); }, onPass: function(txt){
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる想定質問</h3><p class="small">数値チェック済み：質問中の数値はすべて資料に存在する数値です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる想定質問と回答例</h3><p class="small">数値チェック済み：質問と回答例中の数値はすべて資料に存在する数値です。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
 }});
 });
 }
