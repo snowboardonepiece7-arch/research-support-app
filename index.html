@@ -85,7 +85,7 @@ body[data-tab="pres"]{--accent:var(--c-presentations);--accent-strong:var(--c-pr
 body[data-tab="plan"]{--accent:var(--c-protocols);--accent-strong:var(--c-protocols-strong);--chip:color-mix(in srgb,var(--c-protocols) 12%,var(--surface))}
 body[data-tab="other"]{--accent:var(--c-more);--accent-strong:var(--c-more-strong);--chip:color-mix(in srgb,var(--c-more) 12%,var(--surface))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 10px)}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);
 font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
 font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
@@ -131,19 +131,16 @@ th{background:var(--surface2)}
 mark{background:#ffe58a;color:#333;padding:0.1em;border-radius:2px}
 @media (prefers-color-scheme: dark){mark{background:#8a6d1a;color:#fff}}
 
-/* ===== layout: header + tabs ===== */
-/* The whole header (top bar + tab bar) is ONE sticky unit (.apphead).
-   The two bars used to stick separately, the tab bar at a JS-measured
-   offset (--topbar-h); whenever that measurement drifted from the real
-   top-bar height (safe-area inset settling late, a larger font-size
-   setting, the tab bar wrapping), the tab bar slid a few px under the
-   top bar and the top of the app overlapped the 使い方／設定 row.
-   As a single sticky wrapper the two bars can never overlap, at any
-   inset or font size; --header-h is still measured (from the wrapper)
-   for scroll padding and the reader bar. The top bar itself reserves
-   the status-bar / notch height (safe-area inset) at the top and never
-   wraps its buttons onto a second line. */
-.apphead{position:sticky;top:0;z-index:40;background:var(--surface)}
+/* ===== layout: header ===== */
+/* The header (app title + 使い方／設定 buttons) sits ONLY at the very
+   top of the page and scrolls away with the content — it is NOT sticky
+   and does not follow the user down the page (user request: 「ずっと
+   くっついてくる設定ではなく、1番上に固定で大丈夫」). 使い方 and 設定
+   are separate screens (tabs) of their own, opened from these buttons
+   or from the home grid; they are no longer modal dialogs.
+   The top bar reserves the status-bar / notch height (safe-area
+   inset) at the top and never wraps its buttons onto a second line. */
+.apphead{position:static;background:var(--surface)}
 .topbar{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);
 padding:calc(.5rem + var(--sat)) calc(.9rem + var(--sar)) .5rem calc(.9rem + var(--sal));
 display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap}
@@ -164,11 +161,19 @@ h1 svg.luc{width:22px;height:22px;vertical-align:-3px;margin-right:.15rem}
 padding:.45rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);
 color:var(--accent-strong,var(--accent));cursor:pointer;font-weight:700;font-size:.95rem}
 .home-back svg{width:18px;height:18px}
+/* 使い方／設定はモーダルではなく、それぞれ独立した画面（タブ）として
+   表示する。旧モーダルの .box の中身をそのまま画面へ移して使う。 */
+.guide-panel,.settings-panel{max-width:760px}
+.guide-panel h2,.settings-panel h2{margin-top:0}
 /* AssistiveTouch風フローティング・ホームボタン：ドラッグで画面内の
    どこへでも動かせ、位置は設定に保存されて次回も同じ場所に出る。
-   初期位置は画面右上。しばらく触らないと半透明になって作業の邪魔を
-   しない。モーダル（z-index:80）より下、ヘッダー（40）より上に置く。 */
-.fab-home{position:fixed;top:calc(var(--sat) + 70px);right:14px;left:auto;z-index:60;
+   初期位置は画面右上（上部バーのすぐ下）。上部バー（アプリ名＋
+   使い方／設定ボタン）とは決して重ならないよう、初期位置はバーの
+   実寸（--header-h：セーフエリア込みでJSが実測）に連動させ、
+   ドラッグ／復元時もバーの下端より上には置けないようにする
+   （JS側 clampPos の最小Y）。しばらく触らないと半透明になって
+   作業の邪魔をしない。モーダル（z-index:80）より下に置く。 */
+.fab-home{position:fixed;top:calc(var(--header-h) + 14px);right:14px;left:auto;z-index:60;
 width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
 background:var(--accent);color:#fff;cursor:grab;display:flex;align-items:center;justify-content:center;
 box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:.88;touch-action:none;-webkit-user-select:none;user-select:none;
@@ -224,7 +229,7 @@ body.layout-narrow .formgrid.c2,body.layout-narrow .formgrid.c3{grid-template-co
 .finding .pg{font-weight:700;color:var(--accent);font-size:.85rem}
 
 /* reader */
-.readerbar{position:sticky;top:calc(var(--header-h) + 6px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+.readerbar{position:sticky;top:calc(var(--sat) + 6px);z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
 padding:.6rem.8rem;box-shadow:var(--shadow)}
 .pageblock{margin:1rem 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .pageblock .phead{display:flex;justify-content:space-between;align-items:center;padding:.35rem.8rem;background:var(--surface2);
@@ -1170,6 +1175,8 @@ function bookById(id){ for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id===id) re
 /* アプリ内アイコン：通常版と同じLucideの線画アイコン（SVGを内蔵し、オフラインでも表示できる） */
 var ICONS = {
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  gear:'<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/>',
   library:'<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
   chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   messages:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
@@ -1207,7 +1214,9 @@ var TABS = [
   {id:"proof",  name:"添削",   long:"添削",                 icon:"spellCheck",   color:"#bc3f2a", tc:"reviews"},
   {id:"pres",   name:"発表",   long:"発表資料",             icon:"presentation", color:"#6c4ab0", tc:"presentations"},
   {id:"plan",   name:"倫理",   long:"倫理審査申請書類", icon:"shield",     color:"#8a5a2b", tc:"protocols"},
-  {id:"other",  name:"その他", long:"その他",               icon:"grid",         color:"#5b6b7a", tc:"more"}
+  {id:"other",  name:"その他", long:"その他",               icon:"grid",         color:"#5b6b7a", tc:"more"},
+  {id:"guide",  name:"使い方", long:"使い方",               icon:"help",         color:"#5b6b7a", tc:"more"},
+  {id:"settings",name:"設定",  long:"設定",                 icon:"gear",         color:"#5b6b7a", tc:"more"}
 ];
 var currentTab = "home";
 function buildTabs(){
@@ -1235,6 +1244,8 @@ function switchTab(id){
   if (id==="pres") renderPres();
   if (id==="plan") renderPlan();
   if (id==="other") renderOther();
+  if (id==="guide") renderGuide();
+  if (id==="settings") renderSettings();
   if (id !== "home") ensureHomeBack(id);
   renderCounts();
 }
@@ -1259,7 +1270,30 @@ document.addEventListener("click", function(e){
   if (e.target.closest && e.target.closest("[data-close]")) closeModals();
 });
 document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeModals(); });
-$("#btnGuide").addEventListener("click", function(){ openModal("modalGuide"); });
+/* 使い方／設定はモーダルではなく、それぞれ独立した画面（タブ）で開く。
+   旧モーダルの中身（.box）を初回表示時にそのまま画面へ移すため、
+   設定フォームの入力欄・ボタンと、それらに付いたイベントや保存済みの
+   値はすべてそのまま引き継がれる。移し終えたモーダルの器は取り除く。 */
+function moveModalToTab(modalId, tabId, panelClass){
+  var sec = $("#tab-"+tabId); if (!sec || sec.dataset.done) return;
+  sec.dataset.done = "1";
+  var modal = document.getElementById(modalId);
+  var box = modal ? modal.querySelector(".box") : null;
+  if (box){
+    box.className = "card " + panelClass;
+    var closeBtn = box.querySelector("[data-close]");
+    if (closeBtn){
+      closeBtn.removeAttribute("data-close");
+      closeBtn.textContent = "ホームに戻る";
+      closeBtn.addEventListener("click", function(){ switchTab("home"); });
+    }
+    sec.appendChild(box);
+  }
+  if (modal) modal.remove();
+}
+function renderGuide(){ moveModalToTab("modalGuide", "guide", "guide-panel"); }
+function renderSettings(){ moveModalToTab("modalSettings", "settings", "settings-panel"); renderCounts(); applySettings(); }
+$("#btnGuide").addEventListener("click", function(){ switchTab("guide"); });
 
 /* ===== AssistiveTouch風フローティング・ホームボタン =====
    タップ＝ホームへ戻る／ドラッグ＝好きな場所へ移動。移動かタップかは
@@ -1274,10 +1308,19 @@ $("#btnGuide").addEventListener("click", function(){ openModal("modalGuide"); })
     if (idleTimer) clearTimeout(idleTimer);
     idleTimer = setTimeout(function(){ fab.classList.add("idle"); }, 3500);
   }
+  /* 上部バー（アプリ名＋使い方／設定）とは決して重ならないよう、
+     バーの実寸＋8px を最小Yとする。保存済みの位置がバーの上に
+     乗っていた場合は、復元時に自動でバーの下へ押し下げられる。 */
+  function topClearance(){
+    var tb = document.querySelector(".topbar");
+    var h = tb ? Math.ceil(tb.getBoundingClientRect().height) : 57;
+    return h + 8;
+  }
   function clampPos(x, y){
     var maxX = Math.max(EDGE, window.innerWidth - SIZE - EDGE);
     var maxY = Math.max(EDGE, window.innerHeight - SIZE - EDGE);
-    return { x: Math.min(Math.max(EDGE, x), maxX), y: Math.min(Math.max(EDGE, y), maxY) };
+    var minY = Math.min(topClearance(), maxY);
+    return { x: Math.min(Math.max(EDGE, x), maxX), y: Math.min(Math.max(minY, y), maxY) };
   }
   function place(x, y){
     var p = clampPos(x, y);
@@ -1329,7 +1372,7 @@ $("#btnGuide").addEventListener("click", function(){ openModal("modalGuide"); })
   window.addEventListener("orientationchange", function(){ setTimeout(restore, 120); });
   restore();
 })();
-$("#btnSettings").addEventListener("click", function(){ renderCounts(); openModal("modalSettings"); });
+$("#btnSettings").addEventListener("click", function(){ switchTab("settings"); });
 $("#setFont").addEventListener("change", function(){ store.data.settings.font=this.value; store.save(); applySettings(); });
 $("#setLayout").addEventListener("change", function(){ store.data.settings.layout=this.value; store.save(); applySettings(); });
 </script>
@@ -1342,7 +1385,8 @@ function renderHome(){
   var SVC_DESC = {
     library:"16冊を検索・リーダーで読む", quant:"自動解析・Table 1", qual:"頻出語・共起・コーディング",
     paper:"下書きを作成・保存", abstract:"構造化抄録を自動作成", proof:"修正前後と理由を表示",
-    pres:"スライド・ポスター＋ノート", plan:"受付番号で一括管理", other:"計画書・想定質問など15機能"
+    pres:"スライド・ポスター＋ノート", plan:"受付番号で一括管理", other:"計画書・想定質問など15機能",
+    guide:"各画面の使い方とデータの扱い", settings:"文字サイズ・レイアウト・AI連携"
   };
   var svcTiles = TABS.filter(function(t){ return t.id!=="home"; }).map(function(t){
     return '<button type="button" class="home-stile tc-'+t.tc+'" data-goto="'+t.id+'">' +
