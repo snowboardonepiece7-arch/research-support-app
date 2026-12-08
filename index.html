@@ -2315,6 +2315,18 @@ function autoSelect(question){
   why.push("比較に使える群変数や変数の組み合わせが限られるため、まず全体像を把握する記述統計を選んだ");
   return { method:"desc", A:numIdx[0]||0, B:numIdx[1]||0, G:catIdx[0]||0, why:why, kw:["記述統計","検定の選び方"] };
 }
+/* 保存済み解析を選んだ状態で抄録作成・論文作成を開く（解析→下書きの導線）。
+   画面を開いたあとに選択値を入れるので、組み立て元の指定し忘れが起きない。 */
+function gotoDraftWithAnalysis(tab, anId){
+  switchTab(tab);
+  var sel = document.getElementById(tab+"AutoAn");
+  if (sel) sel.value = anId;
+  var outEl = document.getElementById(tab+"AutoOut");
+  if (outEl && sel && sel.value===anId){
+    outEl.innerHTML = '<div class="notice">統計解析で保存した解析結果を、上の「解析結果（保存済み解析）」の欄に選びました。このまま「'+(tab==="abstract"? "データと指定内容から抄録を作成": "自動で組み立てる")+'」を押すと、結果・方法・結論が転記されます。</div>';
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 function runAutoAnalysis(){
   var out = $("#qAutoOut");
   if (!qdata){ out.innerHTML = '<div class="notice warnbox">先にステップ1でデータを取り込んでください。</div>'; return; }
@@ -2332,6 +2344,15 @@ function runAutoAnalysis(){
   var rec = { id: uid(), at: todayStr(), datasetName: qdata.name, mode: qdata.mode, question: question, method: sel.method,
     why: sel.why, html: $("#qAutoResult").innerHTML };
   store.data.analyses.push(rec); store.save(); renderSavedAnalyses();
+  var navCard = document.createElement("div");
+  navCard.className = "card";
+  navCard.innerHTML = '<h3 style="margin-top:0">この解析結果から下書きを作る</h3>' +
+    '<p class="small">保存した解析結果が「解析結果（保存済み解析）」に選ばれた状態で、抄録作成・論文作成の画面を開きます。そのまま組み立てを実行すると、結果・方法・結論が転記されます（AI連携なしでも使えます）。</p>' +
+    '<p><button type="button" class="btn" id="qToAbstract">この結果で抄録を作成</button> ' +
+    '<button type="button" class="btn sub" id="qToPaper">この結果で論文を作成</button></p>';
+  out.appendChild(navCard);
+  document.getElementById("qToAbstract").addEventListener("click", function(){ gotoDraftWithAnalysis("abstract", rec.id); });
+  document.getElementById("qToPaper").addEventListener("click", function(){ gotoDraftWithAnalysis("paper", rec.id); });
   relatedPages(sel.kw, 3).then(function(hits){
     var box = $("#qAutoRefs"); if (!box) return;
     if (!hits.length){ box.innerHTML = '<p class="small">手法選択の根拠になる記述は見つかりませんでした。</p>'; return; }
@@ -2345,6 +2366,8 @@ function renderSavedAnalyses(){
     return '<div class="listitem"><span class="grow"><b>'+esc(METHOD_LABELS[a.method]||a.method)+'</b>（'+esc(a.at)+'）<br>' +
       '<span class="small">データ：'+esc(a.datasetName)+' ／ 扱い：'+esc(modeLabel(a.mode))+'<br>調べたいこと：'+esc(a.question || "（未入力）")+'</span></span>' +
       '<button type="button" class="btn sub sm" data-an="view" data-id="'+a.id+'">結果を見る</button>' +
+      '<button type="button" class="btn sub sm" data-an="abs" data-id="'+a.id+'">抄録を作成</button>' +
+      '<button type="button" class="btn sub sm" data-an="paper" data-id="'+a.id+'">論文を作成</button>' +
       '<button type="button" class="btn ghost sm" data-an="del" data-id="'+a.id+'">削除</button></div>' +
       '<div id="anView-'+a.id+'" style="display:none"></div>';
   }).join("") : '<p class="small">保存済みの解析はまだありません。「自動で解析する」を実行すると、ここに記録が残ります。</p>';
@@ -2353,6 +2376,8 @@ function renderSavedAnalyses(){
     if (b.dataset.an==="del"){
       store.data.analyses = store.data.analyses.filter(function(x){ return x.id!==id; }); store.save(); renderSavedAnalyses(); return;
     }
+    if (b.dataset.an==="abs"){ gotoDraftWithAnalysis("abstract", id); return; }
+    if (b.dataset.an==="paper"){ gotoDraftWithAnalysis("paper", id); return; }
     var a = store.data.analyses.filter(function(x){ return x.id===id; })[0]; if (!a) return;
     var v = $("#anView-"+id);
     if (v.style.display==="none"){
@@ -3004,9 +3029,10 @@ function detectDesign(text){
   if (r = hit(/シングルケース|単一事例|シングルサブジェクト/, "scd", "シングルケースデザインへの言及")) return r;
   if (r = hit(/ランダム化|無作為化|無作為割付|ランダム割付|\bRCT\b/, "rct", "ランダム割付への言及")) return r;
   if (r = hit(/準実験|擬似的実験|疑似実験/, "quasi", "準実験デザインへの言及")) return r;
+  if (/介入/.test(t) && /対照群|非介入群|比較群|コントロール群/.test(t)) return { key:"quasi", reason:"介入と対照群の設定への言及（ランダム割付の記載がないため準実験デザインと判定）" };
   if (r = hit(/症例対照|ケースコントロール|ケース・コントロール/, "case-control", "症例対照研究への言及")) return r;
-  if (r = hit(/コホート/, "cohort", "コホート研究への言及")) return r;
-  if (r = hit(/横断研究|横断的調査|横断調査/, "cross-sectional", "横断研究への言及")) return r;
+  if (r = hit(/コホート|追跡調査|前向き研究|後ろ向き研究|後方視的|前方視的/, "cohort", "コホート研究への言及")) return r;
+  if (r = hit(/横断/, "cross-sectional", "横断研究への言及")) return r;
   if (r = hit(/M-GTA|グラウンデッド/, "gta", "グラウンデッド・セオリーへの言及")) return r;
   if (r = hit(/\bSCAT\b/, "scat", "SCATへの言及")) return r;
   if (r = hit(/複線径路|トランスビュー/, "tea", "TEA（複線径路等至性アプローチ）への言及")) return r;
@@ -3017,13 +3043,14 @@ function detectDesign(text){
   if (r = hit(/混合研究法/, "mixed", "混合研究法への言及")) return r;
   if (r = hit(/システマティックレビュー|メタアナリシス|メタ分析/, "review", "システマティックレビュー／メタアナリシスへの言及")) return r;
   if (r = hit(/ケースシリーズ|症例集積/, "case-series", "複数例の集積（ケースシリーズ）への言及")) return r;
-  if (r = hit(/症例報告|ケースレポート/, "case-report", "症例報告（ケースレポート）への言及")) return r;
+  if (r = hit(/症例報告|ケースレポート|症例は|症例：|症例:|症例について報告/, "case-report", "症例報告（ケースレポート）への言及")) return r;
   if (r = hit(/尺度開発|信頼性と妥当性|信頼性・妥当性|信頼性および妥当性/, "scale-dev", "尺度の信頼性・妥当性への言及")) return r;
   if (r = hit(/質的事例研究|ケーススタディ/, "qual-case", "事例研究への言及")) return r;
   if (r = hit(/インタビュー|フォーカスグループ|質的データ|質的研究/, "qual-desc", "質的データ（インタビュー等）への言及")) return r;
-  if (r = hit(/相関係数|相関関係|相関を検討|相関分析/, "correlational", "相関の検討への言及")) return r;
-  if (r = hit(/前後比較|単群/, "pre-post", "対照群のない前後比較への言及")) return r;
-  if (r = hit(/アンケート調査|質問紙調査|実態調査/, "descriptive", "調査による実態把握への言及")) return r;
+  if (r = hit(/前後比較|単群|介入前後|前後で|前後の変化|前後差|治療前後|術前|術後|対応のある|対応あり/, "pre-post", "対照群のない前後比較・対応のある比較への言及")) return r;
+  if (r = hit(/相関/, "correlational", "相関の検討への言及")) return r;
+  if (r = hit(/群間|2群|二群|2つの群|3群|複数群/, "cross-sectional", "群間比較の記載（1時点の観察研究として判定）")) return r;
+  if (r = hit(/アンケート|質問紙|実態調査|実態把握/, "descriptive", "調査による実態把握への言及")) return r;
   return null;
 }
 /* 計画書などに書かれたデザイン名の文章から、分類キーを逆引きする */
@@ -3327,7 +3354,7 @@ var plan = planSel? (store.data.researchPlans||[]).filter(function(x){ return x.
 if (plan) parts.push(Object.keys(plan.values||{}).map(function(k){ return k+"："+plan.values[k]; }).join("\n"));
 var anSel = $("#"+cfg.tab+"AutoAn");
 var an = anSel? (store.data.analyses||[]).filter(function(x){ return x.id===anSel.value; })[0]: null;
-if (an) parts.push((an.question||"")+"\n"+stripHtml(an.html||""));
+if (an) parts.push("解析手法："+(METHOD_LABELS[an.method]||an.method||"")+(an.datasetName? "／対象データ："+an.datasetName: "")+"\n"+(an.question||"")+"\n"+stripHtml(an.html||""));
 var ttl = $("#"+cfg.tab+"Title"); if (ttl && ttl.value) parts.push(ttl.value);
 parts.push(ipCombined(cfg.tab+"Ip"));
 cfg.sections.forEach(function(s){ var ta = $("#"+cfg.tab+"-"+s.key); if (ta && ta.value) parts.push(ta.value); });
@@ -3416,22 +3443,44 @@ if (pd) dsn = { key: pd.key, label: pd.label, points: pd.points, guide: pd.guide
 }
 var used = [], missing = [];
 function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
+/* 解析だけが材料のときの転記用素材：目的文は「調べたいこと」を定型で言い換えたもの、
+   結論文は計算エンジンが出した「解釈」文の転記（どちらも新しい事実・数値は作らない） */
+var anPurpose = "", anConcl = "";
+if (an){
+if (an.question){
+var qCore = String(an.question).trim().replace(/。+$/,"").replace(/(について)?(知りたい|調べたい|検討したい|確認したい|明らかにしたい|見たい)$/,"").trim();
+if (qCore) anPurpose = "本研究では、"+qCore+(qCore.slice(-1)==="を"? "明らかにする": "を明らかにする")+"ことを目的とした。";
+}
+var anTxt = stripHtml(an.html||"");
+var im = anTxt.match(/解釈：([\s\S]*)/);
+if (im){
+/* 解釈文だけを結論に使う（「有意な場合は多重比較で…」のような解析上の注意文は結論に含めない） */
+anConcl = im[1].split("。").map(function(s){ return s.trim(); }).filter(function(s){ return s && !/^有意な場合は/.test(s) && !/^注意/.test(s); }).map(function(s){ return s+"。"; }).join("");
+}
+}
 var pasteTitle = "";
 if (pasteText){ var fl = pasteText.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0]||""; if (fl.length<=60) pasteTitle = fl; }
 var title = pick(plan && plan.title, src && src.title, pasteTitle);
 if (title) $("#"+cfg.tab+"Title").value = title;
 /* 背景・目的 */
-var intro = pick(pv["背景・目的"], psec.intro, sec.intro);
+var intro = pick(pv["背景・目的"], psec.intro, sec.intro, anPurpose);
 if (intro){ $("#"+cfg.tab+"-intro").value = intro; used.push("背景・目的"); } else missing.push("背景・目的");
 /* 方法：計画書の項目をラベル付きで連結（定型のつなぎ） */
 var methodParts = [];
 [["研究デザイン", pv["研究デザイン"]], ["対象", pv["対象者（選択・除外基準）"]], ["介入・観察内容", pv["介入・観察内容"]], ["主要評価項目", pv["主要評価項目"]], ["副次評価項目", pv["副次評価項目"]], ["統計解析方法", pv["統計解析方法"]]].forEach(function(pr){
 if (pr[1] && String(pr[1]).trim()) methodParts.push(pr[0]+"："+String(pr[1]).trim());
 });
-/* 計画書にデザインの記載がなければ、選択されたデザイン名を「方法」の先頭に入れる */
-if (dsn && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim())) methodParts.unshift("研究デザイン："+dsn.label);
 var methods = methodParts.length? methodParts.join("\n") : pick(psec.methods, sec.methods);
-if (methods && dsn && !methodParts.length && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim())) methods = "研究デザイン："+dsn.label+"\n"+methods;
+/* 計画書・貼り付け資料に方法の記載がない場合は、選んだ解析の記録（調べたいこと・手法・対象データ）から方法を組み立てる */
+if (!methods && an){
+var anM = [];
+if (an.question) anM.push("調べたいこと："+an.question);
+anM.push("解析手法："+(METHOD_LABELS[an.method]||an.method));
+if (an.datasetName) anM.push("対象データ："+an.datasetName+(an.mode? "（データの扱い："+modeLabel(an.mode)+"）": ""));
+methods = anM.join("\n");
+}
+/* 計画書にデザインの記載がなければ、選択されたデザイン名を「方法」の先頭に入れる */
+if (methods && dsn && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim()) && methods.indexOf("研究デザイン：")!==0) methods = "研究デザイン："+dsn.label+"\n"+methods;
 if (methods){ $("#"+cfg.tab+"-methods").value = methods; used.push("方法"); } else missing.push("方法");
 /* 結果：解析結果のテキストをそのまま転記。抄録ではExcel等の表データも「結果」へ転記する */
 var results = "";
@@ -3453,11 +3502,11 @@ lines.push("研究の限界：【未記載：対象の偏り・サンプルサ�
 disc = lines.join("\n");
 }
 $("#"+cfg.tab+"-discussion").value = disc; used.push("考察（ひな形含む）");
-var conclP = pick(psec.conclusion, sec.conclusion);
+var conclP = pick(psec.conclusion, sec.conclusion, anConcl);
 if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
 else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
 } else {
-var concl = pick(psec.conclusion, sec.conclusion);
+var concl = pick(psec.conclusion, sec.conclusion, anConcl);
 if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); } else missing.push("結論");
 }
 cfg.sections.forEach(function(s){
@@ -5083,7 +5132,7 @@ function ovResearchPlan(body){
   if (typeof aiMountPlan==="function") aiMountPlan();
 }
 
-/* ---- 計画支援：PICO＋データ辞書（先行研究マップ・助成金申請はAI生成のため注記） ---- */
+/* ---- 計画支援：PICO＋データ辞書・先行研究マップ（基礎集計）・助成金申請（ルール転記／AI） ---- */
 function ovPlanning(body){
   body.innerHTML =
   '<h2>PICO整理</h2>' +
@@ -5101,7 +5150,7 @@ function ovPlanning(body){
   '<label for="ddDesc">説明</label><input type="text" id="ddDesc">' +
   '<p><button type="button" class="btn sub" id="ddAdd">変数を追加</button></p><div id="ddList"></div>' +
   '<h2>先行研究マップ（基礎集計）</h2>' +
-  '<p class="small">これはAI解析ではなく、端末内の全文検索による基礎集計です。テーマ（キーワード）を入れると、関連する箇所の抜粋と頻出語を集計して一覧化します。ギャップの解釈や助成金申請書の作成は、この集計をもとにご自身で行ってください。</p>' +
+  '<p class="small">これはAI解析ではなく、端末内の全文検索による基礎集計です。テーマ（キーワード）を入れると、関連する箇所の抜粋と頻出語を集計して一覧化します。ギャップの解釈はこの集計をもとにご自身で検討してください。助成金申請書の下書きは、下の「助成金申請」でPICO・研究計画書からの転記でも作れます。</p>' +
   '<div class="row"><div><label for="pmKw">テーマ（キーワード）</label><input type="text" id="pmKw" placeholder="例：脳卒中 歩行"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="pmRun">集計する</button></div></div>' +
   '<progress id="pmProg" value="0" max="16" style="display:none"></progress><div id="pmOut"></div><div id="pmAiSlot"></div>' +
@@ -6416,7 +6465,62 @@ out.innerHTML = '<div class="card"><h3 style="margin-top:0">英訳</h3><p class=
 function aiMountGrant(){
 var slot = $("#grAiSlot"); if (!slot) return;
 if (!aiConfigured()){
-slot.innerHTML = '<div class="notice">助成金申請書の下書き作成は文章生成が必要なため、自分のAPIキーによるAI連携でのみ使えます。「設定」でキーを登録すると、保存済みのPICO・研究計画書をもとに下書きを作れます。キー未登録でも、上の先行研究マップ（基礎集計）と「研究計画書」の内容をもとに、申請書へ手書きで転記できます。</div>';
+/* AI未設定でも、保存済みPICO・研究計画書の転記で下書きを作れるようにする（ルール処理） */
+slot.innerHTML = '<div class="inpanel"><h3 style="margin-top:0">ルール処理で下書きを作成（AI連携なし）</h3>' +
+'<p class="small">保存済みのPICO・研究計画書の内容を、申請書の構成（研究の背景と目的／研究方法／期待される成果／研究計画・経費の概要）にそのまま転記して下書きを作ります。資料にない項目は【　】の空欄で示し、数値や事実は作りません。自分のAPIキーを登録すると、AIによる文章化も使えるようになります。</p>' +
+'<label for="grMemoR">メモ（応募先・研究費の使途など、下書きに入れたい要点）</label><textarea id="grMemoR" rows="3"></textarea>' +
+'<p><button type="button" class="btn" id="grRuleRun">ルール処理で下書きを作成</button></p><div id="grRuleOut"></div></div>';
+document.getElementById("grRuleRun").addEventListener("click", function(){
+var out = document.getElementById("grRuleOut");
+var pico = store.data.pico || {};
+var plans = (store.data.researchPlans || []).slice().sort(function(a, b){ return String(a.updated || "") < String(b.updated || "")? 1: -1; });
+var plan = plans[0];
+var pv = plan? (plan.values || {}): {};
+var memo = document.getElementById("grMemoR").value.trim();
+function val(k){ var v = pv[k]; return v && String(v).trim()? String(v).trim(): ""; }
+function blank(label){ return "【　】（"+label+"：資料に記載がないため、実際の内容を記入してください）"; }
+if (!plan && !(pico.p || pico.i || pico.c || pico.o || pico.question) && !memo){
+out.innerHTML = '<div class="notice warnbox">先にPICOを保存するか、研究計画書を作成するか、メモを入力してください。</div>'; return;
+}
+var L = [];
+L.push("■ 研究課題名");
+L.push(val("研究課題名") || (plan && plan.title) || blank("研究課題名"));
+L.push("");
+L.push("■ 研究の背景と目的");
+var bg = val("背景・目的");
+if (bg) L.push(bg);
+if (pico.question) L.push("リサーチクエスチョン："+pico.question);
+if (!bg && !pico.question) L.push(blank("背景と目的"));
+L.push("");
+L.push("■ 研究方法");
+var mLines = [];
+[["研究デザイン","研究デザイン"],["対象者（選択・除外基準）","対象者"],["介入・観察内容","介入・観察内容"],["主要評価項目","主要評価項目"],["副次評価項目","副次評価項目"],["サンプルサイズと根拠","サンプルサイズと根拠"],["統計解析方法","統計解析方法"],["研究期間","研究期間"]].forEach(function(pr){
+var v = val(pr[0]); if (v) mLines.push(pr[1]+"："+v);
+});
+if (pico.p || pico.i || pico.c || pico.o){
+var picoLines = [];
+if (pico.p) picoLines.push("P（対象）："+pico.p);
+if (pico.i) picoLines.push("I（介入）："+pico.i);
+if (pico.c) picoLines.push("C（比較）："+pico.c);
+if (pico.o) picoLines.push("O（アウトカム）："+pico.o);
+mLines = mLines.concat(picoLines);
+}
+L.push(mLines.length? mLines.join("\n"): blank("研究方法"));
+L.push("");
+L.push("■ 期待される成果");
+var main = val("主要評価項目");
+L.push(main? "本研究により、主要評価項目「"+main+"」について、研究方法に記載した解析の結果を明らかにする。": blank("期待される成果"));
+L.push("");
+L.push("■ 研究計画・経費の概要");
+var period = val("研究期間");
+L.push("研究期間："+(period || "【　】"));
+L.push("経費の概要："+(memo || "【　】（応募先・使途・金額を記入してください）"));
+if (memo && val("研究課題名")) L.push("メモ："+memo);
+var draft = L.join("\n");
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">助成金申請書の下書き（ルール処理・転記）</h3><p class="small">保存済みのPICO・研究計画書からの転記です。数値・固有名詞は資料の表記のままです。【　】の空欄に実際の内容を記入し、応募先の様式に合わせて調整してください。</p><label for="grRuleText">下書き（編集できます）</label><textarea id="grRuleText" rows="16">' + esc(draft) + '</textarea>' +
+'<p><button type="button" class="btn sub" id="grRuleDl">テキストで書き出す</button></p></div>';
+document.getElementById("grRuleDl").addEventListener("click", function(){ download("助成金申請書下書き.txt", document.getElementById("grRuleText").value); });
+});
 return;
 }
 var c = aiConfig();
