@@ -515,7 +515,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
 <li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
-<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（学会・文字数・強調したい点など）を指定して、構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
+<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（調べたいこと＝やりたい事、学会・文字数・強調したい点など）を指定して作成すると、<b>タイトルと本文（背景・目的・方法・結果・結論）を自動で組み立て</b>ます。タイトルは、調べたいこと・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。目的は指定内容の調べたいことから、方法はデータの項目名と行数から組み立て、結論の材料がない場合はひな形で示します。構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
@@ -3258,6 +3258,7 @@ el.innerHTML =
 '<div class="row"><div><label for="'+cfg.tab+'Sel">保存済みの下書き</label><select id="'+cfg.tab+'Sel"></select></div>' +
 '<div class="fixed"><button type="button" class="btn sub" id="'+cfg.tab+'New">＋ 新規作成</button></div></div>' +
 '<label for="'+cfg.tab+'Title">タイトル</label><input type="text" id="'+cfg.tab+'Title" placeholder="研究タイトル">' +
+'<div id="'+cfg.tab+'TitleCands"></div>' +
 cfg.sections.map(function(s){
 return '<label for="'+cfg.tab+'-'+s.key+'">'+s.label+'</label><textarea id="'+cfg.tab+'-'+s.key+'" rows="5" placeholder="'+s.label+'を入力"></textarea>' +
 '<p class="small" id="'+cfg.tab+'Cnt-'+s.key+'">0字</p>' +
@@ -3310,7 +3311,7 @@ $("#"+cfg.tab+"TgtTitle").value = d && d.targets? (d.targets.title||""): "";
 $("#"+cfg.tab+"TgtTotal").value = d && d.targets? (d.targets.total||""): "";
 }
 if (cfg.autoKind==="paper"){ autoRefs = d && d.refs? d.refs.slice(): []; renderAutoRefs(); }
-if (cfg.autoKind==="abstract"){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; mixedLoad(d? (d.mixed||null): null); }
+if (cfg.autoKind){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; if (cfg.autoKind==="abstract") mixedLoad(d? (d.mixed||null): null); }
 if (cfg.autoKind) designPickerSet(cfg.tab, d? (d.design||null): null);
 if (cfg.autoKind==="abstract" && d && d.design && d.design.key && String(d.design.key).indexOf("mixed")===0){ var mtL = $("#"+cfg.tab+"MixedType"); if (mtL && !mtL.value) mtL.value = String(d.design.key); mixedPanelPaint(); }
 counts();
@@ -3349,11 +3350,12 @@ if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) |
 var title = $("#"+cfg.tab+"Title").value;
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
-if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind==="abstract"){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; d.mixed = mixedCollect(); } if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
+if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; } if (cfg.autoKind==="abstract") d.mixed = mixedCollect(); if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
 } else {
 var nd = { id: uid(), title: title, sections: sections, targets: targets, updated: new Date().toISOString()};
 if (cfg.autoKind==="paper") nd.refs = autoRefs.slice();
-if (cfg.autoKind==="abstract"){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; nd.mixed = mixedCollect(); }
+if (cfg.autoKind){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; }
+if (cfg.autoKind==="abstract") nd.mixed = mixedCollect();
 if (cfg.autoKind) nd.design = designSaveObj();
 list().push(nd); currentId = nd.id;
 }
@@ -3513,6 +3515,104 @@ var st = designState(cfg.tab);
 var key = st.mode==="manual"? st.key: st.autoKey;
 return { mode: st.mode, key: key || "", reason: st.autoReason || "" };
 }
+/* ===== タイトル候補と「データ＋やりたい事」からの下書き材料 =====
+   データ（表）と「作ってほしい内容」だけでも、タイトルと本文（目的・方法）が
+   作れるようにするための材料づくり。数値や事実は材料にあるものだけを使う。 */
+/* 「調べたいこと」や指定内容の文末の希望表現を取り除き、主題の部分だけを取り出す */
+function questionCore(q){
+var s = String(q||"").trim().replace(/。+$/,"");
+s = s.replace(/(について)?(知りたい|調べたい|検討したい|確認したい|明らかにしたい|評価したい|比較したい|見たい)$/,"");
+s = s.replace(/(かどうか|か)$/,"");
+s = s.replace(/(すること|する|である|だ)$/,"");
+s = s.replace(/を$/,"");
+return s.trim();
+}
+/* 「作ってほしい内容」の中から、研究の目的にあたる一文を探して目的文にする。
+   学会名・文字数・「入れてください」等の作成指示の文は目的に使わない。 */
+function briefPurposeCore(brief){
+if (!brief) return "";
+var segs = String(brief).split(/[。\n]/).map(function(s){ return s.trim(); }).filter(Boolean);
+var best = "", bestScore = 0;
+segs.forEach(function(seg){
+if (/(入れて|入れる|書いて|作成して|作って|中心に|以内で|構成で|お願い|ください|希望|強調|必ず)/.test(seg)) return;
+var sc = 0;
+if (/(知りたい|調べたい|検討したい|明らかにしたい|目的)/.test(seg)) sc += 3;
+if (/(効果|関連|影響|比較|評価|改善|変化|違い|実態)/.test(seg)) sc += 1;
+if (/(学会|字|文字数|締切|提出|向け|抄録|論文)/.test(seg)) sc -= 3;
+if (sc > bestScore){ bestScore = sc; best = seg; }
+});
+if (bestScore <= 0) return "";
+return questionCore(best);
+}
+function briefPurposeSentence(brief){
+var core = briefPurposeCore(brief);
+if (!core) return "";
+return "本研究では、"+core+(core.slice(-1)==="を"? "明らかにする": "を明らかにする")+"ことを目的とした。";
+}
+/* 表データの先頭行（項目名）とデータ行数を読み取る */
+function tableHeads(text){
+var lines = String(text||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+if (!lines.length) return { heads: [], rows: 0 };
+var heads = lines[0].split(/\t|,/).map(function(s){ return s.trim(); }).filter(Boolean);
+return { heads: heads, rows: Math.max(0, lines.length-1) };
+}
+/* タイトル候補を最大3つ作る（材料にある語だけを使う） */
+function makeTitleCands(ctx){
+var cands = [];
+function add(t){ t = String(t||"").replace(/\s+/g," ").trim(); if (t && t.length<=80 && cands.indexOf(t)<0) cands.push(t); }
+if (ctx.qCore) add(ctx.qCore+"に関する検討");
+if (ctx.qCore && ctx.designShort) add(ctx.qCore+"に関する"+ctx.designShort);
+if (ctx.heads && ctx.heads.length>=2){
+var last = ctx.heads[ctx.heads.length-1];
+if (!/^(id|ID|番号|No\.?|氏名|名前)$/i.test(last)) add(last+"に関する"+(ctx.designShort||"検討"));
+if (ctx.heads.length>=3) add(ctx.heads[1]+"と"+last+"の関連の検討");
+}
+if (ctx.datasetName) add("「"+ctx.datasetName+"」のデータを用いた検討");
+if (ctx.planTitle) add(ctx.planTitle);
+if (ctx.srcTitle) add(ctx.srcTitle);
+if (ctx.pasteTitle) add(ctx.pasteTitle);
+return cands.slice(0, 3);
+}
+/* 現在のパネルの材料（計画書・解析・取り込み元・指定内容・データ）からタイトル候補の材料を集める */
+function collectTitleCtx(){
+var plan = (store.data.researchPlans||[]).filter(function(x){ return x.id===$("#"+cfg.tab+"AutoPlan").value; })[0];
+var an = (store.data.analyses||[]).filter(function(x){ return x.id===$("#"+cfg.tab+"AutoAn").value; })[0];
+var srcList = cfg.autoKind==="paper"? store.data.abstracts: store.data.drafts;
+var src = srcList.filter(function(x){ return x.id===$("#"+cfg.tab+"AutoSrc").value; })[0];
+var bEl = $("#"+cfg.tab+"Brief"); var brief = bEl? bEl.value.trim(): "";
+var dt = "", docT = "";
+ipItems(cfg.tab+"Ip").forEach(function(it){ if (isTableText(it.text)) dt = dt? dt+"\n\n"+it.text: it.text; else docT = docT? docT+"\n\n"+it.text: it.text; });
+var ti = tableHeads(dt);
+var fl = docT? (docT.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0]||""): "";
+var dsn = designResolve(cfg.tab);
+return {
+planTitle: plan? (plan.title||""): "", srcTitle: src? (src.title||""): "",
+pasteTitle: fl && fl.length<=60? fl: "",
+qCore: (an && an.question)? questionCore(an.question): briefPurposeCore(brief),
+designShort: dsn? dsn.label.split("（")[0]: "",
+heads: ti.heads, datasetName: an? (an.datasetName||""): ""
+};
+}
+function renderTitleCands(cands){
+var box = $("#"+cfg.tab+"TitleCands"); if (!box) return;
+if (!cands || !cands.length){ box.innerHTML = ""; return; }
+box.innerHTML = '<p class="small" style="margin:.35rem 0 .2rem">タイトル候補（押すとタイトル欄に入ります。そのまま使っても、あとから直しても大丈夫です）</p><p style="margin:.1rem 0 .4rem">' +
+cands.map(function(c, i){ return '<button type="button" class="btn sub sm" data-tcand="'+i+'">'+esc(c)+'</button>'; }).join(" ") + '</p>';
+$$("[data-tcand]", box).forEach(function(btn){ btn.addEventListener("click", function(){
+$("#"+cfg.tab+"Title").value = cands[parseInt(btn.dataset.tcand,10)] || "";
+counts();
+}); });
+}
+/* 「タイトル候補を作る」ボタン：本文を組み立てなくても、材料からタイトルだけ先に作れる */
+function runTitleCands(){
+var out = $("#"+cfg.tab+"AutoOut");
+var cands = makeTitleCands(collectTitleCtx());
+if (!cands.length){ if (out) out.innerHTML = '<div class="notice warnbox">タイトル候補の材料がありません。データ（Excel／Wordファイル）を資料欄に追加するか、「作ってほしい内容」に調べたいことを書くか、保存済みの計画書・解析結果を選んでください。</div>'; return; }
+renderTitleCands(cands);
+var tEl = $("#"+cfg.tab+"Title");
+if (tEl && !tEl.value.trim()){ tEl.value = cands[0]; counts(); }
+if (out) out.innerHTML = '<div class="notice">タイトル候補を'+cands.length+'件作りました。タイトル欄の下の候補から選び直せます。本文も作る場合は、このパネルの作成ボタンを押してください。</div>';
+}
 function buildAutoPanel(){
 var box = $("#"+cfg.tab+"Auto"); if (!box) return;
 var isPaper = cfg.autoKind==="paper";
@@ -3520,17 +3620,17 @@ if (!isPaper){
 /* 抄録：データはExcel／Wordファイルで入れ、「作ってほしい内容」を指定して作成する流れ */
 box.innerHTML =
 '<h3 style="margin-top:0">抄録を自動で組み立てる</h3>' +
-'<p class="small">データはExcel（.xlsx）またはWord（.docx）のファイルで入れてください。下の資料欄にファイルを追加（またはドラッグ）すると、中の文章や表をそのまま読み取ります。あわせて「作ってほしい内容」を書くと、その指定に沿って組み立てます。数値はデータからそのまま転記し、データにない項目は「未記載」と表示して創作しません。組み立て後は各欄を編集してから保存してください。<b>混合研究法の抄録</b>は、下の「混合研究法で作成する場合」で型を選び、量的パート・質的パート・統合結果を分けて入れてください。</p>' +
+'<p class="small">データはExcel（.xlsx）またはWord（.docx）のファイルで入れてください。下の資料欄にファイルを追加（またはドラッグ）すると、中の文章や表をそのまま読み取ります。あわせて「作ってほしい内容」に調べたいこと（やりたい事）を書くと、その内容から<b>タイトルと本文（背景・目的／方法／結果／結論）を自動で組み立て</b>ます。タイトルだけ先に作りたい場合は「タイトル候補を作る」を押してください。数値はデータからそのまま転記し、データにない項目は作らず、目的・方法はデータの項目名と行数、結論はひな形で示します。組み立て後は各欄を編集してから保存してください。<b>混合研究法の抄録</b>は、下の「混合研究法で作成する場合」で型を選び、量的パート・質的パート・統合結果を分けて入れてください。</p>' +
 ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル、または貼り付け）", placeholder:"データの文章や表を貼り付けても使えます。見出し（背景・目的／方法／結果／結論）ごとに分けて貼ると、そのまま各欄に振り分けます。Excelの表データは「ファイルを追加」から入れるほうが確実です。", guide:"<b>データの入れ方</b>：Excel（.xlsx）かWord（.docx）のファイルを「ファイルを追加」から選ぶか、この枠にドラッグしてください。表はそのまま読み取り、数値はそのまま転記します。文章を直接貼り付けても大丈夫です。左下の丸い「＋」ボタンからも追加方法を選べます。計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、下の「研究計画書」の欄で選べるようになります（追加した時点で自動で選ばれます）。", pasteName:"貼り付けたデータ・資料" }) +
 '<label for="'+cfg.tab+'Brief">作ってほしい内容（どんな抄録にするか）</label><textarea id="'+cfg.tab+'Brief" rows="3" placeholder="例：第○回○○学会向け。対象と介入の概要を中心に、結果は主要評価項目の数値を必ず入れて、全体800字以内で。／症例報告として、経過と転帰が分かる構成で。"></textarea>' +
-'<p class="small">学会・提出先、文字数、強調したい点、構成の希望などを自由に書いてください。「800字」のように数字＋「字」と書くと、全体の目標文字数として反映します。自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
+'<p class="small">学会・提出先、文字数、強調したい点、構成の希望などを自由に書いてください。<b>「○○と△△の関連を調べたい」のように調べたいこと（やりたい事）を書くと、そこからタイトル候補と「背景・目的」の目的文を作ります。</b>「800字」のように数字＋「字」と書くと、全体の目標文字数として反映します。自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
 designPickerHtml(cfg.tab) +
 mixedPanelHtml(cfg.tab) +
 '<h3 style="margin:.9rem 0 .2rem">追加の材料（任意・保存済みから）</h3>' +
 '<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
 '<label for="'+cfg.tab+'AutoSrc">論文下書き（結論などの取り込み元）</label><select id="'+cfg.tab+'AutoSrc"></select>' +
-'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">データと指定内容から抄録を作成</button></p>' +
+'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">データと指定内容から抄録を作成</button> <button type="button" class="btn sub" id="'+cfg.tab+'TitleRun">タイトル候補を作る</button></p>' +
 '<div id="'+cfg.tab+'AutoOut"></div><div id="'+cfg.tab+'AiSlot"></div>';
 refreshAutoSelects();
 ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
@@ -3566,19 +3666,22 @@ if (outM) outM.innerHTML = '<div class="notice">質的コーパス（'+docs.leng
 });
 mixedPanelPaint();
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
+$("#"+cfg.tab+"TitleRun").addEventListener("click", runTitleCands);
 if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, false);
 return;
 }
 box.innerHTML =
 '<h3 style="margin-top:0">'+(isPaper? "論文の下書きを自動で組み立てる（IMRAD）": "抄録を自動で組み立てる")+'</h3>' +
-'<p class="small">AIではなく端末内のテンプレート処理です。選んだ資料の文章と数値をそのまま転記し、資料にない項目は「未記載」と表示します。組み立て後は各欄を編集してから保存してください。「研究計画書」の欄には保存済みの計画書が並びます。計画書のWordファイル（.docx／.doc）を下の資料欄に追加すると、その場で研究計画書として保存され、この欄で選べるようになります（追加した時点で自動で選ばれます）。</p>' +
+'<p class="small">AIではなく端末内のテンプレート処理です。選んだ資料の文章と数値をそのまま転記し、資料にない項目は「未記載」と表示します。組み立て後は各欄を編集してから保存してください。「研究計画書」の欄には保存済みの計画書が並びます。計画書のWordファイル（.docx／.doc）を下の資料欄に追加すると、その場で研究計画書として保存され、この欄で選べるようになります（追加した時点で自動で選ばれます）。<b>データ（Excel／Word）と「作ってほしい内容」だけでも、タイトルと本文の下書きを作れます</b>：資料欄にデータファイルを追加し、調べたいこと（やりたい事）を書いて「自動で組み立てる」を押してください。タイトルだけ先に作りたい場合は「タイトル候補を作る」を押してください。</p>' +
+ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル、または貼り付け）", placeholder:"データの文章や表を貼り付けても使えます。見出し（背景・目的／方法／結果／考察／結論）ごとに分けて貼ると、そのまま各欄に振り分けます。Excelの表データは「ファイルを追加」から入れるほうが確実で、「結果」に転記されます。", guide:"<b>データの入れ方</b>：Excel（.xlsx）かWord（.docx）のファイルを「ファイルを追加」から選ぶか、この枠にドラッグしてください。表はそのまま読み取り、数値はそのまま転記します。文章を直接貼り付けても大丈夫です。左下の丸い「＋」ボタンからも追加方法を選べます。<b>計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、下の「研究計画書」の欄で選べるようになります</b>（追加した時点で自動で選ばれます）。", pasteName:"貼り付けたデータ・資料" }) +
+'<label for="'+cfg.tab+'Brief">作ってほしい内容（どんな論文にするか・調べたいこと）</label><textarea id="'+cfg.tab+'Brief" rows="3" placeholder="例：○○と△△の関連を調べたい。対象と介入の概要を中心に、結果は主要評価項目の数値を必ず入れて。／症例報告として、経過と転帰が分かる構成で。"></textarea>' +
+'<p class="small">投稿先、強調したい点、構成の希望などを自由に書いてください。<b>調べたいこと（やりたい事）を書くと、そこからタイトル候補と「背景・目的」の目的文を作ります。</b>自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
 designPickerHtml(cfg.tab) +
 '<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
 '<label for="'+cfg.tab+'AutoSrc">'+(isPaper? "抄録（結論などの取り込み元）": "論文下書き（結論などの取り込み元）")+'</label><select id="'+cfg.tab+'AutoSrc"></select>' +
 (isPaper? '<h3>引用文献スロット</h3><p class="small">参考文献として扱うのは、ここで選んだ文献だけです。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません。</p><div id="'+cfg.tab+'Refs"></div><div id="'+cfg.tab+'RefCand" style="margin-top:.4rem"></div>' : '') +
-ipPanelHtml(cfg.tab+"Ip", { label:"資料を貼り付け（原稿・メモなど）", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように、見出しごとに分けて貼ると、そのまま各欄に振り分けます。見出しがない文章は「背景・目的」に入ります。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの資料に加えて、手元の原稿やメモもここから追加できます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料は、上の保存済み資料と同じように組み立ての材料になります。<b>計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、上の「研究計画書」の欄で選べるようになります</b>（追加した時点で自動で選ばれます）。", pasteName:"貼り付けた資料" }) +
-'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button></p>' +
+'<p style="margin-top:.8rem"><button type="button" class="btn" id="'+cfg.tab+'AutoRun">自動で組み立てる</button> <button type="button" class="btn sub" id="'+cfg.tab+'TitleRun">タイトル候補を作る</button></p>' +
 '<div id="'+cfg.tab+'AutoOut"></div><div id="'+cfg.tab+'AiSlot"></div>';
 refreshAutoSelects();
 if (isPaper) renderAutoRefs();
@@ -3586,6 +3689,7 @@ ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
 ipWire(cfg.tab+"Ip");
 designPickerWire(cfg.tab, { getText: designSourceText });
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
+$("#"+cfg.tab+"TitleRun").addEventListener("click", runTitleCands);
 if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, isPaper);
 }
 function runAutoAssembly(){
@@ -3597,21 +3701,23 @@ var srcList = isPaper? store.data.abstracts: store.data.drafts;
 var src = srcList.filter(function(x){ return x.id===$("#"+cfg.tab+"AutoSrc").value; })[0];
 var isAbs = cfg.autoKind==="abstract";
 var brief = "", dataText = "";
-var pasteText = ipCombined(cfg.tab+"Ip");
-if (isAbs){
 var bEl = $("#"+cfg.tab+"Brief"); brief = bEl? bEl.value.trim(): "";
+var pasteText = ipCombined(cfg.tab+"Ip");
+{
+/* 表データは文章として振り分けず「結果」へ転記する（抄録・論文共通）。
+   文章の資料だけを pasteText として見出し振り分けの対象にする */
 var docParts = [];
 ipItems(cfg.tab+"Ip").forEach(function(it){
 if (isTableText(it.text)) dataText = dataText? dataText+"\n\n"+it.text: it.text;
 else docParts.push(it.text);
 });
-pasteText = docParts.join("\n\n");
+if (docParts.length || dataText) pasteText = docParts.join("\n\n");
 }
 var psec = pasteText? splitSections(pasteText): {};
 /* 混合研究法のパート別入力（抄録のみ）。型の選択だけでも混合として組み立てる */
 var mx = isAbs? mixedCollect(): null;
 var mxHas = !!(mx && (mx.type || mx.quantM.trim() || mx.quantR.trim() || mx.qualM.trim() || mx.qualR.trim() || mx.integText.trim()));
-if (!plan && !an && !src && !pasteText && !dataText && !mxHas){ out.innerHTML = '<div class="notice warnbox">'+(isAbs? "データが入っていません。Excel（.xlsx）またはWord（.docx）のファイルを上の資料欄に追加するか、文章を貼り付けるか、下の「追加の材料」から保存済みの資料を選ぶか、混合研究法の場合はパート別の欄に入力してください。": "組み立て元の資料を少なくとも1つ選ぶか、下の欄から資料を追加してください。資料がない場合は、計画書のWordファイルを下の資料欄に追加するか、先に研究計画書の作成や統計解析を行ってください。")+'</div>'; return; }
+if (!plan && !an && !src && !pasteText && !dataText && !mxHas){ out.innerHTML = '<div class="notice warnbox">'+(isAbs? "データが入っていません。Excel（.xlsx）またはWord（.docx）のファイルを上の資料欄に追加するか、文章を貼り付けるか、下の「追加の材料」から保存済みの資料を選ぶか、混合研究法の場合はパート別の欄に入力してください。「作ってほしい内容」だけでは本文の材料が足りないため、データもあわせて入れてください。": "組み立て元の資料を少なくとも1つ選ぶか、上の資料欄からデータ・資料を追加してください。「作ってほしい内容」だけでは本文の材料が足りないため、データもあわせて入れてください。資料がない場合は、計画書のWordファイルを上の資料欄に追加するか、先に研究計画書の作成や統計解析を行ってください。")+'</div>'; return; }
 var pv = plan? (plan.values||{}): {};
 var sec = src? (src.sections||{}): {};
 /* 研究デザイン：ピッカーの選択（自動判定／手動）を優先し、計画書にデザイン名の記載があればそれに合わせる */
@@ -3654,11 +3760,29 @@ anConcl = im[1].split("。").map(function(s){ return s.trim(); }).filter(functio
 }
 var pasteTitle = "";
 if (pasteText){ var fl = pasteText.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0]||""; if (fl.length<=60) pasteTitle = fl; }
+/* タイトル：計画書・取り込み元・貼り付け資料に題名があればそれを使い、
+   なければ「調べたいこと（解析の質問／作ってほしい内容）・データの項目名・研究デザイン」から
+   候補を作って先頭の候補を入れ、他の候補はタイトル欄の下に並べる */
+var briefCore = briefPurposeCore(brief);
+var titleCtx = collectTitleCtx();
+var titleCands = makeTitleCands(titleCtx);
+var titleFromCand = false;
 var title = pick(plan && plan.title, src && src.title, pasteTitle);
+if (!title && titleCands.length){ title = titleCands[0]; titleFromCand = true; }
 if (title) $("#"+cfg.tab+"Title").value = title;
-/* 背景・目的 */
-var intro = pick(pv["背景・目的"], psec.intro, sec.intro, anPurpose);
-if (intro){ $("#"+cfg.tab+"-intro").value = intro; used.push("背景・目的"); } else missing.push("背景・目的");
+renderTitleCands(titleCands);
+/* 背景・目的：「作ってほしい内容」に書かれた調べたいことも目的文として使う */
+var briefPurpose = briefPurposeSentence(brief);
+var intro = pick(pv["背景・目的"], psec.intro, sec.intro, briefPurpose, anPurpose);
+if (!intro && (dataText || an)){
+/* データだけのときは、目的のひな形（項目名と調べたいことから組み立て、背景は自分で書く前提） */
+var tiH = tableHeads(dataText);
+var coreI = briefCore || (an && an.question? questionCore(an.question): "");
+intro = "【背景・目的のひな形：背景（先行研究や臨床上の課題）は、ご自身の記録をもとに書き足してください】\n" +
+(coreI? "本研究では、"+coreI+(coreI.slice(-1)==="を"? "明らかにする": "を明らかにする")+"ことを目的とした。"
+: "本研究では、データ"+(tiH.heads.length? "（項目："+tiH.heads.join("、")+"）": "")+"を用いて、"+(tiH.heads.length? "主要な項目である「"+tiH.heads[tiH.heads.length-1]+"」の状況": "対象の状況")+"を明らかにすることを目的とした。");
+}
+if (intro){ $("#"+cfg.tab+"-intro").value = intro; used.push(intro.indexOf("ひな形")>=0? "背景・目的（ひな形）": "背景・目的"); } else missing.push("背景・目的");
 /* 方法：計画書の項目をラベル付きで連結（定型のつなぎ） */
 var methodParts = [];
 [["研究デザイン", pv["研究デザイン"]], ["対象", pv["対象者（選択・除外基準）"]], ["介入・観察内容", pv["介入・観察内容"]], ["主要評価項目", pv["主要評価項目"]], ["副次評価項目", pv["副次評価項目"]], ["統計解析方法", pv["統計解析方法"]]].forEach(function(pr){
@@ -3672,6 +3796,15 @@ if (an.question) anM.push("調べたいこと："+an.question);
 anM.push("解析手法："+(METHOD_LABELS[an.method]||an.method));
 if (an.datasetName) anM.push("対象データ："+an.datasetName+(an.mode? "（データの扱い："+modeLabel(an.mode)+"）": ""));
 methods = anM.join("\n");
+}
+/* 計画書・解析の記録もない場合は、データファイルの構造（項目名・行数）から方法を組み立てる。
+   行数はデータそのものの行数であり、新しい数値は作らない */
+if (!methods && dataText){
+var tiM = tableHeads(dataText);
+var dm = ["本研究では、データファイルに記録された表データを用いて集計・検討を行った。"];
+if (tiM.heads.length) dm.push("データの項目："+tiM.heads.join("、")+"（データ行数 "+tiM.rows+"行）。");
+if (briefCore) dm.push("検討の内容："+briefCore+"こと。");
+methods = dm.join("\n");
 }
 /* 計画書にデザインの記載がなければ、選択されたデザイン名を「方法」の先頭に入れる */
 if (methods && dsn && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim()) && methods.indexOf("研究デザイン：")!==0) methods = "研究デザイン："+dsn.label+"\n"+methods;
@@ -3727,11 +3860,24 @@ disc = lines.join("\n");
 $("#"+cfg.tab+"-discussion").value = disc; used.push("考察（ひな形含む）");
 var conclP = pick(psec.conclusion, sec.conclusion, anConcl);
 if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
+else if (results){
+/* 結論の材料がない場合は、目的と結果への参照だけで組み立てたひな形を入れる（解釈は書かない） */
+var coreP = briefCore || (an && an.question? questionCore(an.question): "");
+$("#"+cfg.tab+"-conclusion").value = "【結論のひな形：結果を確認して、言えることをご自身で一文に書き直してください】本研究では、"+(coreP? coreP+"について": "本研究の目的について")+"検討した。結果の数値は「結果」に示したとおりである。";
+used.push("結論（ひな形）");
+}
 else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
 } else {
 /* 混合研究法では、統合結果（メタ推論）も結論の材料にする */
 var concl = isMixed? pick(psec.conclusion, sec.conclusion, mx.integText.trim(), anConcl) : pick(psec.conclusion, sec.conclusion, anConcl);
-if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); } else missing.push("結論");
+if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); }
+else if (results && !isMixed){
+/* 結論の材料がない場合は、目的と結果への参照だけで組み立てたひな形を入れる（解釈は書かない） */
+var coreA = briefCore || (an && an.question? questionCore(an.question): "");
+$("#"+cfg.tab+"-conclusion").value = "【結論のひな形：結果を確認して、言えることをご自身で一文に書き直してください】本研究では、"+(coreA? coreA+"について": "本研究の目的について")+"検討した。結果の数値は「結果」に示したとおりである。";
+used.push("結論（ひな形）");
+}
+else missing.push("結論");
 }
 cfg.sections.forEach(function(s){
 var ta = $("#"+cfg.tab+"-"+s.key);
@@ -3754,7 +3900,7 @@ var verifyHtml = verifyNumbersHtml(srcAllText, filledAllText, "組み立てた�
 var designHtml = dsn? '<div class="card"><h3 style="margin-top:0">研究デザイン：'+esc(dsn.label)+'</h3><p class="small">'+(dsn.how==="auto"? "資料・入力内容から自動判定しました"+(dsn.reason? "（根拠："+esc(dsn.reason)+"）": "")+"。違う場合は、上の「研究デザイン」で「手動で選ぶ」に切り替えて選び直し、もう一度組み立ててください。": dsn.how==="plan"? "研究計画書の「研究デザイン」の記載に合わせました。": dsn.how==="mixed-field"? "「混合研究法で作成する場合」の欄で選んだ型に合わせました。": "上の「研究デザイン」で手動で選んだデザインです。")+'<br>このデザインで書くときの確認ポイント（教科書より）：'+esc(dsn.points)+(dsn.guide? '<br>報告ガイドラインの候補：'+esc(dsn.guide): '')+'</p></div>'
 : '<div class="notice warnbox">研究デザインは判定できませんでした。上の「研究デザイン」で「手動で選ぶ」に切り替えて選ぶと、「方法」への反映と確認ポイントの表示ができます。</div>';
 var mixedHtml = isMixed? '<div class="card"><h3 style="margin-top:0">混合研究法チェック</h3><ul class="check"><li>研究デザインの型（収束型／説明的順次型／探索的順次型／埋め込み型）と、その型にした理由が「方法」に書かれている</li><li>量的パートと質的パート、それぞれの対象・データ収集・分析方法が「方法」に書かれている</li><li>「結果」が【量的結果】【質的結果】【統合結果】に分かれている（数値は量的資料からの転記、テーマ／カテゴリーは質的資料からの転記）</li><li>両パートをどこで・どう統合したか（統合の時点と方法）が書かれている</li><li>統合して初めて言えること（メタ推論）が【統合結果】と「結論」に書かれている</li><li>両パートの結果が一致した点・食い違った点があれば、その解釈に触れている</li></ul><p class="small">報告の考え方はGRAMMS（混合研究法の報告ガイドライン）に沿っています。学会の抄録規定で項目・文字数が決まっている場合は、その規定を優先してください。</p></div>': "";
-out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。'+(isMixed? '混合研究法として、【量的パート】【質的パート】【統合】の構成で組み立てました。': "")+'取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+((pasteText||dataText)? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+(dataText? 'Excel／Wordの表データは「結果」に転記しました。': "")+briefNote+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + designHtml + mixedHtml + refHtml;
+out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。'+(titleFromCand? 'タイトルは、調べたいこと・データの項目名・研究デザインから作った候補の1件目を入れました（タイトル欄の下に他の候補も並んでいます。押すと入れ替わります）。': (title? 'タイトルは資料の題名を使いました（タイトル欄の下の候補から選び直すこともできます）。': ""))+(isMixed? '混合研究法として、【量的パート】【質的パート】【統合】の構成で組み立てました。': "")+'取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+((pasteText||dataText)? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+(dataText? 'Excel／Wordの表データは「結果」に転記しました。': "")+briefNote+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + designHtml + mixedHtml + refHtml;
 }
 if (cfg.autoKind) buildAutoPanel();
 refreshSel();
@@ -6978,16 +7124,34 @@ if (src) parts.push("\n" + Object.keys(src.sections || {}).map(function(k){ retu
 if (pasteText) parts.push("\n" + pasteText);
 if (mxAiText) parts.push("\n【混合研究法のパート別入力】\n" + mxAiText);
 var source = parts.join("\n\n");
-var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。各項目は、見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、その後に本文を続けてください。資料にない項目は本文を「未記載」としてください。数値は資料の表記のまま使ってください。\n\n" + source.slice(0, 12000);
-if (!isPaper){
+var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。まず最初の行に「タイトル：」に続けて、資料と指定内容から考えたタイトルを1行で書いてください（タイトルにも、資料にない数値・事実は入れないでください）。その後に、各項目を見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、本文を続けてください。資料にない項目は本文を「未記載」としてください。数値は資料の表記のまま使ってください。\n\n" + source.slice(0, 12000);
+{
 var briefEl = document.getElementById(tab + "Brief");
 var briefTx = briefEl? briefEl.value.trim(): "";
-if (briefTx) user = "作成の希望（ユーザーの指定内容）：「" + briefTx + "」\nこの指定に沿って作成してください。ただし、資料にない数値・事実は書かないでください。\n\n" + user;
+if (briefTx) user = "作成の希望（ユーザーの指定内容）：「" + briefTx + "」\nこの指定に沿って、タイトルと本文を作成してください。ただし、資料にない数値・事実は書かないでください。\n\n" + user;
 }
 var dsnAi = (typeof designResolve==="function")? designResolve(tab): null;
 if (dsnAi) user = "研究デザイン：「" + dsnAi.label + "」（" + (dsnAi.how==="auto"? "自動判定": "手動選択") + "）。このデザインの分類と用語に沿って作成してください。\n\n" + user;
 if (dsnAi && dsnAi.key && dsnAi.key.indexOf("mixed")===0) user = "この研究は混合研究法です。「方法」には【量的パート】【質的パート】【統合の方法】を分けて書き、「結果」には【量的結果】【質的結果】【統合結果】の小見出しで分けて書いてください。「結論」には、両パートを統合して初めて言えること（メタ推論）を書いてください。片方のパートの資料しかない項目は、そのパートだけ「未記載」としてください。\n\n" + user;
 aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
+/* タイトル：AIが出力した「タイトル：」の行を取り出してタイトル欄へ入れる。
+   出力がなければ、計画書・取り込み元の題名、または解析の「調べたいこと」から候補を作る */
+var titleNote = "";
+var tm = txt.match(/^\s*タイトル[:：]\s*(.+)$/m);
+var tEl = document.getElementById(tab + "Title");
+if (tm && tEl){
+var tt = tm[1].trim().replace(/^「|」$/g, "");
+if (tt){ tEl.value = tt; titleNote = "タイトルもAIの候補をタイトル欄に入れました。"; }
+txt = txt.replace(tm[0], "").replace(/^\s+/, "");
+}
+if (tEl && !tEl.value.trim()){
+var fbT = (plan && plan.title) || (src && src.title) || "";
+if (!fbT && an && an.question){
+var qc = String(an.question).trim().replace(/。+$/,"").replace(/(について)?(知りたい|調べたい|検討したい|確認したい|明らかにしたい|評価したい|比較したい|見たい)$/,"").replace(/(かどうか|か)$/,"").replace(/(すること|する|である|だ)$/,"").trim();
+if (qc) fbT = qc + "に関する検討";
+}
+if (fbT){ tEl.value = fbT; titleNote = "タイトルは資料の題名・調べたいことから作った候補をタイトル欄に入れました。"; }
+}
 var p = splitSections(txt);
 var filled = [];
 [["intro", "背景・目的"], ["methods", "方法"], ["results", "結果"], ["discussion", "考察"], ["conclusion", "結論"]].forEach(function(pr){
@@ -6995,7 +7159,7 @@ var ta = document.getElementById(tab + "-" + pr[0]);
 if (ta && p[pr[0]]){ ta.value = p[pr[0]]; filled.push(pr[1]);}
 });
 if (!filled.length){ out.innerHTML = '<div class="notice warnbox">AIの応答を見出しごとに振り分けられませんでした。全文をそのまま表示します。</div><label>AIの生成文</label><textarea rows="10">' + esc(txt) + '</textarea>'; return;}
-out.innerHTML = '<div class="notice">AIで組み立て、各欄に反映しました（' + filled.map(esc).join("、") + '）。数値チェック済み：生成文の数値はすべて資料に存在する数値です。内容を確認・編集してから「保存する」を押してください。</div>';
+out.innerHTML = '<div class="notice">AIで組み立て、各欄に反映しました（' + filled.map(esc).join("、") + '）。' + titleNote + '数値チェック済み：生成文の数値はすべて資料に存在する数値です。内容を確認・編集してから「保存する」を押してください。</div>';
 }});
 });
 }
