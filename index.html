@@ -501,7 +501,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
 <li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
-<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（学会・文字数・強調したい点など）を指定して、構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
+<li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（学会・文字数・強調したい点など）を指定して、構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
@@ -797,6 +797,14 @@ function xmlUnescape(s){
 }
 function docxXmlToText(xml){
   var s = String(xml || "");
+  /* 本文として取り込んではいけない部分を先に除く：
+     ・変更履歴で「削除」された文（w:del／w:moveFrom）＝現在の文書には存在しない文
+     ・フィールド命令（w:instrText）＝目次やハイパーリンクの制御コード
+     ・テキストボックス等の代替表現（mc:Fallback）＝Choice側と同じ内容の二重取り込み防止 */
+  s = s.replace(/<w:del\b[^>]*>[\s\S]*?<\/w:del>/g, "")
+       .replace(/<w:moveFrom\b[^>]*>[\s\S]*?<\/w:moveFrom>/g, "")
+       .replace(/<w:instrText\b[^>]*>[\s\S]*?<\/w:instrText>/g, "")
+       .replace(/<mc:Fallback>[\s\S]*?<\/mc:Fallback>/g, "");
   s = s.replace(/<w:tab[^>]*\/>/g, "\t")
        .replace(/<w:br[^>]*\/>/g, "\n")
        .replace(/<w:cr[^>]*\/>/g, "\n")
@@ -942,21 +950,42 @@ function ipReadFiles(files, cb, errCb){
       if (!text.trim()){ fail("文章を取り出せませんでした。ファイルが空か、本文のない形式の可能性があります。"); return; }
       cb(name, text);
     }
-    if (/\.docx$/.test(lower) || /\.xlsx$/.test(lower)){
-      ipReadArrayBuffer(f, function(buf){
+    ipReadArrayBuffer(f, function(buf){
+      var u8 = new Uint8Array(buf);
+      /* 拡張子ではなく中身の署名で判定する（.docxを.doc等に改名したファイルや、
+         旧形式のまま紛れたファイルを取り違えたり文字化けのまま取り込んだりしないため） */
+      var isZip = u8.length>=4 && u8[0]===0x50 && u8[1]===0x4B && u8[2]===0x03 && u8[3]===0x04;
+      var isOle = u8.length>=4 && u8[0]===0xD0 && u8[1]===0xCF && u8[2]===0x11 && u8[3]===0xE0;
+      if (isOle){
+        if (/\.xlsx?$/.test(lower)){ fail("旧形式のExcelファイル（.xls）は読み取れません。Excelで「.xlsx」形式で保存し直してから追加してください。"); return; }
+        try { done(docBytesToText(u8)); }
+        catch(e){ fail(e && e.message ? e.message : "読み取れませんでした。"); }
+        return;
+      }
+      if (isZip || /\.docx$/.test(lower) || /\.xlsx$/.test(lower)){
+        var kind = null;
+        if (isZip){
+          try {
+            var names = Object.keys(zipRead(buf));
+            if (names.indexOf("word/document.xml")>=0) kind = "docx";
+            else if (names.some(function(n){ return /^xl\//.test(n); })) kind = "xlsx";
+          } catch(e){ /* 署名だけでは判定できない場合は拡張子で判断する */ }
+        }
+        if (!kind && !/\.docx$/.test(lower) && !/\.xlsx$/.test(lower)){ done(decodeTextBytes(u8)); return; }
+        if (!kind) kind = /\.xlsx$/.test(lower) ? "xlsx" : "docx";
         var p;
-        try { p = /\.docx$/.test(lower) ? docxFileToText(buf) : xlsxFileToText(buf); }
+        try { p = kind==="docx" ? docxFileToText(buf) : xlsxFileToText(buf); }
         catch(e){ fail("読み取れませんでした。対応していない形式の可能性があります。"); return; }
         p.then(done, function(){ fail("読み取れませんでした。破損しているか、パスワード付きファイルの可能性があります。"); });
-      }, function(){ fail("読み取れませんでした。"); });
-    } else if (/\.doc$/.test(lower)){
-      ipReadArrayBuffer(f, function(buf){
-        try { done(docBytesToText(new Uint8Array(buf))); }
+        return;
+      }
+      if (/\.doc$/.test(lower)){
+        try { done(docBytesToText(u8)); }
         catch(e){ fail(e && e.message ? e.message : "読み取れませんでした。"); }
-      }, function(){ fail("読み取れませんでした。"); });
-    } else {
-      ipReadArrayBuffer(f, function(buf){ done(decodeTextBytes(new Uint8Array(buf))); }, function(){ fail("読み取れませんでした。"); });
-    }
+        return;
+      }
+      done(decodeTextBytes(u8));
+    }, function(){ fail("読み取れませんでした。"); });
   });
 }
 function ipDrop(panel, cb, errCb){
@@ -3005,7 +3034,11 @@ var DESIGN_GROUPS = [
   { key:"kj", label:"KJ法による質的分析", points:"データをカード化し、グループ編成と図解化・叙述化を通して全体像を構成する。分析の手順を追えるように書く（『作業で創るエビデンス』）。" }
 ]},
 { name:"混合・統合", items:[
-  { key:"mixed", label:"混合研究法", points:"量的研究と質的研究を組み合わせ、互いの弱点を補い合う。両者をどう組み合わせ、どこで統合したかを方法に明記する（『作業で創るエビデンス』）。" },
+  { key:"mixed", label:"混合研究法", guide:"GRAMMS（混合研究法の報告ガイドライン）／MMAT（混合研究法の質評価）", points:"量的研究と質的研究を組み合わせ、互いの弱点を補い合う。抄録では、量的パートと質的パートそれぞれの対象・方法・結果を分けて示し、両者をどこで・どう統合したかと、統合して初めて言えること（メタ推論）を書く。型（収束型／順次型／埋め込み型）が決まっている場合は、その型を選ぶ（『作業で創るエビデンス』）。" },
+  { key:"mixed-convergent", label:"混合研究法（収束型・並行型）", guide:"GRAMMS（混合研究法の報告ガイドライン）／MMAT（混合研究法の質評価）", points:"量的データと質的データをほぼ並行して収集・分析し、結果の解釈段階で両者を突き合わせて統合する。抄録の方法には両パートを並行して行ったことと突き合わせの方法を、結果には【量的結果】【質的結果】を分けて示したうえで、一致・不一致とその解釈を含む【統合結果】を書く（『作業で創るエビデンス』）。" },
+  { key:"mixed-explanatory", label:"混合研究法（説明的順次型：量的→質的）", guide:"GRAMMS（混合研究法の報告ガイドライン）／MMAT（混合研究法の質評価）", points:"まず量的研究を行い、その結果（とくに説明が必要な点・予想外の結果）を、続く質的研究で説明する。抄録では実施の順序（量的→質的）と、質的パートの対象を量的結果からどう選んだか（つなぎの手続き）を方法に書き、量的結果を質的結果がどう説明したかを統合結果に書く（『作業で創るエビデンス』）。" },
+  { key:"mixed-exploratory", label:"混合研究法（探索的順次型：質的→量的）", guide:"GRAMMS（混合研究法の報告ガイドライン）／MMAT（混合研究法の質評価）", points:"まず質的研究で概念・テーマや尺度項目などを探索し、その成果をもとに量的研究（尺度開発・調査・検証）へつなげる。抄録では実施の順序（質的→量的）と、質的結果が量的パートの設計にどう反映されたか（つなぎの手続き）を方法に書き、質的結果と量的検証の結果を分けて示す（『作業で創るエビデンス』）。" },
+  { key:"mixed-embedded", label:"混合研究法（埋め込み型）", guide:"GRAMMS（混合研究法の報告ガイドライン）／MMAT（混合研究法の質評価）", points:"一方の研究（例：介入研究）の中に、もう一方の要素（例：プロセス評価のインタビュー）を組み込む。抄録では、主となる研究と埋め込んだ要素の役割・実施時点を方法に明記し、埋め込んだ要素が主研究の結果の解釈にどう寄与したかを統合結果に書く（『作業で創るエビデンス』）。" },
   { key:"review", label:"システマティックレビュー／メタアナリシス", guide:"PRISMA声明（システマティックレビュー／メタアナリシス）", points:"検索式・データベース・文献の採択基準を明記し、対象研究を系統的に集めて統合する。研究の質の評価方法も書く（『症例・事例報告から始める PT・OTのための臨床研究実践法』）。" },
   { key:"other", label:"その他", points:"上の分類に当てはまらないデザインは、「方法」に手続きを第三者が再現できるよう具体的に記述する。" }
 ]}
@@ -3023,6 +3056,27 @@ function detectDesign(text){
   if (!t.trim()) return null;
   function hit(re, key, reason){ return re.test(t)? { key:key, reason:reason }: null; }
   var r;
+  /* 混合研究法は単一手法より先に判定する：量的・質的の両方の材料がある文章を、
+     RCTや質的記述など片方だけのデザインと誤判定しないため。
+     ・「混合研究法」等の明示語がある場合
+     ・両系統の材料があり、統合への強い言及（統合・トライアンギュレーション等）がある場合
+     ・両系統とも複数の材料がある場合
+     のいずれかで混合と判定し、順序や型の語があれば型まで判定する。 */
+  function countHits(patterns){ var n = 0; patterns.forEach(function(re){ if (re.test(t)) n++; }); return n; }
+  var QUANT_PAT = [/平均値|平均±|平均は|平均が/, /標準偏差/, /p値|p<0|有意差|有意水準/, /介入群|対照群|群間比較|2群間|二群間/, /t検定|カイ二乗|分散分析|回帰分析|相関分析|ANOVA|Mann-Whitney|Wilcoxon|ウィルコクソン/, /ランダム化|無作為割付|無作為化比較/, /質問紙調査|アンケート調査|尺度得点/];
+  var QUAL_PAT = [/インタビュー|面接調査/, /フォーカスグループ/, /逐語録|自由記述|自由記載/, /質的分析|質的データ/, /コーディング|コード化|カテゴリー化|カテゴリ生成|テーマ分析|テーマの抽出|テーマを抽出|テーマが得られ/, /グラウンデッド|M-GTA|\bSCAT\b|KJ法/, /参与観察|フィールドノート|観察記録/];
+  var qn = countHits(QUANT_PAT), ql = countHits(QUAL_PAT);
+  function mixedSubtype(reason){
+    if (/探索的順次|探索的逐次|質的.*を先行|質的.*先行.*量的|QUAL.*QUAN/i.test(t)) return { key:"mixed-exploratory", reason:reason+"（質的→量的の探索的順次型と判定）" };
+    if (/説明的順次|説明的逐次|量的.*を先行|量的.*先行.*質的|量的結果.*説明する|QUAN.*QUAL/i.test(t)) return { key:"mixed-explanatory", reason:reason+"（量的→質的の説明的順次型と判定）" };
+    if (/埋め込み型|埋込型|embedded/i.test(t)) return { key:"mixed-embedded", reason:reason+"（埋め込み型と判定）" };
+    if (/収束型|収束デザイン|並行型|並行デザイン|同時並行|convergent/i.test(t)) return { key:"mixed-convergent", reason:reason+"（収束型・並行型と判定）" };
+    return { key:"mixed", reason:reason };
+  }
+  if (/混合研究法|混合法研究|ミックスドメソッド|ミクストメソッド|mixed\s*methods/i.test(t)) return mixedSubtype("「混合研究法」への明示的な言及");
+  if ((/説明的順次|説明的逐次|探索的順次|探索的逐次|収束型|収束デザイン|埋め込み型/.test(t)) && (qn>0 || ql>0)) return mixedSubtype("混合研究法の型（順次型・収束型・埋め込み型）への言及");
+  if (qn>0 && ql>0 && /統合|トライアンギュレーション|三角測量|メタ推論|ジョイントディスプレイ/.test(t)) return mixedSubtype("量的・質的の両方の材料と統合への言及（量的材料"+qn+"種・質的材料"+ql+"種）");
+  if (qn>=2 && ql>=2) return mixedSubtype("量的・質的の両方の材料が複数ある（量的材料"+qn+"種・質的材料"+ql+"種）ため混合研究法と判定");
   if (r = hit(/マルチベースライン|多層ベースライン|多重ベースライン/, "scd-mbd", "「マルチベースラインデザイン」への言及")) return r;
   if (r = hit(/操作交代デザイン|交代処理デザイン/, "scd-atd", "「操作交代デザイン」への言及")) return r;
   if (r = hit(/ABAB|ABAデザイン|ABA法|BABデザイン|ABデザイン|AB法/, "scd-reversal", "反転デザイン（AB／ABA／ABAB等）への言及")) return r;
@@ -3049,7 +3103,8 @@ function detectDesign(text){
   if (r = hit(/インタビュー|フォーカスグループ|質的データ|質的研究/, "qual-desc", "質的データ（インタビュー等）への言及")) return r;
   if (r = hit(/前後比較|単群|介入前後|前後で|前後の変化|前後差|治療前後|術前|術後|対応のある|対応あり/, "pre-post", "対照群のない前後比較・対応のある比較への言及")) return r;
   if (r = hit(/相関/, "correlational", "相関の検討への言及")) return r;
-  if (r = hit(/群間|2群|二群|2つの群|3群|複数群/, "cross-sectional", "群間比較の記載（1時点の観察研究として判定）")) return r;
+  if (r = hit(/群間|2群|二群|2つの群|3群|複数群|群と[^\s、，]{0,6}群|両群/, "cross-sectional", "群間比較の記載（1時点の観察研究として判定）")) return r;
+  if (r = hit(/t検定（対応なし|Welch|ウェルチ|Mann-Whitney|マン・ホイットニー|一元配置分散分析|Kruskal|クラスカル|カイ二乗検定/, "cross-sectional", "2群・複数群の比較手法（対応なしt検定・分散分析など）の記載（1時点の群間比較として判定）")) return r;
   if (r = hit(/アンケート|質問紙|実態調査|実態把握/, "descriptive", "調査による実態把握への言及")) return r;
   return null;
 }
@@ -3206,8 +3261,9 @@ $("#"+cfg.tab+"TgtTitle").value = d && d.targets? (d.targets.title||""): "";
 $("#"+cfg.tab+"TgtTotal").value = d && d.targets? (d.targets.total||""): "";
 }
 if (cfg.autoKind==="paper"){ autoRefs = d && d.refs? d.refs.slice(): []; renderAutoRefs(); }
-if (cfg.autoKind==="abstract"){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; }
+if (cfg.autoKind==="abstract"){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; mixedLoad(d? (d.mixed||null): null); }
 if (cfg.autoKind) designPickerSet(cfg.tab, d? (d.design||null): null);
+if (cfg.autoKind==="abstract" && d && d.design && d.design.key && String(d.design.key).indexOf("mixed")===0){ var mtL = $("#"+cfg.tab+"MixedType"); if (mtL && !mtL.value) mtL.value = String(d.design.key); mixedPanelPaint(); }
 counts();
 }
 function counts(){
@@ -3244,11 +3300,11 @@ if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) |
 var title = $("#"+cfg.tab+"Title").value;
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
-if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind==="abstract"){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; } if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
+if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind==="abstract"){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; d.mixed = mixedCollect(); } if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
 } else {
 var nd = { id: uid(), title: title, sections: sections, targets: targets, updated: new Date().toISOString()};
 if (cfg.autoKind==="paper") nd.refs = autoRefs.slice();
-if (cfg.autoKind==="abstract"){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; }
+if (cfg.autoKind==="abstract"){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; nd.mixed = mixedCollect(); }
 if (cfg.autoKind) nd.design = designSaveObj();
 list().push(nd); currentId = nd.id;
 }
@@ -3356,9 +3412,51 @@ var anSel = $("#"+cfg.tab+"AutoAn");
 var an = anSel? (store.data.analyses||[]).filter(function(x){ return x.id===anSel.value; })[0]: null;
 if (an) parts.push("解析手法："+(METHOD_LABELS[an.method]||an.method||"")+(an.datasetName? "／対象データ："+an.datasetName: "")+"\n"+(an.question||"")+"\n"+stripHtml(an.html||""));
 var ttl = $("#"+cfg.tab+"Title"); if (ttl && ttl.value) parts.push(ttl.value);
+var bElD = $("#"+cfg.tab+"Brief"); if (bElD && bElD.value) parts.push(bElD.value);
+["MixedType","MixedQuantM","MixedQuantR","MixedQualM","MixedQualR","MixedIntegText"].forEach(function(suf){ var mEl = $("#"+cfg.tab+suf); if (mEl && mEl.value) parts.push(suf==="MixedType"? "混合研究法": mEl.value); });
 parts.push(ipCombined(cfg.tab+"Ip"));
 cfg.sections.forEach(function(s){ var ta = $("#"+cfg.tab+"-"+s.key); if (ta && ta.value) parts.push(ta.value); });
 return parts.filter(Boolean).join("\n");
+}
+/* ===== 混合研究法（抄録専用）：型・量的パート・質的パート・統合の入力 =====
+   入力値は下書きの mixed フィールドに一緒に保存する（旧下書きには無いので空扱い）。 */
+var MIXED_FIELDS = ["MixedQuantM","MixedQuantR","MixedQualM","MixedQualR","MixedIntegText"];
+function mixedCollect(){
+if (cfg.autoKind!=="abstract") return null;
+function g(suf){ var e = $("#"+cfg.tab+suf); return e? e.value: ""; }
+return { type: g("MixedType"), integ: g("MixedInteg"), quantM: g("MixedQuantM"), quantR: g("MixedQuantR"), qualM: g("MixedQualM"), qualR: g("MixedQualR"), integText: g("MixedIntegText") };
+}
+function mixedLoad(m){
+if (cfg.autoKind!=="abstract") return;
+function s(suf, v){ var e = $("#"+cfg.tab+suf); if (e) e.value = v||""; }
+m = m || {};
+s("MixedType", m.type); s("MixedInteg", m.integ); s("MixedQuantM", m.quantM); s("MixedQuantR", m.quantR); s("MixedQualM", m.qualM); s("MixedQualR", m.qualR); s("MixedIntegText", m.integText);
+mixedPanelPaint();
+}
+function mixedPanelHtml(pfx){
+return '<div style="border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;margin:.7rem 0">' +
+'<h3 style="margin:.1rem 0 .3rem">混合研究法で作成する場合</h3>' +
+'<p class="small">量的研究と質的研究を組み合わせた研究は、ここで型を選んで、量的パート・質的パート・統合結果を分けて入れてください。組み立てると、「方法」は【量的パート】【質的パート】【統合の方法】、「結果」は【量的結果】【質的結果】【統合結果】の構成になり、統合結果は結論にも反映されます。通常の（単一手法の）抄録では、この欄は空のままで大丈夫です。上の「研究デザイン」で混合研究法が選ばれた場合も、ここが自動で開きます。入力内容は下書きと一緒に保存されます。</p>' +
+'<label for="'+pfx+'MixedType">混合研究法の型</label><select id="'+pfx+'MixedType"><option value="">使わない（通常の抄録）</option><option value="mixed">混合研究法（型を指定しない）</option><option value="mixed-convergent">収束型（並行型）：量的・質的をほぼ同時に行い、結果を突き合わせて統合</option><option value="mixed-explanatory">説明的順次型：量的のあとに質的を行い、量的結果を説明</option><option value="mixed-exploratory">探索的順次型：質的のあとに量的を行い、質的結果を検証・一般化</option><option value="mixed-embedded">埋め込み型：一方の研究の中にもう一方を組み込む</option></select>' +
+'<p class="small" id="'+pfx+'MixedHint">型を選ぶと、パート別の入力欄が開きます。</p>' +
+'<div id="'+pfx+'MixedFields" style="display:none">' +
+'<label for="'+pfx+'MixedQuantM">量的パートの方法</label><textarea id="'+pfx+'MixedQuantM" rows="3" placeholder="例：対象者○名を対象に質問紙調査を行い、○○尺度の得点を主要評価項目として群間比較した（Welchのt検定）。"></textarea>' +
+'<label for="'+pfx+'MixedQuantR">量的パートの結果</label><textarea id="'+pfx+'MixedQuantR" rows="3" placeholder="例：○○尺度は介入群○○±○○点、対照群○○±○○点で、有意な差が見られた（p=○○）。数値は資料の表記のまま書いてください。空欄の場合は、保存済み解析・Excelの表データから自動で転記します。"></textarea>' +
+'<label for="'+pfx+'MixedQualM">質的パートの方法</label><textarea id="'+pfx+'MixedQualM" rows="3" placeholder="例：対象者○名に半構造化インタビューを行い、逐語録を作成して質的に分析した（テーマ分析／カテゴリー化など、行った分析方法を書いてください）。"></textarea>' +
+'<label for="'+pfx+'MixedQualR">質的パートの結果（テーマ・カテゴリー）</label><textarea id="'+pfx+'MixedQualR" rows="3" placeholder="例：分析の結果、【○○】【△△】など○つのテーマが得られた。各テーマの内容は…のように、得られたテーマ／カテゴリーとその内容を書いてください。"></textarea>' +
+'<p><button type="button" class="btn sub sm" id="'+pfx+'MixedQualImport">質的研究画面のコーパスから頻出語を取り込む</button></p>' +
+'<p class="small">「統計解析（質的研究）」画面でコーパスを登録してある場合、その文書数と頻出語（上位）を質的パートの結果欄へ取り込めます。取り込んだ語をもとに、テーマ／カテゴリーの文章へ書き直してください。</p>' +
+'<label for="'+pfx+'MixedInteg">統合の方法</label><select id="'+pfx+'MixedInteg"><option value="">（選んでください）</option><option value="両パートの結果を突き合わせて統合した">両パートの結果を突き合わせて統合した</option><option value="量的結果を質的結果で説明した">量的結果を、質的結果で説明した</option><option value="質的結果をもとに量的パート（尺度・調査項目・介入）を設計した">質的結果をもとに、量的パート（尺度・調査項目・介入）を設計した</option><option value="一方のパートの中で、もう一方の結果を用いて解釈した">一方のパートの中で、もう一方の結果を用いて解釈した</option></select>' +
+'<label for="'+pfx+'MixedIntegText">統合結果（両パートを合わせて分かったこと・メタ推論）</label><textarea id="'+pfx+'MixedIntegText" rows="3" placeholder="例：量的には○○に改善が見られ、質的にはその背景として△△という体験が語られた。両者を合わせると、○○は△△を通じて生じていると考えられた。両パートで一致した点・食い違った点があれば、それも書いてください。"></textarea>' +
+'</div></div>';
+}
+/* 型が選ばれているか、パート欄に何か入っていれば入力欄を開く */
+function mixedPanelPaint(){
+var wrap = $("#"+cfg.tab+"MixedFields"); if (!wrap) return;
+var tEl = $("#"+cfg.tab+"MixedType");
+var has = !!(tEl && tEl.value) || MIXED_FIELDS.some(function(suf){ var e = $("#"+cfg.tab+suf); return e && e.value.trim(); });
+wrap.style.display = has? "": "none";
+var hint = $("#"+cfg.tab+"MixedHint"); if (hint) hint.style.display = has? "none": "";
 }
 /* 下書きへ保存するデザイン指定（決め方＋選ばれたデザイン） */
 function designSaveObj(){
@@ -3373,11 +3471,12 @@ if (!isPaper){
 /* 抄録：データはExcel／Wordファイルで入れ、「作ってほしい内容」を指定して作成する流れ */
 box.innerHTML =
 '<h3 style="margin-top:0">抄録を自動で組み立てる</h3>' +
-'<p class="small">データはExcel（.xlsx）またはWord（.docx）のファイルで入れてください。下の資料欄にファイルを追加（またはドラッグ）すると、中の文章や表をそのまま読み取ります。あわせて「作ってほしい内容」を書くと、その指定に沿って組み立てます。数値はデータからそのまま転記し、データにない項目は「未記載」と表示して創作しません。組み立て後は各欄を編集してから保存してください。</p>' +
+'<p class="small">データはExcel（.xlsx）またはWord（.docx）のファイルで入れてください。下の資料欄にファイルを追加（またはドラッグ）すると、中の文章や表をそのまま読み取ります。あわせて「作ってほしい内容」を書くと、その指定に沿って組み立てます。数値はデータからそのまま転記し、データにない項目は「未記載」と表示して創作しません。組み立て後は各欄を編集してから保存してください。<b>混合研究法の抄録</b>は、下の「混合研究法で作成する場合」で型を選び、量的パート・質的パート・統合結果を分けて入れてください。</p>' +
 ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル、または貼り付け）", placeholder:"データの文章や表を貼り付けても使えます。見出し（背景・目的／方法／結果／結論）ごとに分けて貼ると、そのまま各欄に振り分けます。Excelの表データは「ファイルを追加」から入れるほうが確実です。", guide:"<b>データの入れ方</b>：Excel（.xlsx）かWord（.docx）のファイルを「ファイルを追加」から選ぶか、この枠にドラッグしてください。表はそのまま読み取り、数値はそのまま転記します。文章を直接貼り付けても大丈夫です。左下の丸い「＋」ボタンからも追加方法を選べます。計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、下の「研究計画書」の欄で選べるようになります（追加した時点で自動で選ばれます）。", pasteName:"貼り付けたデータ・資料" }) +
 '<label for="'+cfg.tab+'Brief">作ってほしい内容（どんな抄録にするか）</label><textarea id="'+cfg.tab+'Brief" rows="3" placeholder="例：第○回○○学会向け。対象と介入の概要を中心に、結果は主要評価項目の数値を必ず入れて、全体800字以内で。／症例報告として、経過と転帰が分かる構成で。"></textarea>' +
 '<p class="small">学会・提出先、文字数、強調したい点、構成の希望などを自由に書いてください。「800字」のように数字＋「字」と書くと、全体の目標文字数として反映します。自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
 designPickerHtml(cfg.tab) +
+mixedPanelHtml(cfg.tab) +
 '<h3 style="margin:.9rem 0 .2rem">追加の材料（任意・保存済みから）</h3>' +
 '<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
@@ -3387,7 +3486,36 @@ designPickerHtml(cfg.tab) +
 refreshAutoSelects();
 ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
 ipWire(cfg.tab+"Ip");
-designPickerWire(cfg.tab, { getText: designSourceText });
+designPickerWire(cfg.tab, { getText: designSourceText, onResolve: function(d){
+/* デザインで混合研究法が選ばれたら、混合パネルを開いて型を連動させる */
+if (d && d.key && d.key.indexOf("mixed")===0){ var mt0 = $("#"+cfg.tab+"MixedType"); if (mt0 && !mt0.value) mt0.value = d.key; mixedPanelPaint(); }
+} });
+/* 混合パネル：型を選ぶと研究デザインピッカー側も同じ型に合わせる（手動選択として同期） */
+var mxTypeEl = $("#"+cfg.tab+"MixedType");
+if (mxTypeEl) mxTypeEl.addEventListener("change", function(){
+mixedPanelPaint();
+if (this.value){
+var stM = designState(cfg.tab); stM.mode = "manual"; stM.key = this.value;
+var mdEl = $("#"+cfg.tab+"DesignMode"); if (mdEl) mdEl.value = "manual";
+designPickerPaint(cfg.tab);
+}
+});
+MIXED_FIELDS.forEach(function(suf){ var fe = $("#"+cfg.tab+suf); if (fe) fe.addEventListener("input", mixedPanelPaint); });
+var mxImp = $("#"+cfg.tab+"MixedQualImport");
+if (mxImp) mxImp.addEventListener("click", function(){
+var outM = $("#"+cfg.tab+"AutoOut");
+var docs = (typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.filter(function(x){ return String(x||"").trim(); }): [];
+if (!docs.length){ if (outM) outM.innerHTML = '<div class="notice warnbox">取り込めるコーパスがありません。先に「統計解析（質的研究）」画面でコーパスを登録してください（この端末・このセッション内で登録したコーパスが対象です）。質的パートの結果は、この欄へ直接貼り付けても作成できます。</div>'; return; }
+var freq = {};
+docs.forEach(function(doc){ tokenizeJa(String(doc)).forEach(function(w){ if (w.length>=2 && !/^[0-9]+$/.test(w)) freq[w] = (freq[w]||0)+1; }); });
+var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,15);
+var ta = $("#"+cfg.tab+"MixedQualR"); if (!ta) return;
+var add = "【質的コーパスより取り込み："+docs.length+"文書】頻出語（上位）："+top.map(function(w){ return w+"（"+freq[w]+"回）"; }).join("、")+"。これらの語が示すテーマ／カテゴリーの内容を、原文に基づいて文章に書き直してください。";
+ta.value = (ta.value.trim()? ta.value.trim()+"\n": "") + add;
+mixedPanelPaint();
+if (outM) outM.innerHTML = '<div class="notice">質的コーパス（'+docs.length+'文書）の頻出語を「質的パートの結果」欄へ取り込みました。原文に基づいてテーマ／カテゴリーの文章へ書き直してから、組み立てを実行してください。</div>';
+});
+mixedPanelPaint();
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
 if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, false);
 return;
@@ -3431,7 +3559,10 @@ else docParts.push(it.text);
 pasteText = docParts.join("\n\n");
 }
 var psec = pasteText? splitSections(pasteText): {};
-if (!plan && !an && !src && !pasteText && !dataText){ out.innerHTML = '<div class="notice warnbox">'+(isAbs? "データが入っていません。Excel（.xlsx）またはWord（.docx）のファイルを上の資料欄に追加するか、文章を貼り付けるか、下の「追加の材料」から保存済みの資料を選んでください。": "組み立て元の資料を少なくとも1つ選ぶか、下の欄から資料を追加してください。資料がない場合は、計画書のWordファイルを下の資料欄に追加するか、先に研究計画書の作成や統計解析を行ってください。")+'</div>'; return; }
+/* 混合研究法のパート別入力（抄録のみ）。型の選択だけでも混合として組み立てる */
+var mx = isAbs? mixedCollect(): null;
+var mxHas = !!(mx && (mx.type || mx.quantM.trim() || mx.quantR.trim() || mx.qualM.trim() || mx.qualR.trim() || mx.integText.trim()));
+if (!plan && !an && !src && !pasteText && !dataText && !mxHas){ out.innerHTML = '<div class="notice warnbox">'+(isAbs? "データが入っていません。Excel（.xlsx）またはWord（.docx）のファイルを上の資料欄に追加するか、文章を貼り付けるか、下の「追加の材料」から保存済みの資料を選ぶか、混合研究法の場合はパート別の欄に入力してください。": "組み立て元の資料を少なくとも1つ選ぶか、下の欄から資料を追加してください。資料がない場合は、計画書のWordファイルを下の資料欄に追加するか、先に研究計画書の作成や統計解析を行ってください。")+'</div>'; return; }
 var pv = plan? (plan.values||{}): {};
 var sec = src? (src.sections||{}): {};
 /* 研究デザイン：ピッカーの選択（自動判定／手動）を優先し、計画書にデザイン名の記載があればそれに合わせる */
@@ -3440,6 +3571,20 @@ if (pv["研究デザイン"] && String(pv["研究デザイン"]).trim()){
 var pk = designKeyFromLabelText(pv["研究デザイン"]);
 var pd = designByKey(pk);
 if (pd) dsn = { key: pd.key, label: pd.label, points: pd.points, guide: pd.guide||"", how: "plan", reason: "" };
+}
+/* 混合研究法かどうか：混合パネルの型指定／デザインの混合選択／「作ってほしい内容」や資料からの混合判定、のいずれかで決める */
+var isMixed = false;
+if (isAbs){
+var srcMixed = detectDesign([brief||"", pasteText||"", dataText||"", mx? [mx.quantM, mx.quantR, mx.qualM, mx.qualR, mx.integText].join("\n"): ""].join("\n"));
+var mxKey = "";
+if (mx && mx.type) mxKey = mx.type;
+else if (dsn && dsn.key && dsn.key.indexOf("mixed")===0) mxKey = dsn.key;
+else if (srcMixed && srcMixed.key.indexOf("mixed")===0) mxKey = srcMixed.key;
+if (mxKey){
+isMixed = true;
+var md2 = designByKey(mxKey) || designByKey("mixed");
+if (md2) dsn = { key: md2.key, label: md2.label, points: md2.points, guide: md2.guide||"", how: (mx && mx.type)? "mixed-field": (dsn? dsn.how: "auto"), reason: (srcMixed && srcMixed.key.indexOf("mixed")===0)? srcMixed.reason: (dsn? dsn.reason: "") };
+}
 }
 var used = [], missing = [];
 function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
@@ -3482,6 +3627,23 @@ methods = anM.join("\n");
 /* 計画書にデザインの記載がなければ、選択されたデザイン名を「方法」の先頭に入れる */
 if (methods && dsn && !(pv["研究デザイン"] && String(pv["研究デザイン"]).trim()) && methods.indexOf("研究デザイン：")!==0) methods = "研究デザイン："+dsn.label+"\n"+methods;
 if (methods){ $("#"+cfg.tab+"-methods").value = methods; used.push("方法"); } else missing.push("方法");
+/* 混合研究法の「方法」：デザイン名＋【量的パート】【質的パート】【統合の方法】で組み直す */
+if (isMixed && dsn){
+var mmParts = ["研究デザイン："+dsn.label];
+var baseMethod = methods? methods.replace(/^研究デザイン：[^\n]*\n?/, ""): "";
+var qM = mx.quantM.trim(), lM = mx.qualM.trim();
+if (qM) mmParts.push("【量的パート】"+qM);
+else if (baseMethod) mmParts.push("【量的パート】"+baseMethod);
+if (lM) mmParts.push("【質的パート】"+lM);
+if (mx.integ) mmParts.push("【統合の方法】"+mx.integ);
+else if (dsn.key==="mixed-convergent") mmParts.push("【統合の方法】両パートの結果を突き合わせて統合した");
+else if (dsn.key==="mixed-explanatory") mmParts.push("【統合の方法】量的結果を質的結果で説明した");
+else if (dsn.key==="mixed-exploratory") mmParts.push("【統合の方法】質的結果をもとに量的パート（尺度・調査項目・介入）を設計した");
+else if (dsn.key==="mixed-embedded") mmParts.push("【統合の方法】一方のパートの中で、もう一方の結果を用いて解釈した");
+$("#"+cfg.tab+"-methods").value = mmParts.join("\n");
+if (used.indexOf("方法")<0) used.push("方法");
+var miM = missing.indexOf("方法"); if (miM>=0 && (qM || lM || baseMethod)) missing.splice(miM, 1);
+}
 /* 結果：解析結果のテキストをそのまま転記。抄録ではExcel等の表データも「結果」へ転記する */
 var results = "";
 if (an){ results = "【解析結果より転記】手法："+(METHOD_LABELS[an.method]||an.method)+(an.question? "／調べたいこと："+an.question: "")+"\n"+stripHtml(an.html); }
@@ -3491,7 +3653,19 @@ if (psec.results) resParts.push(psec.results);
 if (dataText) resParts.push("【データファイルより転記】\n"+dataText);
 results = resParts.length? resParts.join("\n") : pick(sec.results);
 }
-if (results){ $("#"+cfg.tab+"-results").value = results; used.push("結果"); } else missing.push("結果");
+if (isMixed){
+/* 混合研究法の「結果」：【量的結果】【質的結果】【統合結果】に分けて示す。
+   量的結果欄が空なら、保存済み解析・表データ・貼り付け資料から転記した results を使う */
+var qRes2 = mx.quantR.trim() || results || "";
+var lRes2 = mx.qualR.trim() || "";
+if (!lRes2 && pasteText && /インタビュー|逐語録|テーマ|カテゴリ|質的/.test(pasteText) && (an || dataText)) lRes2 = pick(psec.results, psec.methods);
+var iRes2 = mx.integText.trim() || "";
+$("#"+cfg.tab+"-results").value = "【量的結果】\n"+(qRes2||"未記載")+"\n【質的結果】\n"+(lRes2||"未記載")+"\n【統合結果】\n"+(iRes2||"未記載（両パートの結果を合わせて言えることを書いてください）");
+used.push("結果（量的・質的・統合）");
+if (!qRes2) missing.push("量的結果");
+if (!lRes2) missing.push("質的結果");
+if (!iRes2) missing.push("統合結果");
+} else if (results){ $("#"+cfg.tab+"-results").value = results; used.push("結果"); } else missing.push("結果");
 if (isPaper){
 var disc = pick(psec.discussion, sec.discussion);
 if (!disc){
@@ -3506,7 +3680,8 @@ var conclP = pick(psec.conclusion, sec.conclusion, anConcl);
 if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
 else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
 } else {
-var concl = pick(psec.conclusion, sec.conclusion, anConcl);
+/* 混合研究法では、統合結果（メタ推論）も結論の材料にする */
+var concl = isMixed? pick(psec.conclusion, sec.conclusion, mx.integText.trim(), anConcl) : pick(psec.conclusion, sec.conclusion, anConcl);
 if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); } else missing.push("結論");
 }
 cfg.sections.forEach(function(s){
@@ -3524,12 +3699,13 @@ var refHtml = "";
 if (isPaper){
 refHtml = '<h3>参考文献（引用文献スロットで選択）</h3>' + (autoRefs.length? '<ul class="check">'+autoRefs.map(function(id){ var b = bookById(id); return b? '<li>'+esc(b.title)+(b.authors? '　'+esc(b.authors): '')+'（'+esc(b.year)+'）</li>': ""; }).join("")+'</ul>' : '<p class="small">選ばれた文献はありません。教科書は参考文献に含めず、書き方の土台としてのみ使います。</p>');
 }
-var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)): "", src? Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"): "", pasteText||"", dataText||""].join("\n");
+var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)): "", src? Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"): "", pasteText||"", dataText||"", (isAbs && mx)? [mx.quantM, mx.quantR, mx.qualM, mx.qualR, mx.integText].join("\n"): "", (isMixed && typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.join("\n"): ""].join("\n");
 var filledAllText = cfg.sections.map(function(s){ var ta2 = $("#"+cfg.tab+"-"+s.key); return ta2? ta2.value: ""; }).join("\n");
 var verifyHtml = verifyNumbersHtml(srcAllText, filledAllText, "組み立てた文章");
-var designHtml = dsn? '<div class="card"><h3 style="margin-top:0">研究デザイン：'+esc(dsn.label)+'</h3><p class="small">'+(dsn.how==="auto"? "資料・入力内容から自動判定しました"+(dsn.reason? "（根拠："+esc(dsn.reason)+"）": "")+"。違う場合は、上の「研究デザイン」で「手動で選ぶ」に切り替えて選び直し、もう一度組み立ててください。": dsn.how==="plan"? "研究計画書の「研究デザイン」の記載に合わせました。": "上の「研究デザイン」で手動で選んだデザインです。")+'<br>このデザインで書くときの確認ポイント（教科書より）：'+esc(dsn.points)+(dsn.guide? '<br>報告ガイドラインの候補：'+esc(dsn.guide): '')+'</p></div>'
+var designHtml = dsn? '<div class="card"><h3 style="margin-top:0">研究デザイン：'+esc(dsn.label)+'</h3><p class="small">'+(dsn.how==="auto"? "資料・入力内容から自動判定しました"+(dsn.reason? "（根拠："+esc(dsn.reason)+"）": "")+"。違う場合は、上の「研究デザイン」で「手動で選ぶ」に切り替えて選び直し、もう一度組み立ててください。": dsn.how==="plan"? "研究計画書の「研究デザイン」の記載に合わせました。": dsn.how==="mixed-field"? "「混合研究法で作成する場合」の欄で選んだ型に合わせました。": "上の「研究デザイン」で手動で選んだデザインです。")+'<br>このデザインで書くときの確認ポイント（教科書より）：'+esc(dsn.points)+(dsn.guide? '<br>報告ガイドラインの候補：'+esc(dsn.guide): '')+'</p></div>'
 : '<div class="notice warnbox">研究デザインは判定できませんでした。上の「研究デザイン」で「手動で選ぶ」に切り替えて選ぶと、「方法」への反映と確認ポイントの表示ができます。</div>';
-out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+((pasteText||dataText)? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+(dataText? 'Excel／Wordの表データは「結果」に転記しました。': "")+briefNote+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + designHtml + refHtml;
+var mixedHtml = isMixed? '<div class="card"><h3 style="margin-top:0">混合研究法チェック</h3><ul class="check"><li>研究デザインの型（収束型／説明的順次型／探索的順次型／埋め込み型）と、その型にした理由が「方法」に書かれている</li><li>量的パートと質的パート、それぞれの対象・データ収集・分析方法が「方法」に書かれている</li><li>「結果」が【量的結果】【質的結果】【統合結果】に分かれている（数値は量的資料からの転記、テーマ／カテゴリーは質的資料からの転記）</li><li>両パートをどこで・どう統合したか（統合の時点と方法）が書かれている</li><li>統合して初めて言えること（メタ推論）が【統合結果】と「結論」に書かれている</li><li>両パートの結果が一致した点・食い違った点があれば、その解釈に触れている</li></ul><p class="small">報告の考え方はGRAMMS（混合研究法の報告ガイドライン）に沿っています。学会の抄録規定で項目・文字数が決まっている場合は、その規定を優先してください。</p></div>': "";
+out.innerHTML = '<div class="notice">組み立てが終わりました（端末内のテンプレート処理）。'+(isMixed? '混合研究法として、【量的パート】【質的パート】【統合】の構成で組み立てました。': "")+'取り込んだ項目：'+(used.length? used.map(esc).join("、"): "なし")+'。'+(missing.length? '資料になく「未記載」とした項目：'+missing.map(esc).join("、")+'。': "")+((pasteText||dataText)? '追加した資料（貼り付け・ファイル）も材料にしました。': "")+(dataText? 'Excel／Wordの表データは「結果」に転記しました。': "")+briefNote+'内容を確認・編集してから「保存する」を押してください。</div>' + verifyHtml + designHtml + mixedHtml + refHtml;
 }
 if (cfg.autoKind) buildAutoPanel();
 refreshSel();
@@ -3562,7 +3738,7 @@ ipPlusHtml("pf", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("foc
 '<p><button type="button" class="btn" id="pfRun">添削候補を検出する</button></p><div id="pfOut"></div><div id="pfAiSlot"></div>';
 var suggestions = []; /* {start,end,before,after,cat,reason,selected} */
 var warnings = [];
-function digitSeq(s){ return String(s).replace(/[^0-9]/g,""); }
+function digitSeq(s){ return String(s).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,""); }
 function addSug(text, start, end, after, cat, reason){
   var before = text.slice(start, end);
   if (before===after) return;
@@ -3574,8 +3750,8 @@ function scanAll(text, re, fn){ var m; re.lastIndex = 0; while ((m = re.exec(tex
 function detect(text){
   suggestions = []; warnings = [];
   /* 全角英数字 → 半角 */
-  scanAll(text, /[Ａ-Ｚａ-ｚ０-９]+/g, function(m){
-    var half = m[0].replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
+  scanAll(text, /[Ａ-Ｚａ-ｚ０-９．，％]+/g, function(m){
+    var half = m[0].replace(/[Ａ-Ｚａ-ｚ０-９．，％]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
     addSug(text, m.index, m.index+m[0].length, half, "数字・英字表記", "全角の英数字は半角に統一するのが一般的です。");
   });
   /* 句読点・記号の重なりと混在 */
@@ -3635,7 +3811,7 @@ function detect(text){
 }
 function renderResult(text){
   var out = $("#pfOut");
-  var nums = text.match(/[0-9]+(?:[.,][0-9]+)?\s*(?:%|名|例|歳|kg|cm|mm|分|秒|回|点)?/g) || [];
+  var nums = text.match(/[0-9０-９]+(?:[.,．，][0-9０-９]+)?\s*(?:%|％|名|例|歳|kg|cm|mm|分|秒|回|点)?/g) || [];
   var html = '<div class="card"><h3 style="margin-top:0">修正候補（'+suggestions.length+'件）― 適用するものを選んでください</h3>';
   if (suggestions.length){
     html += suggestions.map(function(s, i){
@@ -4421,14 +4597,21 @@ return d? {kind:parts[0], obj:d}: null;
 function parsePlanDoc(text){
 var canon = {
 "課題名":"研究課題名","タイトル":"研究課題名","題名":"研究課題名",
-"研究責任者":"研究責任者・所属","研究実施代表者":"研究責任者・所属",
+"研究責任者":"研究責任者・所属","研究実施代表者":"研究責任者・所属","研究代表者":"研究責任者・所属",
 "背景":"背景・目的","目的":"背景・目的","医学からみた客観的意義":"背景・目的","客観的意義":"背景・目的",
-"対象者":"対象者（選択・除外基準）","対象":"対象者（選択・除外基準）",
-"サンプルサイズ":"サンプルサイズと根拠",
-"統計解析":"統計解析方法",
+"研究の背景":"背景・目的","研究背景":"背景・目的","背景と目的":"背景・目的","背景及び目的":"背景・目的",
+"方法":"介入・観察内容","研究方法":"介入・観察内容","対象と方法":"介入・観察内容","方法と対象":"介入・観察内容",
+"デザイン":"研究デザイン",
+"対象者":"対象者（選択・除外基準）","対象":"対象者（選択・除外基準）","参加者":"対象者（選択・除外基準）",
+"選択基準":"対象者（選択・除外基準）","除外基準":"対象者（選択・除外基準）","適格基準":"対象者（選択・除外基準）",
+"評価項目":"主要評価項目",
+"サンプルサイズ":"サンプルサイズと根拠","症例数":"サンプルサイズと根拠","必要症例数":"サンプルサイズと根拠","目標症例数":"サンプルサイズと根拠",
+"統計解析":"統計解析方法","解析方法":"統計解析方法","データ解析":"統計解析方法","統計解析手法":"統計解析方法",
 "倫理的配慮":"倫理的配慮（同意取得）","実施事項等における倫理的配慮について":"倫理的配慮（同意取得）",
-"期間":"研究期間",
-"データ管理":"データ管理・保管"};
+"同意取得":"倫理的配慮（同意取得）","同意取得方法":"倫理的配慮（同意取得）","インフォームド・コンセント":"倫理的配慮（同意取得）","インフォームドコンセント":"倫理的配慮（同意取得）",
+"個人情報":"個人情報の取り扱い","個人情報保護":"個人情報の取り扱い","匿名化":"個人情報の取り扱い",
+"期間":"研究期間","実施期間":"研究期間","研究実施期間":"研究期間",
+"データ管理":"データ管理・保管","データ保管":"データ管理・保管","保管":"データ管理・保管"};
 var known = {};
 GENERIC_FORMAT.forEach(function(it){ known[it] = it; });
 KOTO_ITEMS_AB.concat(KOTO_ITEMS_CD).forEach(function(it){ if (!known[it]) known[it] = it; });
@@ -4436,6 +4619,7 @@ KOTO_ITEMS_AB.concat(KOTO_ITEMS_CD).forEach(function(it){ if (!known[it]) known[
 Object.keys(canon).forEach(function(k){ known[k] = canon[k]; });
 function normHead(s){
 return String(s||"").trim().replace(/^【/,"").replace(/】$/,"")
+.replace(/^[■◆●▲▼・※＊*＃#＞>\s]+/,"")
 .replace(/^[0-9０-９]+[.．、)）]\s*/,"").replace(/^[（(][0-9０-９]+[）)]\s*/,"")
 .replace(/[：:]\s*$/,"").trim();
 }
@@ -4532,6 +4716,16 @@ return vals;
 }
 if (src.kind==="paste"){
 var ptext = src.obj.text || "";
+/* 計画書らしい構成（項目名が2つ以上読み取れる）なら、Word取り込みと同じ
+   parsePlanDoc＋書式間マッピングで反映する（貼り付け・パネル追加ファイルでも
+   課題名・倫理的配慮などが書式の項目へ正しく入るように） */
+var pdict = parsePlanDoc(ptext);
+if (Object.keys(pdict).length >= 2){
+var perD = parsePeriodDates(pdict["研究期間"]);
+var mapped = sourceValues({kind:"plan", obj:{ values: pdict, title: pdict["研究課題名"] || "", periodStart: perD? perD.start: "", periodEnd: perD? perD.end: "" }}, items);
+var mkeys = Object.keys(mapped).filter(function(k){ return mapped[k] && String(mapped[k]).trim(); });
+if (mkeys.length){ mkeys.forEach(function(k){ vals[k] = mapped[k]; }); return vals; }
+}
 var plines = ptext.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
 var kv = {};
 plines.forEach(function(l){ var m = /^([^：:]{2,24})[：:]\s*(.+)$/.exec(l); if (m && !kv[m[1].trim()]) kv[m[1].trim()] = m[2].trim(); });
@@ -4838,9 +5032,12 @@ bulkSel[i] = !bulkSel[i];
 b.setAttribute("aria-pressed", bulkSel[i]? "true": "false");
 });});
 }
+var bulkBusy = false;
 $("#plBulkCreate").addEventListener("click", function(){
+if (bulkBusy) return; /* 作成中の二度押しで、番号とセットが二重に作られるのを防ぐ */
 var chosen = KOTO_FORMATS.filter(function(f, i){ return bulkSel[i]; });
 if (!chosen.length){ $("#plBulkMsg").innerHTML = '<div class="notice warnbox">作成する書式を少なくとも1つ選んでください。</div>'; return; }
+bulkBusy = true;
 var c = collect();
 var pool = {};
 var src = findSource();
@@ -4862,6 +5059,7 @@ var created = [];
 var i = 0;
 function step(){
 if (i >= chosen.length){
+bulkBusy = false;
 store.save(); refreshList(); refreshSrc(); renderCounts(); updateReceiptLabel();
 if (created.length) loadPlan(created[0]);
 var msg = '一括作成が完了しました。受付番号 '+esc(no)+' で '+created.length+'書類（'+created.map(function(p){ return fmtShort(p.format); }).join("・")+'）を1件のセットとして保存しました（番号は1つだけ使用）。下の一覧でセットとしてまとめて管理でき、「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で直せます。';
@@ -6307,12 +6505,27 @@ var an = (store.data.analyses || []).filter(function(x){ return x.id===document.
 var srcList = isPaper? store.data.abstracts: store.data.drafts;
 var src = srcList.filter(function(x){ return x.id===document.getElementById(tab + "AutoSrc").value;})[0];
 var pasteText = ipCombined(tab + "Ip");
-if (!plan &&!an &&!src &&!pasteText){ out.innerHTML = '<div class="notice warnbox">組み立て元の資料を少なくとも1つ選ぶか、資料を追加してください。</div>'; return;}
+/* 混合研究法のパート別入力（抄録のみ）もAIの材料に含める */
+var mxAiText = "";
+if (!isPaper){
+var mxAiParts = [];
+[["MixedQuantM","量的パートの方法"],["MixedQuantR","量的パートの結果"],["MixedQualM","質的パートの方法"],["MixedQualR","質的パートの結果"],["MixedIntegText","統合結果"]].forEach(function(pr){
+var e = document.getElementById(tab + pr[0]);
+if (e && e.value.trim()) mxAiParts.push(pr[1] + "：" + e.value.trim());
+});
+var mxTypeAi = document.getElementById(tab + "MixedType");
+if (mxTypeAi && mxTypeAi.value) mxAiParts.unshift("混合研究法の型：" + mxTypeAi.options[mxTypeAi.selectedIndex].text);
+var mxIntegAi = document.getElementById(tab + "MixedInteg");
+if (mxIntegAi && mxIntegAi.value) mxAiParts.push("統合の方法：" + mxIntegAi.value);
+mxAiText = mxAiParts.join("\n");
+}
+if (!plan &&!an &&!src &&!pasteText &&!mxAiText){ out.innerHTML = '<div class="notice warnbox">組み立て元の資料を少なくとも1つ選ぶか、資料を追加してください。</div>'; return;}
 var parts = [];
 if (plan) parts.push("\n" + Object.keys(plan.values || {}).map(function(k){ return k + "：" + plan.values[k];}).join("\n"));
 if (an) parts.push("手法：" + (METHOD_LABELS[an.method] || an.method) + (an.question? "／調べたいこと：" + an.question: "") + "\n" + aiStripHtml(an.html));
 if (src) parts.push("\n" + Object.keys(src.sections || {}).map(function(k){ return src.sections[k];}).join("\n"));
 if (pasteText) parts.push("\n" + pasteText);
+if (mxAiText) parts.push("\n【混合研究法のパート別入力】\n" + mxAiText);
 var source = parts.join("\n\n");
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。各項目は、見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、その後に本文を続けてください。資料にない項目は本文を「未記載」としてください。数値は資料の表記のまま使ってください。\n\n" + source.slice(0, 12000);
 if (!isPaper){
@@ -6322,6 +6535,7 @@ if (briefTx) user = "作成の希望（ユーザーの指定内容）：「" + b
 }
 var dsnAi = (typeof designResolve==="function")? designResolve(tab): null;
 if (dsnAi) user = "研究デザイン：「" + dsnAi.label + "」（" + (dsnAi.how==="auto"? "自動判定": "手動選択") + "）。このデザインの分類と用語に沿って作成してください。\n\n" + user;
+if (dsnAi && dsnAi.key && dsnAi.key.indexOf("mixed")===0) user = "この研究は混合研究法です。「方法」には【量的パート】【質的パート】【統合の方法】を分けて書き、「結果」には【量的結果】【質的結果】【統合結果】の小見出しで分けて書いてください。「結論」には、両パートを統合して初めて言えること（メタ推論）を書いてください。片方のパートの資料しかない項目は、そのパートだけ「未記載」としてください。\n\n" + user;
 aiRunInto(out, { system: AI_SYS, user: user, source: source, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
 var p = splitSections(txt);
 var filled = [];
