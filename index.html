@@ -267,6 +267,11 @@ font-weight:700;font-size:.88rem;color:var(--ink2)}
 .featcard .ft{font-weight:700;line-height:1.35}
 .featcard .fd{font-size:.82rem;color:var(--ink2);line-height:1.45}
 .diff-del{background:#fbe4e2;text-decoration:line-through}
+.pf-loc{font-size:.8rem;font-weight:700;color:var(--accent)}
+.pf-ctx{font-size:.92rem;word-break:break-word;white-space:pre-wrap}
+.pf-example{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;margin:.45rem 0;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+.pf-group{margin-top:1.15rem}
+.pf-group>h3{margin:.2rem 0 .45rem}
 .diff-add{background:#dcf2e3}
 .modal{position:fixed;inset:0;background:rgba(6,24,28,.55);display:none;z-index:80;padding:calc(1rem + var(--sat)) calc(1rem + var(--sar)) calc(1rem + var(--sab)) calc(1rem + var(--sal));overflow:auto}
 .modal.open{display:block}
@@ -502,7 +507,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。抄録は、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（学会・文字数・強調したい点など）を指定して、構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
-<li><b>添削</b>：端末内のルールで、表記ゆれ・誤字脱字の定型パターン・句読点や単位や数字表記の不統一・冗長な定型表現などを検出し、修正前／修正後・分類・理由を一覧表示します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
+<li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」「該当箇所」「具体的な直し方」「修正例・追加文の型」を表示し、直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
@@ -1569,7 +1574,7 @@ function renderHome(){
   el.dataset.done = "1";
   var SVC_DESC = {
     library:"必要な文言・内容だけを検索", quant:"自動解析・Table 1", qual:"頻出語・共起・コーディング",
-    paper:"下書きを作成・保存", abstract:"構造化抄録を自動作成", proof:"修正前後と理由を表示",
+    paper:"下書きを作成・保存", abstract:"構造化抄録を自動作成", proof:"文章・内容・体裁まで点検",
     pres:"スライド・ポスター＋ノート", plan:"受付番号で一括管理",
     rplan:"16項目の書式で作成・編集", confs:"大会日程と演題締切", qa:"想定質問と回答例を作成",
     other:"計画支援・記録など12機能",
@@ -3760,7 +3765,13 @@ function renderProof(){
 var el = $("#tab-proof"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
 '<h1>添削</h1>' +
-'<div class="notice">これはAIではなく端末内のルール処理による添削です。表記ゆれ・誤字脱字の定型パターン・句読点／括弧／単位／数字表記の不統一・冗長な定型表現を検出し、修正前／修正後・分類・理由を一覧表示します。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。適用されるのは、下の一覧で自分が選んだ修正だけです。</div>' +
+'<div class="notice">端末内のルール処理で、<b>文章</b>（一文の長さ・主語と述語の対応・文末や接続詞の繰り返し・文体）、<b>内容</b>（目的・対象・期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、因果表現の言い過ぎ）、<b>体裁</b>（見出し・段落・字下げ・括弧の対応・図表番号・引用形式・日付や単位の表記）、<b>表記</b>（表記ゆれ・誤字・句読点）を点検します。各指摘には「どこ（何文目・何行目）」「該当箇所」「具体的な直し方」「修正例・追加文の型」を表示し、直せるものは修正前／修正後を選んでその場で反映できます。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。AI連携を設定している場合は、下のAIモードでも同じ観点（文章・内容・体裁）で点検できます。</div>' +
+'<p style="margin:.6rem 0 .1rem"><b>点検する観点</b>（押して切り替えられます）</p>' +
+'<div class="chips" id="pfScope" role="group" aria-label="添削の観点">' +
+'<button type="button" data-scope="文章" aria-pressed="true">文章（文の書き方）</button>' +
+'<button type="button" data-scope="内容" aria-pressed="true">内容（要素・論理）</button>' +
+'<button type="button" data-scope="体裁" aria-pressed="true">体裁（見出し・段落・図表）</button>' +
+'<button type="button" data-scope="表記" aria-pressed="true">表記（表記ゆれ・誤字）</button></div>' +
 '<div class="inpanel" id="pfPanel">' +
 '<p class="inguide"><b>文章の入れ方</b>：下の大きな欄に<b>貼り付ける</b>か、<b>ファイルを追加</b>するだけで大丈夫です。Word（.docx）ファイルもそのまま追加できます。保存済みの論文・抄録から選ぶこともできます。左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。</p>' +
 '<label for="pfText">添削する文章</label><textarea id="pfText" class="tall" placeholder="ここに文章を貼り付けます"></textarea>' +
@@ -3770,9 +3781,36 @@ ipPlusHtml("pf", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("foc
 '<span class="ipsaved"><label for="pfSaved">保存済みから選ぶ</label><select id="pfSaved"></select></span></div>' +
 '<div class="atchips" id="pfChips"></div><div id="pfSum"></div>' +
 '</div>' +
-'<p><button type="button" class="btn" id="pfRun">添削候補を検出する</button></p><div id="pfOut"></div><div id="pfAiSlot"></div>';
+'<p><button type="button" class="btn" id="pfRun">添削する（選んだ観点で点検）</button></p><div id="pfOut"></div><div id="pfAiSlot"></div>';
 var suggestions = []; /* {start,end,before,after,cat,reason,selected} */
 var warnings = [];
+var issues = []; /* {group,cat,start,quote,problem,fix,example} 文章・内容・体裁の指摘（自動修正はせず、場所と直し方を示す） */
+var pfScope = {"文章":true, "内容":true, "体裁":true, "表記":true};
+function groupOf(cat){
+  if (["数字・英字表記","句読点","空白","括弧","単位表記"].indexOf(cat)>=0) return "体裁";
+  if (["冗長表現"].indexOf(cat)>=0) return "文章";
+  return "表記";
+}
+function addIssue(group, cat, start, quote, problem, fix, example){
+  issues.push({group:group, cat:cat, start:(typeof start==="number"? start: -1), quote:quote||"", problem:problem, fix:fix, example:example||""});
+}
+function sentencesOf(text){
+  var out = []; var re = /[^。！？\n]+[。！？]?/g; var m;
+  while ((m = re.exec(text))){ var t = m[0]; if (!t.trim()) continue; out.push({start:m.index, end:m.index+t.length, text:t}); if (t.length===0) re.lastIndex++; }
+  out.forEach(function(s, i){ s.no = i+1; });
+  return out;
+}
+function locLabel(text, offset){
+  if (offset==null || offset<0) return "文書全体";
+  var before = text.slice(0, offset);
+  var line = before.split("\n").length;
+  var sent = (before.match(/[。！？]/g)||[]).length + 1;
+  return "第"+sent+"文付近・"+line+"行目";
+}
+function contextHtml(text, start, end){
+  var a = Math.max(0, start-24), b = Math.min(text.length, end+24);
+  return esc((a>0? "…": "") + text.slice(a, start)) + "<mark>" + esc(text.slice(start, end)) + "</mark>" + esc(text.slice(end, b) + (b<text.length? "…": ""));
+}
 function digitSeq(s){ return String(s).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); }).replace(/[^0-9]/g,""); }
 function addSug(text, start, end, after, cat, reason){
   var before = text.slice(start, end);
@@ -3783,7 +3821,7 @@ function addSug(text, start, end, after, cat, reason){
 }
 function scanAll(text, re, fn){ var m; re.lastIndex = 0; while ((m = re.exec(text))){ fn(m); if (m[0].length===0) re.lastIndex++; } }
 function detect(text){
-  suggestions = []; warnings = [];
+  suggestions = []; warnings = []; issues = [];
   /* 全角英数字 → 半角 */
   scanAll(text, /[Ａ-Ｚａ-ｚ０-９．，％]+/g, function(m){
     var half = m[0].replace(/[Ａ-Ｚａ-ｚ０-９．，％]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
@@ -3793,7 +3831,7 @@ function detect(text){
   scanAll(text, /、、+|。。+/g, function(m){ addSug(text, m.index, m.index+m[0].length, m[0].charAt(0), "句読点", "同じ句読点が連続しています。"); });
   scanAll(text, /[ \t]{2,}/g, function(m){ addSug(text, m.index, m.index+m[0].length, " ", "空白", "空白が連続しています。"); });
   scanAll(text, /[ \t]+(?=[。、）」』])/g, function(m){ addSug(text, m.index, m.index+m[0].length, "", "空白", "句読点・閉じ括弧の直前の空白は不要です。"); });
-  if (/、/.test(text) && /，/.test(text)) warnings.push({cat:"句読点", msg:"読点「、」と「，」が混在しています。どちらかに統一してください（自動修正の対象にはしていません）。"});
+  if (/、/.test(text) && /，/.test(text)) addIssue("体裁", "句読点の混在", -1, "", "読点「、」と「，」が混在しています。", "どちらか一方に統一します。論文・抄録では「、」が一般的です。文書全体を検索して「，」を「、」に置き換えると一括で直せます。", "");
   /* 半角括弧（日本語を含む）→ 全角括弧 */
   scanAll(text, /\([^()]{1,60}\)/g, function(m){
     if (!/[一-龠ぁ-んァ-ヶ]/.test(m[0])) return;
@@ -3835,38 +3873,197 @@ function detect(text){
   /* 文体・長文は注意喚起のみ（自動修正しない） */
   var desu = (text.match(/です|ます/g)||[]).length;
   var dearu = (text.match(/である|であった|ではない/g)||[]).length;
-  if (desu>0 && dearu>0) warnings.push({cat:"文体", msg:"「です・ます」調（"+desu+"箇所）と「だ・である」調（"+dearu+"箇所）が混在しています。どちらかに統一してください。"});
-  var sentences = text.split(/(?<=。)/).map(function(s){ return s.trim();}).filter(Boolean);
-  sentences.forEach(function(s, i){
-    if (s.length>120) warnings.push({cat:"長文", msg:"文"+(i+1)+"は"+s.length+"字あります。120字を超える文は分割を検討してください："+s.slice(0,50)+"…"});
-    var commas = (s.match(/、/g)||[]).length;
-    if (commas>=6) warnings.push({cat:"読点", msg:"文"+(i+1)+"は読点が"+commas+"個あります。文の分割や列挙の見直しを検討してください。"});
-  });
+  if (desu>0 && dearu>0) addIssue("文章", "文体の混在", -1, "", "「です・ます」調（"+desu+"箇所）と「だ・である」調（"+dearu+"箇所）が混在しています。", "論文・抄録では「だ・である」調に統一するのが一般的です。「認められました」→「認められた」のように、文末を一つずつ置き換えます。", "例：「有意差が認められました」→「有意差が認められた」");
   suggestions.sort(function(a,b){ return a.start-b.start; });
+  detectPlus(text);
+}
+function detectPlus(text){
+  var sents = sentencesOf(text);
+  /* ---------- 文章：一文ごとの書き方 ---------- */
+  var endPats = [];
+  sents.forEach(function(s){
+    var t = s.text.trim();
+    var core = t.replace(/[。！？]$/, "");
+    var end = "";
+    ["ではありません","である","であった","ではない","でした","ました","です","ます","した","する","れた","ない","いる","ある"].forEach(function(p){ if (!end && core.length>p.length && core.slice(-p.length)===p) end = p; });
+    endPats.push(end);
+    if (t.length>120){
+      var mid = Math.floor(t.length/2); var cut = -1;
+      for (var d=0; d<t.length; d++){ var i1 = mid-d, i2 = mid+d; if (i1>20 && t.charAt(i1)==="、"){ cut = i1; break; } if (i2<t.length-10 && t.charAt(i2)==="、"){ cut = i2; break; } }
+      var ex = cut>0? "分割例：\n"+t.slice(0, cut)+"。\n"+t.slice(cut+1): "";
+      addIssue("文章", "長文", s.start, t.slice(0, 60)+"…", "第"+s.no+"文は"+t.length+"字あります。一文に情報が詰め込まれ、主語と述語の対応が追いにくくなっています。", "文の途中の読点の位置で2文に分けます。前半を「〜した。」で一度切り、後半は「また、〜。」のように接続詞で始めると、意味を変えずに分けられます。", ex);
+    } else if (t.length>=50 && t.indexOf("、")<0){
+      addIssue("文章", "読点のない長文", s.start, t.slice(0, 60), "第"+s.no+"文は"+t.length+"字あるのに読点がなく、切れ目のない文になっています。", "主語の後や名詞の列挙の後など、意味の切れ目に読点を1〜2か所入れます。", "");
+    }
+    var commas = (t.match(/、/g)||[]).length;
+    if (commas>=6) addIssue("文章", "読点の多い文", s.start, t.slice(0, 60)+"…", "第"+s.no+"文は読点が"+commas+"個あり、文の構造が追いにくくなっています。", "列挙は整理して読点を減らすか、文を2つに分けて、1文の読点を3個以内に収めます。", "");
+    var wa = (t.match(/は/g)||[]).length;
+    if (wa>=4) addIssue("文章", "主語の多さ", s.start, t.slice(0, 60)+"…", "第"+s.no+"文には「は」が"+wa+"回現れ、何が主語なのか分かりにくくなっています。", "主題は1文に1つに絞ります。途中の「〜は」を「〜が」や「〜の」に変えるか、文を分けてそれぞれに主語を立てます。", "");
+    var passive = (t.match(/された|されました|行われた|行われました/g)||[]).length;
+    if (passive>=3) addIssue("文章", "受身の多用", s.start, t.slice(0, 60)+"…", "第"+s.no+"文は受身表現が"+passive+"回あり、誰が何をしたのかがぼやけます。", "方法の記述は「測定した」「実施した」のように能動態で書くと、行為の主体が明確になります。", "例：「歩行速度が測定された」→「歩行速度を測定した」");
+    var koto = (t.match(/こと/g)||[]).length;
+    if (koto>=3) addIssue("文章", "「こと」の多用", s.start, t.slice(0, 60)+"…", "第"+s.no+"文は「こと」が"+koto+"回あり、文が回りくどくなっています。", "「〜することができる」は「〜できる」、「〜することとした」は「〜した」のように、動詞で言い切る形に直します（直せるものは下の修正候補にも出ます）。", "");
+    if (/ないことはない|なくはない/.test(t)) addIssue("文章", "二重否定", s.start, t.slice(0, 60), "第"+s.no+"文に二重否定があり、肯定か否定か一読で判断しにくくなっています。", "肯定で言い切れる場合は肯定文に直します。", "例：「効果がないことはない」→「効果がみられる場合がある」");
+  });
+  /* 文章：同じ文末の連続 */
+  var runLen = 1;
+  for (var ei=1; ei<endPats.length; ei++){
+    if (endPats[ei] && endPats[ei]===endPats[ei-1]){ runLen++; if (runLen===3) addIssue("文章", "文末の単調さ", sents[ei].start, sents[ei].text.trim().slice(0, 50), "同じ文末（〜"+endPats[ei]+"。）が3文続いています。単調になり、読み手の注意が落ちます。", "途中の1文を接続詞で前の文につないで1文にまとめるか、文末の形を「〜した。」「〜であった。」などに変えます。", ""); }
+    else runLen = 1;
+  }
+  /* 文章：接続詞・指示語の繰り返し */
+  ["しかし","また","そして","したがって","そのため","一方","まず"].forEach(function(w){
+    var cnt = 0, firstAt = -1;
+    sents.forEach(function(s){ if (s.text.trim().indexOf(w)===0){ cnt++; if (firstAt<0) firstAt = s.start; } });
+    if (cnt>=3) addIssue("文章", "接続詞の繰り返し", firstAt, w+"で始まる文が"+cnt+"回", "文頭の「"+w+"」が"+cnt+"回使われています。同じ接続詞の繰り返しは、論理の流れを単調にします。", "残すのは1〜2回にし、他は意味に合う別の接続詞（「一方で」「加えて」「このため」など）に替えるか、接続詞を落として文をつなげます。", "");
+  });
+  var shi = 0, shiAt = -1;
+  sents.forEach(function(s){ var tt = s.text.trim(); if (/^(これ|それ|この|その)[はがをに]/.test(tt) || /^(これ|それ)(により|から|ため)/.test(tt)){ shi++; if (shiAt<0) shiAt = s.start; } });
+  if (shi>=3) addIssue("文章", "指示語の多用", shiAt, "", "「これ／それ／この／その」で始まる文が"+shi+"回あります。指示語が何を指すか、読み手が前の文を探すことになります。", "2回目以降は、指示語を具体的な名詞に置き換えます。", "例：「そのため、改善した」→「この介入により、改善した」");
+  /* ---------- 内容：構成要素の有無（ある程度の長さの文書のみ） ---------- */
+  if (text.replace(/\s/g, "").length>=150){
+    var elems = [
+      ["目的", /目的|ねらい|を目的|明らかにする/, "冒頭、背景の直後（方法より前）", "本研究の目的は、〔対象〕における〔評価項目〕に対する〔介入・要因〕の影響を明らかにすることである。"],
+      ["対象", /対象者|対象は|被験者|を対象|組み入れ|症例/, "方法の最初の段落", "対象は、〔施設名〕に〔入院・通院〕した〔疾患名〕患者〔n〕名（男性〔n〕名、女性〔n〕名、平均年齢〔 〕歳）とした。"],
+      ["研究期間", /20\d\d年|令和\d+年|平成\d+年/, "方法で対象を述べた直後", "研究期間は〔20XX年X月〕から〔20XX年X月〕までとした。"],
+      ["評価項目", /評価項目|アウトカム|主要評価|測定項目|評価した|測定した/, "方法で対象・期間を述べた後", "主要評価項目は〔評価名〕とし、〔測定機器・尺度名〕を用いて〔時期〕に測定した。"],
+      ["統計解析", /統計解析|検定|有意水準|解析ソフト|統計ソフト|SPSS|EZR|JMP/, "方法の最後の段落", "統計解析には〔ソフト名・バージョン〕を用い、〔群間比較の方法〕を行った。有意水準は5%未満とした。"],
+      ["倫理配慮", /倫理|承認を得|同意を得|ヘルシンキ|オプトアウト/, "方法の最後（統計解析の後）", "本研究は〔施設名〕倫理審査委員会の承認（承認番号：〔番号〕）を得て実施し、対象者には研究の趣旨を説明し、〔書面・口頭〕で同意を得た。"],
+      ["結論", /結論|以上より|まとめると|示唆された|と考えられた/, "文章の最後の段落", "〔介入・要因〕は〔評価項目〕の改善と関連していた。今後は〔対象を広げた検証〕が必要である。"]
+    ];
+    elems.forEach(function(e){
+      if (!e[1].test(text)) addIssue("内容", e[0]+"の欠落", -1, "", "文書全体を通して「"+e[0]+"」にあたる記述が見つかりません。学会・誌の投稿規定では必須の要素です。", "入れる場所："+e[2]+"。次の型に自分の研究の情報を当てはめて追加します（数値は自分の記録から転記してください）。", "追加文の型：\n"+e[3]);
+    });
+    if (!/[0-9０-９]/.test(text)) addIssue("内容", "結果の数値の欠落", -1, "", "文書内に数値が1つもありません。結果は数値で示さないと、読み手が効果の大きさを判断できません。", "結果の文に、対象者数・平均値±標準偏差・p値など、記録にある数値をそのまま転記します。", "追加文の型：\n対象は〔n〕名であった。〔評価項目〕は介入前〔 〕、介入後〔 〕であり、有意な変化を認めた（p〔 〕）。");
+  }
+  /* 内容：数値のない主張 */
+  var flagged = 0;
+  sents.forEach(function(s){
+    if (flagged>=5) return;
+    var t = s.text;
+    if (/(有意に|有意な|大きく|著しく|改善した|増加した|減少した|高かった|低かった|向上した)/.test(t) && !/[0-9０-９]/.test(t)){
+      flagged++;
+      addIssue("内容", "数値のない主張", s.start, t.trim().slice(0, 60), "第"+s.no+"文は程度や変化を述べていますが、裏付けの数値が同じ文にありません。", "その文の末尾に、記録にある数値（平均値±標準偏差、p値など）を転記します。数値が示せない場合は「傾向がみられた」のように断定を弱めます。", "例：「有意に改善した」→「有意に改善した（介入前〔 〕、介入後〔 〕、p〔 〕）」");
+    }
+  });
+  if (/有意/.test(text) && !/p\s*[<=>＜＝＞]/i.test(text) && text.indexOf("p値")<0 && text.indexOf("P値")<0){
+    addIssue("内容", "p値の欠落", -1, "", "「有意」という言葉がありますが、p値の記載がありません。", "有意差を述べた箇所に、解析結果のp値を検定名とセットで転記します。", "例：「有意差を認めた（対応のあるt検定、p=〔 〕）」");
+  }
+  /* 内容：略語の未定義 */
+  var abbrSeen = {}; var abbrCount = 0;
+  scanAll(text, /[A-Z]{2,6}/g, function(m){
+    var ab = m[0]; if (abbrSeen[ab]) return; abbrSeen[ab] = 1;
+    if (["AI","PDF","URL","SPSS","EZR","JMP","IBM"].indexOf(ab)>=0) return;
+    if (abbrCount>=6) return;
+    var win = text.slice(Math.max(0, m.index-40), m.index+m[0].length+40);
+    var defined = new RegExp("（[^）]{0,40}"+ab+"[^）]{0,10}）").test(win) || new RegExp(ab+"[（(][^）)]{1,40}[）)]").test(win);
+    if (!defined){ abbrCount++; addIssue("内容", "略語の未定義", m.index, ab, "略語「"+ab+"」が、初出の場所で定義（正式名称の併記）なしに使われています。", "初出の場所で「正式名称（"+ab+"）」の形で併記し、2回目以降は略語だけを使います。", "例：「日常生活動作（ADL）」のように、正式名称の直後に括弧で略語を入れる"); }
+  });
+  /* 内容：対象の呼び方の混在 */
+  var callKinds = [];
+  [["患者"],["対象者"],["被験者"],["症例"]].forEach(function(k){ var c = text.split(k[0]).length-1; if (c>0) callKinds.push(k[0]+" "+c+"回"); });
+  if (callKinds.length>=2) addIssue("内容", "対象の呼び方の混在", -1, callKinds.join("／"), "研究対象の呼び方が混在しています（"+callKinds.join("、")+"）。同じ対象を違う言葉で呼ぶと、別の集団と誤解されます。", "最も多い呼び方に統一し、初出で「対象者（以下、患者）」のように定義してから使います。", "");
+  /* 内容：観察研究での因果表現 */
+  if (/(横断研究|観察研究|相関研究|症例対照研究|ケースシリーズ)/.test(text)){
+    var causalDone = false;
+    scanAll(text, /(効果があった|効果を認めた|により改善した|改善させた|有効性が証明された)/g, function(m){
+      if (causalDone) return; causalDone = true;
+      addIssue("内容", "因果表現の言い過ぎ", m.index, m[0], "観察系の研究デザインで、因果を示す表現「"+m[0]+"」が使われています。観察研究で示せるのは関連までで、因果の断定はできません。", "「〜と関連していた」「〜の群で高値であった」のような関連の表現に言い換えます。", "例：「介入により改善した」→「介入群で改善がみられ、介入と関連していた」");
+    });
+  }
+  /* ---------- 体裁 ---------- */
+  var lines = text.split("\n"); var lineStart = 0;
+  var lineInfo = lines.map(function(ln){ var o = lineStart; lineStart += ln.length+1; return {text:ln, start:o}; });
+  var paras = text.split(/\n\s*\n/); if (paras.length===1 && text.indexOf("\n")>=0) paras = text.split("\n"); var pOff = 0;
+  paras.forEach(function(p, pi){
+    var at = text.indexOf(p.trim().slice(0, 20), pOff); if (at<0) at = pOff;
+    var open = (p.match(/（/g)||[]).length, close = (p.match(/）/g)||[]).length;
+    if (open!==close) addIssue("体裁", "括弧の対応", at, p.trim().slice(0, 40), "第"+(pi+1)+"段落で「（」が"+open+"個、「）」が"+close+"個あり、括弧が対応していません。", "その段落の括弧を数え直し、閉じ括弧の不足や余分を直します。", "");
+    var plen = p.replace(/\s/g, "").length;
+    if (plen>300) addIssue("体裁", "段落の長さ", at, p.trim().slice(0, 40)+"…", "第"+(pi+1)+"段落は"+plen+"字あり、1段落が長すぎます。", "話題が切り替わる場所（対象→方法、結果→解釈など）で段落を分けます。1段落は200〜300字が目安です。", "");
+    pOff += p.length;
+  });
+  var ind = 0, noind = 0;
+  paras.forEach(function(p){ if (p.replace(/\s/g, "").length<30) return; if (p.charAt(0)==="　") ind++; else noind++; });
+  if (ind>0 && noind>0) addIssue("体裁", "段落の字下げの混在", -1, "", "段落の頭に全角スペースで字下げしている段落（"+ind+"件）と、していない段落（"+noind+"件）が混在しています。", "投稿先の規定に合わせ、どちらかに統一します。字下げする場合は、全段落の頭に全角スペースを1つ入れます。", "");
+  var headStyles = {}; var headAt = -1;
+  lineInfo.forEach(function(L){
+    var t = L.text.trim(); if (!t) return;
+    var isHead = /^(背景|目的|方法|結果|考察|結論|緒言|はじめに|対象と方法|統計解析|倫理的配慮|利益相反|参考文献|症例|経過|要旨)([：:・\s]|$)/.test(t) || /^[0-9０-９]+[．.、）)]/.test(t) || /^第[0-9０-９一二三四五六七八九十]+[章節]/.test(t) || /^[■◆●]/.test(t);
+    if (/^[0-9]+[．.]/.test(t)) headStyles["1. 形式"] = 1;
+    if (/^[０-９]+[．.]/.test(t)) headStyles["１．形式"] = 1;
+    if (/^第.+[章節]/.test(t)) headStyles["第1章 形式"] = 1;
+    if (/^[■◆●]/.test(t)) headStyles["■ 形式"] = 1;
+    if (isHead){ if (headAt<0) headAt = L.start; if (/。$/.test(t)) addIssue("体裁", "見出しの句点", L.start, t.slice(0, 40), "見出し行の末尾に句点「。」が付いています。", "見出しの末尾の句点は削除します。本文の文と見分けがつき、体裁がそろいます。", "例：「"+t.replace(/。$/, "")+"」"); }
+  });
+  var hsKeys = Object.keys(headStyles);
+  if (hsKeys.length>=2) addIssue("体裁", "見出し形式の混在", headAt, "", "見出しの形式が混在しています（"+hsKeys.join("／")+"）。", "見出しは1つの形式に統一します。論文・抄録では「1. 背景」のような半角数字＋ピリオドの形式が一般的です。", "");
+  ["図","表"].forEach(function(kind){
+    var nums = {}; var firstAt = {};
+    scanAll(text, new RegExp(kind+"\\s*[0-9０-９]+", "g"), function(m){
+      var num = m[0].replace(/\s/g, "").slice(1).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); });
+      nums[num] = (nums[num]||0)+1; if (firstAt[num]==null) firstAt[num] = m.index;
+    });
+    var keys = Object.keys(nums).map(function(k){ return parseInt(k, 10); }).sort(function(a, b){ return a-b; });
+    if (keys.length && keys[0]>1) addIssue("体裁", "図表番号の欠け", firstAt[keys[0]], kind+keys[0], kind+"番号が"+keys[0]+"から始まっています。"+kind+"1が見当たりません。", "図表の番号は出現順に1から振ります。本文とキャプションの番号を確認し、振り直します。", "");
+    keys.forEach(function(k, idx){
+      if (idx>0 && k!==keys[idx-1]+1) addIssue("体裁", "図表番号の欠け", firstAt[k], kind+k, kind+"番号が"+keys[idx-1]+"から"+k+"へ飛んでいます。"+kind+(keys[idx-1]+1)+"が見当たりません。", "図表を削除・追加した場合は、本文とキャプションの番号を出現順に振り直します。", "");
+      if (nums[k]===1) addIssue("体裁", "図表への言及", firstAt[k], kind+k, kind+k+"は文書内に1回しか現れません。本文で言及しただけ（キャプションなし）か、置いただけ（本文の言及なし）の可能性があります。", "本文では「"+kind+k+"に示す」のように必ず一度言及し、図表そのものには同じ番号のキャプションを付けます。", "例：「結果を"+kind+k+"に示す。」");
+    });
+  });
+  if (/\[\d+\]/.test(text) && /[（(][^）)]{1,25}(19|20)\d\d[）)]/.test(text)) addIssue("体裁", "引用形式の混在", -1, "", "文献の引用形式が混在しています（[1] のような番号形式と（著者、年）の形式）。", "投稿先の規定の形式に統一します。医学誌では [1] のような番号形式が一般的です。", "");
+  if (/20\d\d年/.test(text) && /(令和|平成)\d+年/.test(text)) addIssue("体裁", "日付表記の混在", -1, "", "西暦（20XX年）と和暦（令和・平成）の表記が混在しています。", "論文・抄録では西暦に統一するのが一般的です。和暦で書いた日付は西暦に換えて統一します。", "");
+  var pctKinds = []; if (/%/.test(text)) pctKinds.push("半角%"); if (/％/.test(text)) pctKinds.push("全角％"); if (/パーセント/.test(text)) pctKinds.push("パーセント");
+  if (pctKinds.length>=2) addIssue("体裁", "単位表記の混在", -1, "", "パーセントの表記が混在しています（"+pctKinds.join("／")+"）。", "半角の「%」に統一し、数値との間に空白を入れない形（例：85%）にそろえます（直せるものは下の修正候補にも出ます）。", "");
+  if (/[一二三四五六七八九十]+(例|名|件|回|群)/.test(text) && /[0-9０-９]+(例|名|件|回|群)/.test(text)) addIssue("体裁", "数字表記の混在", -1, "", "数え方の表記に漢数字（例：三例）と算用数字（例：3例）が混在しています。", "数量は算用数字に統一します（例：3例、12名）。固有名詞や慣用句の中の漢数字はそのままにします。", "");
+  var bulletKinds = {};
+  lineInfo.forEach(function(L){ var t = L.text.replace(/^\s+/, ""); if (/^・/.test(t)) bulletKinds["・"] = 1; if (/^[-－―]/.test(t)) bulletKinds["-"] = 1; if (/^[●○]/.test(t)) bulletKinds["●"] = 1; });
+  if (Object.keys(bulletKinds).length>=2) addIssue("体裁", "箇条書きの混在", -1, "", "箇条書きの行頭記号が混在しています（"+Object.keys(bulletKinds).join("／")+"）。", "箇条書きの記号は1種類に統一します。", "");
 }
 function renderResult(text){
   var out = $("#pfOut");
   var nums = text.match(/[0-9０-９]+(?:[.,．，][0-9０-９]+)?\s*(?:%|％|名|例|歳|kg|cm|mm|分|秒|回|点)?/g) || [];
-  var html = '<div class="card"><h3 style="margin-top:0">修正候補（'+suggestions.length+'件）― 適用するものを選んでください</h3>';
-  if (suggestions.length){
-    html += suggestions.map(function(s, i){
-      return '<div class="listitem"><span class="grow"><b>［'+esc(s.cat)+'］</b><br>' +
-        '<span class="small">修正前：</span>'+esc(s.before)+'<br><span class="small">修正後：</span><b>'+esc(s.after)+'</b><br>' +
+  var groups = ["文章", "内容", "体裁", "表記"];
+  var sugByGroup = {}, issByGroup = {};
+  groups.forEach(function(g){ sugByGroup[g] = []; issByGroup[g] = []; });
+  suggestions.forEach(function(s, i){ s._i = i; var g = groupOf(s.cat); if (!sugByGroup[g]) sugByGroup[g] = []; sugByGroup[g].push(s); });
+  issues.forEach(function(it){ if (!issByGroup[it.group]) issByGroup[it.group] = []; issByGroup[it.group].push(it); });
+  var html = '<div class="card"><h3 style="margin-top:0">添削結果：修正候補 '+suggestions.length+'件 ／ 指摘 '+issues.length+'件</h3>';
+  html += '<div class="pills">' + groups.map(function(g){ var c = (sugByGroup[g]? sugByGroup[g].length: 0) + (issByGroup[g]? issByGroup[g].length: 0); return '<span class="pill">'+g+' <b>'+c+'件</b></span>'; }).join("") + '</div>';
+  html += '<p class="small">「修正候補」は、その場で選んでまとめて反映できます。「指摘」は、場所・該当箇所・具体的な直し方・修正例（追加文の型）を示します。型の中の〔 〕は自分の記録に合わせて埋める場所で、数値は作らず記録から転記してください。</p>';
+  if (!suggestions.length && !issues.length) html += '<p>選んだ観点では、ルールで検出できる修正候補・指摘はありませんでした。</p>';
+  groups.forEach(function(g){
+    var sugs = sugByGroup[g] || [], isss = issByGroup[g] || [];
+    if (!sugs.length && !isss.length) return;
+    html += '<div class="pf-group"><h3>'+g+'（'+(sugs.length+isss.length)+'件）</h3>';
+    sugs.forEach(function(s){
+      html += '<div class="listitem"><span class="grow"><span class="pf-loc">'+esc(locLabel(text, s.start))+'</span> <b>［'+esc(s.cat)+'］</b><br>' +
+        '<span class="pf-ctx">'+contextHtml(text, s.start, s.end)+'</span><br>' +
+        '<span class="small">修正前：</span>'+esc(s.before)+' → <span class="small">修正後：</span><b>'+esc(s.after)+'</b><br>' +
         '<span class="small">'+esc(s.reason)+'</span></span>' +
-        '<button type="button" class="btn '+(s.selected? "": "sub")+' sm" data-pfsel="'+i+'" aria-pressed="'+(s.selected? "true": "false")+'">'+(s.selected? "適用する（選択中）": "適用しない")+'</button></div>';
-    }).join("");
-    html += '<p><button type="button" class="btn" id="pfApply">選択した修正を適用する</button> ' +
+        '<button type="button" class="btn '+(s.selected? "": "sub")+' sm" data-pfsel="'+s._i+'" aria-pressed="'+(s.selected? "true": "false")+'">'+(s.selected? "適用する（選択中）": "適用しない")+'</button></div>';
+    });
+    isss.forEach(function(it){
+      html += '<div class="finding"><span class="pf-loc">'+esc(it.start>=0? locLabel(text, it.start): "文書全体")+'</span> <b>［'+esc(it.cat)+'］</b>' +
+        (it.quote? '<div class="pf-ctx" style="margin-top:.3rem">'+esc(it.quote)+'</div>': "") +
+        '<p style="margin:.4rem 0 .2rem"><b>何が問題か：</b>'+esc(it.problem)+'</p>' +
+        '<p style="margin:.2rem 0"><b>具体的な直し方：</b>'+esc(it.fix)+'</p>' +
+        (it.example? '<div class="pf-example">'+esc(it.example)+'</div>': "") +
+        '</div>';
+    });
+    html += '</div>';
+  });
+  if (suggestions.length){
+    html += '<p style="margin-top:1rem"><button type="button" class="btn" id="pfApply">選択した修正を適用する</button> ' +
       '<button type="button" class="btn sub" id="pfSelAll">すべて選択</button> ' +
       '<button type="button" class="btn ghost" id="pfSelNone">すべて解除</button></p><div id="pfApplied"></div>';
-  } else {
-    html += '<p>ルールで検出できる修正候補はありませんでした。</p>';
   }
   if (warnings.length) html += '<h3>注意（自動修正はしません）</h3><ul class="check">'+warnings.map(function(w){ return '<li><b>［'+esc(w.cat)+'］</b>'+esc(w.msg)+'</li>'; }).join("")+'</ul>';
   html += '<h3>原文の数値（書き換えていません）</h3><p class="small">' + (nums.length? nums.map(esc).join("、"): "数値は検出されませんでした。") + '</p>';
   html += '<div id="pfRel"><p class="small">参考になる記述を検索中…</p></div></div>';
   out.innerHTML = html;
   $$("[data-pfsel]", out).forEach(function(b){ b.addEventListener("click", function(){
-    var s = suggestions[parseInt(b.dataset.pfsel,10)]; s.selected = !s.selected; renderResult(text);
+    var s = suggestions[parseInt(b.dataset.pfsel, 10)]; s.selected = !s.selected; renderResult(text);
   }); });
   var sa = $("#pfSelAll"); if (sa) sa.addEventListener("click", function(){ suggestions.forEach(function(s){ s.selected = true; }); renderResult(text); });
   var sn = $("#pfSelNone"); if (sn) sn.addEventListener("click", function(){ suggestions.forEach(function(s){ s.selected = false; }); renderResult(text); });
@@ -3875,7 +4072,7 @@ function renderResult(text){
     var box = $("#pfApplied");
     if (!chosen.length){ box.innerHTML = '<div class="notice warnbox">適用する修正が選ばれていません。</div>'; return; }
     var result = text, offset = 0;
-    chosen.slice().sort(function(a,b){ return a.start-b.start; }).forEach(function(s){
+    chosen.slice().sort(function(a, b){ return a.start-b.start; }).forEach(function(s){
       result = result.slice(0, s.start+offset) + s.after + result.slice(s.end+offset);
       offset += s.after.length - (s.end - s.start);
     });
@@ -3889,17 +4086,21 @@ function renderResult(text){
   });
   relatedPages(keywordsFrom(text), 6).then(function(hits){
     var box = $("#pfRel"); if (!box) return;
-    if (!hits.length){ box.innerHTML = '<p class="small">関連する記述は見つかりませんでした。</p>'; return;}
+    if (!hits.length){ box.innerHTML = '<p class="small">関連する記述は見つかりませんでした。</p>'; return; }
     box.innerHTML = '<h3>添削の参考になる記述（抜粋）</h3>' + hits.map(function(h){
       return excerptHtml(h.snip);
     }).join("");
   });
 }
 if (typeof aiMountProof==="function") aiMountProof();
+$$("#pfScope button").forEach(function(b){ b.addEventListener("click", function(){ var k = b.dataset.scope; pfScope[k] = !pfScope[k]; b.setAttribute("aria-pressed", pfScope[k]? "true": "false"); }); });
 $("#pfRun").addEventListener("click", function(){
   var text = $("#pfText").value; var out = $("#pfOut");
   if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">文章を入力してください。</div>'; return;}
+  if (!pfScope["文章"] && !pfScope["内容"] && !pfScope["体裁"] && !pfScope["表記"]){ out.innerHTML = '<div class="notice warnbox">点検する観点が1つも選ばれていません。上の「点検する観点」から少なくとも1つを選んでください。</div>'; return;}
   detect(text);
+  suggestions = suggestions.filter(function(s){ return pfScope[groupOf(s.cat)]; });
+  issues = issues.filter(function(it){ return pfScope[it.group]; });
   renderResult(text);
 });
 ipInit("pf", { onChange: function(){ $("#pfText").value = ipCombined("pf"); } });
@@ -6711,14 +6912,61 @@ function aiMountProof(){
 var slot = $("#pfAiSlot"); if (!slot) return;
 slot.innerHTML = aiPanelHtml("pfAiBody");
 if (!aiConfigured()) return;
-$("#pfAiBody").innerHTML = '<p><button type="button" class="btn" id="pfAiRun">AIで添削する</button></p><div id="pfAiOut"></div>';
+$("#pfAiBody").innerHTML = '<p><button type="button" class="btn" id="pfAiRun">AIで添削する（全文を直す）</button> <button type="button" class="btn sub" id="pfAiCheck">AIで文章・内容・体裁を点検する</button></p><div id="pfAiOut"></div><div id="pfAiCheckOut"></div>';
 $("#pfAiRun").addEventListener("click", function(){
 var out = $("#pfAiOut");
 var text = $("#pfText").value;
 if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">添削する文章を入力してください。</div>'; return;}
-aiRunInto(out, { system: AI_SYS + "あなたは日本語の校正者です。誤字脱字・表記ゆれ・句読点・冗長表現を修正し、修正後の全文だけを出力してください。数値・統計量・単位・固有名詞は一字も変えないでください。数字は原文の表記（半角・全角・桁・出現回数）のまま保持し、漢数字への変換、数値の追加・削除は絶対にしないでください。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, guardRetry: true, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI添削の結果</h3><p class="small">数値チェック済み：数値の並びは原文と完全一致しています。</p><label for="pfAiResult">添削後の文章（編集できます）</label><textarea id="pfAiResult" rows="8">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="pfAiApply">入力欄に反映する</button></p></div>';
+aiRunInto(out, { system: AI_SYS + "あなたは日本語の校正者です。誤字脱字・表記ゆれ・句読点に加えて、文章（一文の長さ、主語と述語の対応、文末や接続詞の繰り返し、冗長さ）と体裁（見出し・段落・括弧・図表番号・引用形式・日付や単位の表記の統一）も直し、修正後の全文だけを出力してください。ただし内容面で、原文にない情報・数値は絶対に足さないでください（不足している要素は全文の修正では補わず、そのままにしてください。不足の指摘は「AIで文章・内容・体裁を点検する」側で行います）。数値・統計量・固有名詞は変えないでください。数値の値・桁・出現回数は原文のまま保持し、漢数字への変換、数値の追加・削除は絶対にしないでください（全角数字を半角にそろえる表記の統一は行ってください）。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, guardRetry: true, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI添削の結果</h3><p class="small">数値チェック済み：数値の並びは原文と完全一致しています。文章・体裁の観点でも直していますが、内容面で新しい情報は足していません。不足している要素の指摘は「AIで文章・内容・体裁を点検する」で確認できます。</p><label for="pfAiResult">添削後の文章（編集できます）</label><textarea id="pfAiResult" rows="8">' + esc(txt) + '</textarea><p><button type="button" class="btn sub" id="pfAiApply">入力欄に反映する</button></p></div>';
 $("#pfAiApply").addEventListener("click", function(){ $("#pfText").value = $("#pfAiResult").value; out.innerHTML = '<div class="notice">入力欄に反映しました。</div>';});
+}});
+});
+$("#pfAiCheck").addEventListener("click", function(){
+var out = $("#pfAiCheckOut");
+var text = $("#pfText").value;
+if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">添削する文章を入力してください。</div>'; return;}
+var sys = AI_SYS + "あなたは医学・リハビリテーション分野の論文・抄録の添削者です。与えられた文章を、文章・内容・体裁の3観点（必要に応じて表記も）で点検し、指摘だけを指定の形式で出力してください。厳守事項：(1)数値は原文の表記をそのまま引用し、原文にない数値・事実・固有名詞を作らない。足りない情報は〔対象者数〕のように〔 〕のプレースホルダで示す。(2)場所や回数などの説明にアラビア数字を使わない（文の位置は該当箇所の引用で示し、どうしても必要な場合は漢数字を使う）。(3)1つの指摘は次の6行の形式で書き、指摘どうしは「---」だけの行で区切る。前置き・挨拶・まとめは書かない。\n観点：文章／内容／体裁／表記のいずれか\n場所：文書全体、または該当する段落の説明\n該当箇所：原文から逐語で短く引用（全体への指摘は「文書全体」と書く）\n問題：何が問題かを具体的に\n直し方：具体的な手順\n修正例：直した文、または追加文の型（不足情報は〔 〕で示す。なければ「なし」と書く）";
+aiRunInto(out, { system: sys, user: "次の文章を点検してください。\n\n" + text, source: text, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
+var blocks = txt.split(/^-{3,}\s*$/m);
+var items = [];
+blocks.forEach(function(bl){
+var o = {}; var cur = "";
+bl.split("\n").forEach(function(ln){
+var m = ln.match(/^(観点|場所|該当箇所|問題|直し方|修正例)[:：]\s*(.*)$/);
+if (m){ cur = m[1]; o[cur] = m[2]; }
+else if (cur && ln.trim()){ o[cur] = (o[cur]? o[cur] + "\n": "") + ln.trim(); }
+});
+if (o["問題"] || o["直し方"]) items.push(o);
+});
+if (!items.length){
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI点検の結果</h3><p class="small">指定の形式で読み取れなかったため、AIの出力全文をそのまま表示します。</p><textarea rows="10" readonly>' + esc(txt) + '</textarea></div>';
+return;
+}
+var order = ["文章", "内容", "体裁", "表記"];
+var html = '<div class="card"><h3 style="margin-top:0">AI点検の結果（文章・内容・体裁：'+items.length+'件）</h3><p class="small">数値チェック済み：AIの出力に、原文にない数値は含まれていません。各指摘の「場所・該当箇所・直し方・修正例」に沿って、原文を自分で直してください（この点検結果は原文へ自動では反映されません）。</p>';
+order.forEach(function(g){
+var gs = items.filter(function(o){ return (o["観点"]||"").indexOf(g)===0; });
+if (!gs.length) return;
+html += '<div class="pf-group"><h3>'+g+'（'+gs.length+'件）</h3>';
+gs.forEach(function(o){
+html += '<div class="finding"><span class="pf-loc">'+esc(o["場所"]||"文書全体")+'</span>' +
+(o["該当箇所"] && o["該当箇所"]!=="文書全体"? '<div class="pf-ctx" style="margin-top:.3rem">'+esc(o["該当箇所"])+'</div>': "") +
+(o["問題"]? '<p style="margin:.4rem 0 .2rem"><b>何が問題か：</b>'+esc(o["問題"])+'</p>': "") +
+(o["直し方"]? '<p style="margin:.2rem 0"><b>具体的な直し方：</b>'+esc(o["直し方"])+'</p>': "") +
+(o["修正例"] && o["修正例"]!=="なし"? '<div class="pf-example">'+esc(o["修正例"])+'</div>': "") +
+'</div>';
+});
+html += '</div>';
+});
+var rest = items.filter(function(o){ return order.indexOf((o["観点"]||"").slice(0, 2))<0; });
+rest.forEach(function(o){
+html += '<div class="finding"><span class="pf-loc">'+esc(o["場所"]||"文書全体")+'</span>' +
+(o["問題"]? '<p style="margin:.4rem 0 .2rem"><b>何が問題か：</b>'+esc(o["問題"])+'</p>': "") +
+(o["直し方"]? '<p style="margin:.2rem 0"><b>具体的な直し方：</b>'+esc(o["直し方"])+'</p>': "") + '</div>';
+});
+html += '</div>';
+out.innerHTML = html;
 }});
 });
 }
