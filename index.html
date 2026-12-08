@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#00854a" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="医学研究支援アプリ" />
 <link rel="apple-touch-icon" href="assets/icon.webp" />
 <link rel="icon" type="image/webp" href="assets/icon.webp" />
@@ -139,7 +139,14 @@ mark{background:#ffe58a;color:#333;padding:0.1em;border-radius:2px}
    are separate screens (tabs) of their own, opened from these buttons
    or from the home grid; they are no longer modal dialogs.
    The top bar reserves the status-bar / notch height (safe-area
-   inset) at the top and never wraps its buttons onto a second line. */
+   inset) at the top and never wraps its buttons onto a second line.
+   NOTE: the page head sets apple-mobile-web-app-status-bar-style to
+   "default" (NOT black-translucent) on purpose: with a translucent
+   status bar the iOS home-screen app underlaps the page under the
+   clock / Dynamic Island, and env(safe-area-inset-top) is not
+   reliably reported there, which left the 使い方／設定 buttons half
+   covered by the status bar. With "default" the OS reserves the
+   status-bar strip and the bar always starts below it. */
 .apphead{position:static;background:var(--surface)}
 .topbar{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);
 padding:calc(.5rem + var(--sat)) calc(.9rem + var(--sar)) .5rem calc(.9rem + var(--sal));
@@ -369,17 +376,16 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
    ピッカーが開かないことがあるため。全画面のファイル入力に共通で使う。 */
 .filevh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0!important;opacity:0;white-space:nowrap}
 /* ===== ホーム画面（大手サービス型レイアウト） =====
-   楽天など大手サービスのホームと同じ考え方で、上から
-   「検索バー → 登録状況（ダッシュボード）→ よく使う機能の大きな
-   タイル → 全機能のアイコングリッド → 進め方 → 最近のもの」の順に
-   並べ、探す・状況を見る・機能へ進む、がすべて1〜2タップで済む
-   構成にする。色は従来どおり白基調＋銀行グリーン＋機能色。 */
+   ホームの並びは、上から「研究の進め方 → よく使う機能の大きな
+   タイル → 全機能のアイコングリッド → 登録データ（ダッシュボード）
+   → 語句検索 → 資料検索（＋最近の下書き）」の順（利用者の指定）。
+   色は従来どおり白基調＋銀行グリーン＋機能色。 */
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .home-h{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin:1.5rem 0 .55rem}
 .home-h h2{margin:0;font-size:1.12rem}
 .home-h .small{white-space:nowrap}
-/* 検索バー（最上部・大きめ） */
-.home-search{margin-top:0;padding:1rem 1.1rem}
+/* 語句検索バー（登録データの下・大きめ） */
+.home-search{padding:1rem 1.1rem}
 .home-search-label{display:block;font-weight:800;font-size:1.02rem;margin:0 0 .55rem}
 .home-search-row{display:flex;gap:.55rem;align-items:stretch}
 .home-search-row input[type="search"]{flex:1 1 auto;min-width:0;min-height:56px;font-size:1.02rem;border-radius:14px;border-width:1.5px}
@@ -426,8 +432,10 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .home-stile .sic svg{width:26px;height:26px}
 .home-stile .st{font-weight:700;font-size:.9rem;line-height:1.35}
 .home-stile .sd{font-size:.72rem;color:var(--ink2);line-height:1.4}
-/* 研究の進め方（ステップ） */
-.home-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+/* 研究の進め方（ステップ）：ステップを「前 → 次」の矢印でつなぎ、流れがひと目で分かる表記にする。
+   狭い画面では縦の流れになるため、矢印は下向きに回転させる */
+.home-steps{display:flex;flex-direction:column;gap:.35rem}
+.step-arrow{align-self:center;color:var(--accent-strong);font-weight:800;font-size:1.25rem;line-height:1;transform:rotate(90deg)}
 .home-step{display:flex;gap:.65rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem .95rem;cursor:pointer;box-shadow:var(--shadow);text-align:left;color:var(--ink);font:inherit;width:100%}
 .home-step:hover{border-color:var(--accent)}
 .home-step .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-variant-numeric:tabular-nums}
@@ -438,7 +446,9 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 .home-recent-date{font-size:.78rem;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (min-width:700px){
 .home-svc{grid-template-columns:repeat(5,1fr)}
-.home-steps{grid-template-columns:repeat(4,1fr)}
+.home-steps{flex-direction:row;align-items:stretch}
+.home-steps .home-step{flex:1 1 0}
+.step-arrow{transform:none}
 }
 @media (min-width:900px){
 .home-quick{grid-template-columns:repeat(4,1fr)}
@@ -452,11 +462,15 @@ footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) cal
 @media (min-width:700px){
 body.layout-wide .home-svc{grid-template-columns:repeat(5,1fr)}
 body.layout-wide .home-quick{grid-template-columns:repeat(4,1fr)}
-body.layout-wide .home-steps{grid-template-columns:repeat(4,1fr)}
+body.layout-wide .home-steps{flex-direction:row;align-items:stretch}
+body.layout-wide .home-steps .home-step{flex:1 1 0}
+body.layout-wide .step-arrow{transform:none}
 }
 body.layout-narrow .home-quick{grid-template-columns:repeat(2,1fr)}
 body.layout-narrow .home-svc{grid-template-columns:repeat(3,1fr)}
-body.layout-narrow .home-steps{grid-template-columns:1fr}
+body.layout-narrow .home-steps{flex-direction:column;align-items:stretch}
+body.layout-narrow .home-steps .home-step{flex:none}
+body.layout-narrow .step-arrow{transform:rotate(90deg)}
 body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 @media (prefers-reduced-motion: reduce){
 .home-qtile:active,.home-stile:active{transform:none}
@@ -1507,18 +1521,25 @@ function renderHome(){
      （標準は下の QUICK_DEFAULT の4つ。カスタマイズで各自変更できる） */
   el.innerHTML =
   '<h1 class="visually-hidden">ホーム</h1>' +
-  /* 1. 検索バー（最上部） */
-  '<div class="card home-search">' +
-    '<label class="home-search-label" for="homeQ">知りたい語句・内容を探す</label>' +
-    '<div class="home-search-row"><input type="search" id="homeQ" placeholder="例：Welch、対応分析、IMRAD" aria-label="全体検索の語句">' +
-    '<button type="button" class="btn" id="homeSearchBtn">検索</button></div>' +
-    '<div class="home-kw"><span class="lb">よく探される語句</span>' +
-      ["効果量","Welch","PRISMA","IMRAD","対応分析","質的研究"].map(function(k){ return '<button type="button" data-kw="'+esc(k)+'">'+esc(k)+'</button>'; }).join("") +
-    '</div>' +
-    '<div id="homeSearchOut"></div>' +
-    '<p class="small home-search-note">語句を入れると、関連する箇所の抜粋だけを表示します。保存した下書き・ノートも検索対象です。</p>' +
+  /* 1. 研究の進め方 */
+  '<div class="home-h" style="margin-top:.1rem"><h2>研究の進め方</h2></div>' +
+  '<div class="home-steps">' +
+    '<button type="button" class="home-step" data-goto="rplan"><span class="no">1</span><span><span class="st-t">計画を立てる</span><br><span class="st-d">研究計画書を作成し、倫理申請へつなげます</span></span></button>' +
+    '<span class="step-arrow" aria-hidden="true">→</span>' +
+    '<button type="button" class="home-step" data-goto="quant"><span class="no">2</span><span><span class="st-t">データを解析する</span><br><span class="st-d">量的・質的データを端末内で解析します</span></span></button>' +
+    '<span class="step-arrow" aria-hidden="true">→</span>' +
+    '<button type="button" class="home-step" data-goto="paper"><span class="no">3</span><span><span class="st-t">論文・抄録を書く</span><br><span class="st-d">下書きを作成し、添削で仕上げます</span></span></button>' +
+    '<span class="step-arrow" aria-hidden="true">→</span>' +
+    '<button type="button" class="home-step" data-goto="pres"><span class="no">4</span><span><span class="st-t">発表する</span><br><span class="st-d">スライド・ポスターと想定質問で準備します</span></span></button>' +
   '</div>' +
-  /* 2. 登録データ（ダッシュボード） */
+  /* 2. よく使う機能（カスタマイズ可能） */
+  '<div class="home-h"><h2>よく使う機能</h2><button type="button" class="btn ghost sm" id="quickEditBtn" aria-expanded="false">カスタマイズ</button></div>' +
+  '<div class="home-quick" id="homeQuick"></div>' +
+  '<div class="quick-edit" id="quickEditPanel" hidden></div>' +
+  /* 3. すべての機能 */
+  '<div class="home-h"><h2>すべての機能</h2><span class="small">全機能がここから開けます</span></div>' +
+  '<div class="home-svc">' + svcTiles + '</div>' +
+  /* 4. 登録データ（ダッシュボード） */
   '<div class="card home-dash"><div class="home-dash-head"><h3>登録データ</h3>' +
   '<span class="home-total">合計<b id="hcTotal">0</b>件</span></div>' +
   '<div class="statgrid">' +
@@ -1529,29 +1550,25 @@ function renderHome(){
     '<button type="button" class="stat tc-presentations" data-goto="pres"><b id="hcPres">0</b><span>発表資料</span></button>' +
   '</div>' +
   '<p class="small" style="margin:.6rem 0 0">件数をタップすると、その画面へ移動します。</p></div>' +
-  /* 3. よく使う機能（カスタマイズ可能） */
-  '<div class="home-h"><h2>よく使う機能</h2><button type="button" class="btn ghost sm" id="quickEditBtn" aria-expanded="false">カスタマイズ</button></div>' +
-  '<div class="home-quick" id="homeQuick"></div>' +
-  '<div class="quick-edit" id="quickEditPanel" hidden></div>' +
-  /* 4. すべての機能 */
-  '<div class="home-h"><h2>すべての機能</h2><span class="small">全機能がここから開けます</span></div>' +
-  '<div class="home-svc">' + svcTiles + '</div>' +
-  /* 5. 研究の進め方 */
-  '<div class="home-h"><h2>研究の進め方</h2></div>' +
-  '<div class="home-steps">' +
-    '<button type="button" class="home-step" data-goto="rplan"><span class="no">1</span><span><span class="st-t">計画を立てる</span><br><span class="st-d">研究計画書を作成し、倫理申請へつなげます</span></span></button>' +
-    '<button type="button" class="home-step" data-goto="quant"><span class="no">2</span><span><span class="st-t">データを解析する</span><br><span class="st-d">量的・質的データを端末内で解析します</span></span></button>' +
-    '<button type="button" class="home-step" data-goto="paper"><span class="no">3</span><span><span class="st-t">論文・抄録を書く</span><br><span class="st-d">下書きを作成し、添削で仕上げます</span></span></button>' +
-    '<button type="button" class="home-step" data-goto="pres"><span class="no">4</span><span><span class="st-t">発表する</span><br><span class="st-d">スライド・ポスターと想定質問で準備します</span></span></button>' +
+  /* 5. 語句検索 */
+  '<div class="card home-search">' +
+    '<label class="home-search-label" for="homeQ">知りたい語句・内容を探す</label>' +
+    '<div class="home-search-row"><input type="search" id="homeQ" placeholder="例：Welch、対応分析、IMRAD" aria-label="全体検索の語句">' +
+    '<button type="button" class="btn" id="homeSearchBtn">検索</button></div>' +
+    '<div class="home-kw"><span class="lb">よく探される語句</span>' +
+      ["効果量","Welch","PRISMA","IMRAD","対応分析","質的研究"].map(function(k){ return '<button type="button" data-kw="'+esc(k)+'">'+esc(k)+'</button>'; }).join("") +
+    '</div>' +
+    '<div id="homeSearchOut"></div>' +
+    '<p class="small home-search-note">語句を入れると、関連する箇所の抜粋だけを表示します。保存した下書き・ノートも検索対象です。</p>' +
   '</div>' +
-  /* 6. 最近の下書き ＋ 収録ライブラリ */
+  /* 6. 資料検索 ＋ 最近の下書き */
   '<div class="cols2"><div>' +
-  '<div class="home-h"><h2>最近の下書き</h2><span class="small">新しい順</span></div><div id="homeRecent"></div>' +
-  '</div><div>' +
   '<div class="home-h"><h2>資料検索</h2></div>' +
   '<div class="card" style="margin-top:0"><p style="margin-top:0">知りたい<b>語句や内容を検索</b>すると、該当する箇所の<b>抜粋だけ</b>を表示します。本文を一覧で見たり、通して読んだりすることはできません。書き方の確認や、必要な文言を探すときに使います。</p>' +
   '<p class="small">統計計算も下書き作成も、この端末の中だけで完結します（設定で自分のAPIキーを登録した場合のみ、選んだ提供先のAIへ直接つながります）。大事な下書きは「その他」からバックアップを書き出してください。</p>' +
   '<p style="margin-bottom:0"><button type="button" class="btn sub" data-goto="library">資料検索を開く</button></p></div>' +
+  '</div><div>' +
+  '<div class="home-h"><h2>最近の下書き</h2><span class="small">新しい順</span></div><div id="homeRecent"></div>' +
   '</div></div>';
   $$("[data-goto]", el).forEach(function(b){ b.addEventListener("click", function(){ switchTab(b.dataset.goto); }); });
   renderQuickTiles();
