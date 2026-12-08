@@ -32,7 +32,7 @@
 --sar:env(safe-area-inset-right,0px);
 --topbar-h:57px;
 --header-h:57px;
-/* Section colors (通常版と同一): each work area owns one color. */
+/* Section colors: each work area owns one color. */
 --c-home:#00854a; --c-home-strong:#00693a;
 --c-papers:#2563a8; --c-papers-strong:#1c4c84;
 --c-stats:#bc5f06; --c-stats-strong:#964c05;
@@ -73,7 +73,7 @@
 .tc-presentations{--tc:var(--c-presentations);--tc-strong:var(--c-presentations-strong)}
 .tc-protocols{--tc:var(--c-protocols);--tc-strong:var(--c-protocols-strong)}
 .tc-more{--tc:var(--c-more);--tc-strong:var(--c-more-strong)}
-/* The open panel adopts its section color as the working accent (通常版と同一の仕様). */
+/* The open panel adopts its section color as the working accent. */
 body[data-tab="home"]{--accent:var(--c-home);--accent-strong:var(--c-home-strong);--chip:color-mix(in srgb,var(--c-home) 12%,var(--surface))}
 body[data-tab="library"]{--accent:var(--c-papers);--accent-strong:var(--c-papers-strong);--chip:color-mix(in srgb,var(--c-papers) 12%,var(--surface))}
 body[data-tab="quant"]{--accent:var(--c-stats);--accent-strong:var(--c-stats-strong);--chip:color-mix(in srgb,var(--c-stats) 12%,var(--surface))}
@@ -183,7 +183,7 @@ color:var(--accent-strong,var(--accent));cursor:pointer;font-weight:700;font-siz
 .fab-home{position:fixed;top:calc(var(--header-h) + 14px);right:14px;left:auto;z-index:60;
 width:52px;height:52px;min-height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
 background:var(--accent);color:#fff;cursor:grab;display:flex;align-items:center;justify-content:center;
-box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:.88;touch-action:none;-webkit-user-select:none;user-select:none;
+box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:.88;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 transition:opacity .35s ease;padding:0}
 .fab-home svg{width:26px;height:26px;pointer-events:none}
 .fab-home.idle{opacity:.45}
@@ -273,7 +273,7 @@ font-weight:700;font-size:.88rem;color:var(--ink2)}
 .modal .box{background:var(--surface);color:var(--ink);max-width:640px;margin:4vh auto;border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
 progress{width:100%;height:10px}
 .kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:.05em.4em}
-/* ===== 発表プレビュー（通常版の修正済み方式）=====
+/* ===== 発表プレビュー =====
    スライド／ポスターとも幅960pxの固定ステージに実比率で描き、枠の幅に
    合わせて全体を transform で縮小する。内容が枠をあふれて途中で切れたり
    枠内スクロールになったり、上部に寄って下が空白になったりしない。 */
@@ -506,7 +506,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
-<li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。学会予定では主要学会の大会日程と演題締切を確認できます。発表の想定質問は、抄録・論文などの資料から想定質問と回答例を作成します。</li>
+<li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。学会予定では主要学会の大会日程と演題締切を確認できます。AI連携をしている場合は「更新」を押すと、AIが各大会の公式ページをWeb検索で確認して、最新の会期・会場・演題締切にその場で更新します（結果は端末に保存されます）。発表の想定質問は、抄録・論文などの資料から想定質問と回答例を作成します。</li>
 <li><b>その他</b>：計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、記録・管理の12項目。すべてこの端末内で動きます。各機能の使い方と制限は、それぞれの画面に注記しています。</li>
 </ol>
 <p class="small">このアプリは、外部のAIを呼び出さなくてもそのまま使えます。自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決まったテンプレートと判定ルール）」で実行します。数値は入力・保存されたものだけを使い、作り出すことはありません。さらに、「設定」から自分のAPIキー（OpenAI／Anthropic／Google Gemini）を任意で登録すると、統計解析（量的・質的）・抄録作成・論文組み立て・添削・文献要約・先行研究マップ・査読回答・想定質問・発表資料・研究計画書・倫理書類で、その提供先のAIによる生成も選べます（統計の数値計算はAIモードでも端末内の計算エンジンが行い、AIは文章化と提案だけを担当します。キーはこの端末にのみ保存され、バックアップには含まれません。仕組みと手順は「設定」画面に詳しく書いてあります）。AIの生成文についても、入力資料や計算結果にない数値が混ざっていないかを自動でチェックします。</p>
@@ -532,7 +532,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 </select>
 <h3>AI連携（任意・自分のAPIキー）</h3>
 <p class="small">このアプリ自体にはAIは入っていません。標準では、すべての生成機能は端末内のルール処理で動きます。<b>自分のAPIキーを登録した場合だけ</b>、あなたの端末から、あなたが選んだ提供先（OpenAI／Anthropic／Google Gemini）のAIへ<b>直接</b>つながり、AI生成が選べるようになります。このアプリ側のサーバーは介在しません（当アプリにはサーバー自体がありません）。そのため、AI生成を実行すると、対象の文章（添削する文章、組み立て元の資料など）が、選んだ提供先に送信されます。患者情報など、外部に出してはいけない内容を含む文章ではAI生成を使わないでください。</p>
-<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（資料検索）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
+<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（資料検索）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）／学会予定の最新確認（学会予定の「更新」を押すと、AIが各大会の公式ページをWeb検索で確認し、最新の会期・会場・演題締切に更新します。確認結果は端末に保存され、次に開いたときも最新の状態で表示されます）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
 <label for="aiProvider">提供先</label>
 <select id="aiProvider">
 <option value="openai">OpenAI（ChatGPTのAPI）</option>
@@ -1229,7 +1229,7 @@ function bookById(id){ for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id===id) re
 /* 本文の収録はOCRテキストのみ（原典ページ画像は収録しない） */
 
 /* ================= tabs ================= */
-/* アプリ内アイコン：通常版と同じLucideの線画アイコン（SVGを内蔵し、オフラインでも表示できる） */
+/* アプリ内アイコン：Lucideの線画アイコン（SVGを内蔵し、オフラインでも表示できる） */
 var ICONS = {
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
@@ -1362,7 +1362,9 @@ $("#btnGuide").addEventListener("click", function(){ switchTab("guide"); });
 
 /* ===== AssistiveTouch風フローティング・ホームボタン =====
    タップ＝ホームへ戻る／ドラッグ＝好きな場所へ移動。移動かタップかは
-   移動量（8px超でドラッグ）で区別する。位置は設定（端末内）に保存し、
+   移動量（10px超でドラッグ）で区別する。タップは pointerup と click の
+   両方で受け付け、pointercancel（システム割り込み）でもタップ意図なら
+   ホームへ戻るため、「押したのに反応しない」状態を避ける。位置は設定（端末内）に保存し、
    次回起動時も同じ場所に出す。画面回転・リサイズ時は画面内に収める。 */
 (function(){
   var fab = $("#fabHome"); if (!fab) return;
@@ -1401,38 +1403,71 @@ $("#btnGuide").addEventListener("click", function(){ switchTab("guide"); });
     wake();
   }
   var drag = null;
+  /* タップ判定の二重化：通常は pointerup でホームへ戻るが、ブラウザ／
+     WebView が pointerup を取りこぼす（pointercancel で中断される等）
+     場合に備え、click でも受け付ける。pointer 系で処理済みのタップは
+     suppressClickUntil までの間 click 側で無視し、二重発火を防ぐ。 */
+  var suppressClickUntil = 0;
+  function goHome(){
+    suppressClickUntil = Date.now() + 600;
+    switchTab("home");
+  }
+  function savePos(){
+    var r = fab.getBoundingClientRect();
+    var p = place(r.left, r.top);
+    store.data.settings.fabPos = {x:p.x, y:p.y};
+    store.save();
+  }
   fab.addEventListener("pointerdown", function(e){
     wake();
     var r = fab.getBoundingClientRect();
     drag = { sx:e.clientX, sy:e.clientY, ox:r.left, oy:r.top, moved:false };
-    fab.setPointerCapture(e.pointerId);
+    /* setPointerCapture が例外を投げる環境（Safariでポインタ無効時など）でも
+       後続の処理が止まらないよう、失敗しても続行する */
+    try { fab.setPointerCapture(e.pointerId); } catch(err){}
     e.preventDefault();
   });
   fab.addEventListener("pointermove", function(e){
     if (!drag) return;
     var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-    if (!drag.moved && Math.hypot(dx, dy) > 8){ drag.moved = true; fab.classList.add("dragging"); }
+    /* しきい値は 10px：タップ時の指の微振れ（〜数px）ではドラッグ扱いにしない */
+    if (!drag.moved && Math.hypot(dx, dy) > 10){ drag.moved = true; fab.classList.add("dragging"); }
     if (drag.moved) place(drag.ox + dx, drag.oy + dy);
   });
   function endDrag(e){
     if (!drag) return;
     var wasDrag = drag.moved; drag = null;
     fab.classList.remove("dragging");
-    if (wasDrag){
-      var r = fab.getBoundingClientRect();
-      var p = place(r.left, r.top);
-      store.data.settings.fabPos = {x:p.x, y:p.y};
-      store.save();
-    } else {
-      switchTab("home");
-    }
+    suppressClickUntil = Date.now() + 600;
+    if (wasDrag) savePos();
+    else switchTab("home");
     wake();
   }
   fab.addEventListener("keydown", function(e){
-    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); switchTab("home"); }
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); goHome(); }
   });
   fab.addEventListener("pointerup", endDrag);
-  fab.addEventListener("pointercancel", function(){ drag = null; fab.classList.remove("dragging"); wake(); });
+  fab.addEventListener("pointercancel", function(){
+    /* システム側の割り込み（長押しコールアウト等）でタップが中断された場合：
+       動かしていない（＝タップ意図）ならホームへ戻る。ドラッグ中だった場合は
+       現在位置を保存して終わる。どちらも「押したのに無反応」を防ぐため。 */
+    if (!drag) return;
+    var wasDrag = drag.moved; drag = null;
+    fab.classList.remove("dragging");
+    if (wasDrag) savePos();
+    else goHome();
+    wake();
+  });
+  fab.addEventListener("lostpointercapture", function(){
+    /* pointerup を経ずにキャプチャだけ外れた場合の保険：状態を残さない */
+    if (drag){ drag = null; fab.classList.remove("dragging"); }
+  });
+  fab.addEventListener("click", function(){
+    /* pointerup が取りこぼされた環境向けの受け皿（処理済みタップは無視） */
+    if (Date.now() < suppressClickUntil) return;
+    switchTab("home");
+  });
+  fab.addEventListener("contextmenu", function(e){ e.preventDefault(); });
   window.addEventListener("resize", restore);
   window.addEventListener("orientationchange", function(){ setTimeout(restore, 120); });
   restore();
@@ -1886,7 +1921,7 @@ function ranks(arr){ var sorted=arr.map(function(v,i){return [v,i];}).sort(funct
   while(i<sorted.length){ var j=i; while(j+1<sorted.length && sorted[j+1][0]===sorted[i][0]) j++; var avg=(i+j)/2+1; for(var k=i;k<=j;k++) r[sorted[k][1]]=avg; i=j+1; } return r; }
 
 /* ================= QUANT =================
-   通常版と同じ仕様： 「調べたいことから自動解析」の1区画の中に
+   仕様： 「調べたいことから自動解析」の1区画の中に
    ステップ1（データ取り込み＋データセット保存）→ ステップ2（質問→自動解析）を統合。
    取り込み時は「生データ（自動クリーニング）」「クリーニング済み（そのまま）」を選べ、
    どちらの扱いで解析したかは解析記録に残る。 */
@@ -4127,7 +4162,7 @@ $$("[data-del]", $("#prList")).forEach(function(b){ b.addEventListener("click", 
 store.data.presentations = store.data.presentations.filter(function(x){ return x.id!==b.dataset.del;}); store.save(); refreshList();
 });});
 }
-/* ---- プレビュー（通常版で修正済みの方式） ----
+/* ---- プレビュー ----
    スライド／ポスターとも幅960pxの固定ステージに実寸比率で描き、枠の幅に
    合わせて全体を transform で縮小表示する。以前の「実寸フォントのまま
    アスペクト枠に流し込む」方式では、スマホ幅で内容が枠をあふれて途中で
@@ -5171,7 +5206,7 @@ refreshFormats(); refreshSrc(); setMeta(null); buildFields(null); updateReceiptL
 "use strict";
 /* ================= OTHER ================= */
 var CONF_GROUPS = { all:"すべて", pt:"理学療法（協会）", pt_sub:"理学療法（分科学会）", ot:"作業療法", jarm:"リハ医学会", kaifukuki:"回復期リハ", rehacare:"リハ・ケア" };
-/* 通常版アプリの「その他」と同一のグループ・項目・並び順・説明文（アイコンも通常版と同じLucideの線画アイコン） */
+/* 「その他」のグループ・項目・並び順・説明文（アイコンはLucideの線画アイコン） */
 var OTHER_GROUPS = [
   { heading:"計画・準備", items:[
     { key:"planning",   icon:"compass",    title:"計画支援",               desc:"PICO整理・先行研究マップ・データ辞書・助成金申請" },
@@ -5479,7 +5514,7 @@ function ovScreening(body){
 }
 
 /* ---- アウトカム指標ライブラリ ----
-   通常版と同じ方式：指標名（と別名）で収録教科書16冊の全文を検索し、ヒットした
+   方式：指標名（と別名）で収録教科書16冊の全文を検索し、ヒットした
    ページから「意味・スコア範囲・解釈・MCID」を端末内のルールで文単位に抽出して
    出典ページ付きで表示する。教科書に記載がない項目は「記載なし」と表示し、
    数値は作らない。AIキーを登録している場合は、同じ根拠ページからAI抽出も選べる。 */
@@ -5628,12 +5663,91 @@ function ovMilestones(body){
 var currentConfFilter = "all";
 var confDataDate = "2026-11-29"; /* 収録データの取得日（conferences.json の fetchedOn と連動） */
 var confSuspect = {}; /* 公式ページの記載変化が疑われる大会 id */
+/* AI連携で確認した最新の大会情報。APIキーとは別の localStorage キーに保存し、
+   収録データ（conferences.json）へ上書き表示する。バックアップ書き出しの対象外。 */
+var CONF_AI_LS = PREFIX + "conf-ai";
+var confAi = null; /* { checkedOn:"YYYY-MM-DD", items:{ id:{startDate,endDate,venue,abstractDeadline,deadlineNote,note,changed} } } */
+function confAiLoad(){
+  if (confAi) return confAi;
+  try { confAi = JSON.parse(localStorage.getItem(CONF_AI_LS) || "null"); } catch(e){ confAi = null; }
+  if (!confAi || typeof confAi !== "object" || !confAi.items) confAi = null;
+  return confAi;
+}
+function confAiSave(){ try { if (confAi) localStorage.setItem(CONF_AI_LS, JSON.stringify(confAi)); } catch(e){} }
+function confApplyAi(){
+  var d = confAiLoad(); if (!d) return;
+  CONFS.forEach(function(c){
+    var o = d.items[c.id]; if (!o) return;
+    ["startDate","endDate","venue","abstractDeadline","deadlineNote"].forEach(function(k){ if (o[k] != null && o[k] !== "") c[k] = o[k]; });
+    c._aiCheckedOn = d.checkedOn; c._aiChanged = !!o.changed; c._aiNote = o.note || "";
+  });
+}
+function confAiDateOk(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;
+  var d = new Date(s + "T00:00:00");
+  return !isNaN(d) && d.getFullYear() >= 2025 && d.getFullYear() <= 2030;
+}
+/* AI連携時：「更新」でAIに各大会の公式ページをWeb検索で確認させ、最新の
+   会期・会場・演題締切を取得して反映する。1件ずつ処理し、進捗を表示する。
+   日付形式が正しくない値・確認できなかった項目は反映せず、収録データのままにする。 */
+function confAiRefresh(st){
+  var total = CONFS.length;
+  var prev = confAiLoad(); /* 前回の確認結果。今回確認できなかった大会はこれを保持する */
+  var items = {}, okCount = 0, failCount = 0, changedCount = 0, keptCount = 0;
+  function keepPrev(c){ if (prev && prev.items[c.id]){ items[c.id] = prev.items[c.id]; keptCount++; } }
+  var chain = Promise.resolve();
+  CONFS.forEach(function(c, idx){
+    chain = chain.then(function(){
+      if (st) st.innerHTML = '<div class="notice">AIが公式情報を確認しています…（' + (idx + 1) + '／' + total + ' 件：' + esc(c.name) + '）</div>';
+      var sys = "あなたは学会の公式情報を確認する担当者です。Web検索を使って、指定された大会の公式ページ（必要なら学会公式サイトの大会案内ページ）を確認し、最新の会期・会場・演題募集締切を調べてください。出力は指定のJSONオブジェクトのみとし、前置き・説明・コードフェンスは付けないでください。公式情報で確認できない項目は、推測で埋めず null にしてください。日付はすべて YYYY-MM-DD 形式で書いてください。";
+      var user = "大会名：" + c.name + "\n学会：" + c.society + "\n公式ページ：" + (c.sourceUrl || "") + "\n現在の収録データ：会期 " + c.startDate + "〜" + c.endDate + "／会場 " + c.venue + "／演題締切 " + (c.abstractDeadline || "未公表") + "（" + (c.deadlineNote || "") + "）\n\n公式ページで最新の情報を確認し、次のJSON形式だけを出力してください：\n{\"startDate\":\"YYYY-MM-DD または null\",\"endDate\":\"YYYY-MM-DD または null\",\"venue\":\"会場名 または null\",\"abstractDeadline\":\"YYYY-MM-DD または null\",\"deadlineNote\":\"締切に関する補足（時刻・延長など。なければ空文字）\",\"note\":\"収録データからの変更点や確認結果を短く（なければ空文字）\"}";
+      var timeout = new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, 120000); });
+      return Promise.race([aiSearchCall(sys, user), timeout]).then(function(txt){
+        var m = /\{[\s\S]*\}/.exec(txt || ""); var j = null;
+        if (m){ try { j = JSON.parse(m[0]); } catch(e){ j = null; } }
+        if (!j){ failCount++; keepPrev(c); return; }
+        var o = { note: String(j.note || "").slice(0, 200) };
+        if (confAiDateOk(j.startDate) && confAiDateOk(j.endDate) && j.startDate <= j.endDate){ o.startDate = j.startDate; o.endDate = j.endDate; }
+        if (typeof j.venue === "string" && j.venue.trim()) o.venue = j.venue.trim().slice(0, 120);
+        if (confAiDateOk(j.abstractDeadline)) o.abstractDeadline = j.abstractDeadline;
+        if (typeof j.deadlineNote === "string" && j.deadlineNote.trim()) o.deadlineNote = j.deadlineNote.trim().slice(0, 200);
+        o.changed = ["startDate","endDate","venue","abstractDeadline"].some(function(k){ return o[k] != null && o[k] !== c[k]; });
+        items[c.id] = o; okCount++; if (o.changed) changedCount++;
+      }).catch(function(){ failCount++; keepPrev(c); });
+    });
+  });
+  return chain.then(function(){
+    if (!okCount){
+      /* 1件も確認できなかったら、前回の確認結果と確認日をそのまま保持する（上書きしない）。
+         収録データを読み直した直後なので、前回の結果を一覧へ再適用してから返す。 */
+      confApplyAi();
+      return 'AIで公式情報を確認できませんでした（通信エラー、または応答を読み取れなかったため）。' +
+        (prev ? '前回（' + prev.checkedOn + '）の確認結果をそのまま表示しています。' : '収録データのまま表示しています。') +
+        '時間をおいて「更新」をもう一度押してください。';
+    }
+    confAi = { checkedOn: todayStr(), items: items };
+    confAiSave();
+    confApplyAi();
+    var failMsg = '';
+    if (failCount){
+      var parts = [];
+      if (keptCount) parts.push(keptCount + ' 件は前回（' + prev.checkedOn + '）の確認結果のまま');
+      if (failCount - keptCount > 0) parts.push((failCount - keptCount) + ' 件は収録データのまま');
+      failMsg = '確認できなかった ' + failCount + ' 件のうち、' + parts.join('、') + '表示しています。';
+    }
+    return 'AIが公式情報を確認しました（確認日：' + todayStr() + '）。' + total + '件中 ' + okCount + ' 件を確認し、うち ' + changedCount + ' 件で収録データからの変更（会期・会場・演題締切）を反映しました。' +
+      (failCount ? failMsg : 'すべての大会を確認できました。') +
+      '確認結果はこの端末に保存され、次に開いたときも最新の状態で表示されます。';
+  });
+}
 function ovConferences(body){
+  var cad = confAiLoad();
+  var aiInfo = (cad && cad.checkedOn) ? ' AI連携による最新確認を ' + esc(cad.checkedOn) + ' に行っており、その結果を表示しています。' : '';
   body.innerHTML =
-  '<p class="small">公式ページで確認した今後の大会（2026年12月〜2027年12月・収録データの取得日 <span id="confDataDate">'+esc(confDataDate)+'</span>）。作業療法学会の第61回は広島開催のみ公表され会期未公表のため、公表され次第の確認が必要です。</p>' +
+  '<p class="small">公式ページで確認した今後の大会（2026年12月〜2027年12月・収録データの取得日 <span id="confDataDate">'+esc(confDataDate)+'</span>）。作業療法学会の第61回は広島開催のみ公表され会期未公表のため、公表され次第の確認が必要です。' + aiInfo + '</p>' +
   '<p><button type="button" class="btn sub" id="confUpdate">最新情報を確認（更新）</button></p>' +
   '<div id="confStatus"></div>' +
-  '<div class="notice"><p class="small" style="margin:0">「更新」の動き：①このアプリに収録された学会データを読み直して再表示します（アプリが新しい版に差し替わっていれば、その最新データが反映されます）。②あわせて各大会の公式ページへ実際に接続し、記載が変わっていないかを確認します。ただし多くの学会公式サイトは外部アプリからの直接読み込みを許可していないため、その場合は公式ページの内容を取得できません。取得できなかったときは、その旨を表示しますので、各大会の「公式情報を開く」から最新を確認してください。</p></div>' +
+  '<div class="notice"><p class="small" style="margin:0">「更新」の動き：<b>AI連携をしている場合</b>（設定で自分のAPIキーを登録済み）は、「更新」を押すとAIが各大会の公式ページをWeb検索で確認し、最新の会期・会場・演題締切を調べて一覧へ反映します。確認結果はこの端末に保存され、次に開いたときも最新の状態で表示されます（確認できなかった項目は収録データのまま表示します）。<b>AI連携をしていない場合</b>は、①収録データの読み直しと、②公式ページへの直接接続による確認を行います。ただし多くの学会公式サイトは外部アプリからの直接読み込みを許可していないため、その場合は公式ページの内容を取得できません。取得できなかったときは、その旨を表示しますので、各大会の「公式情報を開く」から最新を確認してください。</p></div>' +
   '<div class="chips" id="confChips"></div><div id="confList"></div>';
   var chips = $("#confChips");
   chips.innerHTML = Object.keys(CONF_GROUPS).map(function(k){ return '<button type="button" data-cg="'+k+'" aria-pressed="'+(k===currentConfFilter)+'">'+CONF_GROUPS[k]+'</button>'; }).join("");
@@ -5681,10 +5795,20 @@ function updateConferences(){
       if (j && j.conferences && j.conferences.length){ CONFS = j.conferences; if (j.fetchedOn) confDataDate = j.fetchedOn; }
       confSuspect = {};
       var dd = $("#confDataDate"); if (dd) dd.textContent = confDataDate;
+      /* AI連携時は、AIが公式ページをWeb検索で確認して最新化する（結果は端末に保存） */
+      if (typeof aiConfigured === "function" && aiConfigured() && typeof aiSearchCall === "function"){
+        return confAiRefresh(st).then(function(msg){
+          renderConfList(currentConfFilter);
+          done(msg);
+          return null;
+        });
+      }
+      confApplyAi();
       renderConfList(currentConfFilter);
       return checkOfficialPages();
     })
     .then(function(res){
+      if (!res) return; /* AI連携で最新確認済み（結果表示は confAiRefresh 側で完了） */
       res.changedIds.forEach(function(id){ confSuspect[id] = true; });
       renderConfList(currentConfFilter);
       var nowStr = todayStr();
@@ -5717,9 +5841,11 @@ function renderConfList(filter){
       else badge = '<span class="badge">演題締切まで '+days+'日</span>';
     } else badge = '<span class="badge past">演題締切 未公表</span>';
     if (confSuspect[c.id]) badge += ' <span class="badge soon">公式ページで要確認</span>';
+    if (c._aiCheckedOn) badge += ' <span class="badge'+(c._aiChanged ? ' soon' : '')+'">'+(c._aiChanged ? 'AI確認で変更あり' : 'AIで最新確認済み')+'</span>';
     return '<div class="card"><b>'+esc(c.name)+'</b> '+badge+'<br>' +
       '<span class="small">'+esc(c.society)+' ／ 会期：'+esc(c.startDate)+' 〜 '+esc(c.endDate)+' ／ 会場：'+esc(c.venue)+'<br>' +
       '演題締切：'+(c.abstractDeadline ? esc(c.abstractDeadline) : '未公表')+'（'+esc(c.deadlineNote||"")+'）<br>' +
+      (c._aiNote ? 'AI確認メモ（'+esc(c._aiCheckedOn)+'）：'+esc(c._aiNote)+'<br>' : '') +
       '<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">公式情報を開く</a></span></div>';
   }).join("");
 }
@@ -6215,7 +6341,7 @@ function init(){
   fetch("assets/books.json").then(function(r){ return r.json(); }).then(function(j){ BOOKS = j.books || []; })
   .catch(function(){ BOOKS = []; })
   .then(function(){ return fetch("assets/conferences.json").then(function(r){ return r.json(); }).catch(function(){ return {conferences:[]}; }); })
-  .then(function(j){ CONFS = (j && j.conferences) || []; if (j && j.fetchedOn) confDataDate = j.fetchedOn; })
+  .then(function(j){ CONFS = (j && j.conferences) || []; if (j && j.fetchedOn) confDataDate = j.fetchedOn; confApplyAi(); })
   .then(function(){
     applySettings();
     switchTab("home");
@@ -6304,6 +6430,37 @@ function(j){ if (!j.content) return ""; return j.content.filter(function(b){ ret
 return aiFetchJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", { method: "POST",
 headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
 body: JSON.stringify({ system_instruction: { parts: [{ text: system}]}, contents: [{ role: "user", parts: [{ text: user}]}], generationConfig: { temperature: 0.2}})},
+function(j){ var cd = j.candidates && j.candidates[0]; if (!cd ||!cd.content ||!cd.content.parts) return ""; return cd.content.parts.map(function(p){ return p.text || "";}).join("");});
+}
+/* Web検索つきAI呼び出し（学会予定の最新確認専用）。
+   提供先の検索機能（OpenAI Responses API の web_search ツール、Anthropic の
+   web_search サーバーツール、Gemini の Google検索グラウンディング）を使い、
+   公式ページの最新情報をAIに調べさせる。通常の aiCall とは別経路で、
+   既存の生成機能には影響しない。 */
+function aiSearchCall(system, user){
+var c = aiConfig();
+if (!c) return Promise.reject(new Error("AI連携が未設定です。「設定」でAPIキーを登録してください。"));
+var model = aiModelOf(c);
+if (c.provider==="openai"){
+return aiFetchJson("https://api.openai.com/v1/responses", { method: "POST",
+headers: { "Content-Type": "application/json", "Authorization": "Bearer " + c.key},
+body: JSON.stringify({ model: model, tools: [{ type: "web_search"}], input: [{ role: "system", content: system}, { role: "user", content: user}]})},
+function(j){
+if (typeof j.output_text==="string" && j.output_text) return j.output_text;
+var out = "";
+(j.output || []).forEach(function(it){ if (it && it.type==="message"){ (it.content || []).forEach(function(p){ if (p && p.type==="output_text") out += p.text || ""; }); }});
+return out;
+});
+}
+if (c.provider==="anthropic"){
+return aiFetchJson("https://api.anthropic.com/v1/messages", { method: "POST",
+headers: { "Content-Type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
+body: JSON.stringify({ model: model, max_tokens: 8000, temperature: 0.2, system: system, tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 4}], messages: [{ role: "user", content: user}]})},
+function(j){ if (!j.content) return ""; return j.content.filter(function(b){ return b.type==="text";}).map(function(b){ return b.text || "";}).join("");});
+}
+return aiFetchJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", { method: "POST",
+headers: { "Content-Type": "application/json", "x-goog-api-key": c.key },
+body: JSON.stringify({ system_instruction: { parts: [{ text: system}]}, contents: [{ role: "user", parts: [{ text: user}]}], tools: [{ google_search: {}}], generationConfig: { temperature: 0.2}})},
 function(j){ var cd = j.candidates && j.candidates[0]; if (!cd ||!cd.content ||!cd.content.parts) return ""; return cd.content.parts.map(function(p){ return p.text || "";}).join("");});
 }
 var AI_SYS = "あなたは医学・リハビリテーション研究の文章支援AIです。厳守事項：(1)入力された資料に書かれていない事実・数値・統計量・固有名詞を新たに作らない。(2)数値・統計量は資料にある表記のまま逐語で使う（自分で計算・換算・丸めをしない）。(3)資料にない項目は「未記載」と書く。(4)指定された形式以外（前置き・挨拶・説明）を付けない。";
@@ -6599,7 +6756,7 @@ out.innerHTML = '<div class="card"><h3 style="margin-top:0">AI要約・重要所
 });
 }
 
-/* ---- アウトカム指標：AIによる意味・範囲・解釈・MCIDの抽出（通常版のAI抽出と同じ役割） ---- */
+/* ---- アウトカム指標：AIによる意味・範囲・解釈・MCIDの抽出 ---- */
 function aiMountOutcome(getResult){
 var slot = $("#ocAiSlot"); if (!slot) return;
 slot.innerHTML = aiPanelHtml("ocAiBody");
