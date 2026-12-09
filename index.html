@@ -205,6 +205,17 @@ transition:opacity .35s ease;padding:0}
 .fab-home.idle{opacity:.45}
 .fab-home.dragging{cursor:grabbing;opacity:1;transition:none}
 @media (prefers-reduced-motion: reduce){.fab-home{transition:none}}
+/* 画面端スワイプ（戻る／進む）の途中経過を示す端の矢印インジケーター。
+   指の動きに合わせて端に現れ、しきい値を超えるとアクセント色に変わる。 */
+.swipe-hint{position:fixed;top:0;z-index:80;width:44px;height:44px;border-radius:50%;
+background:var(--surface);border:1px solid var(--line);color:var(--ink2);
+display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+opacity:0;pointer-events:none;transform:translateY(-50%) scale(.8)}
+.swipe-hint.show{opacity:.8}
+.swipe-hint.ready{opacity:1;background:var(--accent);border-color:var(--accent);color:#fff}
+.swipe-hint svg{width:24px;height:24px}
+.swipe-hint.left{left:calc(8px + var(--sal))}
+.swipe-hint.right{right:calc(8px + var(--sar))}
 main{max-width:1060px;margin:0 auto;padding:1.1rem calc(1rem + var(--sar)) calc(4rem + var(--sab)) calc(1rem + var(--sal))}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 @media (min-width:900px){.statgrid{grid-template-columns:repeat(5,1fr)}}
@@ -570,6 +581,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <h2 style="margin-top:0">使い方</h2>
 <ol>
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
+<li><b>画面の移動（端からのスワイプ）</b>：画面の<b>左端から右へ</b>スワイプすると前の画面に<b>戻り</b>、<b>右端から左へ</b>スワイプすると次の画面へ<b>進み</b>ます（ブラウザの「戻る／進む」と同じ動きです。「その他」の中の機能画面どうしの移動も対象です）。スワイプの途中では端に矢印が出て、十分に引くと色が変わります。その状態で指を離すと移動します。ホームへ戻るときは、フローティングボタン（家のマーク）や各画面の「ホームに戻る」ボタンも使えます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
 <li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「やりたい事」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
@@ -1306,6 +1318,8 @@ function bookById(id){ for (var i=0;i<BOOKS.length;i++) if (BOOKS[i].id===id) re
 /* アプリ内アイコン：Lucideの線画アイコン（SVGを内蔵し、オフラインでも表示できる） */
 var ICONS = {
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  chevL:'<path d="m15 18-6-6 6-6"/>',
+  chevR:'<path d="m9 18 6-6-6-6"/>',
   help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   gear:'<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/><circle cx="12" cy="12" r="3"/>',
   library:'<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
@@ -1377,6 +1391,7 @@ function buildTabs(){
   });
 }
 function switchTab(id){
+  navRecord(id);
   currentTab = id;
   document.body.dataset.tab = id;
   $$("section.tab").forEach(function(s){ s.classList.toggle("active", s.id==="tab-"+id); });
@@ -1411,6 +1426,122 @@ function ensureHomeBack(id){
   back.addEventListener("click", function(){ switchTab("home"); });
   sec.insertBefore(back, sec.firstChild);
 }
+
+/* ================= 画面遷移の履歴と、画面端スワイプでの進む／戻る =================
+   履歴の対象は switchTab による画面（タブ）切替と、「その他」画面内の
+   サブビュー切替。状態は {tab, oview} で持ち、「戻る」＝1つ前の状態、
+   「進む」＝戻るで離れた先の状態へ復元する。履歴はメモリ上のみで保持し
+   （再読み込みでリセット）、端末への保存はしない。 */
+var navStack = [{tab:"home", oview:null}];
+var navIndex = 0;
+var navRestoring = false;
+function navOview(){
+  return (typeof otherView !== "undefined" && otherView) ? otherView : null;
+}
+function navStateFor(tab){
+  return { tab: tab, oview: tab === "other" ? navOview() : null };
+}
+function navSame(a, b){
+  return !!a && !!b && a.tab === b.tab && (a.oview || null) === (b.oview || null);
+}
+function navRecord(tab){
+  if (navRestoring) return;
+  var st = navStateFor(tab);
+  if (navSame(st, navStack[navIndex])) return;
+  navStack = navStack.slice(0, navIndex + 1);
+  navStack.push(st);
+  if (navStack.length > 50) navStack.shift();
+  navIndex = navStack.length - 1;
+}
+function navRestore(st){
+  navRestoring = true;
+  try {
+    if (st.tab === "other" && typeof otherView !== "undefined") otherView = st.oview;
+    switchTab(st.tab); /* 「その他」は switchTab 内の renderOther が otherView を見て描く */
+  } finally { navRestoring = false; }
+}
+function navBack(){
+  if (navIndex <= 0) return false;
+  navIndex--;
+  navRestore(navStack[navIndex]);
+  return true;
+}
+function navForward(){
+  if (navIndex >= navStack.length - 1) return false;
+  navIndex++;
+  navRestore(navStack[navIndex]);
+  return true;
+}
+function navCanBack(){ return navIndex > 0; }
+function navCanForward(){ return navIndex < navStack.length - 1; }
+
+/* 画面端からのスワイプ：左端から右へ引く＝戻る、右端から左へ引く＝進む。
+   端（28px以内）から始まったタッチだけを対象にし、横の動きが縦より
+   明らかに大きいときだけ判定するので、通常の縦スクロールやタップ、
+   入力欄の操作、フローティングボタンのドラッグとは競合しない。
+   途中では端に矢印（.swipe-hint）が出て、しきい値（72px）を超えると
+   色が変わり、そこで指を離すと移動する。戻る／進む先がない方向の
+   スワイプは無反応（矢印も出ない）。 */
+(function(){
+  var EDGE = 28, THRESH = 72;
+  var hint = null;
+  function getHint(){
+    if (!hint){
+      hint = document.createElement("div");
+      hint.className = "swipe-hint";
+      hint.setAttribute("aria-hidden", "true");
+      document.body.appendChild(hint);
+    }
+    return hint;
+  }
+  function hideHint(){ if (hint) hint.className = "swipe-hint"; }
+  var tr = null; /* {dir:"back"|"fwd", sx, sy, dead} */
+  document.addEventListener("touchstart", function(e){
+    tr = null; hideHint();
+    if (e.touches.length !== 1) return;
+    if (document.querySelector(".modal.open")) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#fabHome") || t.closest(".modal")) return;
+    if (t.closest("input, textarea, select, [contenteditable]")) return;
+    var x = e.touches[0].clientX, y = e.touches[0].clientY, dir = null;
+    if (x <= EDGE && navCanBack()) dir = "back";
+    else if (x >= window.innerWidth - EDGE && navCanForward()) dir = "fwd";
+    if (!dir) return;
+    tr = { dir: dir, sx: x, sy: y, dead: false };
+  }, {passive:true});
+  document.addEventListener("touchmove", function(e){
+    if (!tr || tr.dead || !e.touches.length) return;
+    var t = e.touches[0];
+    var dx = t.clientX - tr.sx, dy = t.clientY - tr.sy;
+    var along = tr.dir === "back" ? dx : -dx;
+    /* 縦の動きが勝ったらスクロールとみなして取り消す。逆向きに引いても取り消す。 */
+    if ((Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx)) || along < -14){
+      tr.dead = true; hideHint(); return;
+    }
+    if (along > 10){
+      var p = Math.min(1, along / THRESH);
+      var h = getHint();
+      h.className = "swipe-hint show " + (tr.dir === "back" ? "left" : "right") + (p >= 1 ? " ready" : "");
+      h.innerHTML = iconSvg(tr.dir === "back" ? "chevL" : "chevR");
+      h.style.top = Math.min(Math.max(tr.sy, 60), window.innerHeight - 60) + "px";
+      h.style.transform = "translateY(-50%) scale(" + (0.8 + 0.3 * p).toFixed(2) + ")";
+      if (e.cancelable) e.preventDefault();
+    }
+  }, {passive:false});
+  document.addEventListener("touchend", function(e){
+    if (!tr) return;
+    var was = tr; tr = null; hideHint();
+    if (was.dead || !e.changedTouches.length) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - was.sx, dy = t.clientY - was.sy;
+    var along = was.dir === "back" ? dx : -dx;
+    if (along >= THRESH && Math.abs(dy) <= Math.max(48, Math.abs(dx) * 0.75)){
+      if (was.dir === "back") navBack(); else navForward();
+    }
+  }, {passive:true});
+  document.addEventListener("touchcancel", function(){ tr = null; hideHint(); }, {passive:true});
+})();
 
 /* ================= modals ================= */
 function openModal(id){ $("#"+id).classList.add("open"); }
@@ -7253,7 +7384,7 @@ function renderOther(){
         '<span><span class="ft">'+esc(it.title)+'</span><br><span class="fd">'+esc(it.desc)+'</span></span></button>';
     }).join("") + '</div>';
   }).join("");
-  $$("[data-oview]", el).forEach(function(b){ b.addEventListener("click", function(){ otherView = b.dataset.oview; renderOther(); window.scrollTo({top:0}); }); });
+  $$("[data-oview]", el).forEach(function(b){ b.addEventListener("click", function(){ otherView = b.dataset.oview; navRecord("other"); renderOther(); window.scrollTo({top:0}); }); });
   ensureHomeBack("other");
 }
 function renderOtherView(el){
@@ -7262,7 +7393,7 @@ function renderOtherView(el){
     '<h1>'+iconSvg(it.icon)+' '+esc(it.title)+'</h1>';
   el.innerHTML = head + '<div id="ovBody"></div>';
   ensureHomeBack("other");
-  $("#ovBack").addEventListener("click", function(){ otherView=null; renderOther(); window.scrollTo({top:0}); });
+  $("#ovBack").addEventListener("click", function(){ otherView=null; navRecord("other"); renderOther(); window.scrollTo({top:0}); });
   var body = $("#ovBody");
   ({ planning:ovPlanning, sampleSize:ovSampleSize, screening:ovScreening, outcomes:ovOutcomes,
      milestones:ovMilestones, crf:ovCrf, conduct:ovConduct,
