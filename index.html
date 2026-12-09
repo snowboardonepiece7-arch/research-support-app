@@ -1160,6 +1160,39 @@ function ipWire(p, opts){
   ipWirePlus(p);
 }
 /* 貼り付け文章を「背景・目的／方法／結果／考察／結論」の見出しで分割する（倫理・抄録・論文・発表で共用） */
+/* 見出しの無い文章を文単位で背景・目的／方法／結果／考察／結論に振り分ける。
+   数値やp値を含む文は結果、対象・割付・実施など手続きの文は方法、結論の
+   言い回しは結論、先行研究や今後への言及は考察、それ以外は背景・目的とする。
+   振り分け先が1区分だけの場合は null を返し、従来どおり全文を背景・目的に入れる。 */
+function classifyHeadingless(text){
+  var raw = String(text||"").split("。");
+  var endsWithPeriod = /。\s*$/.test(String(text||""));
+  var sents = [];
+  raw.forEach(function(s, i){
+    var t = s.replace(/\s+/g, " ").trim();
+    if (!t) return;
+    sents.push((i < raw.length - 1 || endsWithPeriod) ? t + "。" : t);
+  });
+  if (sents.length < 3) return null;
+  var b = { intro: [], methods: [], results: [], discussion: [], conclusion: [] };
+  var seenResults = false;
+  sents.forEach(function(s, i){
+    var isRes = /(p\s*[=＝<>＜＞]|±|％|%|有意差|有意に|相関係数|オッズ比|ハザード比|信頼区間|改善率|達成率)/.test(s);
+    var isConc = /(結論として|結論は|結論：|以上より|本研究の結果から)/.test(s) || (seenResults && i === sents.length - 1 && /(有効|示唆|重要|必要)/.test(s));
+    var isMeth = /(対象は|対象者|対象とし|割り付け|割付|無作為|ランダム|介入を行|介入し|実施した|実施し|測定し|評価項目|主要評価|副次評価|登録し|除外基準|選択基準|適格基準|解析対象|群に分|群を設定)/.test(s);
+    var isDisc = /(考察|先行研究|一方で|今後|限界|課題が残)/.test(s);
+    if (isRes){ b.results.push(s); seenResults = true; }
+    else if (isConc) b.conclusion.push(s);
+    else if (isMeth) b.methods.push(s);
+    else if (isDisc) b.discussion.push(s);
+    else b.intro.push(s);
+  });
+  var keys = ["intro","methods","results","discussion","conclusion"].filter(function(k){ return b[k].length; });
+  if (keys.length < 2) return null;
+  var out = {};
+  keys.forEach(function(k){ out[k] = b[k].join(""); });
+  return out;
+}
 function splitSections(text){
   var defs = [
     {key:"intro", names:["背景・目的","背景と目的","背景","目的","緒言","はじめに","序論"]},
@@ -1179,9 +1212,28 @@ function splitSections(text){
     else pre.push(l);
   });
   flush();
-  /* 見出しが1つも無い文章は、案内文どおり全文を「背景・目的」に入れる */
-  if (!sawHeading){ var pt = pre.join("\n").trim(); if (pt && !out.intro) out.intro = pt; }
+  /* 見出しが1つも無い文章は、文単位の振り分け（classifyHeadingless）を試み、
+     振り分けられない場合は全文を「背景・目的」に入れる */
+  if (!sawHeading){
+    var pt = pre.join("\n").trim();
+    if (pt && !out.intro){
+      var cl = classifyHeadingless(pt);
+      if (cl){ Object.keys(cl).forEach(function(k){ out[k] = cl[k]; }); }
+      else out.intro = pt;
+    }
+  }
   return out;
+}
+/* Excel等から読み取った「表データ」らしいテキストかどうか（行の半数以上がタブ区切り、またはカンマ2つ以上）。
+   抄録作成では表データは文章として振り分けず「結果」へそのまま転記し、発表資料では図表の材料として使う。
+   両画面から使うため、必ずトップレベルで定義する（以前は draftEditor 内にあり、
+   発表資料の生成が ReferenceError で常に失敗していた）。 */
+function isTableText(t){
+  var lines = String(t||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (lines.length < 2) return false;
+  var sep = 0;
+  lines.forEach(function(l){ if (l.indexOf("\t")>=0 || (l.match(/,/g)||[]).length>=2) sep++; });
+  return sep >= Math.ceil(lines.length/2);
 }
 /* ================= 数値ガード（生成文の数値が入力資料に実在するか検証） =================
    ルール処理・AI生成のどちらにも使う。生成文中の数値トークンを抽出し、
@@ -1476,14 +1528,18 @@ function navCanBack(){ return navIndex > 0; }
 function navCanForward(){ return navIndex < navStack.length - 1; }
 
 /* 画面端からのスワイプ：左端から右へ引く＝戻る、右端から左へ引く＝進む。
-   端（28px以内）から始まったタッチだけを対象にし、横の動きが縦より
+   端（44px以内）から始まったタッチだけを対象にし、横の動きが縦より
    明らかに大きいときだけ判定するので、通常の縦スクロールやタップ、
    入力欄の操作、フローティングボタンのドラッグとは競合しない。
-   途中では端に矢印（.swipe-hint）が出て、しきい値（72px）を超えると
-   色が変わり、そこで指を離すと移動する。戻る／進む先がない方向の
+   端の幅としきい値は実機で届きやすい値に広げてある（以前は28px／72pxで、
+   ケース付きの端末では指が届かず「反応しない」ことがあった）。
+   途中では端に矢印（.swipe-hint）が出て、しきい値（56px）を超えると
+   色が変わり、そこで指を離すと移動する。ブラウザがスクロール等で
+   ジェスチャを取り上げた（touchcancel）場合でも、取り上げられる直前に
+   しきい値を超えていれば移動する。戻る／進む先がない方向の
    スワイプは無反応（矢印も出ない）。 */
 (function(){
-  var EDGE = 28, THRESH = 72;
+  var EDGE = 44, THRESH = 56;
   var hint = null;
   function getHint(){
     if (!hint){
@@ -1495,7 +1551,7 @@ function navCanForward(){ return navIndex < navStack.length - 1; }
     return hint;
   }
   function hideHint(){ if (hint) hint.className = "swipe-hint"; }
-  var tr = null; /* {dir:"back"|"fwd", sx, sy, dead} */
+  var tr = null; /* {dir:"back"|"fwd", sx, sy, dead, lastAlong} */
   document.addEventListener("touchstart", function(e){
     tr = null; hideHint();
     if (e.touches.length !== 1) return;
@@ -1508,15 +1564,16 @@ function navCanForward(){ return navIndex < navStack.length - 1; }
     if (x <= EDGE && navCanBack()) dir = "back";
     else if (x >= window.innerWidth - EDGE && navCanForward()) dir = "fwd";
     if (!dir) return;
-    tr = { dir: dir, sx: x, sy: y, dead: false };
+    tr = { dir: dir, sx: x, sy: y, dead: false, lastAlong: 0 };
   }, {passive:true});
   document.addEventListener("touchmove", function(e){
     if (!tr || tr.dead || !e.touches.length) return;
     var t = e.touches[0];
     var dx = t.clientX - tr.sx, dy = t.clientY - tr.sy;
     var along = tr.dir === "back" ? dx : -dx;
-    /* 縦の動きが勝ったらスクロールとみなして取り消す。逆向きに引いても取り消す。 */
-    if ((Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx)) || along < -14){
+    if (along > tr.lastAlong) tr.lastAlong = along;
+    /* 縦の動きが明らかに勝ったらスクロールとみなして取り消す。逆向きに引いても取り消す。 */
+    if ((Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx) * 1.15) || along < -20){
       tr.dead = true; hideHint(); return;
     }
     if (along > 10){
@@ -1540,7 +1597,14 @@ function navCanForward(){ return navIndex < navStack.length - 1; }
       if (was.dir === "back") navBack(); else navForward();
     }
   }, {passive:true});
-  document.addEventListener("touchcancel", function(){ tr = null; hideHint(); }, {passive:true});
+  document.addEventListener("touchcancel", function(){
+    /* ブラウザ側がジェスチャを取り上げて touchend が来ない環境でも、
+       直前にしきい値を超えていたらスワイプとして扱う */
+    var was = tr; tr = null; hideHint();
+    if (was && !was.dead && was.lastAlong >= THRESH){
+      if (was.dir === "back") navBack(); else navForward();
+    }
+  }, {passive:true});
 })();
 
 /* ================= modals ================= */
@@ -4107,11 +4171,11 @@ function detectDesign(text){
   if (r = hit(/操作交代デザイン|交代処理デザイン/, "scd-atd", "「操作交代デザイン」への言及")) return r;
   if (r = hit(/ABAB|ABAデザイン|ABA法|BABデザイン|ABデザイン|AB法/, "scd-reversal", "反転デザイン（AB／ABA／ABAB等）への言及")) return r;
   if (r = hit(/シングルケース|単一事例|シングルサブジェクト/, "scd", "シングルケースデザインへの言及")) return r;
-  if (r = hit(/ランダム化|無作為化|無作為割付|ランダム割付|\bRCT\b/, "rct", "ランダム割付への言及")) return r;
+  if (r = hit(/ランダム化|無作為化|無作為割付|無作為に割り付け|ランダム割付|\bRCT\b/, "rct", "ランダム割付への言及")) return r;
   if (r = hit(/準実験|擬似的実験|疑似実験/, "quasi", "準実験デザインへの言及")) return r;
   if (/介入/.test(t) && /対照群|非介入群|比較群|コントロール群/.test(t)) return { key:"quasi", reason:"介入と対照群の設定への言及（ランダム割付の記載がないため準実験デザインと判定）" };
   if (r = hit(/症例対照|ケースコントロール|ケース・コントロール/, "case-control", "症例対照研究への言及")) return r;
-  if (r = hit(/コホート|追跡調査|前向き研究|後ろ向き研究|後方視的|前方視的/, "cohort", "コホート研究への言及")) return r;
+  if (r = hit(/コホート|追跡調査|前向き研究|後ろ向き|後方視|前方視的|レトロスペクティブ|プロスペクティブ/, "cohort", "コホート研究への言及")) return r;
   if (r = hit(/横断/, "cross-sectional", "横断研究への言及")) return r;
   if (r = hit(/M-GTA|グラウンデッド/, "gta", "グラウンデッド・セオリーへの言及")) return r;
   if (r = hit(/\bSCAT\b/, "scat", "SCATへの言及")) return r;
@@ -4561,15 +4625,8 @@ function stripHtml(html){
 var div = document.createElement("div"); div.innerHTML = html||"";
 return (div.textContent||"").replace(/\s+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
 }
-/* Excel等から読み取った「表データ」らしいテキストかどうか（行の半数以上がタブ区切り、またはカンマ2つ以上）。
-   抄録作成では、表データは文章として振り分けず「結果」へそのまま転記する。 */
-function isTableText(t){
-var lines = String(t||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
-if (lines.length < 2) return false;
-var sep = 0;
-lines.forEach(function(l){ if (l.indexOf("\t")>=0 || (l.match(/,/g)||[]).length>=2) sep++; });
-return sep >= Math.ceil(lines.length/2);
-}
+/* isTableText はトップレベル（splitSections の直後）に定義する。発表資料の
+   図表材料の判定でも使うため、draftEditor の内側に置くと外から呼べない。 */
 /* 「研究計画書／解析結果／取り込み元」の選択肢を最新の保存内容で作り直す（選択中の値は保持する）。
    タブを開くたびに呼ばれるので、他画面で保存した計画書・解析・下書きも再読み込みなしで選べる。 */
 function refreshAutoSelects(){
@@ -5100,8 +5157,19 @@ sections:[ {key:"intro",label:"背景・目的"}, {key:"methods",label:"方法"}
 }
 
 /* ================= PROOFREAD（端末内のルールベース添削） ================= */
+/* 「保存済みから選ぶ」の選択肢は、他の画面で保存した下書きも拾えるよう、
+   添削画面を開くたびに作り直す（初回構築時も同じ関数を使う） */
+function pfRefreshSavedList(){
+var pfSaved = $("#pfSaved"); if (!pfSaved) return;
+var cur = pfSaved.value;
+var pfOpts = ['<option value="">下書きを選ぶ</option>'];
+store.data.drafts.forEach(function(d,i){ pfOpts.push('<option value="d'+i+'">論文：'+esc(d.title||"無題")+'</option>'); });
+store.data.abstracts.forEach(function(d,i){ pfOpts.push('<option value="a'+i+'">抄録：'+esc(d.title||"無題")+'</option>'); });
+pfSaved.innerHTML = pfOpts.join("");
+if (cur) pfSaved.value = cur;
+}
 function renderProof(){
-var el = $("#tab-proof"); if (el.dataset.done) return; el.dataset.done="1";
+var el = $("#tab-proof"); if (el.dataset.done){ pfRefreshSavedList(); return; } el.dataset.done="1";
 el.innerHTML =
 '<h1>'+iconSvg("spellCheck")+'添削</h1>' +
 '<div class="notice">端末内のルール処理で、<b>文章</b>（一文の長さ・主語と述語の対応・文末や接続詞の繰り返し・文体・推量表現の多用）、<b>内容</b>（目的・対象・期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、因果表現の言い過ぎ）、<b>体裁</b>（見出し・段落・字下げ・括弧の対応・図表番号・引用形式・日付や単位の表記）、<b>表記</b>（表記ゆれ・誤字・句読点）を点検します。加えて、査読で実際に見られる<b>学術水準の点検</b>（p=0.000の誤表記・p値の実測値での記載・平均値への標準偏差の併記・効果の大きさと95%信頼区間の有無・結論と結果の数値の整合・小数桁の統一・統計ソフト名と有意水準の記載・「有意傾向」の曖昧な表現・結果と考察の混在・考察での新規数値・対象者数と解析対象者数の食い違い・研究の限界・利益相反の開示・先行研究への引用）も行います。論文・抄録の画面には、報告ガイドラインに沿って必須要素の不足を点検する「投稿前チェック」もあります。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。AI連携を設定している場合は、下のAIモードでも同じ観点（文章・内容・体裁）で点検できます。</div>' +
@@ -5602,10 +5670,7 @@ ipDrop($("#pfPanel"), function(n,t){ ipAdd("pf", n, t); }, function(n, m){ ipFla
 ipWirePlus("pf");
 function pfFullText(d){ return (d.title? d.title+"\n\n": "") + ["intro","methods","results","discussion","conclusion"].map(function(k){ return (d.sections||{})[k]||""; }).filter(Boolean).join("\n\n"); }
 var pfSaved = $("#pfSaved");
-var pfOpts = ['<option value="">下書きを選ぶ</option>'];
-store.data.drafts.forEach(function(d,i){ pfOpts.push('<option value="d'+i+'">論文：'+esc(d.title||"無題")+'</option>'); });
-store.data.abstracts.forEach(function(d,i){ pfOpts.push('<option value="a'+i+'">抄録：'+esc(d.title||"無題")+'</option>'); });
-pfSaved.innerHTML = pfOpts.join("");
+pfRefreshSavedList();
 pfSaved.addEventListener("change", function(){
   var v = pfSaved.value; if (!v) return;
   var isD = v.charAt(0)==="d";
@@ -5619,7 +5684,7 @@ pfSaved.addEventListener("change", function(){
 "use strict";
 /* ================= PRESENTATION ================= */
 function renderPres(){
-var el = $("#tab-pres"); if (el.dataset.done) return; el.dataset.done="1";
+var el = $("#tab-pres"); if (el.dataset.done){ refreshSrc(); prRefreshFigSrc(); return; } el.dataset.done="1";
 el.innerHTML =
 '<h1>'+iconSvg("presentation")+'発表資料</h1>' +
 '<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。<b>図表も一緒に作成します</b>：抄録・原稿だけの場合は、その文章から読み取れる範囲（対象者の流れ図、結果に書かれた群別の平均値の棒グラフ、主要数値の表）を作り、解析データ（保存済み解析・データセット、または下の資料欄に追加したExcel／CSVの表）を選んだ場合は、そのデータから記述統計の表・群比較の棒グラフと表・散布図などを解析の種類に合わせて作ります。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは色を絞り値を直接表示）で配置し、本文は1枚に要点のみに絞ります。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
@@ -6291,10 +6356,11 @@ $("#prSize").addEventListener("change", updateSizeUI);
 $("#prSlides").addEventListener("input", updateKindUI);
 $("#prMinutes").addEventListener("input", updateKindUI);
 function refreshSrc(){
-var sel = $("#prSrc"); var opts = [];
+var sel = $("#prSrc"); var cur = sel.value; var opts = [];
 store.data.drafts.forEach(function(d){ opts.push('<option value="paper:'+d.id+'">論文：'+esc(d.title||"無題")+'</option>');});
 store.data.abstracts.forEach(function(d){ opts.push('<option value="abs:'+d.id+'">抄録：'+esc(d.title||"無題")+'</option>');});
 sel.innerHTML = opts.join("") || '<option value="">（下書きがありません）</option>';
+if (cur) sel.value = cur;
 }
 function refreshList(){
 $("#prList").innerHTML = store.data.presentations.map(function(p){
@@ -6671,8 +6737,9 @@ function setMembers(setId){
   return store.data.plans.filter(function(p){ return p.setId===setId; })
     .sort(function(a,b){ return formatOrder(a.format) - formatOrder(b.format); });
 }
+var plRefreshSrcFn = null; /* 初回構築時に refreshSrc の実体をここへ退避し、再訪時に取り込み元の選択肢を作り直す */
 function renderPlan(){
-var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
+var el = $("#tab-plan"); if (el.dataset.done){ if (plRefreshSrcFn) plRefreshSrcFn(); return; } el.dataset.done="1";
 migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
@@ -6752,6 +6819,7 @@ store.data.abstracts.forEach(function(d){ opts.push('<option value="abs:'+d.id+'
 pasteSrcs.forEach(function(it){ opts.push('<option value="paste:'+it.id+'">追加した資料：'+esc(it.name)+'</option>');});
 $("#plSrc").innerHTML = opts.join("");
 }
+plRefreshSrcFn = function(){ var s0 = $("#plSrc"); var cur = s0? s0.value: ""; refreshSrc(); if (cur) $("#plSrc").value = cur; };
 function findSource(){
 var v = $("#plSrc").value; if (!v) return null;
 var parts = v.split(":");
