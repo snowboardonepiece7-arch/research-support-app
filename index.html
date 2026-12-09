@@ -578,7 +578,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライド・ポスターとも<b>図表入り</b>で作成できます：抄録・原稿だけの場合は文章から読み取れる範囲（対象者の流れ図、群別の平均値の棒グラフ、主要数値の表）、「図表の材料」で保存済み解析・データセットを選んだり資料欄にExcel／CSVの解析データを追加した場合は、そのデータから計算した図表（記述統計の表、群比較の棒グラフと表、散布図、分割表）を、解析の種類に合わせて入れます。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし）で配置します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
-<li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。学会予定では主要学会の大会日程と演題締切を確認できます。AI連携をしている場合は「更新」を押すと、AIが各大会の公式ページをWeb検索で確認して、最新の会期・会場・演題締切にその場で更新します（結果は端末に保存されます）。発表の想定質問は、抄録・論文などの資料から想定質問を作成し、回答は資料の文をそのまま写さず、口頭で答えられる形に言い換えた回答例で示します。発表者自身の判断が必要な点には、理想の答え方の型と記入例（穴埋め式）も併記します。</li>
+<li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書は、画面上部の<b>「自動で作成」</b>が基本です：やりたい事と使うデータを書く（または保存済みデータセットを選ぶ）と、研究デザインを自動判定し、統計解析方法を「やりたい事」とデータの性質から自動で選んで、16項目の下書きを組み立てます（判定・選択の根拠も表示します。AI連携時は「AIで計画書を作成する」も選べ、その場合も自動判定したデザインと手法が土台になります）。下書きは下の<b>「手動で作成・編集（16項目）」</b>に反映されるので、確認・修正して保存してください。自分で最初から項目を埋めることもできます。保存した計画書は倫理審査申請書類への取り込み元になります。他の画面でも、自動の機能は上に、手動の機能は下に配置しています（量的解析＝自動解析が上・手動解析が下、論文・抄録＝自動組み立てが上・手書きの欄が下、質的解析＝コーディング候補の自動提案が上・手動の解析が下、文献スクリーニング＝AI判定が上・手動判定の一覧が下、など）。学会予定では主要学会の大会日程と演題締切を確認できます。AI連携をしている場合は「更新」を押すと、AIが各大会の公式ページをWeb検索で確認して、最新の会期・会場・演題締切にその場で更新します（結果は端末に保存されます）。発表の想定質問は、抄録・論文などの資料から想定質問を作成し、回答は資料の文をそのまま写さず、口頭で答えられる形に言い換えた回答例で示します。発表者自身の判断が必要な点には、理想の答え方の型と記入例（穴埋め式）も併記します。</li>
 <li><b>その他</b>：計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、記録・管理の12項目。すべてこの端末内で動きます。各機能の使い方と制限は、それぞれの画面に注記しています。</li>
 <li><b>アイコンの見方</b>：機能のアイコンは機能ごとに1つだけ割り当て、ホームのタイルと各画面の見出しでは必ず同じアイコンを使います（例：資料検索＝虫眼鏡、量的解析＝棒グラフ、質的解析＝吹き出し、論文＝ペン、抄録＝文書、倫理＝盾、研究計画書＝ノート、学会予定＝カレンダー）。操作のアイコンも統一しています：自動で選ぶ／AIに相談＝キラキラ、実行＝再生（▶）、Rコード作成＝＜／＞、コピー＝重なった四角、ダウンロード＝下向き矢印、削除＝ゴミ箱、保存＝フロッピー。同じ形のボタンは同じ働きをします。</li>
 </ol>
@@ -1577,7 +1577,7 @@ function quickCatalog(){
     {id:"paper", tab:"paper", tc:"drafts", icon:"pen", title:"論文を作成", desc:"下書きを作成・保存"},
     {id:"pres", tab:"pres", tc:"presentations", icon:"presentation", title:"発表資料を作る", desc:"スライド・ポスター＋ノート"},
     {id:"qa", tab:"qa", tc:"presentations", icon:"mic", title:"発表の想定質問", desc:"資料から想定質問と回答例を作成"},
-    {id:"rplan", tab:"rplan", tc:"protocols", icon:"notebook", title:"研究計画書を作成", desc:"16項目の書式で作成・編集"},
+    {id:"rplan", tab:"rplan", tc:"protocols", icon:"notebook", title:"研究計画書を作成", desc:"やりたい事とデータから自動作成（手動編集も可）"},
     {id:"confs", tab:"confs", tc:"more", icon:"calendar", title:"学会予定を見る", desc:"主要学会の大会日程と演題締切"},
     {id:"library", tab:"library", tc:"papers", icon:"search", title:"資料検索", desc:"必要な文言・内容だけを検索"},
     {id:"qual", tab:"qual", tc:"qualitative", icon:"messages", title:"質的データを解析", desc:"頻出語・共起・コーディング"}
@@ -1656,7 +1656,7 @@ function renderHome(){
     library:"必要な文言・内容だけを検索", quant:"自動解析・Table 1", qual:"頻出語・共起・コーディング",
     paper:"下書きを作成・保存", abstract:"構造化抄録を自動作成", proof:"文章・内容・体裁まで点検",
     pres:"スライド・ポスター＋ノート", plan:"受付番号で一括管理",
-    rplan:"16項目の書式で作成・編集", confs:"大会日程と演題締切", qa:"想定質問と回答例を作成",
+    rplan:"やりたい事とデータから自動作成", confs:"大会日程と演題締切", qa:"想定質問と回答例を作成",
     other:"計画支援・記録など12機能",
     guide:"各画面の使い方とデータの扱い", settings:"文字サイズ・レイアウト・AI連携"
   };
@@ -3341,7 +3341,7 @@ function setQualCorpus(docs, note){
   var info = $("#qlInfo");
   if (info){
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(doc).length; }, 0);
-    info.innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語（'+esc(qualCorpusNote)+'）。下の「3. 解析」から実行できます。</div>';
+    info.innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語（'+esc(qualCorpusNote)+'）。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
   }
   if (typeof qlRcRefreshStatus==="function") qlRcRefreshStatus();
 }
@@ -3384,7 +3384,10 @@ function renderQual(){
   '<div class="row"><div><label for="qlStop">除外語（1行に1語）</label><textarea id="qlStop" rows="4">'+esc(d.stop)+'</textarea></div>' +
   '<div><label for="qlSyn">同義語（「代表語=語1,語2」形式・1行ずつ）</label><textarea id="qlSyn" rows="4">'+esc(d.syn)+'</textarea></div></div>' +
   '<p><button type="button" class="btn sub" id="qlDictSave">辞書を保存</button></p>' +
-  '<h2>3. 解析</h2>' +
+  '<h2>3. コーディング候補（自動提案・端末内のルール処理）</h2>' +
+  '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の自動提案</b>です。まずここで候補を生成し、必要なものだけを選んで使うのが基本の流れです。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
+  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div><div id="qlAiSlot"></div>' +
+  '<h2>4. 解析（種類を手動で選んで実行）</h2>' +
   '<div class="chips" role="group" aria-label="質的解析の種類">' +
   '<button type="button" data-qa="freq" aria-pressed="true">頻出語リスト</button>' +
   '<button type="button" data-qa="kwic" aria-pressed="false">KWIC</button>' +
@@ -3393,12 +3396,9 @@ function renderQual(){
   '<div class="row"><div><label for="qlKw">KWICのキーワード</label><input type="text" id="qlKw" placeholder="例：家族"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="qlRun">'+iconSvg("play")+'解析を実行</button></div></div>' +
   '<div id="qlOut"></div>' +
-  '<h2>4. 書き出し</h2>' +
+  '<h2>5. 書き出し</h2>' +
   '<p><button type="button" class="btn sub" id="qlExpTxt">'+iconSvg("download")+'KH Coder用テキストをダウンロード</button> ' +
   '<button type="button" class="btn sub" id="qlExpCsv">'+iconSvg("download")+'文書×語彙 行列CSVをダウンロード</button></p>' +
-  '<h2>5. コーディング候補（端末内のルール処理）</h2>' +
-  '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の提案</b>です。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
-  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div><div id="qlAiSlot"></div>' +
   '<h2>6. Rコードを作成</h2>' +
   '<p class="small">登録したコーパス（生データ）と「やりたい事」から、そのままRで実行できるコードを作成します。解析の種類は自動で選ぶことも、自分で選ぶこともできます。アプリ内ではRを実行しません（量的研究のRコードは「統計解析（量的研究）」画面で作成できます）。</p>' +
   '<div class="inpanel" id="qlRcPanel">' +
@@ -3448,7 +3448,7 @@ function renderQual(){
     qualCorpusNote = qualRegMode==="formatted" ? "整形して登録" : "原文のまま登録";
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
     var chTotal = qualDocs.join("").length;
-    $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語・合計 '+chTotal.toLocaleString()+'字（辞書適用後／'+qualCorpusNote+'）。下の「3. 解析」から実行できます。</div>';
+    $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語・合計 '+chTotal.toLocaleString()+'字（辞書適用後／'+qualCorpusNote+'）。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
     qlRcRefreshStatus();
   });
   ipInit("ql", { onAdd: function(item){
@@ -3479,13 +3479,13 @@ function renderQual(){
       qualCorpusNote = "データセット「"+rec.name+"」の列「"+rec.headers[col]+"」／"+(qualRegMode==="formatted" ? "整形して登録" : "原文のまま登録");
       var total2 = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
       var chars2 = qualDocs.join("").length;
-      $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total2+' 語・合計 '+chars2.toLocaleString()+'字（'+esc(qualCorpusNote)+'）。下の「3. 解析」から実行できます。</div>';
+      $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total2+' 語・合計 '+chars2.toLocaleString()+'字（'+esc(qualCorpusNote)+'）。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
       qlRcRefreshStatus();
     });
   });
   if (qualDocs.length){
     var total0 = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(doc).length; }, 0);
-    $("#qlInfo").innerHTML = '<div class="notice">コーパス登録済み：'+qualDocs.length+'文書・延べ '+total0+' 語'+(qualCorpusNote? '（'+esc(qualCorpusNote)+'）': '')+'。下の「3. 解析」から実行できます。</div>';
+    $("#qlInfo").innerHTML = '<div class="notice">コーパス登録済み：'+qualDocs.length+'文書・延べ '+total0+' 語'+(qualCorpusNote? '（'+esc(qualCorpusNote)+'）': '')+'。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
   }
   $("#qlDictSave").addEventListener("click", function(){
     store.data.qualDict = { stop: $("#qlStop").value, syn: $("#qlSyn").value }; store.save();
@@ -7285,13 +7285,219 @@ function renderMovedTab(tabId){
   var body = $("#mvBody-"+tabId);
   ({ researchPlan:ovResearchPlan, conferences:ovConferences, qa:ovQa })[m.key](body);
 }
+/* 研究計画書の自動作成：入力内容（やりたい事・使うデータ・対象・介入・評価項目）と
+   研究デザイン、（選んだ場合は）保存済みデータセットの性質から、最適な統計解析方法を
+   端末内のルールで提案する。量的研究の自動解析（autoSelect）と同じ考え方で、質問の
+   キーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から判定し、
+   根拠も返す。数値は入力・データセットにあるものだけを使い、新しい数値は作らない。
+   返り値 { name:手法名, text:「統計解析方法」欄の文, why:[根拠], sample:例数欄の文 } */
+function recommendPlanMethod(ctx){
+  var want = String(ctx.want||""), dataText = String(ctx.dataText||""),
+      target = String(ctx.target||""), interv = String(ctx.interv||""),
+      outcome = String(ctx.outcome||"");
+  var all = [want, dataText, target, interv, outcome].join("\n");
+  var dk = ctx.designKey || "", dlabel = ctx.designLabel || "";
+  var ds = ctx.dataset || null;
+  var why = [];
+  var TAIL = "有意水準は両側5%とし、使用した統計ソフト名とバージョンを方法に明記する。欠測値の扱い（完全例解析とするか等）は解析前に定めて記載する。主要評価項目の解析を主要な解析とし、副次評価項目の解析は探索的に位置づける。";
+  function done(name, text, sample){ return { name: name, text: text, why: why, sample: sample || "" }; }
+  var QUAL_SAMPLE = "質的研究では統計学的なサンプルサイズ設定は行わず、データの飽和（新しい概念・カテゴリーが出現しなくなる状態）を目安に収集を終了する。目標人数は【　名程度】とし、飽和に至らなかった場合はその旨と理由を考察に記す。";
+  /* --- 質的研究デザイン --- */
+  if (["qual-desc","phenomenology","gta","scat","tea","ethnography","qual-case","kj","consensus"].indexOf(dk) >= 0){
+    why.push("研究デザインが質的研究（"+dlabel+"）のため、統計的検定ではなく質的分析の手順を解析方法とした");
+    if (dk === "scat") return done("SCATによる質的データ分析",
+      "逐語録・記録テキストをSCATの手順で分析する：①着目すべき語句の抽出、②テキスト内の語句の言い換え、③それらを説明するテキスト外の概念の抽出、④テーマ・構成概念の構成、の順に進め、ストーリーラインを記述する。分析過程は作業記録として残し、複数名での検討により解釈の妥当性を高める。", QUAL_SAMPLE);
+    if (dk === "gta") return done("グラウンデッド・セオリー・アプローチ（M-GTAを含む）による分析",
+      "分析テーマと分析焦点者を設定し、データに密着して概念を生成する。概念ごとに分析ワークシートを作成し、概念同士の関係をカテゴリーへ統合して結果図とストーリーラインを構成する。継続的比較を行い、理論的飽和を目指す。", QUAL_SAMPLE);
+    if (dk === "kj") return done("KJ法による質的分析",
+      "データをカード化し、グループ編成と図解化・叙述化を通して全体像を構成する。分析の手順（カード化から図解化までの過程）を追えるように記録する。", QUAL_SAMPLE);
+    if (dk === "consensus") return done("デルファイ法による合意形成",
+      "匿名性・反復・フィードバック・統計処理（中央値・四分位範囲等の集計）の手順で専門家の合意形成を図る。合意の基準はあらかじめ定めて記載する。", "");
+    return done("質的データ分析（コード化とカテゴリー化）",
+      "逐語録・記録を繰り返し読み、意味のまとまりごとにコード化し、類似するコードをカテゴリーへ統合する。分析の過程（コード・カテゴリーの変遷）は記録に残し、複数名での検討（トライアンギュレーション）により信頼性と妥当性を高める。", QUAL_SAMPLE);
+  }
+  /* --- シングルケースデザイン --- */
+  if (dk === "scd" || dk.indexOf("scd-") === 0){
+    why.push("シングルケースデザインのため、期ごとのデータの目視判定を基本とし、効果量で補う解析とした");
+    return done("目視法による判定と効果量の算出",
+      "ベースライン期（A期）と介入期（B期）のデータについて、レベル・傾向・変動・即時性・重なりの観点から目視法で効果を判定する。あわせて非重複率などの効果量（Tau-U、NAP等）を算出して報告する。各期のデータ点数と測定条件は方法に明記する。",
+      "シングルケースデザインでは、安定したベースラインが得られるよう各期の測定回数を計画する【各期　回以上】。症例数は【　例】とする。");
+  }
+  /* --- 症例報告・ケースシリーズ --- */
+  if (dk === "case-report" || dk === "case-series"){
+    why.push("症例報告／ケースシリーズのため、仮説検定は行わず、経過と測定値の記述を中心とする");
+    return done("記述的な解析（仮説検定は行わない）",
+      "対象の背景・経過・評価項目の推移を時系列で記述する。測定値は実測値のまま示し、臨床的に意味のある変化の目安（MCID等が知られている指標ではその値）と照らして解釈する。仮説検定は行わない。", "");
+  }
+  /* --- システマティックレビュー --- */
+  if (dk === "review"){
+    why.push("システマティックレビュー／メタアナリシスのため、PRISMA声明に沿った集計と統合の手順とした");
+    return done("系統的集計と（可能な場合）メタアナリシス",
+      "PRISMA声明に沿い、検索・選定の過程をフロー図で示す。対象研究の質を評価したうえで、結果の統合が可能な場合はメタアナリシス（効果量の統合と異質性の検討）を行い、不可能な場合は叙述的に統合する。", "");
+  }
+  /* --- 混合研究法 --- */
+  if (dk.indexOf("mixed") === 0){
+    why.push("混合研究法のため、量的パート・質的パート・統合の3部構成の解析とした");
+    return done("量的パート・質的パート・統合による解析",
+      "量的パート：主要評価項目について、データの性質（群の数・対応の有無・分布）に合わせて定めた方法で解析する【量的パートの具体的な方法を記入】。質的パート：逐語録・記録をコード化し、カテゴリーへ統合する。統合：両パートの結果を突き合わせ（ジョイントディスプレイ等）、一致・不一致とその解釈（メタ推論）を記述する。"+TAIL, "");
+  }
+  /* --- 尺度開発 --- */
+  if (dk === "scale-dev"){
+    why.push("尺度開発・信頼性／妥当性の研究のため、測定特性の検討を解析方法とした");
+    return done("信頼性・妥当性の検討",
+      "内的一貫性（Cronbachのα係数）、再検査信頼性（級内相関係数）、基準関連妥当性・構成概念妥当性（相関分析・因子分析等）を検討し、各係数と95%信頼区間を報告する。"+TAIL, "");
+  }
+  /* --- コホート／症例対照 --- */
+  if (dk === "cohort"){
+    why.push("コホート研究のため、転帰の発生比較を中心とした");
+    return done("転帰発生の比較（相対リスク等）と記述統計",
+      "曝露の有無で群を分け、転帰の発生割合と相対リスク（95%信頼区間）を算出する。交絡が疑われる要因については、多変量解析（多重ロジスティック回帰分析等）による調整を検討する。"+TAIL, "");
+  }
+  if (dk === "case-control"){
+    why.push("症例対照研究のため、オッズ比による関連の検討を中心とした");
+    return done("オッズ比による関連の検討",
+      "症例群と対照群で過去の曝露の有無を比較し、オッズ比と95%信頼区間を算出する。交絡が疑われる要因については、多重ロジスティック回帰分析による調整を検討する。"+TAIL, "");
+  }
+  /* --- データセットがある場合：変数の型・群数・分布の歪みから判定（量的の自動選択と同じ考え方） --- */
+  function dsNum(v){ if (v == null) return null; var s = String(v).replace(/,/g,"").trim(); if (!s) return null; var n = Number(s); return isNaN(n)? null: n; }
+  function dsSkew(vals){
+    if (vals.length < 3) return 0;
+    var m = 0; vals.forEach(function(x){ m += x; }); m /= vals.length;
+    var s2 = 0; vals.forEach(function(x){ s2 += (x-m)*(x-m); }); var sd = Math.sqrt(s2/(vals.length-1));
+    if (!sd) return 0;
+    var t = 0; vals.forEach(function(x){ t += Math.pow((x-m)/sd, 3); });
+    return t * vals.length / ((vals.length-1)*(vals.length-2));
+  }
+  if (ds && ds.headers && ds.headers.length){
+    var H = ds.headers, T = ds.types || [], R = ds.rows || [];
+    var numIdx = [], catIdx = [];
+    H.forEach(function(h, i){ if (T[i] === "num") numIdx.push(i); else if (T[i] === "cat") catIdx.push(i); });
+    function colVals(i){ return R.map(function(r){ return dsNum(r[i]); }).filter(function(v){ return v !== null; }); }
+    function levels(i){ var lv = []; R.forEach(function(r){ var v = String(r[i]==null?"":r[i]).trim(); if (v && lv.indexOf(v) < 0) lv.push(v); }); return lv; }
+    function namedCol(list){ for (var k = 0; k < list.length; k++){ if (H[list[k]] && (outcome.indexOf(H[list[k]]) >= 0 || want.indexOf(H[list[k]]) >= 0)) return list[k]; } return -1; }
+    var outI = namedCol(numIdx); if (outI < 0) outI = numIdx.length? numIdx[0]: -1;
+    var grpI = namedCol(catIdx);
+    if (grpI < 0){ for (var gi = 0; gi < catIdx.length; gi++){ var ll = levels(catIdx[gi]); if (ll.length >= 2 && ll.length <= 10){ grpI = catIdx[gi]; break; } } if (grpI < 0 && catIdx.length) grpI = catIdx[0]; }
+    var sampleDs = "本研究は既存データセット「"+ds.name+"」（全"+R.length+"件）を用いる解析であり、適格基準を満たす全例を解析対象とするため、検出力に基づく事前のサンプルサイズ設定は行わない。";
+    if (/相関|関連|関係/.test(want) && numIdx.length >= 2 && outI >= 0){
+      var o2 = numIdx.filter(function(i){ return i !== outI; })[0];
+      var skMax = Math.max(Math.abs(dsSkew(colVals(outI))), Math.abs(dsSkew(colVals(o2))));
+      why.push("やりたい事に「相関・関連」の意図があり、データセットに数値項目が複数あるため");
+      why.push("評価項目として「"+H[outI]+"」と「"+H[o2]+"」を選んだ"+(outcome || want? "（入力内容で名前が挙がった項目を優先）": ""));
+      if (skMax > 1.5){ why.push("分布の歪みが大きい項目がある（最大歪度 "+skMax.toFixed(2)+"）ため、正規分布を仮定しない順位相関を選んだ");
+        return done("Spearmanの順位相関係数", "「"+H[outI]+"」と「"+H[o2]+"」の関連を、Spearmanの順位相関係数で検討する。散布図をあわせて示し、相関は因果関係を示さないことに留意して解釈する。"+TAIL, sampleDs); }
+      why.push("どちらの項目も分布の歪みは大きくないため、Pearsonの相関係数を選んだ");
+      return done("Pearsonの相関係数", "「"+H[outI]+"」と「"+H[o2]+"」の関連を、Pearsonの相関係数（95%信頼区間つき）で検討する。散布図をあわせて示し、相関は因果関係を示さないことに留意して解釈する。"+TAIL, sampleDs);
+    }
+    if (/予測|要因|影響|多変量/.test(want) && numIdx.length >= 3 && outI >= 0){
+      why.push("やりたい事に「予測・要因」の意図があり、説明変数にできる数値項目が複数あるため");
+      return done("重回帰分析", "「"+H[outI]+"」を目的変数とし、他の数値項目を説明変数とする重回帰分析を行う。説明変数の選択理由と多重共線性（VIF）の確認結果をあわせて報告する。"+TAIL, sampleDs);
+    }
+    if (numIdx.length >= 2 && /前後|対応|ペア|介入前|介入後/.test(all) && outI >= 0){
+      var bI = numIdx.filter(function(i){ return i !== outI; })[0];
+      why.push("入力内容に前後・対応のある測定の意図が読み取れるため");
+      why.push("数値項目「"+H[outI]+"」と「"+H[bI]+"」の差を検定する方法を選んだ");
+      return done("対応のあるt検定（分布によりWilcoxon符号付順位検定）", "「"+H[outI]+"」と「"+H[bI]+"」の対応のある2時点の差を検定する。差の分布の正規性を確認し、正規性が保てない場合はWilcoxon符号付順位検定を用いる。変化量と95%信頼区間、効果量をあわせて報告する。"+TAIL, sampleDs);
+    }
+    if (grpI >= 0 && outI >= 0){
+      var lv = levels(grpI), sk = dsSkew(colVals(outI)), ask = Math.abs(sk);
+      if (lv.length === 2){
+        why.push("データセットの群項目「"+H[grpI]+"」が2群で、評価項目「"+H[outI]+"」が数値のため");
+        if (/中央値|ノンパラ|順位/.test(want) || ask > 1.5){
+          why.push(ask > 1.5? "評価項目の分布の歪みが大きい（歪度 "+sk.toFixed(2)+"）ため、正規分布を仮定しない方法を選んだ": "中央値での比較が指定されているため");
+          return done("Mann-WhitneyのU検定", "「"+H[outI]+"」を「"+H[grpI]+"」の2群で比較し、Mann-WhitneyのU検定を行う。各群の中央値と四分位範囲、効果量（r）をあわせて報告する。"+TAIL, sampleDs);
+        }
+        why.push("評価項目の分布の歪みは大きくない（歪度 "+sk.toFixed(2)+"）ため、平均値の比較を選んだ");
+        return done("対応のないt検定（Welch法）", "「"+H[outI]+"」を「"+H[grpI]+"」の2群で比較し、等分散を仮定しないWelchのt検定を行う。各群の平均値と標準偏差、平均値の差と95%信頼区間、効果量をあわせて報告する。"+TAIL, sampleDs);
+      }
+      if (lv.length >= 3){
+        why.push("データセットの群項目「"+H[grpI]+"」が"+lv.length+"群で、評価項目「"+H[outI]+"」が数値のため");
+        if (/中央値|ノンパラ|順位/.test(want) || ask > 1.5){
+          why.push("分布の歪みが大きいか、ノンパラメトリックな指定があるため、順位に基づく方法を選んだ");
+          return done("Kruskal-Wallis検定", "「"+H[outI]+"」を「"+H[grpI]+"」の"+lv.length+"群で比較し、Kruskal-Wallis検定を行う。有意な場合は多重比較（調整つき）で群の対比を検討する。各群の中央値と四分位範囲をあわせて報告する。"+TAIL, sampleDs);
+        }
+        why.push("分布の歪みは大きくないため、分散分析を選んだ");
+        return done("一元配置分散分析", "「"+H[outI]+"」を「"+H[grpI]+"」の"+lv.length+"群で比較し、一元配置分散分析を行う。有意な場合は多重比較（Tukey法等）で群の対比を検討する。各群の平均値と標準偏差、効果量をあわせて報告する。"+TAIL, sampleDs);
+      }
+    }
+    if (catIdx.length >= 2){
+      why.push("データセットにカテゴリ項目が2つあるため、割合の比較を選んだ");
+      return done("カイ二乗検定（期待度数によりFisherの正確検定）", "「"+H[catIdx[0]]+"」と「"+H[catIdx[1]]+"」の関連をカイ二乗検定で検討する。期待度数が5未満のセルが多い場合や度数0のセルがある場合は、Fisherの正確検定を用いる。割合と95%信頼区間をあわせて報告する。"+TAIL, sampleDs);
+    }
+    why.push("データセットの項目構成からは特定の比較が定まらないため、まず記述統計で全体像を示す方法とした");
+    return done("記述統計を中心とする解析", "各項目について、数値項目は平均値と標準偏差（分布に偏りがある項目は中央値と四分位範囲）、カテゴリ項目は度数と割合を集計し、対象の全体像を示す。群間比較など追加の解析を行う場合は、解析前に方法を定めて本計画書に追記する。"+TAIL, sampleDs);
+  }
+  /* --- テキスト（やりたい事・データの説明）からの判定 --- */
+  if (/相関|関連を|関連性|関係を調べ|関係性/.test(all)){
+    why.push("やりたい事に「相関・関連」の意図が読み取れるため");
+    return done("相関分析（Pearson／Spearman）", "主要評価項目と関連を検討する項目について、分布の性質に応じてPearsonの相関係数またはSpearmanの順位相関係数（95%信頼区間つき）を算出する。散布図をあわせて示し、相関は因果関係を示さないことに留意して解釈する。"+TAIL, "");
+  }
+  if (/予測|要因|影響を|多変量/.test(all)){
+    why.push("やりたい事に「予測・要因・多変量」の意図が読み取れるため");
+    if (/有無|発生|割合|二値/.test(outcome + " " + want)){
+      return done("多重ロジスティック回帰分析", "主要評価項目（有無）を目的変数とし、候補となる要因を説明変数とする多重ロジスティック回帰分析を行い、調整オッズ比と95%信頼区間を示す。説明変数の数に対してイベント数が不足しないよう配慮する。"+TAIL, "");
+    }
+    return done("重回帰分析", "主要評価項目を目的変数とし、候補となる要因を説明変数とする重回帰分析を行う。説明変数の選択理由と多重共線性（VIF）の確認結果をあわせて報告する。"+TAIL, "");
+  }
+  if (/前後|対応のある|ペア|介入前|介入後|術前|術後|治療前後/.test(all) && !/対照群|比較群|非介入群|コントロール群/.test(all)){
+    why.push("対照群のない前後比較・対応のある測定の意図が読み取れるため");
+    return done("対応のあるt検定（分布によりWilcoxon符号付順位検定）", "主要評価項目について、介入前後の対応のある差を検定する。差の分布の正規性を確認し、正規性が保てない場合はWilcoxon符号付順位検定を用いる。変化量と95%信頼区間、効果量をあわせて報告する。"+TAIL, "");
+  }
+  if (/3群|三群|複数群|多群/.test(all)){
+    why.push("3群以上の比較の意図が読み取れるため");
+    return done("一元配置分散分析（分布によりKruskal-Wallis検定）", "主要評価項目を3群以上で比較し、分布の性質に応じて一元配置分散分析またはKruskal-Wallis検定を行う。有意な場合は多重比較（調整つき）で群の対比を検討し、効果量をあわせて報告する。"+TAIL, "");
+  }
+  if (/割合|カテゴリ|クロス|分割表|発生率/.test(all)){
+    why.push("割合・カテゴリの比較の意図が読み取れるため");
+    return done("カイ二乗検定（期待度数によりFisherの正確検定）", "カテゴリ項目の群間比較にはカイ二乗検定を用いる。期待度数が5未満のセルが多い場合（20%以上）や度数0のセルがある場合は、Fisherの正確検定を用いる。割合の差と95%信頼区間をあわせて報告する。"+TAIL, "");
+  }
+  if (/2群|二群|群間|比較群|対照群|介入群|群を比較|群同士|群と[^。\n]{0,12}群/.test(all) || dk === "rct" || dk === "quasi"){
+    why.push("2群の比較を行う研究デザイン・意図が読み取れるため");
+    if (/中央値|ノンパラ|順位/.test(all)){
+      return done("Mann-WhitneyのU検定", "主要評価項目を2群で比較し、Mann-WhitneyのU検定を行う。各群の中央値と四分位範囲、効果量（r）をあわせて報告する。"+TAIL, "");
+    }
+    return done("対応のないt検定（Welch法）", "主要評価項目を2群で比較し、等分散を仮定しないWelchのt検定を行う。分布に大きな偏りがある項目については、Mann-WhitneyのU検定への切り替えをあらかじめ定める。各群の平均値と標準偏差、平均値の差と95%信頼区間、効果量をあわせて報告する。"+TAIL, "");
+  }
+  if (dk === "pre-post"){
+    why.push("前実験デザイン（単群の前後比較）のため、対応のある比較を選んだ");
+    return done("対応のあるt検定（分布によりWilcoxon符号付順位検定）", "主要評価項目について、介入前後の対応のある差を検定する。差の分布の正規性を確認し、正規性が保てない場合はWilcoxon符号付順位検定を用いる。変化量と95%信頼区間、効果量をあわせて報告する。"+TAIL, "");
+  }
+  if (dk === "correlational"){
+    why.push("関係性研究（相関研究）のため、相関分析を選んだ");
+    return done("相関分析（Pearson／Spearman）", "変数同士の関連を、分布の性質に応じてPearsonの相関係数またはSpearmanの順位相関係数（95%信頼区間つき）で検討する。相関は因果関係を示さないことに留意して解釈する。"+TAIL, "");
+  }
+  if (dk === "cross-sectional" || dk === "descriptive"){
+    why.push("横断研究・記述的研究のため、記述統計を中心とした");
+    return done("記述統計を中心とする解析", "対象の属性と各項目を集計し（数値項目は平均値と標準偏差または中央値と四分位範囲、カテゴリ項目は度数と割合）、集団の状況を記述する。関連の検討を行う場合は、相関分析や群間比較を探索的に追加し、その旨を明記する。"+TAIL, "");
+  }
+  why.push("入力内容からは特定の比較方法が定まらないため、記述統計を基本とし、比較方法は評価項目の確定後に定める形とした");
+  return done("記述統計を基本とする解析（比較方法は要確定）",
+    "まず各項目の記述統計（数値項目は平均値と標準偏差または中央値と四分位範囲、カテゴリ項目は度数と割合）で全体像を示す。群間比較・相関などの検定を行う場合は、主要評価項目とデータの性質（群の数・対応の有無・分布）に合わせて方法を解析前に定め、本計画書の「統計解析方法」に追記する。"+TAIL, "");
+}
+
 /* ---- 研究計画書（16項目）：倫理審査申請書類への取り込み元 ---- */
 function ovResearchPlan(body){
   migrateResearchPlans();
   var currentId = null;
   var rpSt = designState("rp"); rpSt.mode = "auto"; rpSt.key = ""; rpSt.autoKey = ""; rpSt.autoReason = ""; rpSt.detected = false;
   body.innerHTML =
-  '<p class="small">研究計画書は16項目の書式で作成します。ここで保存した計画書は、「倫理」画面（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理画面での作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  '<p class="small">研究計画書は16項目の書式で作成します。作成方法は2つあり、<b>上の「自動で作成」が基本</b>です：やりたい事と使うデータを書く（または保存済みデータセットを選ぶ）と、研究デザインと統計解析方法を端末内のルールで自動で判定・選択し、16項目の下書きを組み立てます。自分で項目を埋めたい場合は、下の「手動で作成・編集」を使ってください。ここで保存した計画書は、「倫理」画面（倫理審査申請書類）の「保存済みから選ぶ」で選ぶと、申請書類の全項目に自動で反映されます（倫理画面での作成の基本は、研究計画書のWordファイルの取り込みです）。受付番号は倫理申請書類の側で管理します（計画書自体には付きません）。</p>' +
+  '<div class="card" id="rpAutoPanel">' +
+  '<h2 style="margin-top:0">'+iconSvg("sparkles")+'自動で作成（おすすめ）</h2>' +
+  '<p class="small">やりたい事と、どんなデータを使うかを書いてください。研究デザインは入力内容から自動判定し、統計解析方法は「やりたい事」とデータの性質（項目の型・群の数・分布・対応の有無）から最適なものを自動で選びます（量的解析の自動選択と同じ端末内のルール処理で、判定の根拠も表示します）。保存済みのデータセットを選ぶと、その項目構成と件数も判定に使います。作成結果は下の16項目の欄に反映されるので、確認・修正してから「保存する」を押してください。数値は入力した内容とデータセットにあるものだけを使い、決まっていない事項は【　】の記入欄として示します。保存済みのPICO（計画支援）がある場合は、その内容が下の欄に読み込まれています。</p>' +
+  '<label for="rpWant">やりたい事・調べたいこと（目的）</label><textarea id="rpWant" rows="3" placeholder="例：脳卒中患者に対する○○訓練が、通常訓練と比べて歩行能力（10m歩行速度）を改善するか調べたい／退院後の生活について患者の語りから体験を明らかにしたい"></textarea>' +
+  '<label for="rpData">使うデータ（データの種類・出どころ・項目）</label><textarea id="rpData" rows="3" placeholder="例：回復期リハ病棟の診療録から後ろ向きに抽出する。年齢・性別・FIM・歩行速度が項目にある／新たにアンケートとインタビューを行う"></textarea>' +
+  '<div class="row"><div><label for="rpDsSel">保存済みデータセット（任意：選ぶと項目と件数を判定に使う）</label><select id="rpDsSel"></select></div></div>' +
+  '<div id="rpDsInfo"></div>' +
+  '<div class="row"><div><label for="rpTarget">対象者（任意）</label><textarea id="rpTarget" rows="2" placeholder="例：回復期リハビリテーション病棟に入院した初発脳卒中患者"></textarea></div>' +
+  '<div><label for="rpInterv">介入・曝露・比較（任意）</label><textarea id="rpInterv" rows="2" placeholder="例：○○訓練を実施した群と通常訓練のみの群を比較する"></textarea></div></div>' +
+  '<div class="row"><div><label for="rpOutcome">主要評価項目（任意）</label><textarea id="rpOutcome" rows="2" placeholder="例：退院時の10m歩行速度"></textarea></div>' +
+  '<div><label for="rpPeriod">研究期間（任意）</label><textarea id="rpPeriod" rows="2" placeholder="例：倫理審査委員会の承認日〜2027年3月31日"></textarea></div></div>' +
+  '<p><button type="button" class="btn" id="rpAutoRun">'+iconSvg("sparkles")+'自動で計画書を作成する</button> <span id="rpAiAutoSlot"></span></p>' +
+  '<div id="rpAutoOut"></div>' +
+  '</div>' +
+  '<h2>手動で作成・編集（16項目）</h2>' +
+  '<p class="small">自動作成の結果はこの欄に反映されます。内容を確認し、【　】の部分を実際の内容に書き換えてから保存してください。研究デザインは、自動判定の結果が下の欄に反映されます（違う場合は「手動で選ぶ」に切り替えて選び直せます）。</p>' +
   designPickerHtml("rp") +
   '<div id="rpFields"></div>' +
   '<p><button type="button" class="btn" id="rpSave">保存する</button> ' +
@@ -7365,6 +7571,160 @@ function ovResearchPlan(body){
     var bodyHtml = GENERIC_FORMAT.map(function(it){ return "<h2>"+esc(it)+"</h2><p>"+esc(vals[it] && vals[it].trim()? vals[it]: UNFILLED).replace(/\n/g,"<br>")+"</p>"; }).join("");
     download("研究計画書.doc", wordDocHtml("研究計画書", bodyHtml), "application/msword");
   });
+  /* ---- 自動作成（上のパネル）：やりたい事・使うデータから16項目の下書きを組み立てる ---- */
+  function rpDsOptions(){
+    var sel = $("#rpDsSel"); if (!sel) return;
+    sel.innerHTML = '<option value="">（使わない）</option>' + (store.data.datasets||[]).map(function(d){
+      return '<option value="'+d.id+'">'+esc(d.name)+'（'+d.rows.length+'行×'+d.headers.length+'列）</option>';
+    }).join("");
+  }
+  function rpSelectedDataset(){
+    var sel = $("#rpDsSel"); if (!sel || !sel.value) return null;
+    var rec = (store.data.datasets||[]).filter(function(x){ return x.id===sel.value; })[0];
+    return rec? { name: rec.name, headers: rec.headers, types: rec.types, rows: rec.rows }: null;
+  }
+  function rpInputs(){
+    return {
+      want: $("#rpWant").value.trim(), dataText: $("#rpData").value.trim(),
+      target: $("#rpTarget").value.trim(), interv: $("#rpInterv").value.trim(),
+      outcome: $("#rpOutcome").value.trim(), period: $("#rpPeriod").value.trim(),
+      ds: rpSelectedDataset()
+    };
+  }
+  function rpSetField(name, val){
+    var idx = GENERIC_FORMAT.indexOf(name); if (idx < 0) return;
+    var ta = document.getElementById("rpF"+idx); if (ta) ta.value = val;
+  }
+  function rpFirstPart(s, n){ s = String(s||"").split(/[。\n、（(]/)[0].trim(); return s.length > n? s.slice(0, n): s; }
+  function rpBuildValues(inp, design, method){
+    var all = [inp.want, inp.dataText, inp.target, inp.interv, inp.outcome].join("\n");
+    var retro = /後ろ向き|後方視|既存|カルテ|診療録|診療情報|レセプト/.test(all) || !!inp.ds;
+    var dShort = design? design.label.split("（")[0]: "";
+    var vals = {};
+    if (inp.target && inp.outcome) vals["研究課題名"] = rpFirstPart(inp.target, 30) + "における" + rpFirstPart(inp.outcome, 30) + "の検討" + (dShort? "：" + dShort: "");
+    else if (inp.want){ var w = inp.want.replace(/^(本研究では|この研究では)/, "").replace(/(を)?(調べたい|検討したい|明らかにしたい|検証したい|知りたい|比較したい|評価したい).*$/, "").trim(); vals["研究課題名"] = (w.length > 40? w.slice(0, 40): w) + "の検討" + (dShort? "：" + dShort: ""); }
+    else vals["研究課題名"] = "【研究課題名を記入】";
+    vals["研究責任者・所属"] = "【研究責任者の氏名・所属を記入】";
+    vals["共同研究者"] = "【共同研究者がいる場合は氏名・所属を記入。いない場合は「なし」と記入】";
+    vals["背景・目的"] = "【背景：先行研究で分かっていることと、まだ解決していない課題を、引用文献とともに記入してください】\n本研究の目的は、" + (inp.want? inp.want.replace(/。$/, "") + "ことである。": "【目的を記入】");
+    vals["研究デザイン"] = design? design.label: "【未定：入力内容からは自動判定できませんでした。下の「研究デザイン」で「手動で選ぶ」に切り替えて選んでください】";
+    var tgt = inp.target || "【対象者を記入（疾患・年齢・施設など）】";
+    if (inp.ds) tgt += "\n解析にはデータセット「" + inp.ds.name + "」（全" + inp.ds.rows.length + "件）を用いる。";
+    vals["対象者（選択・除外基準）"] = tgt + "\n選択基準：【対象となる条件を記入】\n除外基準：【除外する条件を記入】";
+    if (inp.interv) vals["介入・観察内容"] = inp.interv;
+    else if (retro) vals["介入・観察内容"] = "介入は行わない。既存の記録・データ（" + (inp.dataText? rpFirstPart(inp.dataText, 60): "診療録等") + "）を用いる観察研究とする。";
+    else vals["介入・観察内容"] = "【介入の内容・頻度・期間、または観察する内容を、第三者が再現できるよう具体的に記入】";
+    if (inp.outcome) vals["主要評価項目"] = inp.outcome;
+    else if (inp.ds){ var numHeads = inp.ds.headers.filter(function(h, i){ return inp.ds.types[i] === "num"; }); vals["主要評価項目"] = numHeads.length? numHeads[0] + "（データセットの項目「" + numHeads[0] + "」。変更する場合は実際の主要評価項目に書き換えてください）": "【主要評価項目を記入】"; }
+    else vals["主要評価項目"] = "【主要評価項目を記入】";
+    if (inp.ds && inp.ds.headers.length > 1) vals["副次評価項目"] = "データセットの項目：" + inp.ds.headers.join("、") + "（この中から主要評価項目以外のものを副次評価項目として記入してください）";
+    else vals["副次評価項目"] = "【副次評価項目を記入（ない場合は「なし」）】";
+    var sample = method.sample;
+    if (!sample){
+      var nM = /(\d+)\s*(例|名|件|人)/.exec(all);
+      if (nM) sample = "目標症例数は" + nM[0] + "とする。根拠は【先行研究の効果量をもとに検出力80%・有意水準5%で算出した結果、または確保可能な症例数の見込み】を記入する。";
+      else sample = "サンプルサイズは、主要評価項目について先行研究の効果量をもとに、検出力80%・有意水準5%（両側）で必要症例数を算出して定める。【算出結果：必要症例数　例（脱落を見込んだ目標症例数　例）】";
+    }
+    vals["サンプルサイズと根拠"] = sample;
+    vals["統計解析方法"] = method.text;
+    vals["倫理的配慮（同意取得）"] = retro
+      ? "本研究は既存の情報を用いる研究であり、所属機関の倫理審査委員会の承認を得て実施する。同意の取得は、研究に関する情報を公開し（オプトアウト）、研究対象者が拒否できる機会を保障する方法とする。実施にあたっては「人を対象とする生命科学・医学系研究に関する倫理指針」およびヘルシンキ宣言を遵守する。【承認番号・承認日を記入】"
+      : "本研究は所属機関の倫理審査委員会の承認を得て実施する。研究対象者には、研究の目的・方法・参加が自由意志であること・不利益なく撤回できることを文書と口頭で説明し、文書による同意を得る。実施にあたっては「人を対象とする生命科学・医学系研究に関する倫理指針」およびヘルシンキ宣言を遵守する。【承認番号・承認日を記入】";
+    vals["個人情報の取り扱い"] = "収集したデータは、氏名など個人を特定できる情報を含まない形（匿名化）で扱う。対応表を作成する場合は、研究責任者が施錠可能な場所に厳重に保管し、研究関係者以外がアクセスできないようにする。結果の公表にあたっては、個人が特定されないよう配慮する。";
+    vals["利益相反"] = "本研究に関する利益相反は、所属機関の規定に従って申告し、管理する。開示すべき利益相反は【ある（内容：　）／ない】。";
+    vals["研究期間"] = inp.period || "倫理審査委員会の承認日〜【　年　月　日】";
+    vals["データ管理・保管"] = "データは研究責任者の管理のもと、所属機関の定める場所に保管する。保管期間は【研究終了後　年（所属機関の規定に合わせる）】とし、期間終了後は個人が特定されない形で適切に廃棄する。";
+    return vals;
+  }
+  function rpDesignFromInputs(inp){
+    var text = [inp.want, inp.dataText, inp.target, inp.interv, inp.outcome].join("\n");
+    var det = detectDesign(text);
+    var st = designState("rp");
+    st.mode = "auto"; st.detected = true;
+    if (det){
+      st.autoKey = det.key; st.autoReason = det.reason;
+      designPickerPaint("rp");
+      var d = designByKey(det.key);
+      return d? { key: d.key, label: d.label, points: d.points, guide: d.guide || "", reason: det.reason }: null;
+    }
+    /* 計画書の自動作成での補完判定：介入と比較する群の設定が読み取れる場合は準実験デザインとする */
+    if (/介入/.test(text) && /(群を比較|群同士|群と[^。\n]{0,12}群|比較する)/.test(text)){
+      st.autoKey = "quasi"; st.autoReason = "介入と比較する群の設定への言及（ランダム割付の記載がないため準実験デザインと判定）";
+      designPickerPaint("rp");
+      var dq = designByKey("quasi");
+      return dq? { key: dq.key, label: dq.label, points: dq.points, guide: dq.guide || "", reason: st.autoReason }: null;
+    }
+    st.autoKey = ""; st.autoReason = "";
+    designPickerPaint("rp");
+    return null;
+  }
+  function rpSummaryHtml(design, method, noteHtml){
+    return (noteHtml || "") + '<div class="card"><h3 style="margin-top:0">自動作成の結果</h3>' +
+    '<p style="margin:.2rem 0"><b>研究デザイン：</b>' + (design? esc(design.label) + '<br><span class="small">自動判定の根拠：' + esc(design.reason || "入力内容") + (design.guide? '<br>報告ガイドラインの候補：' + esc(design.guide): "") + '</span>' : '<span>判定できませんでした。下の「研究デザイン」で「手動で選ぶ」に切り替えて選んでください（「研究デザイン」の欄にもその旨を入れています）。</span>') + '</p>' +
+    '<p style="margin:.2rem 0"><b>統計解析方法（自動選択）：</b>' + esc(method.name) + '</p>' +
+    (method.why && method.why.length? '<p class="small" style="margin-bottom:.2rem">選択の根拠</p><ul class="check">' + method.why.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join("") + '</ul>': "") +
+    '<p class="small">16項目の下書きを下の「手動で作成・編集」の欄に反映しました。内容を確認し、【　】の部分を実際の内容に書き換えてから「保存する」を押してください。数値は入力した内容とデータセットにあるものだけを使っています。デザインや手法が意図と違う場合は、下の欄で直接直すか、「研究デザイン」で手動で選び直してから作り直してください。</p></div>';
+  }
+  function rpRunRule(noteHtml){
+    var out = $("#rpAutoOut");
+    var inp = rpInputs();
+    if (!inp.want && !inp.dataText && !inp.ds){ out.innerHTML = '<div class="notice warnbox">「やりたい事」か「使うデータ」を入力するか、保存済みデータセットを選んでください。どちらもないと、デザインと解析方法を判定できません。</div>'; return false; }
+    currentId = null;
+    var design = rpDesignFromInputs(inp);
+    var method = recommendPlanMethod({ want: inp.want, dataText: inp.dataText, target: inp.target, interv: inp.interv, outcome: inp.outcome, designKey: design? design.key: "", designLabel: design? design.label: "", dataset: inp.ds });
+    var vals = rpBuildValues(inp, design, method);
+    GENERIC_FORMAT.forEach(function(it){ rpSetField(it, vals[it]); });
+    out.innerHTML = rpSummaryHtml(design, method, noteHtml);
+    $("#rpMsg").innerHTML = "";
+    return true;
+  }
+  $("#rpAutoRun").addEventListener("click", function(){ rpRunRule(""); });
+  $("#rpDsSel").addEventListener("change", function(){
+    var ds = rpSelectedDataset();
+    var info = $("#rpDsInfo");
+    if (!ds){ info.innerHTML = ""; return; }
+    var desc = "保存済みデータセット「" + ds.name + "」（" + ds.rows.length + "行×" + ds.headers.length + "列）。項目：" + ds.headers.map(function(h, i){ return h + "（" + (ds.types[i] === "num"? "数値": "カテゴリ") + "）"; }).join("、");
+    info.innerHTML = '<div class="notice">' + esc(desc) + '</div>';
+    var ta = $("#rpData");
+    if (!ta.value.trim()) ta.value = desc;
+  });
+  /* 保存済みPICOがあれば、自動作成の入力欄へ読み込む */
+  (function(){
+    var p = store.data.pico || {};
+    if (p.question && !$("#rpWant").value) $("#rpWant").value = p.question;
+    if (p.p && !$("#rpTarget").value) $("#rpTarget").value = p.p;
+    if ((p.i || p.c) && !$("#rpInterv").value) $("#rpInterv").value = [p.i, p.c? "比較：" + p.c: ""].filter(Boolean).join("／");
+    if (p.o && !$("#rpOutcome").value) $("#rpOutcome").value = p.o;
+  })();
+  rpDsOptions();
+  /* AI連携時：AIでも計画書を作成できる（失敗・数値ガード作動時はルール処理で自動作成する） */
+  (function(){
+    var slot = $("#rpAiAutoSlot"); if (!slot || !aiConfigured()) return;
+    slot.innerHTML = '<button type="button" class="btn sub" id="rpAiAutoRun">AIで計画書を作成する</button>';
+    $("#rpAiAutoRun").addEventListener("click", function(){
+      var out = $("#rpAutoOut");
+      var inp = rpInputs();
+      if (!inp.want && !inp.dataText && !inp.ds){ out.innerHTML = '<div class="notice warnbox">「やりたい事」か「使うデータ」を入力するか、保存済みデータセットを選んでください。</div>'; return; }
+      var design = rpDesignFromInputs(inp);
+      var method = recommendPlanMethod({ want: inp.want, dataText: inp.dataText, target: inp.target, interv: inp.interv, outcome: inp.outcome, designKey: design? design.key: "", designLabel: design? design.label: "", dataset: inp.ds });
+      var dsDesc = inp.ds? "データセット「" + inp.ds.name + "」（" + inp.ds.rows.length + "件）。項目：" + inp.ds.headers.map(function(h, i){ return h + "（" + (inp.ds.types[i] === "num"? "数値": "カテゴリ") + "）"; }).join("、"): "";
+      var source = [inp.want, inp.dataText, inp.target, inp.interv, inp.outcome, inp.period, dsDesc, design? design.label: "", method.name].filter(Boolean).join("\n");
+      var user = "次の入力内容から、医学研究の研究計画書を作成してください。出力は研究計画書の16項目すべてについて、「項目名：内容」の形式で1項目ずつ書いてください（項目名は次のとおり：研究課題名、研究責任者・所属、共同研究者、背景・目的、研究デザイン、対象者（選択・除外基準）、介入・観察内容、主要評価項目、副次評価項目、サンプルサイズと根拠、統計解析方法、倫理的配慮（同意取得）、個人情報の取り扱い、利益相反、研究期間、データ管理・保管）。入力にない事実・数値・固有名詞は作らず、決まっていない事項は【　】の記入欄で示してください。研究デザインは「" + (design? design.label: "入力内容に合うもの") + "」、統計解析方法は「" + method.name + "」を基本としてください。\n\n【入力内容】\nやりたい事：" + (inp.want || "（未入力）") + "\n使うデータ：" + (inp.dataText || "（未入力）") + (dsDesc? "\n" + dsDesc: "") + "\n対象者：" + (inp.target || "（未入力）") + "\n介入・曝露・比較：" + (inp.interv || "（未入力）") + "\n主要評価項目：" + (inp.outcome || "（未入力）") + "\n研究期間：" + (inp.period || "（未入力）");
+      aiRunInto(out, { system: AI_SYS, user: user, source: source, guardRetry: true,
+        fallback: function(){ rpRunRule(""); },
+        onPass: function(txt){
+          var dict = parsePlanDoc(txt);
+          var filled = 0;
+          GENERIC_FORMAT.forEach(function(it){ if (dict[it]){ rpSetField(it, dict[it]); filled++; } });
+          if (!filled){ rpRunRule(""); return; }
+          if (!dict["研究デザイン"]) rpSetField("研究デザイン", design? design.label: "【未定：下の「研究デザイン」で手動で選んでください】");
+          if (!dict["統計解析方法"]) rpSetField("統計解析方法", method.text);
+          currentId = null;
+          $("#rpMsg").innerHTML = "";
+          out.innerHTML = rpSummaryHtml(design, method, '<div class="notice">AIで研究計画書を作成し、16項目のうち' + filled + '項目を下の欄に反映しました（数値チェック済み）。自動判定した研究デザインと統計解析方法を基本にしています。</div>');
+        } });
+    });
+  })();
   buildFields(null); refreshList();
   designPickerWire("rp", {
     getText: function(){ return GENERIC_FORMAT.map(function(it, i){ var e = document.getElementById("rpF"+i); return e? (it+"："+e.value): ""; }).join("\n"); },
@@ -7486,7 +7846,7 @@ function ovSampleSize(body){
 function ovScreening(body){
   var crit = store.data.scCriteria || { q:"", inc:"", exc:"" };
   body.innerHTML =
-  '<p class="small">文献のタイトル（任意で抄録・要約）を登録し、採択／除外／保留を判定します。判定結果からPRISMAフロー用の集計（同定→判定→採択・除外）を表示します。研究疑問と選定基準を入れておくと、AI連携時は<b>AIによる一次スクリーニング判定</b>（判定＋理由）も使えます。AI連携なしの場合は、従来どおり手動判定のみです。</p>' +
+  '<p class="small">文献のタイトル（任意で抄録・要約）を登録し、採択／除外／保留を判定します。判定結果からPRISMAフロー用の集計（同定→判定→採択・除外）を表示します。研究疑問と選定基準を入れておくと、AI連携時は下の<b>AIによる一次スクリーニング判定</b>（判定＋理由）で未判定の文献をまとめて判定でき、その下の一覧で1件ずつ手動で最終確認・変更できます。AI連携なしの場合は、手動判定のみです。</p>' +
   '<div class="row"><div><label for="scTitle">文献タイトル</label><input type="text" id="scTitle"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="scAdd">追加</button></div></div>' +
   '<label for="scAbs">抄録・要約（任意：入れるとAI判定・手動判定の材料になります）</label><textarea id="scAbs" rows="3" placeholder="例：対象は○○、介入は○○、主要評価項目は○○。結果は…"></textarea>' +
@@ -7495,7 +7855,7 @@ function ovScreening(body){
   '<div class="row"><div><label for="scInc">取り込み基準</label><textarea id="scInc" rows="2" placeholder="例：ランダム化比較試験、成人、○○を評価項目に含む">'+esc(crit.inc||"")+'</textarea></div>' +
   '<div><label for="scExc">除外基準</label><textarea id="scExc" rows="2" placeholder="例：症例報告、小児のみ、会議録のみ">'+esc(crit.exc||"")+'</textarea></div></div>' +
   '<p><button type="button" class="btn sub" id="scCritSave">選定基準を保存</button> <span class="small" id="scCritMsg" aria-live="polite"></span></p>' +
-  '<div id="scSummary"></div><div id="scList"></div><div id="scAiSlot"></div>';
+  '<div id="scAiSlot"></div><div id="scSummary"></div><div id="scList"></div>';
   function criteriaNow(){ return { q: $("#scQ").value.trim(), inc: $("#scInc").value.trim(), exc: $("#scExc").value.trim() }; }
   function render(){
     var list = store.data.screening;
