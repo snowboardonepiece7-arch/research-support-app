@@ -108,6 +108,22 @@ border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointe
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.sm{min-height:40px;padding:.35rem.9rem;font-size:.9rem;border-radius:10px}
+/* ===== アイコンの統一仕様 =====
+   機能アイコンは「機能ごとに1つ」を割り当て、ホームのタイル・各画面の
+   見出し・その他の機能カードで必ず同じアイコンを使う。操作アイコンは
+   「同じ操作には同じアイコン」（自動選択＝sparkles／実行＝play／
+   コード作成＝code／コピー＝copy／ダウンロード＝download／削除＝trash／
+   保存＝save）とし、ボタン内では下のサイズで統一する。 */
+.btn svg.luc{width:18px;height:18px;flex:0 0 auto}
+.btn.sm svg.luc{width:15px;height:15px}
+.chips button svg.luc{width:16px;height:16px;vertical-align:-3px;margin-right:.3rem}
+.chips button{display:inline-flex;align-items:center}
+h2 svg.luc{width:20px;height:20px;vertical-align:-3px;margin-right:.15rem}
+h3 svg.luc{width:18px;height:18px;vertical-align:-3px;margin-right:.15rem}
+h4 svg.luc{width:16px;height:16px;vertical-align:-2px;margin-right:.15rem}
+.listitem .btn svg.luc{vertical-align:-2px}
+.rc-why{margin:.35rem 0 .2rem}
+.rc-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.55;min-height:16rem;white-space:pre}
 input[type="text"],input[type="number"],input[type="search"],input[type="date"],select,textarea{
 width:100%;padding:.65rem.8rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 textarea{min-height:7rem;resize:vertical}
@@ -325,6 +341,46 @@ progress{width:100%;height:10px}
 .pv-pbox{border:1px solid var(--line);border-radius:8px;padding:20px}
 .pv-plabel{font-size:25px;font-weight:700;margin:0;padding-bottom:.5rem;border-bottom:3px solid var(--accent)}
 .pv-pbody{font-size:20px;line-height:1.7;white-space:pre-wrap;margin:.8rem 0 0}
+/* ===== 図表（スライド／ポスター共通・学術体裁） =====
+   表のタイトルは表の上（左寄せ）、図のタイトル（キャプション）は図の下。
+   表は縦線なし・項目間の横線なし（見出しの上下と末尾の罫のみ）。
+   グラフは枠・影・グラデーションなし、色は基調色を基本に絞り、
+   値はデータの近くに直接書く。 */
+.pv-fig{margin-top:.9rem}
+.pv-hasfig{padding-top:1.25rem;padding-bottom:1.25rem}
+.pv-hasfig .pv-fig{margin-top:.55rem}
+.pv-tabcap{font-size:19px;font-weight:700;margin:0 0 .45rem;text-align:left;line-height:1.45}
+.pv-tabcap .pv-no{color:var(--accent-strong)}
+.pv-figcap{font-size:19px;font-weight:700;margin:.55rem 0 0;text-align:center;line-height:1.45}
+.pv-figcap .pv-no{color:var(--accent-strong)}
+.pv-fignote{font-size:16px;color:var(--ink2);line-height:1.55;margin:.4rem 0 0}
+.pv-table{width:100%;border-collapse:collapse;font-size:19px;line-height:1.5;margin:0}
+.pv-table th,.pv-table td{border:0;padding:.32em .6em;text-align:left;vertical-align:top;background:transparent}
+.pv-table thead th{border-top:2.5px solid var(--ink);border-bottom:1.5px solid var(--ink);font-weight:700}
+.pv-table tbody tr:last-child td{border-bottom:2.5px solid var(--ink)}
+.pv-table td.num,.pv-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pv-chart{width:100%;height:auto;display:block}
+.pv-flow{display:flex;align-items:stretch;margin-top:.3rem}
+.pv-fbox{flex:1 1 0;border:2px solid var(--accent);border-radius:10px;padding:.65rem .7rem;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:.1rem;background:var(--surface)}
+.pv-fbox .fl{font-size:17px;color:var(--ink2)}
+.pv-fbox .fv{font-size:24px;font-weight:700;line-height:1.3}
+.pv-fbox .fs{font-size:16px;color:var(--ink2);line-height:1.45}
+.pv-farrow{display:flex;align-items:center;padding:0 .4rem;font-size:25px;color:var(--accent-strong);font-weight:700}
+.pv-bullets{font-size:21px;line-height:1.7;margin:.95rem 0 0;padding:0;list-style:none}
+.pv-bullets li{padding-left:1.05em;text-indent:-1.05em;margin:.16em 0}
+.pv-bullets li::before{content:"・";color:var(--accent-strong);font-weight:700}
+.pv-take{font-size:22px;font-weight:700;line-height:1.55;margin:.85rem 0 0}
+.pv-foot{margin-top:auto;padding-top:.7rem;display:flex;justify-content:space-between;gap:1rem;font-size:15px;color:var(--ink2)}
+.pv-pbox-wide{grid-column:1/-1}
+.pv-pbox .pv-table{font-size:16.5px}
+.pv-pbox .pv-fbox .fv{font-size:20px}
+.pv-pbox .pv-tabcap,.pv-pbox .pv-figcap{font-size:17px}
+.pv-pbox .pv-fignote{font-size:14px}
+/* ホーム「最近の下書き」の削除確認行 */
+.hr-confirm{background:var(--warn-soft);border-color:var(--warn)}
+.hr-undo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+/* 文献スクリーニングの判定理由 */
+.sc-reason{display:block;font-size:.82rem;color:var(--ink2);line-height:1.5}
 footer{max-width:1060px;margin:0 auto;padding:.95rem calc(1rem + var(--sar)) calc(.95rem + var(--sab)) calc(1rem + var(--sal));color:var(--ink2);font-size:.85rem}
 /* ===== aligned form grids (発表資料フォームの位置ズレ修正) =====
    .row は align-items:flex-end のため、列の中に説明文（サイズの寸法
@@ -515,17 +571,18 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 <ol>
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
-<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。</li>
-<li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。</li>
+<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「やりたい事」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。</li>
+<li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（調べたいこと＝やりたい事、学会・文字数・強調したい点など）を指定して作成すると、<b>タイトルと本文（背景・目的・方法・結果・結論）を自動で組み立て</b>ます。タイトルは、調べたいこと・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。目的は指定内容の調べたいことから、方法はデータの項目名と行数から組み立て、結論の材料がない場合はひな形で示します。構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現、統計ソフト名・有意水準の記載、「有意傾向」の曖昧な表現、結果と考察の混在、考察での新規数値、対象者数と解析対象者数の食い違い、研究の限界、利益相反の開示、先行研究への引用）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
-<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
+<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。スライド・ポスターとも<b>図表入り</b>で作成できます：抄録・原稿だけの場合は文章から読み取れる範囲（対象者の流れ図、群別の平均値の棒グラフ、主要数値の表）、「図表の材料」で保存済み解析・データセットを選んだり資料欄にExcel／CSVの解析データを追加した場合は、そのデータから計算した図表（記述統計の表、群比較の棒グラフと表、散布図、分割表）を、解析の種類に合わせて入れます。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし）で配置します。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、画面上部の「ステップ1」で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成した4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
 <li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書はここで作成・編集し、倫理審査申請書類への取り込み元になります。学会予定では主要学会の大会日程と演題締切を確認できます。AI連携をしている場合は「更新」を押すと、AIが各大会の公式ページをWeb検索で確認して、最新の会期・会場・演題締切にその場で更新します（結果は端末に保存されます）。発表の想定質問は、抄録・論文などの資料から想定質問を作成し、回答は資料の文をそのまま写さず、口頭で答えられる形に言い換えた回答例で示します。発表者自身の判断が必要な点には、理想の答え方の型と記入例（穴埋め式）も併記します。</li>
 <li><b>その他</b>：計画支援、サンプルサイズ計算、文献スクリーニング、アウトカム指標ライブラリ、研究スケジュール、データ収集フォーム（CRF）、収集・解析サポート、Table 1、多施設データ統合、執筆支援、査読回答支援、記録・管理の12項目。すべてこの端末内で動きます。各機能の使い方と制限は、それぞれの画面に注記しています。</li>
+<li><b>アイコンの見方</b>：機能のアイコンは機能ごとに1つだけ割り当て、ホームのタイルと各画面の見出しでは必ず同じアイコンを使います（例：資料検索＝虫眼鏡、量的解析＝棒グラフ、質的解析＝吹き出し、論文＝ペン、抄録＝文書、倫理＝盾、研究計画書＝ノート、学会予定＝カレンダー）。操作のアイコンも統一しています：自動で選ぶ／AIに相談＝キラキラ、実行＝再生（▶）、Rコード作成＝＜／＞、コピー＝重なった四角、ダウンロード＝下向き矢印、削除＝ゴミ箱、保存＝フロッピー。同じ形のボタンは同じ働きをします。</li>
 </ol>
-<p class="small">このアプリは、外部のAIを呼び出さなくてもそのまま使えます。自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決まったテンプレートと判定ルール）」で実行します。数値は入力・保存されたものだけを使い、作り出すことはありません。さらに、「設定」から自分のAPIキー（OpenAI／Anthropic／Google Gemini）を任意で登録すると、統計解析（量的・質的）・抄録作成・論文組み立て・添削・文献要約・先行研究マップ・査読回答・想定質問・発表資料・研究計画書・倫理書類で、その提供先のAIによる生成も選べます（統計の数値計算はAIモードでも端末内の計算エンジンが行い、AIは文章化と提案だけを担当します。キーはこの端末にのみ保存され、バックアップには含まれません。仕組みと手順は「設定」画面に詳しく書いてあります）。AIの生成文についても、入力資料や計算結果にない数値が混ざっていないかを自動でチェックします。</p>
+<p class="small">このアプリは、外部のAIを呼び出さなくてもそのまま使えます。自動解析・抄録の自動組み立て・添削はいずれも「端末内のルール処理（決まったテンプレートと判定ルール）」で実行します。数値は入力・保存されたものだけを使い、作り出すことはありません。さらに、「設定」から自分のAPIキー（OpenAI／Anthropic／Google Gemini）を任意で登録すると、統計解析（量的・質的）とそのRコード作成・抄録作成・論文組み立て・添削・文献要約・先行研究マップ・査読回答・想定質問・発表資料・研究計画書・倫理書類で、その提供先のAIによる生成も選べます（統計の数値計算はAIモードでも端末内の計算エンジンが行い、AIは文章化と提案だけを担当します。キーはこの端末にのみ保存され、バックアップには含まれません。仕組みと手順は「設定」画面に詳しく書いてあります）。AIの生成文についても、入力資料や計算結果にない数値が混ざっていないかを自動でチェックします。</p>
 <p class="small">ホーム画面に追加すると、アイコンからフルスクリーンで起動できます（App Storeアプリではありません）。</p>
 <button type="button" class="btn" data-close>閉じる</button>
 </div>
@@ -548,7 +605,7 @@ body.layout-narrow .home-dash .statgrid{grid-template-columns:repeat(2,1fr)}
 </select>
 <h3>AI連携（任意・自分のAPIキー）</h3>
 <p class="small">このアプリ自体にはAIは入っていません。標準では、すべての生成機能は端末内のルール処理で動きます。<b>自分のAPIキーを登録した場合だけ</b>、あなたの端末から、あなたが選んだ提供先（OpenAI／Anthropic／Google Gemini）のAIへ<b>直接</b>つながり、AI生成が選べるようになります。このアプリ側のサーバーは介在しません（当アプリにはサーバー自体がありません）。そのため、AI生成を実行すると、対象の文章（添削する文章、組み立て元の資料など）が、選んだ提供先に送信されます。患者情報など、外部に出してはいけない内容を含む文章ではAI生成を使わないでください。</p>
-<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（資料検索）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問／発表資料の文章下書き／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）／学会予定の最新確認（学会予定の「更新」を押すと、AIが各大会の公式ページをWeb検索で確認し、最新の会期・会場・演題締切に更新します。確認結果は端末に保存され、次に開いたときも最新の状態で表示されます）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
+<p class="small"><b>対象機能（キー設定時、各画面に「AIモード」のボタンが追加されます）</b>：統計解析（量的）＝手法選択の相談と、計算エンジンの結果をもとにした解釈文・結果の下書き／統計解析（質的）＝コード候補・テーマ案・解釈の下書き／統計解析（量的・質的）のRコード作成＝手法・解析の種類の選択相談（Rコード自体は端末内で生成し、AIは数値を計算・変更しません）／抄録作成・論文組み立て／添削／文献要約・重要所見抽出（資料検索）／先行研究マップの下書き（その他・計画支援）／査読回答の下書き（その他）／発表の想定質問／発表資料の文章下書き（図表の配置指定つき）／文献スクリーニングの一次判定（その他）／研究計画書・倫理書類の文章の下書き補助／アウトカム指標の意味・範囲・解釈・MCIDのAI抽出（その他）／助成金申請書の下書き（その他・計画支援）／英文翻訳（その他・執筆支援）／学会予定の最新確認（学会予定の「更新」を押すと、AIが各大会の公式ページをWeb検索で確認し、最新の会期・会場・演題締切に更新します。確認結果は端末に保存され、次に開いたときも最新の状態で表示されます）。<b>統計量・p値・効果量などの数値計算は、AIモードでも必ず端末内の計算エンジンが行います</b>（AIは文章化・解釈・提案だけを担当し、数値を計算・変更することはありません）。キー未設定のときはルール処理で実行し、通信エラーや数値ガード作動時は、その機能のルール処理を自動で実行して結果を表示します（下書き補助などルール生成のない機能では、理由を表示して手入力を案内します）。</p>
 <label for="aiProvider">提供先</label>
 <select id="aiProvider">
 <option value="openai">OpenAI（ChatGPTのAPI）</option>
@@ -1163,6 +1220,7 @@ var store = (function(){
   if (!data.citations) data.citations = [];   /* 引用追跡 */
   if (!data.datasets) data.datasets = [];     /* 量的データセット */
   if (!data.analyses) data.analyses = [];     /* 保存済み解析（自動解析の記録） */
+  if (!data.rcodes) data.rcodes = [];         /* 保存済みRコード（量的・質的） */
   function save(){ try { localStorage.setItem(PREFIX+"store", JSON.stringify(data)); } catch(e){ alertSaveFail(); } }
   var warned=false;
   function alertSaveFail(){ if(!warned){ warned=true; var d=document.createElement("div"); d.className="notice warnbox"; d.textContent="保存容量の上限に達した可能性があります。ホーム画面の「その他」からバックアップを書き出し、不要な下書きを削除してください。"; document.querySelector("main").prepend(d); } }
@@ -1170,7 +1228,7 @@ var store = (function(){
 })();
 function ensureData(){
   var d = store.data;
-  ["drafts","abstracts","notes","plans","researchPlans","presentations","planFormats","screening","milestones","dataDict","participants","authors","reviewer","rehearsals","citations","datasets","analyses"].forEach(function(k){ if (!Array.isArray(d[k])) d[k] = []; });
+  ["drafts","abstracts","notes","plans","researchPlans","presentations","planFormats","screening","milestones","dataDict","participants","authors","reviewer","rehearsals","citations","datasets","analyses","rcodes"].forEach(function(k){ if (!Array.isArray(d[k])) d[k] = []; });
   if (!d.crf || !Array.isArray(d.crf.fields) || !Array.isArray(d.crf.records)) d.crf = {fields:[], records:[]};
   if (!d.settings) d.settings = {font:"normal", layout:"auto"};
   if (!d.pico) d.pico = {p:"",i:"",c:"",o:"",question:""};
@@ -1274,14 +1332,25 @@ var ICONS = {
   mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
   notebook:'<path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
-  sliders:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>'
+  sliders:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  /* 操作アイコン（同じ操作には必ず同じアイコンを使う） */
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  sparkles:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>'
 };
 function iconSvg(name){
   return '<svg class="luc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICONS[name]||"")+'</svg>';
 }
 var TABS = [
   {id:"home",   name:"ホーム", long:"ホーム",               icon:"home",         color:"#00854a", tc:"home"},
-  {id:"library",name:"検索", long:"資料検索",         icon:"library",      color:"#2563a8", tc:"papers"},
+  {id:"library",name:"検索", long:"資料検索",         icon:"search",       color:"#2563a8", tc:"papers"},
   {id:"quant",  name:"量的",   long:"統計解析（量的研究）", icon:"chart",        color:"#bc5f06", tc:"stats"},
   {id:"qual",   name:"質的",   long:"統計解析（質的研究）", icon:"messages",     color:"#5f7d1e", tc:"qualitative"},
   {id:"paper",  name:"論文",   long:"論文作成",             icon:"pen",          color:"#b23a5e", tc:"drafts"},
@@ -1289,8 +1358,8 @@ var TABS = [
   {id:"proof",  name:"添削",   long:"添削",                 icon:"spellCheck",   color:"#bc3f2a", tc:"reviews"},
   {id:"pres",   name:"発表",   long:"発表資料",             icon:"presentation", color:"#6c4ab0", tc:"presentations"},
   {id:"plan",   name:"倫理",   long:"倫理審査申請書類", icon:"shield",     color:"#8a5a2b", tc:"protocols"},
-  {id:"rplan",  name:"計画書", long:"研究計画書",         icon:"fileText",   color:"#8a5a2b", tc:"protocols"},
-  {id:"confs",  name:"学会",   long:"学会予定",           icon:"landmark",   color:"#5b6b7a", tc:"more"},
+  {id:"rplan",  name:"計画書", long:"研究計画書",         icon:"notebook",   color:"#8a5a2b", tc:"protocols"},
+  {id:"confs",  name:"学会",   long:"学会予定",           icon:"calendar",   color:"#5b6b7a", tc:"more"},
   {id:"qa",     name:"想定質問", long:"発表の想定質問",   icon:"mic",         color:"#6c4ab0", tc:"presentations"},
   {id:"other",  name:"その他", long:"その他",               icon:"grid",         color:"#5b6b7a", tc:"more"},
   {id:"guide",  name:"使い方", long:"使い方",               icon:"help",         color:"#5b6b7a", tc:"more"},
@@ -1508,9 +1577,9 @@ function quickCatalog(){
     {id:"paper", tab:"paper", tc:"drafts", icon:"pen", title:"論文を作成", desc:"下書きを作成・保存"},
     {id:"pres", tab:"pres", tc:"presentations", icon:"presentation", title:"発表資料を作る", desc:"スライド・ポスター＋ノート"},
     {id:"qa", tab:"qa", tc:"presentations", icon:"mic", title:"発表の想定質問", desc:"資料から想定質問と回答例を作成"},
-    {id:"rplan", tab:"rplan", tc:"protocols", icon:"fileText", title:"研究計画書を作成", desc:"16項目の書式で作成・編集"},
-    {id:"confs", tab:"confs", tc:"more", icon:"landmark", title:"学会予定を見る", desc:"主要学会の大会日程と演題締切"},
-    {id:"library", tab:"library", tc:"papers", icon:"library", title:"資料検索", desc:"必要な文言・内容だけを検索"},
+    {id:"rplan", tab:"rplan", tc:"protocols", icon:"notebook", title:"研究計画書を作成", desc:"16項目の書式で作成・編集"},
+    {id:"confs", tab:"confs", tc:"more", icon:"calendar", title:"学会予定を見る", desc:"主要学会の大会日程と演題締切"},
+    {id:"library", tab:"library", tc:"papers", icon:"search", title:"資料検索", desc:"必要な文言・内容だけを検索"},
     {id:"qual", tab:"qual", tc:"qualitative", icon:"messages", title:"質的データを解析", desc:"頻出語・共起・コーディング"}
   ];
   if (typeof OTHER_GROUPS !== "undefined"){
@@ -1664,21 +1733,77 @@ function renderHome(){
   $("#homeQ").addEventListener("keydown", function(e){ if(e.key==="Enter") homeSearch(); });
   renderHomeRecent(); renderCounts();
 }
+/* ホーム「最近の下書き」の削除：誤操作防止のため、その場で確認を挟む
+   2段階方式にする（削除ボタン→確認行→「削除する」）。削除直後は
+   「元に戻す」も出せるように、消した記録と元の位置を保持する。
+   倫理申請がセット（同じ受付番号で作成した複数書類）の一部である場合は、
+   倫理画面のセット削除と同じく、セット全書類をまとめて削除する。 */
+var hrConfirmKey = "";
+var hrUndo = null; /* {coll:"drafts"等, entries:[{idx, rec}], label:"表示名"} */
 function renderHomeRecent(){
   var box = $("#homeRecent"); if(!box) return;
   var items = [];
-  store.data.drafts.forEach(function(d){ items.push({kind:"論文", title:d.title||"（無題）", tab:"paper", at:d.updated||""}); });
-  store.data.abstracts.forEach(function(d){ items.push({kind:"抄録", title:d.title||"（無題）", tab:"abstract", at:d.updated||""}); });
-  store.data.notes.forEach(function(d){ items.push({kind:"ノート", title:d.title||"（無題）", tab:"other", at:d.updated||""}); });
-  (store.data.presentations||[]).forEach(function(d){ items.push({kind:"発表", title:d.title||"（無題）", tab:"pres", at:d.updated||""}); });
-  (store.data.plans||[]).forEach(function(d){ items.push({kind:"倫理", title:d.title||"（無題）", tab:"plan", at:d.updated||""}); });
+  store.data.drafts.forEach(function(d){ items.push({coll:"drafts", id:d.id, kind:"論文", title:d.title||"（無題）", tab:"paper", at:d.updated||""}); });
+  store.data.abstracts.forEach(function(d){ items.push({coll:"abstracts", id:d.id, kind:"抄録", title:d.title||"（無題）", tab:"abstract", at:d.updated||""}); });
+  store.data.notes.forEach(function(d){ items.push({coll:"notes", id:d.id, kind:"ノート", title:d.title||"（無題）", tab:"other", at:d.updated||""}); });
+  (store.data.presentations||[]).forEach(function(d){ items.push({coll:"presentations", id:d.id, kind:"発表", title:d.title||"（無題）", tab:"pres", at:d.updated||""}); });
+  (store.data.plans||[]).forEach(function(d){ items.push({coll:"plans", id:d.id, kind:"倫理", title:d.title||"（無題）", tab:"plan", at:d.updated||"", setId:d.setId||""}); });
   items.sort(function(a,b){ return a.at<b.at?1:-1; });
-  if (!items.length){ box.innerHTML = '<p class="small">まだ下書きはありません。上の「よく使う機能」から作成できます。</p>'; return; }
-  box.innerHTML = items.slice(0,6).map(function(it){
-    var dt = it.at? '<span class="home-recent-date">'+esc(it.at.slice(5,10).replace("-","/"))+'</span>' : '';
-    return '<div class="listitem"><span class="badge">'+esc(it.kind)+'</span><span class="grow">'+esc(it.title)+'</span>'+dt+'<button type="button" class="btn sub sm" data-goto="'+it.tab+'">開く</button></div>';
-  }).join("");
+  var html = "";
+  if (hrUndo){
+    html += '<div class="notice hr-undo"><span class="grow">「'+esc(hrUndo.label)+'」を削除しました。</span><button type="button" class="btn sub sm" id="hrUndoBtn">元に戻す</button><button type="button" class="btn ghost sm" id="hrUndoClose">閉じる</button></div>';
+  }
+  if (!items.length){
+    html += '<p class="small">まだ下書きはありません。上の「よく使う機能」から作成できます。</p>';
+    box.innerHTML = html;
+  } else {
+    html += items.slice(0,6).map(function(it){
+      var key = it.coll+":"+it.id;
+      var dt = it.at? '<span class="home-recent-date">'+esc(it.at.slice(5,10).replace("-","/"))+'</span>' : '';
+      if (hrConfirmKey === key){
+        var setNote = "";
+        if (it.coll==="plans" && it.setId){
+          var mates = (store.data.plans||[]).filter(function(p){ return p.setId===it.setId; }).length;
+          if (mates>1) setNote = '<br><span class="small">この書類は申請セット（同じ受付番号の'+mates+'書類）の一部です。セットの全書類が一緒に削除されます。</span>';
+        }
+        return '<div class="listitem hr-confirm"><span class="badge">'+esc(it.kind)+'</span><span class="grow"><b>「'+esc(it.title)+'」を削除しますか？</b><br><span class="small">削除すると、この一覧からも元の画面からも消えます。'+setNote+'</span></span>' +
+          '<button type="button" class="btn sm" data-hrdo="'+esc(key)+'">削除する</button><button type="button" class="btn ghost sm" data-hrcancel="1">やめる</button></div>';
+      }
+      return '<div class="listitem"><span class="badge">'+esc(it.kind)+'</span><span class="grow">'+esc(it.title)+'</span>'+dt+'<button type="button" class="btn sub sm" data-goto="'+it.tab+'">開く</button><button type="button" class="btn ghost sm" data-hrdel="'+esc(key)+'" aria-label="「'+esc(it.title)+'」を削除">削除</button></div>';
+    }).join("");
+    box.innerHTML = html;
+  }
   $$("[data-goto]", box).forEach(function(b){ b.addEventListener("click", function(){ switchTab(b.dataset.goto); }); });
+  $$("[data-hrdel]", box).forEach(function(b){ b.addEventListener("click", function(){ hrConfirmKey = b.dataset.hrdel; renderHomeRecent(); }); });
+  $$("[data-hrcancel]", box).forEach(function(b){ b.addEventListener("click", function(){ hrConfirmKey = ""; renderHomeRecent(); }); });
+  $$("[data-hrdo]", box).forEach(function(b){ b.addEventListener("click", function(){
+    var parts = b.dataset.hrdo.split(":"); var coll = parts[0], id = parts.slice(1).join(":");
+    var arr = store.data[coll] || [];
+    var rec = arr.filter(function(x){ return x.id===id; })[0];
+    if (!rec){ hrConfirmKey = ""; renderHomeRecent(); return; }
+    var targets = [rec];
+    if (coll==="plans" && rec.setId){
+      var mates2 = arr.filter(function(x){ return x.setId===rec.setId; });
+      if (mates2.length>1) targets = mates2;
+    }
+    var entries = [];
+    targets.forEach(function(t){ entries.push({ idx: arr.indexOf(t), rec: t }); });
+    entries.sort(function(a,b2){ return a.idx-b2.idx; });
+    var ids = {}; targets.forEach(function(t){ ids[t.id] = 1; });
+    store.data[coll] = arr.filter(function(x){ return !ids[x.id]; });
+    hrUndo = { coll: coll, entries: entries, label: (rec.title||"（無題）") + (targets.length>1? "（セット"+targets.length+"書類）": "") };
+    hrConfirmKey = "";
+    store.save(); renderCounts(); renderHomeRecent();
+  }); });
+  var ub = $("#hrUndoBtn");
+  if (ub) ub.addEventListener("click", function(){
+    if (!hrUndo) return;
+    var arr2 = store.data[hrUndo.coll] || (store.data[hrUndo.coll] = []);
+    hrUndo.entries.forEach(function(e){ arr2.splice(Math.min(e.idx, arr2.length), 0, e.rec); });
+    hrUndo = null; store.save(); renderCounts(); renderHomeRecent();
+  });
+  var uc = $("#hrUndoClose");
+  if (uc) uc.addEventListener("click", function(){ hrUndo = null; renderHomeRecent(); });
 }
 function snippet(text, q){
   var i = text.toLowerCase().indexOf(q.toLowerCase()); if (i<0) return "";
@@ -1792,7 +1917,7 @@ function renderLibrary(){
   if (el.dataset.done){ return; }
   el.dataset.done = "1";
   el.innerHTML =
-  '<h1>資料検索</h1>' +
+  '<h1>'+iconSvg("search")+'資料検索</h1>' +
   '<p class="small">知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使ってください。</p>' +
   '<div class="card"><h3 style="margin-top:0">語句・内容で検索</h3>' +
     '<div class="row"><div><input type="search" id="libQ" placeholder="語句を入力（例：効果量、質的研究、PRISMA）" aria-label="資料検索"></div>' +
@@ -1975,8 +2100,8 @@ function modeLabel(mode){ return mode==="cleaned" ? "クリーニング済み（
 function renderQuant(){
   var el = $("#tab-quant"); if (el.dataset.done) return; el.dataset.done="1";
   el.innerHTML =
-  '<h1>統計解析（量的研究）</h1>' +
-  '<p class="small">計算はすべてこの端末内で行います（サーバー送信なし）。R／Pythonは実行しません。必要な場合は再現コードを生成します。外れ値（IQR法）は報告のみで、自動削除はしません。質問からの手法の自動選択はAIではなく端末内のルール処理で、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から判定し、そのまま統計エンジンで実行します。選べない・実行できない場合は、その理由を明示します。</p>' +
+  '<h1>'+iconSvg("chart")+'統計解析（量的研究）</h1>' +
+  '<p class="small">計算はすべてこの端末内で行います（サーバー送信なし）。R／Pythonは実行しません。Rで実行したい場合は、下の「Rコードを作成」で、生データと「やりたい事」から、そのまま実行できるRコードを作成できます（手法の自動選択つき）。外れ値（IQR法）は報告のみで、自動削除はしません。質問からの手法の自動選択はAIではなく端末内のルール処理で、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から判定し、そのまま統計エンジンで実行します。選べない・実行できない場合は、その理由を明示します。</p>' +
   '<h2>調べたいことから自動解析</h2>' +
   '<h3>ステップ1　データを取り込む</h3>' +
   '<div class="inpanel" id="qPanel">' +
@@ -2008,9 +2133,47 @@ function renderQuant(){
   '<p class="small">現在の解析対象：<b id="qCurName">未選択</b>（データの扱い：<span id="qCurMode">—</span>）</p>' +
   '<label for="qQuestion">調べたいこと</label>' +
   '<textarea id="qQuestion" rows="3" placeholder="例：群間でスコアに差があるか知りたい／年齢とスコアの相関を見たい／介入前後で変化したか知りたい"></textarea>' +
-  '<p><button type="button" class="btn" id="qAutoRun">自動で解析する</button></p>' +
+  '<p><button type="button" class="btn" id="qAutoRun">'+iconSvg("sparkles")+'自動で解析する</button></p>' +
   '<div id="qAutoOut"></div>' +
   '<div id="qAiSlot"></div>' +
+  '<h2>'+iconSvg("code")+'Rコードを作成</h2>' +
+  '<p class="small">ステップ1で取り込んだデータ（現在の解析対象）と「やりたい事」から、そのままRで実行できるコードを作成します。生データを入れて、やりたい事を書くだけで大丈夫です。手法は自動で選ぶことも、自分で選ぶこともできます。アプリ内ではRを実行しません（質的研究のRコードは「統計解析（質的研究）」画面で作成できます）。</p>' +
+  '<div class="inpanel" id="qRcPanel">' +
+  '<div id="qRcData"></div>' +
+  '<label for="qRcQ">やりたい事（調べたいこと）</label>' +
+  '<textarea id="qRcQ" rows="3" placeholder="例：群間でスコアに差があるか知りたい／年齢とスコアの相関を見たい／介入前後で変化したか知りたい"></textarea>' +
+  '<p class="small">空欄の場合は、ステップ2の「調べたいこと」欄の内容を使います。</p>' +
+  '<label>手法の選び方</label>' +
+  '<div class="chips" role="group" aria-label="Rコードの手法の選び方">' +
+  '<button type="button" data-rcmode="auto" aria-pressed="true">'+iconSvg("sparkles")+'自動で選ぶ（おすすめ）</button>' +
+  '<button type="button" data-rcmode="manual" aria-pressed="false">自分で選ぶ</button></div>' +
+  '<p class="small">「自動で選ぶ」は、自動解析と同じ端末内のルール処理で、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から手法を選びます。選択の根拠はコードの先頭と結果欄に表示されます。</p>' +
+  '<div id="qRcManual" hidden>' +
+  '<div class="row">' +
+  '<div><label for="qRcMethod">解析方法</label><select id="qRcMethod">' +
+    '<option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
+    '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
+    '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
+    '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
+    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定（2×2）</option>' +
+    '<option value="corr">Pearson相関・単回帰</option><option value="spearman">Spearman順位相関</option>' +
+    '<option value="reg">重回帰分析（最小二乗法）</option></select></div>' +
+  '<div><label for="qRcColA">変数A（数値／値）</label><select id="qRcColA"></select></div>' +
+  '<div><label for="qRcColB">変数B（数値）</label><select id="qRcColB"></select></div>' +
+  '<div><label for="qRcColG">群変数（カテゴリ）</label><select id="qRcColG"></select></div></div>' +
+  '<p class="small" id="qRcHint"></p>' +
+  '</div>' +
+  '<label>データの入れ方</label>' +
+  '<div class="chips" role="group" aria-label="Rコードへのデータの入れ方">' +
+  '<button type="button" data-rcembed="on" aria-pressed="true">データをコードに埋め込む</button>' +
+  '<button type="button" data-rcembed="off" aria-pressed="false">CSVファイルを読み込む形にする</button></div>' +
+  '<p class="small" id="qRcEmbedNote"></p>' +
+  '<p><button type="button" class="btn" id="qRcGen">'+iconSvg("code")+'Rコードを作成</button> ' +
+  '<span id="qRcAiBtn"></span>' +
+  '<button type="button" class="btn sub" id="qRcCsv">'+iconSvg("download")+'データCSVをダウンロード</button></p>' +
+  '<div id="qRcOut"></div>' +
+  '</div>' +
+  '<h3>保存済みのRコード（量的）</h3><div id="qRcList"></div>' +
   '<h2>手動で解析する</h2>' +
   '<p class="small">現在の解析対象のデータに対して、方法を自分で選んで実行します。</p>' +
   '<div class="row">' +
@@ -2026,7 +2189,7 @@ function renderQuant(){
   '<div><label for="qColB">変数B（数値）</label><select id="qColB"></select></div>' +
   '<div><label for="qColG">群変数（カテゴリ）</label><select id="qColG"></select></div></div>' +
   '<p class="small" id="qHint"></p>' +
-  '<p><button type="button" class="btn" id="qRun">解析を実行</button> ' +
+  '<p><button type="button" class="btn" id="qRun">'+iconSvg("play")+'解析を実行</button> ' +
   '<button type="button" class="btn sub" id="qCode">R／Python再現コードを生成</button></p>' +
   '<div id="qResult"></div><div id="qCodeOut"></div>' +
   '<h2>保存済み解析</h2><div id="qSavedList"></div>' +
@@ -2087,6 +2250,30 @@ function renderQuant(){
   renderDsList();
   refreshTargetSelect();
   renderSavedAnalyses();
+  /* ---- Rコード作成パネル ---- */
+  $$("[data-rcmode]", el).forEach(function(b){ b.addEventListener("click", function(){
+    rcMode = b.dataset.rcmode;
+    $$("[data-rcmode]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b? "true": "false"); });
+    var man = $("#qRcManual"); if (man) man.hidden = (rcMode!=="manual");
+    if (rcMode==="manual"){ fillRcSelects(); rcHint(); }
+  }); });
+  $$("[data-rcembed]", el).forEach(function(b){ b.addEventListener("click", function(){
+    rcEmbed = b.dataset.rcembed;
+    $$("[data-rcembed]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b? "true": "false"); });
+  }); });
+  $("#qRcMethod").addEventListener("change", rcHint);
+  $("#qRcGen").addEventListener("click", function(){ quantRGenerate(); });
+  $("#qRcCsv").addEventListener("click", function(){
+    if (!qdata){ $("#qRcOut").innerHTML = '<div class="notice warnbox">先にステップ1でデータを取り込んでください。</div>'; return; }
+    download("data.csv", datasetCsvText(), "text/csv");
+  });
+  if (typeof aiConfigured==="function" && aiConfigured()){
+    $("#qRcAiBtn").innerHTML = '<button type="button" class="btn sub" id="qRcAi">'+iconSvg("sparkles")+'AIに手法選択を相談して作成</button> ';
+    $("#qRcAi").addEventListener("click", quantRGenerateAi);
+  }
+  rcHint();
+  rcRefreshQuantPanel();
+  renderRCodeList("quant", "qRcList");
 }
 function quantHint(){
   var m = $("#qMethod").value; var hints = {
@@ -2122,6 +2309,7 @@ function afterLoad(){
   var n = $("#qCurName"), m = $("#qCurMode");
   if (n) n.textContent = qdata ? qdata.name : "未選択";
   if (m) m.textContent = qdata ? modeLabel(qdata.mode) : "—";
+  if (typeof rcRefreshQuantPanel==="function") rcRefreshQuantPanel();
 }
 function parseQuant(){
   var raw = $("#qInput").value;
@@ -2429,10 +2617,20 @@ function runAutoAnalysis(){
   navCard.innerHTML = '<h3 style="margin-top:0">この解析結果から下書きを作る</h3>' +
     '<p class="small">保存した解析結果が「解析結果（保存済み解析）」に選ばれた状態で、抄録作成・論文作成の画面を開きます。そのまま組み立てを実行すると、結果・方法・結論が転記されます（AI連携なしでも使えます）。</p>' +
     '<p><button type="button" class="btn" id="qToAbstract">この結果で抄録を作成</button> ' +
-    '<button type="button" class="btn sub" id="qToPaper">この結果で論文を作成</button></p>';
+    '<button type="button" class="btn sub" id="qToPaper">この結果で論文を作成</button> ' +
+    '<button type="button" class="btn sub" id="qToRcode">'+iconSvg("code")+'この解析のRコードを作成</button></p>';
   out.appendChild(navCard);
   document.getElementById("qToAbstract").addEventListener("click", function(){ gotoDraftWithAnalysis("abstract", rec.id); });
   document.getElementById("qToPaper").addEventListener("click", function(){ gotoDraftWithAnalysis("paper", rec.id); });
+  document.getElementById("qToRcode").addEventListener("click", function(){
+    var qEl = document.getElementById("qRcQ"); if (qEl) qEl.value = question;
+    rcMode = "auto";
+    $$("[data-rcmode]").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.rcmode==="auto"? "true": "false"); });
+    var man = document.getElementById("qRcManual"); if (man) man.hidden = true;
+    quantRGenerate(sel);
+    var panel = document.getElementById("qRcPanel");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   relatedPages(sel.kw, 3).then(function(hits){
     var box = $("#qAutoRefs"); if (!box) return;
     if (!hits.length){ box.innerHTML = '<p class="small">手法選択の根拠になる記述は見つかりませんでした。</p>'; return; }
@@ -2677,6 +2875,379 @@ function executeAnalysis(m, A, B, G, out){
     }
   } catch(e){ out.innerHTML = '<div class="notice warnbox">'+esc(e.message)+'</div>'; }
 }
+/* ================= Rコード作成（量的・質的 共通部品） =================
+   方針：手法・解析の種類の選択は、端末内のルール処理（自動解析と同じ
+   autoSelect）か手動選択か、AI連携時はAIの提案（検証を通った場合のみ）で決め、
+   Rコード自体は常に端末内で組み立てる。コードには列名と手法だけを使い、
+   計算した数値は入れない（数値はRで実行して得る）。作成したコードは
+   store.data.rcodes に保存し、あとから見直し・コピー・ダウンロードできる。 */
+function rStr(s){ return '"' + String(s==null? "": s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n") + '"'; }
+function rBt(name){ return "`" + String(name).replace(/`/g, "") + "`"; }
+function csvCell(v){ v = String(v==null? "": v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function datasetCsvText(){
+  if (!qdata) return "";
+  var lines = [qdata.headers.map(csvCell).join(",")];
+  qdata.rows.forEach(function(r){ lines.push(qdata.headers.map(function(_, i){ return csvCell(r[i]); }).join(",")); });
+  return lines.join("\n");
+}
+function copyCodeText(text, btn){
+  function done(){ if (btn){ var old = btn.innerHTML; btn.innerHTML = iconSvg("check") + "コピーしました"; setTimeout(function(){ btn.innerHTML = old; }, 1800); } }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ if (btn) btn.innerHTML = iconSvg("copy") + "長押しでコピーしてください"; }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+function rcodeFileName(rec){ return "Rコード_" + String(rec.title || "解析").replace(/[\\/:*?"<>|]/g, "") + ".R"; }
+function saveRCode(rec){
+  rec.id = uid(); rec.at = todayStr();
+  if (!Array.isArray(store.data.rcodes)) store.data.rcodes = [];
+  store.data.rcodes.push(rec); store.save();
+  return rec;
+}
+function showRCode(box, rec){
+  if (!box) return;
+  box.innerHTML = '<div class="card"><h3 style="margin-top:0">' + iconSvg("code") + esc(rec.title) + ' のRコード</h3>' +
+    (rec.why && rec.why.length ? '<p class="small" style="margin-bottom:.2rem">選択の根拠</p><ul class="check rc-why">' + rec.why.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join("") + '</ul>' : '') +
+    '<p class="small">対象：' + esc(rec.sourceName || "") + ' ／ 作成日：' + esc(rec.at || "") + (rec.question ? '<br>やりたい事：' + esc(rec.question) : '') + '</p>' +
+    '<label>Rコード（このままRで実行できます）</label>' +
+    '<textarea class="rc-code" readonly rows="18">' + esc(rec.code) + '</textarea>' +
+    '<p><button type="button" class="btn" data-rcact="copy">' + iconSvg("copy") + 'コピーする</button> ' +
+    '<button type="button" class="btn sub" data-rcact="dl">' + iconSvg("download") + '.Rファイルでダウンロード</button></p>' +
+    '<p class="small">使い方：RStudioで新しいスクリプトを開いて貼り付けるか、ダウンロードした .R ファイルをRStudioで開いて実行してください。パッケージが未導入の場合は、コード先頭の install.packages の行（# を外す）を一度だけ実行してください。このコードは「保存済みのRコード」にも残ります。</p></div>';
+  $$("[data-rcact]", box).forEach(function(b){ b.addEventListener("click", function(){
+    if (b.dataset.rcact === "copy") copyCodeText(rec.code, b);
+    else download(rcodeFileName(rec), rec.code, "text/plain");
+  }); });
+}
+function renderRCodeList(kind, boxId){
+  var box = document.getElementById(boxId); if (!box) return;
+  var items = (store.data.rcodes || []).filter(function(r){ return r.kind === kind; }).slice().reverse();
+  box.innerHTML = items.length ? items.map(function(r){
+    return '<div class="listitem"><span class="grow"><b>' + esc(r.title) + '</b>（' + esc(r.at || "") + '）<br>' +
+      '<span class="small">対象：' + esc(r.sourceName || "") + (r.question ? '<br>やりたい事：' + esc(r.question) : '') + '</span></span>' +
+      '<button type="button" class="btn sub sm" data-rcview="' + r.id + '">コードを見る</button>' +
+      '<button type="button" class="btn ghost sm" data-rcdel="' + r.id + '">' + iconSvg("trash") + '削除</button></div>' +
+      '<div id="rcView-' + r.id + '" style="display:none"></div>';
+  }).join("") : '<p class="small">保存済みのRコードはまだありません。「Rコードを作成」を押すと、ここに残ります。</p>';
+  $$("[data-rcview]", box).forEach(function(b){ b.addEventListener("click", function(){
+    var rec = (store.data.rcodes || []).filter(function(x){ return x.id === b.dataset.rcview; })[0]; if (!rec) return;
+    var v = document.getElementById("rcView-" + rec.id);
+    if (v.style.display === "none"){ showRCode(v, rec); v.style.display = "block"; b.textContent = "閉じる"; }
+    else { v.style.display = "none"; b.textContent = "コードを見る"; }
+  }); });
+  $$("[data-rcdel]", box).forEach(function(b){ b.addEventListener("click", function(){
+    store.data.rcodes = (store.data.rcodes || []).filter(function(x){ return x.id !== b.dataset.rcdel; });
+    store.save(); renderRCodeList(kind, boxId);
+  }); });
+}
+/* ---- 量的：選択内容（手法・列）から、そのまま実行できるRスクリプトを組み立てる ---- */
+function buildQuantRCode(sel, question){
+  var H = qdata.headers, m = sel.method;
+  var A = H[sel.A], B = H[sel.B], G = H[sel.G];
+  var need = ["readr"];
+  if (["welch","mw","anova","kruskal","chi2"].indexOf(m) >= 0) need.push("effectsize");
+  if (["welch","mw","corr"].indexOf(m) >= 0) need.push("ggplot2");
+  var L = [];
+  L.push("# ============================================================");
+  L.push("# 統計解析 Rコード：" + METHOD_LABELS[m]);
+  L.push("# 作成日：" + todayStr() + "（医学研究支援アプリで生成）");
+  L.push("# 対象データ：" + qdata.name + "（" + qdata.rows.length + "行 × " + H.length + "列）");
+  L.push("# データの扱い：" + modeLabel(qdata.mode));
+  if (question) L.push("# やりたい事：" + String(question).replace(/\n/g, " "));
+  if (sel.why && sel.why.length){ L.push("# 手法の選択理由："); sel.why.forEach(function(w){ L.push("#   - " + w); }); }
+  L.push("# ※ このコードはR（RStudio等）で実行するためのものです。アプリ内ではRを実行していません。");
+  L.push("# ============================================================");
+  L.push("");
+  L.push("# ---- 0. パッケージの準備（初回だけ、先頭の # を外して実行） ----");
+  L.push("# install.packages(c(" + need.map(function(p){ return '"' + p + '"'; }).join(", ") + "))");
+  need.forEach(function(p){ L.push("library(" + p + ")"); });
+  L.push("");
+  L.push("# ---- 1. データの読み込み ----");
+  if (sel.embed){
+    L.push("# データはこのコードに埋め込まれています（アプリで取り込んだ内容そのままです）。");
+    L.push("df <- read.csv(text = " + rStr(datasetCsvText()) + ", stringsAsFactors = FALSE,");
+    L.push('               na.strings = c("", "NA", "N/A", "null", "-"))');
+  } else {
+    L.push("# アプリの「データCSVをダウンロード」で保存した data.csv を、");
+    L.push("# このスクリプトと同じフォルダ（作業ディレクトリ）に置いてください。");
+    L.push('df <- read_csv("data.csv", na = c("", "NA", "N/A", "null", "-"))');
+  }
+  L.push("names(df)  # 列名の確認");
+  L.push("str(df)    # 変数の型の確認");
+  L.push("head(df)");
+  L.push("");
+  L.push("# ---- 2. 前処理 ----");
+  L.push(qdata.mode === "raw"
+    ? "# アプリ側で欠測表記の統一・空行の除去・全角数字の半角化を行ったデータです。欠測は na= / na.strings で NA として読みます。"
+    : "# アプリ側でクリーニング済みとしてそのまま取り込んだデータです。欠測は na= / na.strings で NA として読みます。");
+  if (["welch","mw","anova","kruskal","chi2","fisher"].indexOf(m) >= 0) L.push("df$" + rBt(G) + " <- factor(df$" + rBt(G) + ")  # 群変数を因子にする");
+  if (m === "chi2" || m === "fisher") L.push("df$" + rBt(A) + " <- factor(df$" + rBt(A) + ")  # もう一方のカテゴリ変数も因子にする");
+  L.push("");
+  var bA = rBt(A), bB = rBt(B), bG = rBt(G);
+  if (m === "desc"){
+    L.push("# ---- 3. 記述統計 ----");
+    L.push("num_cols <- names(df)[sapply(df, is.numeric)]");
+    L.push("summary(df[, num_cols, drop = FALSE])");
+    L.push("desc_tbl <- do.call(rbind, lapply(num_cols, function(v) {");
+    L.push("  x <- df[[v]]");
+    L.push("  data.frame(variable = v, n = sum(!is.na(x)), mean = mean(x, na.rm = TRUE),");
+    L.push("             sd = sd(x, na.rm = TRUE), median = median(x, na.rm = TRUE),");
+    L.push("             q1 = quantile(x, 0.25, na.rm = TRUE), q3 = quantile(x, 0.75, na.rm = TRUE),");
+    L.push("             min = min(x, na.rm = TRUE), max = max(x, na.rm = TRUE))");
+    L.push("}))");
+    L.push("desc_tbl");
+  }
+  else if (m === "welch"){
+    L.push("# ---- 3. 群ごとの記述統計 ----");
+    L.push("aggregate(" + bA + " ~ " + bG + ", data = df,");
+    L.push("          function(x) c(n = length(x), mean = mean(x), sd = sd(x)))");
+    L.push("");
+    L.push("# ---- 4. Welchのt検定（等分散を仮定しない） ----");
+    L.push("res <- t.test(" + bA + " ~ " + bG + ", data = df)  # 既定で Welch 法");
+    L.push("res  # 平均差・95%信頼区間・t値・自由度・p値");
+    L.push("");
+    L.push("# ---- 5. 効果量 ----");
+    L.push("effectsize::cohens_d(" + bA + " ~ " + bG + ", data = df)");
+    L.push("");
+    L.push("# ---- 6. 図（任意） ----");
+    L.push("ggplot(df, aes(x = " + bG + ", y = " + bA + ")) +");
+    L.push("  geom_boxplot(outlier.shape = NA) +");
+    L.push("  geom_jitter(width = 0.15, alpha = 0.6) +");
+    L.push('  labs(x = "' + G + '", y = "' + A + '")');
+  }
+  else if (m === "paired"){
+    L.push("# ---- 3. 対応のあるt検定 ----");
+    L.push("# 差の向きは「" + B + " − " + A + "」です（アプリの計算と同じ）。");
+    L.push("res <- t.test(df$" + bB + ", df$" + bA + ", paired = TRUE)");
+    L.push("res");
+    L.push("");
+    L.push("# ---- 4. 効果量（差の平均 ÷ 差のSD） ----");
+    L.push("d <- df$" + bB + " - df$" + bA);
+    L.push("mean(d, na.rm = TRUE) / sd(d, na.rm = TRUE)  # Cohen's dz");
+    L.push("hist(d)  # 差の分布の確認");
+  }
+  else if (m === "mw"){
+    L.push("# ---- 3. 群ごとの中央値 ----");
+    L.push("aggregate(" + bA + " ~ " + bG + ", data = df,");
+    L.push("          function(x) c(n = length(x), median = median(x),");
+    L.push("                        q1 = quantile(x, 0.25), q3 = quantile(x, 0.75)))");
+    L.push("");
+    L.push("# ---- 4. Mann-Whitney U検定（Wilcoxon順位和検定） ----");
+    L.push("res <- wilcox.test(" + bA + " ~ " + bG + ", data = df, exact = FALSE)");
+    L.push("res");
+    L.push("");
+    L.push("# ---- 5. 効果量（順位双列相関） ----");
+    L.push("effectsize::rank_biserial(" + bA + " ~ " + bG + ", data = df)");
+    L.push("");
+    L.push("# ---- 6. 図（任意） ----");
+    L.push("ggplot(df, aes(x = " + bG + ", y = " + bA + ")) +");
+    L.push("  geom_boxplot(outlier.shape = NA) +");
+    L.push("  geom_jitter(width = 0.15, alpha = 0.6) +");
+    L.push('  labs(x = "' + G + '", y = "' + A + '")');
+  }
+  else if (m === "wilcoxon"){
+    L.push("# ---- 3. Wilcoxon符号付順位検定 ----");
+    L.push("# 差の向きは「" + B + " − " + A + "」です（アプリの計算と同じ）。");
+    L.push("res <- wilcox.test(df$" + bB + ", df$" + bA + ", paired = TRUE, exact = FALSE)");
+    L.push("res");
+  }
+  else if (m === "anova"){
+    L.push("# ---- 3. 群ごとの記述統計 ----");
+    L.push("aggregate(" + bA + " ~ " + bG + ", data = df,");
+    L.push("          function(x) c(n = length(x), mean = mean(x), sd = sd(x)))");
+    L.push("");
+    L.push("# ---- 4. 一元配置分散分析 ----");
+    L.push("model <- aov(" + bA + " ~ " + bG + ", data = df)");
+    L.push("summary(model)");
+    L.push("");
+    L.push("# ---- 5. 効果量と多重比較 ----");
+    L.push("effectsize::eta_squared(model)");
+    L.push("TukeyHSD(model)  # どの群間に差があるか");
+  }
+  else if (m === "kruskal"){
+    L.push("# ---- 3. 群ごとの中央値 ----");
+    L.push("aggregate(" + bA + " ~ " + bG + ", data = df,");
+    L.push("          function(x) c(n = length(x), median = median(x)))");
+    L.push("");
+    L.push("# ---- 4. Kruskal-Wallis検定 ----");
+    L.push("res <- kruskal.test(" + bA + " ~ " + bG + ", data = df)");
+    L.push("res");
+    L.push("");
+    L.push("# ---- 5. 効果量と多重比較 ----");
+    L.push("effectsize::rank_epsilon_squared(" + bA + " ~ " + bG + ", data = df)");
+    L.push("pairwise.wilcox.test(df$" + bA + ", df$" + bG + ", p.adjust.method = \"holm\")");
+  }
+  else if (m === "chi2"){
+    L.push("# ---- 3. 分割表 ----");
+    L.push("tbl <- table(df$" + bA + ", df$" + bG + ")");
+    L.push("tbl");
+    L.push("addmargins(tbl)");
+    L.push("");
+    L.push("# ---- 4. カイ二乗検定 ----");
+    L.push("res <- chisq.test(tbl, correct = FALSE)");
+    L.push("res");
+    L.push("res$expected  # 期待度数：5未満のセルが多い場合は Fisher の正確検定を検討してください");
+    L.push("");
+    L.push("# ---- 5. 効果量 ----");
+    L.push("effectsize::cramers_v(tbl)");
+  }
+  else if (m === "fisher"){
+    L.push("# ---- 3. 分割表（2×2） ----");
+    L.push("tbl <- table(df$" + bA + ", df$" + bG + ")");
+    L.push("tbl");
+    L.push("");
+    L.push("# ---- 4. Fisherの正確検定 ----");
+    L.push("res <- fisher.test(tbl)");
+    L.push("res  # p値とオッズ比・95%信頼区間");
+  }
+  else if (m === "corr"){
+    L.push("# ---- 3. Pearson相関 ----");
+    L.push("res <- cor.test(df$" + bA + ", df$" + bB + ")");
+    L.push("res  # 相関係数 r・95%信頼区間・p値");
+    L.push("");
+    L.push("# ---- 4. 単回帰 ----");
+    L.push("model <- lm(" + bB + " ~ " + bA + ", data = df)");
+    L.push("summary(model)");
+    L.push("");
+    L.push("# ---- 5. 散布図（任意） ----");
+    L.push("ggplot(df, aes(x = " + bA + ", y = " + bB + ")) +");
+    L.push("  geom_point() +");
+    L.push('  geom_smooth(method = "lm") +');
+    L.push('  labs(x = "' + A + '", y = "' + B + '")');
+  }
+  else if (m === "spearman"){
+    L.push("# ---- 3. Spearman順位相関 ----");
+    L.push("res <- cor.test(df$" + bA + ", df$" + bB + ", method = \"spearman\", exact = FALSE)");
+    L.push("res  # 順位相関係数 rho・p値");
+  }
+  else if (m === "reg"){
+    var predIdx = qdata.headers.map(function(h, i){ return i; }).filter(function(i){ return qdata.types[i] === "num" && i !== sel.A; }).slice(0, 5);
+    L.push("# ---- 3. 重回帰分析 ----");
+    if (!predIdx.length){
+      L.push("# 説明変数にできる数値変数がありません。数値変数を追加してから作成し直してください。");
+    } else {
+      L.push("# 目的変数：" + A + " ／ 説明変数：" + predIdx.map(function(i){ return H[i]; }).join("、") + "（アプリの重回帰と同じく、他の数値変数を最大5つ）");
+      L.push("model <- lm(" + bA + " ~ " + predIdx.map(function(i){ return rBt(H[i]); }).join(" + ") + ", data = df)");
+      L.push("summary(model)  # 偏回帰係数・標準誤差・t値・p値、R²・調整済みR²");
+      L.push("");
+      L.push("# ---- 4. 前提の確認 ----");
+      L.push('if (requireNamespace("car", quietly = TRUE)) car::vif(model)  # 多重共線性（VIF）');
+      L.push("par(mfrow = c(2, 2)); plot(model)  # 残差の確認");
+    }
+  }
+  L.push("");
+  L.push("# ---- 結果の記録 ----");
+  L.push("# 検定名・統計量・p値・効果量は、表示された値をそのまま論文・抄録の「結果」へ転記してください。");
+  L.push("sessionInfo()");
+  return L.join("\n");
+}
+/* ---- 量的：Rコードパネルの状態と生成 ---- */
+var rcMode = "auto", rcEmbed = "on";
+function rcRefreshQuantPanel(){
+  var st = $("#qRcData");
+  if (st){
+    if (!qdata) st.innerHTML = '<div class="notice warnbox">まだデータが取り込まれていません。先にステップ1でデータを取り込んでください（取り込むと、ここに対象データが表示されます）。</div>';
+    else st.innerHTML = '<div class="notice"><b>対象データ</b>：' + esc(qdata.name) + '（' + qdata.rows.length + '行 × ' + qdata.headers.length + '列 ／ ' + esc(modeLabel(qdata.mode)) + '）<br>列：' +
+      qdata.headers.map(function(h, i){ return esc(h) + '（' + (qdata.types[i] === "num" ? "数値" : "カテゴリ") + '）'; }).join("、") + '</div>';
+  }
+  var note = $("#qRcEmbedNote");
+  if (note){
+    if (qdata && qdata.rows.length > 300) note.textContent = "このデータは" + qdata.rows.length + "行あるため、埋め込みはできません。「CSVファイルを読み込む形」で作成し、データCSVを一緒に使ってください。";
+    else note.textContent = "埋め込むと、CSVファイルを用意しなくてもそのまま実行できます（300行まで）。埋め込まない場合は、下の「データCSVをダウンロード」で保存した data.csv をスクリプトと同じフォルダに置いてください。";
+  }
+  fillRcSelects();
+}
+function fillRcSelects(){
+  if (!qdata) return;
+  ["qRcColA", "qRcColB", "qRcColG"].forEach(function(id){
+    var sel = document.getElementById(id); if (!sel) return;
+    sel.innerHTML = qdata.headers.map(function(h, i){ return '<option value="' + i + '">' + esc(h) + '</option>'; }).join("");
+  });
+  var g = qdata.headers.findIndex(function(h, i){ return qdata.types[i] === "cat"; });
+  var gSel = document.getElementById("qRcColG"); if (g >= 0 && gSel) gSel.value = g;
+  var numsIdx = qdata.headers.map(function(h, i){ return i; }).filter(function(i){ return qdata.types[i] === "num"; });
+  var aSel = document.getElementById("qRcColA"), bSel = document.getElementById("qRcColB");
+  if (numsIdx[0] != null && aSel) aSel.value = numsIdx[0];
+  if (numsIdx[1] != null && bSel) bSel.value = numsIdx[1];
+}
+function rcHint(){
+  var mEl = document.getElementById("qRcMethod"), hEl = document.getElementById("qRcHint");
+  if (!mEl || !hEl) return;
+  var hints = {
+    desc: "全数値変数の記述統計を表示します（変数の選択は不要）。",
+    welch: "変数A＝値の列、群変数＝2群の列を選んでください。",
+    paired: "変数A・変数B＝対応する2つの数値列を選んでください。",
+    mw: "変数A＝値の列、群変数＝2群の列を選んでください。",
+    wilcoxon: "変数A・変数B＝対応する2つの数値列を選んでください。",
+    anova: "変数A＝値の列、群変数＝3群以上の列を選んでください。",
+    kruskal: "変数A＝値の列、群変数＝3群以上の列を選んでください。",
+    chi2: "変数A・群変数＝2つのカテゴリ列を選んでください（分割表を作成）。",
+    fisher: "変数A・群変数＝それぞれ2水準のカテゴリ列を選んでください（2×2分割表）。",
+    corr: "変数A・変数B＝2つの数値列を選んでください。",
+    spearman: "変数A・変数B＝2つの数値列を選んでください。",
+    reg: "変数A＝目的変数（数値）。説明変数には、データ内の他の数値変数をすべて使います（最大5つ）。"
+  };
+  hEl.textContent = hints[mEl.value] || "";
+}
+function quantRGenerate(selOverride, targetBox){
+  var out = targetBox || $("#qRcOut");
+  if (!qdata){ out.innerHTML = '<div class="notice warnbox">先にステップ1でデータを取り込んでください。</div>'; return; }
+  var question = ($("#qRcQ").value.trim() || $("#qQuestion").value.trim());
+  var sel;
+  if (selOverride) sel = selOverride;
+  else if (rcMode === "manual"){
+    sel = { method: $("#qRcMethod").value,
+      A: parseInt($("#qRcColA").value, 10), B: parseInt($("#qRcColB").value, 10), G: parseInt($("#qRcColG").value, 10),
+      why: ["手法と変数は手動で選択しました"] };
+  } else sel = autoSelect(question);
+  var full = { method: sel.method, A: sel.A, B: sel.B, G: sel.G, why: sel.why || [], embed: (rcEmbed === "on" && qdata.rows.length <= 300) };
+  var code = buildQuantRCode(full, question);
+  var rec = saveRCode({ kind: "quant", title: METHOD_LABELS[full.method], sourceName: qdata.name, question: question, why: full.why, code: code });
+  showRCode(out, rec);
+  renderRCodeList("quant", "qRcList");
+}
+/* AI連携時：手法選択だけAIに相談し、検証を通ればその選択でコードを端末内生成する */
+function quantRGenerateAi(){
+  var out = $("#qRcOut");
+  if (!qdata){ out.innerHTML = '<div class="notice warnbox">先にステップ1でデータを取り込んでください。</div>'; return; }
+  var question = ($("#qRcQ").value.trim() || $("#qQuestion").value.trim());
+  var lines = ["データの列構成（数値計算は端末側で行うため、列の要約のみを渡します）："];
+  qdata.headers.forEach(function(h, i){
+    if (qdata.types[i] === "num"){ var v = colNums(i); lines.push("- 列" + i + "「" + h + "」（数値） n=" + v.length + " 平均=" + fmt(mean(v), 2) + " SD=" + fmt(sd(v), 2) + " 歪度=" + fmt(colSkew(i), 2)); }
+    else { var lv = []; qdata.rows.forEach(function(r){ if (r[i] !== "" && lv.indexOf(r[i]) < 0) lv.push(r[i]); }); lines.push("- 列" + i + "「" + h + "」（カテゴリ） 水準数=" + lv.length + "（" + lv.slice(0, 8).join("、") + "）"); }
+  });
+  var methods = Object.keys(METHOD_LABELS).map(function(k){ return k + "＝" + METHOD_LABELS[k]; }).join(" / ");
+  var user = "研究者の質問：「" + (question || "（未入力）") + "」\n" + lines.join("\n") + "\n\n使える手法（キー＝名称）：" + methods + "\n\n最適な手法を1つ選び、必ず次のJSON形式だけを出力してください（理由はJSONのreasonの中に書くこと）：\n{\"method\":\"キー\",\"A\":列番号,\"B\":列番号,\"G\":列番号,\"reason\":\"選んだ理由\"}\nAは値・目的変数の列番号、Bは2番目の数値列、Gは群変数の列番号です。不要な場合は0としてください。統計量は自分で計算しないでください。";
+  out.innerHTML = '<p class="small">AIに手法選択を相談中…</p>';
+  aiCall(AI_SYS, user).then(function(txt){
+    var mm = /\{[\s\S]*\}/.exec(txt); var sel = null;
+    if (mm){ try { sel = JSON.parse(mm[0]); } catch(e){ sel = null; } }
+    function validIdx(v){ v = parseInt(v, 10); return (!isNaN(v) && v >= 0 && v < qdata.headers.length) ? v : null; }
+    var A = null, B = null, G = null, ok = !!(sel && METHOD_LABELS[sel.method]);
+    if (ok){
+      A = validIdx(sel.A); B = validIdx(sel.B); G = validIdx(sel.G);
+      if (["welch", "mw", "anova", "kruskal"].indexOf(sel.method) >= 0) ok = (A !== null && qdata.types[A] === "num" && G !== null && qdata.types[G] === "cat");
+      else if (["paired", "wilcoxon", "corr", "spearman"].indexOf(sel.method) >= 0) ok = (A !== null && B !== null && qdata.types[A] === "num" && qdata.types[B] === "num");
+      else if (["chi2", "fisher"].indexOf(sel.method) >= 0) ok = (A !== null && G !== null && qdata.types[A] === "cat" && qdata.types[G] === "cat");
+      else if (sel.method === "reg") ok = (A !== null && qdata.types[A] === "num");
+    }
+    if (!ok){
+      out.innerHTML = '<div class="notice warnbox">AIの提案をこのデータに適用できなかったため、ルール処理の自動選択でRコードを作成しました。</div><div id="qRcAiFallback"></div>';
+      quantRGenerate(null, document.getElementById("qRcAiFallback"));
+      return;
+    }
+    quantRGenerate({ method: sel.method, A: A || 0, B: B || 0, G: G || 0,
+      why: ["AIの提案で手法を選びました" + (sel.reason ? "：" + String(sel.reason) : ""), "コード自体は端末内で組み立てています（AIは数値を計算・変更していません）"] });
+  }).catch(function(e){
+    out.innerHTML = '<div class="notice warnbox">AIへの相談に失敗したため、ルール処理の自動選択でRコードを作成しました（理由：' + esc((e && e.message) || String(e)) + '）。</div><div id="qRcAiFallback"></div>';
+    quantRGenerate(null, document.getElementById("qRcAiFallback"));
+  });
+}
 function quantCode(){
   var out = $("#qCodeOut");
   if (!qdata){ out.innerHTML = '<div class="notice warnbox">先にデータを読み込んでください。</div>'; return; }
@@ -2772,6 +3343,7 @@ function setQualCorpus(docs, note){
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(doc).length; }, 0);
     info.innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語（'+esc(qualCorpusNote)+'）。下の「3. 解析」から実行できます。</div>';
   }
+  if (typeof qlRcRefreshStatus==="function") qlRcRefreshStatus();
 }
 function tokenizeJa(text){
   var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter("ja",{granularity:"word"}) : null;
@@ -2784,7 +3356,7 @@ function renderQual(){
   var el = $("#tab-qual"); if (el.dataset.done) return; el.dataset.done="1";
   var d = store.data.qualDict;
   el.innerHTML =
-  '<h1>統計解析（質的研究）</h1>' +
+  '<h1>'+iconSvg("messages")+'統計解析（質的研究）</h1>' +
   '<p class="small">コーパス（面接逐語録・自由記述など）をこの端末内で解析します。形態素解析は簡易実装（ブラウザの単語分割）です。本格的な解析には書き出したファイルを KH Coder でご利用ください。</p>' +
   '<h2>1. コーパス登録</h2>' +
   '<div class="inpanel" id="qlPanel">' +
@@ -2819,14 +3391,44 @@ function renderQual(){
   '<button type="button" data-qa="cooc" aria-pressed="false">共起（同一文書内）</button>' +
   '<button type="button" data-qa="sent" aria-pressed="false">感情分析（簡易辞書）</button></div>' +
   '<div class="row"><div><label for="qlKw">KWICのキーワード</label><input type="text" id="qlKw" placeholder="例：家族"></div>' +
-  '<div class="fixed"><button type="button" class="btn" id="qlRun">解析を実行</button></div></div>' +
+  '<div class="fixed"><button type="button" class="btn" id="qlRun">'+iconSvg("play")+'解析を実行</button></div></div>' +
   '<div id="qlOut"></div>' +
   '<h2>4. 書き出し</h2>' +
-  '<p><button type="button" class="btn sub" id="qlExpTxt">KH Coder用テキストをダウンロード</button> ' +
-  '<button type="button" class="btn sub" id="qlExpCsv">文書×語彙 行列CSVをダウンロード</button></p>' +
+  '<p><button type="button" class="btn sub" id="qlExpTxt">'+iconSvg("download")+'KH Coder用テキストをダウンロード</button> ' +
+  '<button type="button" class="btn sub" id="qlExpCsv">'+iconSvg("download")+'文書×語彙 行列CSVをダウンロード</button></p>' +
   '<h2>5. コーディング候補（端末内のルール処理）</h2>' +
   '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の提案</b>です。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
-  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div><div id="qlAiSlot"></div>';
+  '<p><button type="button" class="btn" id="qlCodeGen">コード候補を生成</button></p><div id="qlCodeOut"></div><div id="qlAiSlot"></div>' +
+  '<h2>6. Rコードを作成</h2>' +
+  '<p class="small">登録したコーパス（生データ）と「やりたい事」から、そのままRで実行できるコードを作成します。解析の種類は自動で選ぶことも、自分で選ぶこともできます。アプリ内ではRを実行しません（量的研究のRコードは「統計解析（量的研究）」画面で作成できます）。</p>' +
+  '<div class="inpanel" id="qlRcPanel">' +
+  '<div id="qlRcData"></div>' +
+  '<label for="qlRcQ">やりたい事</label>' +
+  '<textarea id="qlRcQ" rows="3" placeholder="例：よく出る語を知りたい／語と語のつながり（共起）を見たい／「家族」という語の使われ方を文脈で見たい／文章の感情の傾向を見たい"></textarea>' +
+  '<label>解析の種類の選び方</label>' +
+  '<div class="chips" role="group" aria-label="Rコードの解析の種類の選び方">' +
+  '<button type="button" data-qlrcmode="auto" aria-pressed="true">'+iconSvg("sparkles")+'自動で選ぶ（おすすめ）</button>' +
+  '<button type="button" data-qlrcmode="manual" aria-pressed="false">自分で選ぶ</button></div>' +
+  '<p class="small">「自動で選ぶ」は、「やりたい事」のキーワードから解析の種類を選ぶ端末内のルール処理です。選択の根拠はコードの先頭と結果欄に表示されます。</p>' +
+  '<div id="qlRcManual" hidden>' +
+  '<div class="row"><div><label for="qlRcType">解析の種類</label><select id="qlRcType">' +
+  '<option value="freq">頻出語リスト</option><option value="kwic">KWIC（キーワードの文脈）</option>' +
+  '<option value="cooc">共起（同一文書内）</option><option value="sent">感情分析（簡易辞書）</option>' +
+  '<option value="dtm">文書×語彙行列と発展分析（対応分析・クラスター）</option></select></div></div>' +
+  '</div>' +
+  '<div class="row"><div><label for="qlRcKw">KWICのキーワード（KWICを選んだとき）</label><input type="text" id="qlRcKw" placeholder="例：家族"></div></div>' +
+  '<label>コーパスの入れ方（KWIC・感情分析のとき）</label>' +
+  '<div class="chips" role="group" aria-label="Rコードへのコーパスの入れ方">' +
+  '<button type="button" data-qlrcembed="on" aria-pressed="true">コーパスをコードに埋め込む</button>' +
+  '<button type="button" data-qlrcembed="off" aria-pressed="false">テキストファイルを読み込む形にする</button></div>' +
+  '<p class="small">頻出語・共起・行列のコードは、アプリが出力する「文書×語彙 行列CSV」を読み込む形で作成します（語の切り分けがアプリと同じになり、結果が一致します）。本格的な形態素解析が必要な場合は、コード内の注記（KH Coder／RMeCab）をご覧ください。</p>' +
+  '<p><button type="button" class="btn" id="qlRcGen">'+iconSvg("code")+'Rコードを作成</button> ' +
+  '<span id="qlRcAiBtn"></span>' +
+  '<button type="button" class="btn sub" id="qlRcTxtDl">'+iconSvg("download")+'コーパスをダウンロード</button> ' +
+  '<button type="button" class="btn sub" id="qlRcCsvDl">'+iconSvg("download")+'行列CSVをダウンロード</button></p>' +
+  '<div id="qlRcOut"></div>' +
+  '</div>' +
+  '<h3>保存済みのRコード（質的）</h3><div id="qlRcList"></div>';
   var mode = "freq";
   $$("[data-qa]", el).forEach(function(b){ b.addEventListener("click", function(){ mode = b.dataset.qa; $$("[data-qa]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); }); });
   $("#qlSample").addEventListener("click", function(){
@@ -2847,6 +3449,7 @@ function renderQual(){
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
     var chTotal = qualDocs.join("").length;
     $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total+' 語・合計 '+chTotal.toLocaleString()+'字（辞書適用後／'+qualCorpusNote+'）。下の「3. 解析」から実行できます。</div>';
+    qlRcRefreshStatus();
   });
   ipInit("ql", { onAdd: function(item){
       var ta = $("#qlText");
@@ -2877,6 +3480,7 @@ function renderQual(){
       var total2 = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
       var chars2 = qualDocs.join("").length;
       $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total2+' 語・合計 '+chars2.toLocaleString()+'字（'+esc(qualCorpusNote)+'）。下の「3. 解析」から実行できます。</div>';
+      qlRcRefreshStatus();
     });
   });
   if (qualDocs.length){
@@ -3029,6 +3633,246 @@ function renderQual(){
       });
     }
     renderCodes();
+  });
+  /* ---- Rコード作成パネル（質的） ---- */
+  $$("[data-qlrcmode]", el).forEach(function(b){ b.addEventListener("click", function(){
+    qlRcMode = b.dataset.qlrcmode;
+    $$("[data-qlrcmode]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b? "true": "false"); });
+    var man = $("#qlRcManual"); if (man) man.hidden = (qlRcMode!=="manual");
+  }); });
+  $$("[data-qlrcembed]", el).forEach(function(b){ b.addEventListener("click", function(){
+    qlRcEmbed = b.dataset.qlrcembed;
+    $$("[data-qlrcembed]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b? "true": "false"); });
+  }); });
+  $("#qlRcGen").addEventListener("click", function(){ qualRGenerate(); });
+  $("#qlRcTxtDl").addEventListener("click", function(){
+    if (!qualDocs.length){ $("#qlRcOut").innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
+    var b = document.getElementById("qlExpTxt"); if (b) b.click();
+  });
+  $("#qlRcCsvDl").addEventListener("click", function(){
+    if (!qualDocs.length){ $("#qlRcOut").innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
+    var b = document.getElementById("qlExpCsv"); if (b) b.click();
+  });
+  if (typeof aiConfigured==="function" && aiConfigured()){
+    $("#qlRcAiBtn").innerHTML = '<button type="button" class="btn sub" id="qlRcAi">'+iconSvg("sparkles")+'AIに解析の種類を相談して作成</button> ';
+    $("#qlRcAi").addEventListener("click", qualRGenerateAi);
+  }
+  qlRcRefreshStatus();
+  renderRCodeList("qual", "qlRcList");
+}
+/* ================= Rコード作成（質的研究） =================
+   頻出語・共起・行列は、アプリが出力する文書×語彙行列CSV（アプリと同じ
+   単語分割・辞書適用後の行列）をRで読み込む形にし、アプリの結果と一致させる。
+   KWIC・感情分析はコーパス本文そのものを対象にするため、埋め込み／
+   テキストファイル読み込みの2形を用意する。 */
+var QL_RC_LABELS = { freq: "頻出語リスト", kwic: "KWIC（キーワード文脈表示）", cooc: "共起（同一文書内）", sent: "感情分析（簡易辞書）", dtm: "文書×語彙行列と発展分析" };
+var qlRcMode = "auto", qlRcEmbed = "on";
+function qlRcRefreshStatus(){
+  var st = document.getElementById("qlRcData"); if (!st) return;
+  if (!qualDocs.length){ st.innerHTML = '<div class="notice warnbox">まだコーパスが登録されていません。先に「1. コーパス登録」でテキストを登録してください。</div>'; return; }
+  var chars = qualDocs.join("").length;
+  st.innerHTML = '<div class="notice"><b>対象コーパス</b>：' + qualDocs.length + '文書・合計 ' + chars.toLocaleString() + '字' + (qualCorpusNote ? '（' + esc(qualCorpusNote) + '）' : '') + '</div>';
+}
+function qualAutoSelect(question){
+  var q = question || "", why = [];
+  if (/共起|ネットワーク|つながり|関係図|結びつき/.test(q)){ why.push("やりたい事に「共起・ネットワーク」の意図が読み取れるため"); return { type: "cooc", why: why }; }
+  if (/KWIC|文脈|使われ方|用例|前後/.test(q)){ why.push("やりたい事に「文脈・使われ方」の意図が読み取れるため"); return { type: "kwic", why: why }; }
+  if (/感情|肯定|否定|ポジティブ|ネガティブ|気持ち|心理/.test(q)){ why.push("やりたい事に「感情」の意図が読み取れるため"); return { type: "sent", why: why }; }
+  if (/行列|対応分析|クラスタ|KH ?Coder|分類|マップ/.test(q)){ why.push("やりたい事に「行列・対応分析・分類」の意図が読み取れるため"); return { type: "dtm", why: why }; }
+  if (/頻出|多い|よく出る|出てくる語|ランキング|ワードクラウド|単語|語彙|頻度/.test(q)){ why.push("やりたい事に「頻出語」の意図が読み取れるため"); return { type: "freq", why: why }; }
+  why.push("解析の種類が読み取れないため、まず全体像を把握する頻出語リストを選んだ");
+  return { type: "freq", why: why };
+}
+function buildQualRCode(sel, question){
+  var totalChars = qualDocs.join("").length;
+  var L = [];
+  L.push("# ============================================================");
+  L.push("# 質的解析 Rコード：" + QL_RC_LABELS[sel.type]);
+  L.push("# 作成日：" + todayStr() + "（医学研究支援アプリで生成）");
+  L.push("# 対象コーパス：" + qualDocs.length + "文書・合計 " + totalChars + "字" + (qualCorpusNote ? "（" + qualCorpusNote + "）" : ""));
+  if (question) L.push("# やりたい事：" + String(question).replace(/\n/g, " "));
+  if (sel.why && sel.why.length){ L.push("# 解析の種類の選択理由："); sel.why.forEach(function(w){ L.push("#   - " + w); }); }
+  L.push("# ※ このコードはR（RStudio等）で実行するためのものです。アプリ内ではRを実行していません。");
+  L.push("# ============================================================");
+  L.push("");
+  var needsGgplot = (sel.type === "freq");
+  L.push("# ---- 0. パッケージの準備（初回だけ、先頭の # を外して実行） ----");
+  if (needsGgplot){ L.push('# install.packages("ggplot2")'); L.push("library(ggplot2)"); L.push(""); }
+  else { L.push("# このコードは追加パッケージなし（基本機能だけ）で実行できます。"); L.push(""); }
+  if (sel.type === "freq" || sel.type === "cooc" || sel.type === "dtm"){
+    L.push("# ---- 1. 文書×語彙行列の読み込み ----");
+    L.push("# アプリの「行列CSVをダウンロード」で保存した doc_term_matrix.csv を、");
+    L.push("# このスクリプトと同じフォルダ（作業ディレクトリ）に置いてください。");
+    L.push("# 行列はアプリと同じ単語分割・辞書（除外語・同義語）適用後のものなので、");
+    L.push("# アプリの解析結果と一致します。本格的な形態素解析を行う場合は、");
+    L.push("# KH Coder や RMeCab で作った行列に差し替えてください。");
+    L.push('dtm <- read.csv("doc_term_matrix.csv", check.names = FALSE)');
+    L.push("m <- as.matrix(dtm[, -1])  # 1列目は文書番号");
+    L.push("rownames(m) <- dtm[, 1]");
+    L.push("dim(m)  # 文書数 × 語彙数");
+    L.push("");
+  } else {
+    L.push("# ---- 1. コーパスの読み込み ----");
+    if (sel.embed){
+      L.push("# コーパスはこのコードに埋め込まれています（アプリに登録した文書そのままです）。");
+      L.push("texts <- c(");
+      qualDocs.forEach(function(d, i){ L.push("  " + rStr(d) + (i < qualDocs.length - 1 ? "," : "")); });
+      L.push(")");
+    } else {
+      L.push("# アプリの「コーパスをダウンロード」で保存した khcoder_corpus.txt を、");
+      L.push("# このスクリプトと同じフォルダ（作業ディレクトリ）に置いてください。");
+      L.push("# ファイルは「空行区切り」で文書が分かれています。");
+      L.push('raw <- paste(readLines("khcoder_corpus.txt", encoding = "UTF-8"), collapse = "\\n")');
+      L.push('texts <- strsplit(raw, "\\n\\n", fixed = TRUE)[[1]]');
+      L.push("texts <- trimws(texts)");
+      L.push("texts <- texts[nzchar(texts)]");
+    }
+    L.push("length(texts)  # 文書数");
+    L.push("");
+  }
+  if (sel.type === "freq"){
+    L.push("# ---- 2. 頻出語リスト ----");
+    L.push("freq <- sort(colSums(m), decreasing = TRUE)");
+    L.push("docfreq <- colSums(m > 0)  # 各語が現れた文書数");
+    L.push("freq_tbl <- data.frame(word = names(freq), count = as.integer(freq),");
+    L.push("                       docs = as.integer(docfreq[names(freq)]))");
+    L.push("head(freq_tbl, 50)  # 上位50語");
+    L.push("");
+    L.push("# ---- 3. 上位20語の棒グラフ（任意） ----");
+    L.push("top20 <- head(freq_tbl, 20)");
+    L.push("top20$word <- factor(top20$word, levels = rev(top20$word))");
+    L.push("ggplot(top20, aes(x = word, y = count)) +");
+    L.push("  geom_col() + coord_flip() +");
+    L.push('  labs(x = NULL, y = "出現回数")');
+  }
+  else if (sel.type === "cooc"){
+    L.push("# ---- 2. 共起（同一文書内）の集計 ----");
+    L.push("b <- (m > 0) * 1  # 文書ごとに「語がある=1／ない=0」");
+    L.push("co <- t(b) %*% b  # 語×語の共起文書数");
+    L.push("diag(co) <- 0");
+    L.push("idx <- which(upper.tri(co) & co >= 2, arr.ind = TRUE)");
+    L.push("cooc_tbl <- data.frame(word1 = rownames(co)[idx[, 1]],");
+    L.push("                       word2 = colnames(co)[idx[, 2]],");
+    L.push("                       docs = as.integer(co[idx]))");
+    L.push("cooc_tbl <- cooc_tbl[order(-cooc_tbl$docs), ]");
+    L.push("head(cooc_tbl, 40)  # 共起の多いペア（アプリと同じ基準：2文書以上）");
+    L.push("");
+    L.push("# ---- 3. 共起ネットワーク図（任意・igraph が必要） ----");
+    L.push('# if (requireNamespace("igraph", quietly = TRUE)) {');
+    L.push("#   g <- igraph::graph_from_data_frame(head(cooc_tbl, 30), directed = FALSE)");
+    L.push("#   plot(g, vertex.size = 8, vertex.label.cex = 0.8)");
+    L.push("# }");
+  }
+  else if (sel.type === "kwic"){
+    var kw = sel.keyword || "家族";
+    L.push("# ---- 2. KWIC（キーワードの前後の文脈） ----");
+    L.push("keyword <- " + rStr(kw) + (sel.keyword ? "  # キーワード" : "  # キーワード：対象の語に書き換えてください"));
+    L.push("window <- 30  # 前後に表示する文字数（アプリと同じ）");
+    L.push("hits <- list()");
+    L.push("for (i in seq_along(texts)) {");
+    L.push("  pos <- gregexpr(keyword, texts[i], fixed = TRUE)[[1]]");
+    L.push("  if (pos[1] == -1) next");
+    L.push("  for (p in pos) {");
+    L.push("    before <- substr(texts[i], max(1, p - window), p - 1)");
+    L.push("    after  <- substr(texts[i], p + nchar(keyword), p + nchar(keyword) + window)");
+    L.push("    hits[[length(hits) + 1]] <- data.frame(doc = i,");
+    L.push('      context = paste0(before, "【", keyword, "】", after))');
+    L.push("  }");
+    L.push("}");
+    L.push("kwic_tbl <- if (length(hits)) do.call(rbind, hits) else data.frame()");
+    L.push("nrow(kwic_tbl)  # ヒット件数");
+    L.push("head(kwic_tbl, 60)  # アプリと同じく最大60件まで表示");
+  }
+  else if (sel.type === "sent"){
+    L.push("# ---- 2. 感情分析（簡易辞書による語の出現数） ----");
+    L.push("# 辞書はアプリ内蔵の簡易辞書と同じ語を使います。文脈は考慮しません。");
+    L.push('POS <- c("楽しい", "嬉しい", "安心", "前向き", "支え", "励まし", "安定", "軽くなった", "希望", "感謝", "良くなった", "改善")');
+    L.push('NEG <- c("不安", "痛み", "つらい", "心配", "申し訳", "眠れない", "困難", "悪化", "恐怖", "孤独", "疲れ", "悩み")');
+    L.push("count_fixed <- function(text, w) {");
+    L.push("  mm <- gregexpr(w, text, fixed = TRUE)[[1]]");
+    L.push("  if (mm[1] == -1) 0L else length(mm)");
+    L.push("}");
+    L.push("sent_tbl <- data.frame(");
+    L.push("  doc = seq_along(texts),");
+    L.push("  positive = sapply(texts, function(t) sum(sapply(POS, function(w) count_fixed(t, w)))),");
+    L.push("  negative = sapply(texts, function(t) sum(sapply(NEG, function(w) count_fixed(t, w))))");
+    L.push(")");
+    L.push("sent_tbl$score <- sent_tbl$positive - sent_tbl$negative");
+    L.push('sent_tbl$head <- substr(texts, 1, 60)  # 文書の冒頭（確認用）');
+    L.push("sent_tbl");
+  }
+  else if (sel.type === "dtm"){
+    L.push("# ---- 2. 行列の確認と保存 ----");
+    L.push("m[1:min(5, nrow(m)), 1:min(10, ncol(m)), drop = FALSE]");
+    L.push('write.csv(m, "doc_term_matrix_check.csv")  # 確認用に書き出す場合');
+    L.push("");
+    L.push("# ---- 3. 対応分析（任意・ca パッケージが必要） ----");
+    L.push('# if (requireNamespace("ca", quietly = TRUE)) {');
+    L.push("#   fit <- ca::ca(m)");
+    L.push("#   plot(fit)  # 文書と語の位置関係（対応分析マップ）");
+    L.push("# }");
+    L.push("");
+    L.push("# ---- 4. 階層的クラスター分析（任意） ----");
+    L.push("# 文書同士の近さでグループに分けます。語が多すぎる場合は頻出語に絞ります。");
+    L.push("freq_all <- sort(colSums(m), decreasing = TRUE)");
+    L.push("m_sub <- m[, names(head(freq_all, 100)), drop = FALSE]");
+    L.push("hc <- hclust(dist(m_sub))");
+    L.push("plot(hc)  # デンドログラム");
+  }
+  L.push("");
+  L.push("# ---- 結果の記録 ----");
+  L.push("# 数値や語のリストは、表示された内容をそのまま研究記録・論文の方法／結果へ転記してください。");
+  L.push("sessionInfo()");
+  return L.join("\n");
+}
+function qualRGenerate(selOverride, targetBox){
+  var out = targetBox || $("#qlRcOut");
+  if (!qualDocs.length){ out.innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
+  var question = $("#qlRcQ").value.trim();
+  var sel;
+  if (selOverride) sel = selOverride;
+  else if (qlRcMode === "manual") sel = { type: $("#qlRcType").value, why: ["解析の種類は手動で選択しました"] };
+  else sel = qualAutoSelect(question);
+  var full = { type: sel.type, why: sel.why || [], keyword: sel.keyword || "", embed: false };
+  if (full.type === "kwic" && !full.keyword){
+    var kwIn = $("#qlRcKw").value.trim() || $("#qlKw").value.trim();
+    var quoted = /「([^」]{1,20})」/.exec(question);
+    full.keyword = kwIn || (quoted ? quoted[1] : "");
+    if (full.keyword) full.why = full.why.concat(["キーワードは「" + full.keyword + "」を使います"]);
+  }
+  if (full.type === "kwic" || full.type === "sent"){
+    full.embed = (qlRcEmbed === "on" && qualDocs.join("").length <= 30000);
+    if (qlRcEmbed === "on" && !full.embed) full.why = full.why.concat(["コーパスが大きいため、埋め込みではなくテキストファイルを読み込む形にしました"]);
+  }
+  var code = buildQualRCode(full, question);
+  var rec = saveRCode({ kind: "qual", title: QL_RC_LABELS[full.type], sourceName: "コーパス（" + qualDocs.length + "文書）", question: question, why: full.why, code: code });
+  showRCode(out, rec);
+  renderRCodeList("qual", "qlRcList");
+}
+/* AI連携時：解析の種類だけAIに相談し、検証を通ればその種類でコードを端末内生成する */
+function qualRGenerateAi(){
+  var out = $("#qlRcOut");
+  if (!qualDocs.length){ out.innerHTML = '<div class="notice warnbox">先にコーパスを登録してください。</div>'; return; }
+  var question = $("#qlRcQ").value.trim();
+  var freq = {};
+  qualDocs.forEach(function(doc){ tokenizeJa(doc).forEach(function(w){ if (w.length >= 2) freq[w] = (freq[w] || 0) + 1; }); });
+  var top = Object.keys(freq).sort(function(a, b){ return freq[b] - freq[a]; }).slice(0, 20).map(function(w){ return w + "（" + freq[w] + "回）"; }).join("、");
+  var types = Object.keys(QL_RC_LABELS).map(function(k){ return k + "＝" + QL_RC_LABELS[k]; }).join(" / ");
+  var user = "研究者のやりたい事：「" + (question || "（未入力）") + "」\nコーパス：" + qualDocs.length + "文書・合計 " + qualDocs.join("").length + "字\n頻出語（端末で集計）：" + top + "\n\n使える解析の種類（キー＝名称）：" + types + "\n\n最適な種類を1つ選び、必ず次のJSON形式だけを出力してください：\n{\"type\":\"キー\",\"keyword\":\"KWICの場合のキーワード（なければ空）\",\"reason\":\"選んだ理由\"}\nコーパスの内容を新たに作らないでください。";
+  out.innerHTML = '<p class="small">AIに解析の種類を相談中…</p>';
+  aiCall(AI_SYS, user).then(function(txt){
+    var mm = /\{[\s\S]*\}/.exec(txt); var sel = null;
+    if (mm){ try { sel = JSON.parse(mm[0]); } catch(e){ sel = null; } }
+    if (!sel || !QL_RC_LABELS[sel.type]){
+      out.innerHTML = '<div class="notice warnbox">AIの提案を適用できなかったため、ルール処理の自動選択でRコードを作成しました。</div><div id="qlRcAiFallback"></div>';
+      qualRGenerate(null, document.getElementById("qlRcAiFallback"));
+      return;
+    }
+    qualRGenerate({ type: sel.type, keyword: sel.keyword ? String(sel.keyword).slice(0, 40) : "",
+      why: ["AIの提案で解析の種類を選びました" + (sel.reason ? "：" + String(sel.reason) : ""), "コード自体は端末内で組み立てています"] });
+  }).catch(function(e){
+    out.innerHTML = '<div class="notice warnbox">AIへの相談に失敗したため、ルール処理の自動選択でRコードを作成しました（理由：' + esc((e && e.message) || String(e)) + '）。</div><div id="qlRcAiFallback"></div>';
+    qualRGenerate(null, document.getElementById("qlRcAiFallback"));
   });
 }
 </script>
@@ -3425,7 +4269,7 @@ var el = $("#tab-"+cfg.tab);
 if (el.dataset.done){ if (cfg.autoKind && AUTO_PANEL_REFRESH[cfg.tab]) AUTO_PANEL_REFRESH[cfg.tab](); return; }
 el.dataset.done="1";
 el.innerHTML =
-'<h1>'+cfg.heading+'</h1>' +
+'<h1>'+iconSvg(cfg.tab==="paper"? "pen": "fileText")+' '+cfg.heading+'</h1>' +
 '<div class="notice">自動組み立てはAIではなく端末内のルール処理（テンプレート）です。保存済みの資料から数値をそのまま転記し、ない項目は「未記載」と明示して創作しません。教科書は書き方の土台としてのみ使い、本文の根拠として引用しません（参考文献に入るのは引用文献スロットで選んだ文献だけです）。</div>' +
 (cfg.autoKind? '<div class="card" id="'+cfg.tab+'Auto"></div>' : '') +
 '<div class="row"><div><label for="'+cfg.tab+'Sel">保存済みの下書き</label><select id="'+cfg.tab+'Sel"></select></div>' +
@@ -4128,7 +4972,7 @@ sections:[ {key:"intro",label:"背景・目的"}, {key:"methods",label:"方法"}
 function renderProof(){
 var el = $("#tab-proof"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
-'<h1>添削</h1>' +
+'<h1>'+iconSvg("spellCheck")+'添削</h1>' +
 '<div class="notice">端末内のルール処理で、<b>文章</b>（一文の長さ・主語と述語の対応・文末や接続詞の繰り返し・文体・推量表現の多用）、<b>内容</b>（目的・対象・期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、因果表現の言い過ぎ）、<b>体裁</b>（見出し・段落・字下げ・括弧の対応・図表番号・引用形式・日付や単位の表記）、<b>表記</b>（表記ゆれ・誤字・句読点）を点検します。加えて、査読で実際に見られる<b>学術水準の点検</b>（p=0.000の誤表記・p値の実測値での記載・平均値への標準偏差の併記・効果の大きさと95%信頼区間の有無・結論と結果の数値の整合・小数桁の統一・統計ソフト名と有意水準の記載・「有意傾向」の曖昧な表現・結果と考察の混在・考察での新規数値・対象者数と解析対象者数の食い違い・研究の限界・利益相反の開示・先行研究への引用）も行います。論文・抄録の画面には、報告ガイドラインに沿って必須要素の不足を点検する「投稿前チェック」もあります。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。<b>数値・統計量は絶対に変更しません</b>（数字の並びが変わる提案は自動で除外されます）。AI連携を設定している場合は、下のAIモードでも同じ観点（文章・内容・体裁）で点検できます。</div>' +
 '<p style="margin:.6rem 0 .1rem"><b>点検する観点</b>（押して切り替えられます）</p>' +
 '<div class="chips" id="pfScope" role="group" aria-label="添削の観点">' +
@@ -4646,8 +5490,8 @@ pfSaved.addEventListener("change", function(){
 function renderPres(){
 var el = $("#tab-pres"); if (el.dataset.done) return; el.dataset.done="1";
 el.innerHTML =
-'<h1>発表資料</h1>' +
-'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
+'<h1>'+iconSvg("presentation")+'発表資料</h1>' +
+'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。<b>図表も一緒に作成します</b>：抄録・原稿だけの場合は、その文章から読み取れる範囲（対象者の流れ図、結果に書かれた群別の平均値の棒グラフ、主要数値の表）を作り、解析データ（保存済み解析・データセット、または下の資料欄に追加したExcel／CSVの表）を選んだ場合は、そのデータから記述統計の表・群比較の棒グラフと表・散布図などを解析の種類に合わせて作ります。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは色を絞り値を直接表示）で配置し、本文は1枚に要点のみに絞ります。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
 '<div class="formgrid c3"><div><label for="prKind">種別</label><select id="prKind"><option value="slide">スライド</option><option value="poster">ポスター</option></select></div>' +
 '<div><label for="prSize">サイズ</label><select id="prSize"></select></div>' +
 '<div><label for="prSrc">元の下書き</label><select id="prSrc"></select></div></div>' +
@@ -4660,6 +5504,9 @@ el.innerHTML =
 '<div class="formgrid c2" id="prSlideOpts"><div><label for="prSlides">スライド枚数</label><input type="number" id="prSlides" min="3" max="30" step="1" value="11"></div>' +
 '<div><label for="prMinutes">発表時間（分）</label><input type="number" id="prMinutes" min="1" max="60" step="1" value="10"></div></div>' +
 '<p class="small fieldhint" id="prTimeHint" aria-live="polite"></p>' +
+'<div class="formgrid c2"><div><label for="prFigSrc">図表の材料（解析データ）</label><select id="prFigSrc"></select></div>' +
+'<div><label for="prFigMode">図表の入れ方</label><select id="prFigMode"><option value="auto">自動で入れる（推奨）</option><option value="off">図表を入れない（文章のみ）</option></select></div></div>' +
+'<p class="small fieldhint">解析データを選ぶと、そのデータから計算した図表（記述統計の表・群比較の棒グラフと表・散布図など）を入れます。選ばない場合は、抄録・原稿の文章から読み取れる範囲で図表を作ります。下の資料欄にExcel／CSVの表データを追加した場合も、その表から図表を作ります（スライド・ポスター共通）。</p>' +
 ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
 '<p><button type="button" class="btn" id="prGen">保存済みの下書きから構成案を作成</button> ' +
 '<button type="button" class="btn sub" id="prGenPaste">追加した資料から構成案を作成</button></p><div id="prOut"></div><div id="prAiSlot"></div>' +
@@ -4824,18 +5671,478 @@ if (label==="謝辞・利益相反") return "謝辞と利益相反の開示を�
 if (label==="質疑応答") return "質疑応答の時間です。質問への回答は、資料に記載のある範囲で答えます。";
 return "このスライドの要点を説明します。";
 }
-function makeNote(label, body){
+function makeNote(label, body, hasFig){
 var g = noteGuide(label);
+if (hasFig) g += "このスライドには図表があります。まず図表全体が何を比べているかを一言で示し、聴衆が図表を読む時間を数秒とってから、主要な値とp値を読み上げます。";
 var b = (body||"").replace(/\s+/g, " ").trim();
 if (!b || b==="未記載") return g + "\nこのスライドの内容は未記載です。発表前に要点を書き足してください。";
 if (b.length>300) b = b.slice(0, 300) + "…";
 return g + "\n伝える内容：" + b;
 }
+/* ================= 図表エンジン（スライド／ポスター共通） =================
+   図表の数値は、(1)抄録・原稿の文章に書かれた数値、(2)解析データから端末内の
+   計算で得た数値、のどちらかだけを使う（新しい数値は作らない）。
+   体裁は学術発表の標準に合わせる：解析の種類で図表を選ぶ（記述統計は表、
+   群比較は棒グラフ＋表、相関は散布図、カテゴリ同士は分割表）、表の題は表の上・
+   図の題は図の下、表は縦線なし・項目間の横線なし、グラフは枠・影・
+   グラデーションなしで色を絞り、値を直接表示し、誤差範囲（SD）・n・
+   検定名・p値を併記する。項目が多い場合は上位に絞る。 */
+function prParseTable(text){
+var lines = String(text||"").replace(/\r\n?/g,"\n").split("\n").filter(function(l){ return l.trim()!==""; });
+if (lines.length<3) return null;
+var delim = lines.some(function(l){ return l.indexOf("\t")>=0; })? "\t": ",";
+var grid = lines.map(function(l){ return l.split(delim).map(function(c){ return c.trim(); }); });
+var ncol = grid[0].length;
+if (ncol<2) return null;
+var headers = grid[0].map(function(h,i){ return h||("列"+(i+1)); });
+var rows = grid.slice(1).map(function(r){ var o=[]; for (var i=0;i<ncol;i++) o.push(r[i]==null?"":r[i]); return o; });
+if (rows.length<2) return null;
+var types = [];
+for (var c=0;c<ncol;c++){
+var nums=0, non=0;
+rows.forEach(function(r){ if (String(r[c]).trim()==="") return; if (toNumRaw(r[c])===null) non++; else nums++; });
+types.push(nums>0 && nums/(nums+non)>=0.8? "num": "cat");
+}
+if (types.indexOf("num")<0) return null;
+return { headers: headers, rows: rows, types: types, toNum: toNumRaw, name: "" };
+}
+function prDsFromSaved(rec){ return { headers: rec.headers, rows: rec.rows, types: rec.types, toNum: rec.mode==="cleaned"? toNumClean: toNumRaw, name: rec.name||"" }; }
+function prColVals(ds, i){ return ds.rows.map(function(r){ return ds.toNum(r[i]); }).filter(function(v){ return v!==null; }); }
+function prGroups(ds, vi, gi){
+var map = {}, order = [];
+ds.rows.forEach(function(r){ var v = ds.toNum(r[vi]); var g = String(r[gi]==null?"":r[gi]).trim(); if (v===null || !g) return; if (!map[g]){ map[g]=[]; order.push(g); } map[g].push(v); });
+return order.map(function(k){ return { name:k, vals: map[k] }; });
+}
+function prSkew(v){ if (v.length<3) return 0; var m=mean(v), s=sd(v); if (!s || isNaN(s)) return 0; var t=0; v.forEach(function(x){ t+=Math.pow((x-m)/s,3); }); return t*v.length/((v.length-1)*(v.length-2)); }
+function prWelch(x, y){
+var mx=mean(x), my=mean(y), vx=sd(x)*sd(x), vy=sd(y)*sd(y);
+var se=Math.sqrt(vx/x.length+vy/y.length); if (!(se>0)) return null;
+var t=(mx-my)/se;
+var df=Math.pow(vx/x.length+vy/y.length,2)/(Math.pow(vx/x.length,2)/(x.length-1)+Math.pow(vy/y.length,2)/(y.length-1));
+return { stat:"t = "+fmt(t,3), p: tPval(t, df) };
+}
+function prMW(x, y){
+var all = x.map(function(v){ return {v:v,g:0}; }).concat(y.map(function(v){ return {v:v,g:1}; }));
+var rk = ranks(all.map(function(o){ return o.v; }));
+var R1=0; all.forEach(function(o,i){ if (o.g===0) R1+=rk[i]; });
+var U1=R1-x.length*(x.length+1)/2, U=Math.min(U1, x.length*y.length-U1);
+var mu=x.length*y.length/2, su=Math.sqrt(x.length*y.length*(x.length+y.length+1)/12);
+if (!(su>0)) return null;
+var z=(U-mu)/su;
+return { stat:"U = "+fmt(U,1), p: 2*(1-normCdf(Math.abs(z))) };
+}
+function prAnova(gs){
+var allV=[]; gs.forEach(function(g){ allV=allV.concat(g.vals); });
+var gm=mean(allV), ssb=0, ssw=0;
+gs.forEach(function(g){ var mk=mean(g.vals); ssb+=g.vals.length*(mk-gm)*(mk-gm); g.vals.forEach(function(v){ ssw+=(v-mk)*(v-mk); }); });
+var d1=gs.length-1, d2=allV.length-gs.length;
+if (d2<1 || !(ssw>0)) return null;
+var F=(ssb/d1)/(ssw/d2);
+return { stat:"F("+d1+", "+d2+") = "+fmt(F,3), p: fPval(F,d1,d2) };
+}
+function prKruskal(gs){
+var all=[]; gs.forEach(function(g){ g.vals.forEach(function(v){ all.push({v:v,g:g.name}); }); });
+var rk=ranks(all.map(function(o){ return o.v; }));
+var N=all.length, Rmap={}, sum=0;
+all.forEach(function(o,i){ Rmap[o.g]=(Rmap[o.g]||0)+rk[i]; });
+gs.forEach(function(g){ sum += Rmap[g.name]*Rmap[g.name]/g.vals.length; });
+var tie={}; all.forEach(function(o){ tie[o.v]=(tie[o.v]||0)+1; });
+var ts=0; Object.keys(tie).forEach(function(k){ var t=tie[k]; ts+=t*t*t-t; });
+var corr=1-ts/(N*N*N-N); if (!(corr>0)) return null;
+var H=(12/(N*(N+1)))*sum-3*(N+1); H=H/corr;
+return { stat:"H = "+fmt(H,3), p: chi2Pval(H, gs.length-1) };
+}
+function prCorr(xs, ys, spear){
+var X=xs, Y=ys;
+if (spear){ X=ranks(xs); Y=ranks(ys); }
+var mx=mean(X), my=mean(Y), sxy=0, sxx=0, syy=0;
+X.forEach(function(v,i){ sxy+=(v-mx)*(Y[i]-my); sxx+=(v-mx)*(v-mx); syy+=(Y[i]-my)*(Y[i]-my); });
+if (!(sxx>0 && syy>0)) return null;
+var r=sxy/Math.sqrt(sxx*syy), slope=sxy/sxx, inter=my-slope*mx;
+if (Math.abs(r)>=1) return { r:r, p:0, slope:slope, inter:inter };
+var t=r*Math.sqrt((X.length-2)/(1-r*r));
+return { r:r, p: tPval(t, X.length-2), slope:slope, inter:inter };
+}
+function prFigDescriptive(ds){
+var rows = [], used = 0;
+ds.headers.forEach(function(h, i){
+if (used>=10) return;
+if (ds.types[i]==="num"){
+var v = prColVals(ds, i); if (v.length<2) return;
+rows.push([h, String(v.length), fmt(mean(v),2)+" ± "+fmt(sd(v),2), fmt(median(v),2)+" ["+fmt(quantile(v,0.25),2)+", "+fmt(quantile(v,0.75),2)+"]"]);
+used++;
+} else {
+var counts = {}, order = [];
+ds.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (!g) return; if (!counts[g]){ counts[g]=0; order.push(g); } counts[g]++; });
+var tot = order.reduce(function(s,k){ return s+counts[k]; }, 0);
+if (!order.length || order.length>6 || tot<2) return;
+order.forEach(function(k, j){ rows.push([(j===0? h+"：": "　")+k, String(counts[k]), fmt(100*counts[k]/tot,1)+"%", ""]); });
+used++;
+}
+});
+if (rows.length<2) return null;
+return { kind:"table", title:"対象者の背景と測定値の要約", head:["項目","n","平均 ± SD（または割合）","中央値 [四分位範囲]"], rows: rows,
+note:"数値変数は平均 ± SDと中央値［第1四分位, 第3四分位］、カテゴリ変数は人数（%）で示した。nは欠測を除いた実数。データ「"+(ds.name||"解析データ")+"」（"+ds.rows.length+"行）から端末内で計算した。" };
+}
+function prFigGroupSet(ds){
+var gi = -1;
+for (var c=0;c<ds.headers.length;c++){
+if (ds.types[c]!=="cat") continue;
+var lv = {}; ds.rows.forEach(function(r){ var g=String(r[c]==null?"":r[c]).trim(); if (g) lv[g]=1; });
+var nlv = Object.keys(lv).length;
+if (nlv>=2 && nlv<=4){ gi = c; break; }
+}
+if (gi<0) return [];
+var out = [];
+var numCols = [];
+ds.headers.forEach(function(h,i){ if (ds.types[i]==="num") numCols.push(i); });
+/* 背景・属性変数（年齢・身長・体重・BMIなど）は後ろに回し、主要な測定値を先に図表化する（安定ソート） */
+var bgKeys = ["年齢","age","身長","height","体重","weight","bmi","体格指数"];
+numCols = numCols.map(function(vi,ord){ var h = String(ds.headers[vi]||"").toLowerCase();
+var bg = bgKeys.some(function(k){ return h.indexOf(k)>=0; }) ? 1 : 0;
+return { vi: vi, bg: bg, ord: ord }; })
+.sort(function(a,b){ return (a.bg-b.bg) || (a.ord-b.ord); })
+.map(function(o){ return o.vi; });
+numCols.slice(0,2).forEach(function(vi){
+var groups = prGroups(ds, vi, gi).filter(function(g){ return g.vals.length>=2; });
+if (groups.length<2) return;
+var skewMax = Math.max.apply(null, groups.map(function(g){ return Math.abs(prSkew(g.vals)); }));
+var test = null, methodName = "";
+if (groups.length===2){
+if (skewMax>1.5){ test = prMW(groups[0].vals, groups[1].vals); methodName = "Mann-Whitney U検定"; }
+else { test = prWelch(groups[0].vals, groups[1].vals); methodName = "Welchのt検定"; }
+} else {
+if (skewMax>1.5){ test = prKruskal(groups); methodName = "Kruskal-Wallis検定"; }
+else { test = prAnova(groups); methodName = "一元配置分散分析"; }
+}
+var items = groups.map(function(g){ return { label: g.name, mean: mean(g.vals), sd: sd(g.vals), median: median(g.vals), n: g.vals.length }; });
+out.push({ kind:"bars", title: ds.headers[vi]+"の群別平均（"+ds.headers[gi]+"別）", yLabel: ds.headers[vi], items: items,
+note: "棒は平均値、ひげは標準偏差（SD）。"+(test? "群間比較は"+methodName+"（"+test.stat+"、p = "+fmtP(test.p)+"）。": "")+"nは各群の実数。値はデータから端末内で計算した。" });
+if (vi===numCols[0]){
+out.push({ kind:"table", title: ds.headers[vi]+"の群別要約", head:["群","n","平均 ± SD","中央値"], rows: items.map(function(it){ return [it.label, String(it.n), fmt(it.mean,2)+" ± "+fmt(it.sd,2), fmt(it.median,2)]; }),
+note: (test? "群間比較は"+methodName+"（"+test.stat+"、p = "+fmtP(test.p)+"）。": "")+"値はデータから端末内で計算した。" });
+}
+});
+return out;
+}
+function prFigScatter(ds){
+var nums = []; ds.headers.forEach(function(h,i){ if (ds.types[i]==="num") nums.push(i); });
+if (nums.length<2) return null;
+var A = nums[0], B = nums[1];
+var xs=[], ys=[];
+ds.rows.forEach(function(r){ var a=ds.toNum(r[A]), b=ds.toNum(r[B]); if (a!==null && b!==null){ xs.push(a); ys.push(b); } });
+if (xs.length<5) return null;
+var spear = Math.max(Math.abs(prSkew(xs)), Math.abs(prSkew(ys)))>1.5;
+var cc = prCorr(xs, ys, spear); if (!cc) return null;
+var pts = []; var step = Math.max(1, Math.floor(xs.length/300));
+for (var i=0;i<xs.length;i+=step) pts.push([xs[i], ys[i]]);
+return { kind:"scatter", title: ds.headers[A]+"と"+ds.headers[B]+"の関係", xLabel: ds.headers[A], yLabel: ds.headers[B], points: pts, n: xs.length,
+r: cc.r, p: cc.p, spear: spear, line: spear? null: { slope: cc.slope, inter: cc.inter },
+note: (spear? "Spearmanの順位相関係数 ρ = ": "Pearsonの相関係数 r = ")+fmt(cc.r,3)+"、p = "+fmtP(cc.p)+"、n = "+xs.length+"。"+(spear? "分布の歪みが大きいため順位相関を用いた。": "直線は回帰直線。") };
+}
+function prFigContingency(ds){
+var cats = []; ds.headers.forEach(function(h,i){ if (ds.types[i]==="cat") cats.push(i); });
+if (cats.length<2) return null;
+var A = cats[0], G = cats[1];
+var rk={}, ck={};
+ds.rows.forEach(function(r){ var a=String(r[A]==null?"":r[A]).trim(), g=String(r[G]==null?"":r[G]).trim(); if (a && g){ rk[a]=1; ck[g]=1; } });
+var rks=Object.keys(rk), cks=Object.keys(ck);
+if (rks.length<2 || rks.length>4 || cks.length<2 || cks.length>4) return null;
+var table = rks.map(function(){ return cks.map(function(){ return 0; }); });
+var N=0;
+ds.rows.forEach(function(r){ var a=String(r[A]==null?"":r[A]).trim(), g=String(r[G]==null?"":r[G]).trim(); if (a && g){ table[rks.indexOf(a)][cks.indexOf(g)]++; N++; } });
+if (N<5) return null;
+var rowSum = table.map(function(row){ return row.reduce(function(s,v){ return s+v; },0); });
+var rows = table.map(function(row,i){ return [rks[i]].concat(row.map(function(v){ return v+" ("+fmt(100*v/rowSum[i],1)+"%)"; })); });
+var colSum = cks.map(function(_,j){ return table.reduce(function(s,row){ return s+row[j]; },0); });
+var chi=0;
+table.forEach(function(row,i){ row.forEach(function(o,j){ var e=rowSum[i]*colSum[j]/N; if (e>0) chi+=(o-e)*(o-e)/e; }); });
+var df=(rks.length-1)*(cks.length-1);
+return { kind:"table", title: ds.headers[A]+"と"+ds.headers[G]+"の分割表", head: [ds.headers[A]+" ＼ "+ds.headers[G]].concat(cks), rows: rows,
+note: "セルは人数（行%）。カイ二乗検定：χ² = "+fmt(chi,3)+"、df = "+df+"、p = "+fmtP(chi2Pval(chi, df))+"（N = "+N+"）。" };
+}
+function prFigsFromDataset(ds){
+var figs = [];
+var d = prFigDescriptive(ds); if (d) figs.push(d);
+prFigGroupSet(ds).forEach(function(f){ figs.push(f); });
+var s = prFigScatter(ds); if (s) figs.push(s);
+var c = prFigContingency(ds); if (c) figs.push(c);
+return figs.slice(0,5);
+}
+/* 抄録・原稿のみの場合：文章に書かれた数値の範囲で図表を作る。
+   対象者の流れ（人数の記載）、群別の平均値 ± SD、主要数値（割合・相関・p値）。 */
+function prFigsFromText(sec){
+var figs = [];
+var methods = (sec && sec.methods)||"", results = (sec && sec.results)||"";
+var all = methods+"\n"+results;
+function findNum(re){ var m = re.exec(all); return m? parseInt(m[1],10): null; }
+var total = findNum(/(?:対象者|対象|登録者|参加者|症例)[^。\n]{0,28}?(\d{1,5})\s*(?:名|例|人|件)/);
+if (total==null) total = findNum(/(\d{1,5})\s*(?:名|例|人)(?:の対象者|を対象|が対象|を登録|が参加|を組み入れ)/);
+if (total==null) total = findNum(/[nNｎ]\s*[=＝]\s*(\d{1,5})/);
+var excl = findNum(/除外[^。\n]{0,24}?(\d{1,5})\s*(?:名|例|人|件)/);
+var anal = findNum(/(?:解析対象|分析対象|最終解析対象)[^。\n]{0,24}?(\d{1,5})\s*(?:名|例|人|件)/);
+var groupParts = [], gseen = {};
+var gre = /([^\s、。・：:（）()]{1,14}群)\s*(?:（[^）]*）)?\s*[：:]?\s*(?:n\s*[=＝]\s*)?(\d{1,5})\s*(?:名|例|人)/g, gm;
+while ((gm = gre.exec(methods)) && groupParts.length<4){ if (!gseen[gm[1]]){ gseen[gm[1]]=1; groupParts.push(gm[1]+" n = "+gm[2]); } }
+var steps = [];
+if (total!=null) steps.push({ head:"対象者", big:"n = "+total });
+if (excl!=null) steps.push({ head:"除外", big:"n = "+excl });
+if (anal!=null && anal!==total) steps.push({ head:"解析対象", big:"n = "+anal });
+if (groupParts.length>=2) steps.push({ head:"群の内訳", big:"", sub: groupParts.join("／") });
+if (steps.length>=2) figs.push({ kind:"flow", title:"対象者の流れ", steps: steps, note:"人数は抄録・原稿の記載どおり。文章に記載のない段階は表示していない。" });
+var items = [], seen2 = {};
+var bre = /([^\s、。：:（）()]{1,14}群)\s*(?:は|が|：|:)?\s*(\d+(?:\.\d+)?)\s*(?:±|＋|\+)\s*(\d+(?:\.\d+)?)/g, bm;
+while ((bm = bre.exec(results)) && items.length<4){ if (!seen2[bm[1]]){ seen2[bm[1]]=1; items.push({ label: bm[1], mean: parseFloat(bm[2]), sd: parseFloat(bm[3]) }); } }
+if (items.length>=2) figs.push({ kind:"bars", title:"群別の平均値（結果に記載の値）", yLabel:"平均値", items: items, note:"棒は平均値、ひげは ± の値（標準偏差か標準誤差かは原稿の記載で確認すること）。値は抄録・原稿の記載どおり。" });
+var rows = [], rseen = {};
+function addRow(item, val){ var k = item+"|"+val; if (rseen[k] || !item || !val || rows.length>=8) return; rseen[k]=1; rows.push([item, val]); }
+var pre = /([^\s、。：:]{2,18}?)\s*(\d+(?:\.\d+)?)\s*[%％]/g, pm;
+while ((pm = pre.exec(results))) addRow(pm[1], pm[2]+"%");
+var cm = /r\s*[=＝]\s*(-?\d+(?:\.\d+)?)/.exec(results);
+if (cm) addRow("相関係数", "r = "+cm[1]);
+results.split(/。/).forEach(function(sent){
+var m2 = /p\s*[=＝<＜>＞]\s*(?:0?\.\d+|0\.001)/.exec(sent.replace(/\s+/g," "));
+if (!m2) return;
+var lab = sent.replace(/\s+/g," ").trim().split(/[、,]/)[0].slice(0,24);
+if (lab) addRow(lab, m2[0].replace(/\s+/g,""));
+});
+if (rows.length>=2) figs.push({ kind:"table", title:"結果の主要数値", head:["項目","値"], leftVals: true, rows: rows, note:"値は抄録・原稿の結果に記載された数値のみを転記した（新しい数値は作っていない）。" });
+return figs.slice(0,4);
+}
+function prAssignNumbers(figs){
+var f=0, t=0;
+figs.forEach(function(g){ if (g.kind==="table"){ t++; g.no = "表"+t; } else { f++; g.no = "図"+f; } });
+}
+function prSelectedDataset(){
+var sel = $("#prFigSrc"); if (!sel || !sel.value) return null;
+var parts = sel.value.split(":"); var kind = parts[0], id = parts.slice(1).join(":");
+if (kind==="ds"){ var rec = (store.data.datasets||[]).filter(function(x){ return x.id===id; })[0]; return rec? prDsFromSaved(rec): null; }
+if (kind==="an"){
+var an = (store.data.analyses||[]).filter(function(x){ return x.id===id; })[0]; if (!an) return null;
+var rec2 = (store.data.datasets||[]).filter(function(x){ return x.name===an.datasetName; })[0];
+return rec2? prDsFromSaved(rec2): null;
+}
+return null;
+}
+function prRefreshFigSrc(){
+var sel = $("#prFigSrc"); if (!sel) return;
+var cur = sel.value;
+var opts = ['<option value="">抄録・原稿のみから作る</option>'];
+(store.data.analyses||[]).slice().reverse().forEach(function(a){ opts.push('<option value="an:'+a.id+'">保存済み解析：'+esc((METHOD_LABELS[a.method]||a.method)+"／"+(a.datasetName||"")+"／"+(a.at||""))+'</option>'); });
+(store.data.datasets||[]).forEach(function(d){ opts.push('<option value="ds:'+d.id+'">データセット：'+esc(d.name)+"（"+d.rows.length+"行×"+d.headers.length+"列）"+'</option>'); });
+sel.innerHTML = opts.join("");
+if (cur) sel.value = cur;
+}
+function prBuildFigs(secText, dsList){
+var modeEl = $("#prFigMode");
+if (modeEl && modeEl.value==="off") return { figs: [], fromData: false, off: true };
+var textFigs = prFigsFromText(secText||{});
+var dsFigs = [];
+(dsList||[]).forEach(function(ds){ if (ds) prFigsFromDataset(ds).forEach(function(f){ dsFigs.push(f); }); });
+var figs, fromData = false;
+if (dsFigs.length){
+fromData = true;
+figs = [];
+var flow = textFigs.filter(function(g){ return g.kind==="flow"; })[0];
+if (flow) figs.push(flow);
+dsFigs.forEach(function(f){ figs.push(f); });
+} else figs = textFigs;
+figs = figs.slice(0,5);
+prAssignNumbers(figs);
+return { figs: figs, fromData: fromData };
+}
+function prAttachToPlan(objs, figs){
+var rest = figs.slice();
+function takeIdx(pred){ for (var i=0;i<rest.length;i++) if (pred(rest[i])) return rest.splice(i,1)[0]; return null; }
+var flow = takeIdx(function(g){ return g.kind==="flow"; });
+if (flow){
+var t = objs.filter(function(o){ return o.label==="対象"; })[0] || objs.filter(function(o){ return o.label==="方法"; })[0];
+if (t && !t.fig) t.fig = flow; else rest.unshift(flow);
+}
+var desc = takeIdx(function(g){ return g.kind==="table" && g.title.indexOf("対象者の背景")===0; });
+if (desc){
+var t2 = objs.filter(function(o){ return o.label==="対象"; })[0];
+var resFirst = objs.filter(function(o){ return o.label.indexOf("結果")===0; })[0];
+if (t2 && !t2.fig) t2.fig = desc;
+else if (resFirst && !resFirst.fig) resFirst.fig = desc;
+else rest.unshift(desc);
+}
+objs.forEach(function(o){ if (o.label.indexOf("結果")===0 && !o.fig && rest.length) o.fig = rest.shift(); });
+if (rest.length){
+var lastRes = -1, num = 0;
+objs.forEach(function(o,i){ if (o.label.indexOf("結果")===0){ lastRes = i; num++; } });
+var inserts = rest.map(function(g, j){ return { label: "結果"+(num+j+1), body: "", fig: g }; });
+if (lastRes<0) objs.push.apply(objs, inserts);
+else objs.splice.apply(objs, [lastRes+1, 0].concat(inserts));
+}
+return objs;
+}
+function prAttachToPoster(sections, figs){
+var outSecs = sections.map(function(s){ return [s[0], s[1]]; });
+var outFigs = sections.map(function(){ return null; });
+function insertAfter(label, fig){
+var idx = -1;
+outSecs.forEach(function(s,i){ if (s[0]===label) idx = i; });
+if (idx<0) idx = outSecs.length-1;
+outSecs.splice(idx+1, 0, ["", ""]);
+outFigs.splice(idx+1, 0, fig);
+}
+var flow = figs.filter(function(g){ return g.kind==="flow"; })[0];
+var desc = figs.filter(function(g){ return g.kind==="table" && g.title.indexOf("対象者の背景")===0; })[0];
+var restFigs = figs.filter(function(g){ return g!==flow && g!==desc; });
+if (desc) insertAfter("方法", desc);
+if (flow) insertAfter("方法", flow);
+restFigs.slice().reverse().forEach(function(g){ insertAfter("結果", g); });
+return { sections: outSecs, figs: outFigs };
+}
+/* ---- 図表の描画（プレビュー用） ---- */
+function prFigTableHtml(g){
+var s = '<div class="pv-fig"><p class="pv-tabcap"><span class="pv-no">'+esc(g.no||"表")+'</span>　'+esc(g.title)+'</p><table class="pv-table"><thead><tr>' +
+g.head.map(function(h,j){ return '<th'+(j>0 && !g.leftVals? ' class="num"': "")+'>'+esc(h)+'</th>'; }).join("") + '</tr></thead><tbody>' +
+g.rows.map(function(r){ return '<tr>' + r.map(function(c,j){ return '<td'+(j>0 && !g.leftVals? ' class="num"': "")+'>'+esc(c)+'</td>'; }).join("") + '</tr>'; }).join("") +
+'</tbody></table>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
+return s;
+}
+function prFigFlowHtml(g){
+var boxes = g.steps.map(function(st){
+return '<div class="pv-fbox"><span class="fl">'+esc(st.head)+'</span>' + (st.big? '<span class="fv">'+esc(st.big)+'</span>': "") + (st.sub? '<span class="fs">'+esc(st.sub)+'</span>': "") + '</div>';
+}).join('<span class="pv-farrow" aria-hidden="true">→</span>');
+return '<div class="pv-fig"><div class="pv-flow">'+boxes+'</div><p class="pv-figcap"><span class="pv-no">'+esc(g.no||"図")+'</span>　'+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
+}
+function prFigBarsSvg(g){
+var W=880, H=292, base=234, top=28, left=64, right=16;
+var maxV = 0;
+g.items.forEach(function(it){ maxV = Math.max(maxV, it.mean+(it.sd||0)); });
+if (!(maxV>0)) maxV = 1;
+var maxY = maxV*1.18;
+function Y(v){ return base - (v/maxY)*(base-top); }
+var plotW = W-left-right, slot = plotW/g.items.length, bw = Math.min(120, slot*0.52);
+var s = '<div class="pv-fig"><svg class="pv-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(g.title)+'">';
+for (var i=0;i<=4;i++){
+var v = maxY*i/4, y = Y(v);
+s += '<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="var(--line)" stroke-width="'+(i===0? 2: 1)+'"/><text x="'+(left-8)+'" y="'+(y+5)+'" font-size="15" text-anchor="end" fill="var(--ink2)">'+esc(fmt(v, v>=100? 0: (v>=10? 1: 2)))+'</text>';
+}
+s += '<text x="'+left+'" y="18" font-size="15" fill="var(--ink2)">'+esc(g.yLabel||"")+'</text>';
+g.items.forEach(function(it, i){
+var cx = left + slot*i + slot/2, x = cx-bw/2, y = Y(it.mean);
+s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0, base-y)+'" fill="var(--accent)"/>';
+if (it.sd){ var y2 = Y(it.mean+it.sd); s += '<line x1="'+cx+'" y1="'+y2+'" x2="'+cx+'" y2="'+y+'" stroke="var(--ink)" stroke-width="2"/><line x1="'+(cx-11)+'" y1="'+y2+'" x2="'+(cx+11)+'" y2="'+y2+'" stroke="var(--ink)" stroke-width="2"/>'; }
+s += '<text x="'+cx+'" y="'+(Y(it.mean+(it.sd||0))-10)+'" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">'+esc(fmt(it.mean,2))+'</text>';
+s += '<text x="'+cx+'" y="'+(base+27)+'" font-size="17" text-anchor="middle" fill="var(--ink)">'+esc(it.label)+(it.n? "（n="+it.n+"）": "")+'</text>';
+});
+s += '</svg><p class="pv-figcap"><span class="pv-no">'+esc(g.no||"図")+'</span>　'+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
+return s;
+}
+function prFigScatterSvg(g){
+var W=880, H=302, left=66, right=18, top=18, bot=46;
+var xs = g.points.map(function(p){ return p[0]; }), ys = g.points.map(function(p){ return p[1]; });
+var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+if (x1===x0) x1=x0+1;
+if (y1===y0) y1=y0+1;
+var px=(x1-x0)*0.06, py=(y1-y0)*0.06; x0-=px; x1+=px; y0-=py; y1+=py;
+function X(v){ return left + (v-x0)/(x1-x0)*(W-left-right); }
+function Y(v){ return (H-bot) - (v-y0)/(y1-y0)*(H-top-bot); }
+var s = '<div class="pv-fig"><svg class="pv-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(g.title)+'">';
+[0, 0.5, 1].forEach(function(f){
+var xv=x0+(x1-x0)*f, yv=y0+(y1-y0)*f;
+s += '<text x="'+X(xv)+'" y="'+(H-bot+25)+'" font-size="14" text-anchor="middle" fill="var(--ink2)">'+esc(fmt(xv,1))+'</text><text x="'+(left-8)+'" y="'+(Y(yv)+5)+'" font-size="14" text-anchor="end" fill="var(--ink2)">'+esc(fmt(yv,1))+'</text>';
+});
+s += '<line x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(H-bot)+'" stroke="var(--ink)" stroke-width="1.6"/><line x1="'+left+'" y1="'+(H-bot)+'" x2="'+(W-right)+'" y2="'+(H-bot)+'" stroke="var(--ink)" stroke-width="1.6"/>';
+if (g.line){
+var lx0 = Math.min.apply(null,xs), lx1 = Math.max.apply(null,xs);
+s += '<line x1="'+X(lx0)+'" y1="'+Y(g.line.inter+g.line.slope*lx0)+'" x2="'+X(lx1)+'" y2="'+Y(g.line.inter+g.line.slope*lx1)+'" stroke="var(--ink2)" stroke-width="2"/>';
+}
+g.points.forEach(function(p){ s += '<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.2" fill="var(--accent)" fill-opacity="0.72"/>'; });
+s += '<text x="'+((left+W-right)/2)+'" y="'+(H-4)+'" font-size="15" text-anchor="middle" fill="var(--ink)">'+esc(g.xLabel)+'</text>';
+s += '<text x="'+left+'" y="'+(top+2)+'" font-size="15" fill="var(--ink)">'+esc(g.yLabel)+'</text>';
+s += '</svg><p class="pv-figcap"><span class="pv-no">'+esc(g.no||"図")+'</span>　'+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
+return s;
+}
+function prFigHtml(g){
+if (!g) return "";
+if (g.kind==="table") return prFigTableHtml(g);
+if (g.kind==="flow") return prFigFlowHtml(g);
+if (g.kind==="bars") return prFigBarsSvg(g);
+if (g.kind==="scatter") return prFigScatterSvg(g);
+return "";
+}
+function prFigText(g){
+if (!g) return "";
+var head = (g.no||"")+"　"+(g.title||"");
+if (g.kind==="table") return head+"\n"+[g.head.join("\t")].concat(g.rows.map(function(r){ return r.join("\t"); })).join("\n")+(g.note? "\n注："+g.note: "");
+if (g.kind==="flow") return head+"\n"+g.steps.map(function(st){ return st.head+" "+(st.big||"")+(st.sub? "（"+st.sub+"）": ""); }).join(" → ")+(g.note? "\n注："+g.note: "");
+if (g.kind==="bars") return head+"\n"+g.items.map(function(it){ return it.label+"：平均 "+fmt(it.mean,2)+(it.sd!=null? " ± "+fmt(it.sd,2): "")+(it.n? "（n="+it.n+"）": ""); }).join("\n")+(g.note? "\n注："+g.note: "")+"\n（棒グラフはプレビューで表示されます）";
+if (g.kind==="scatter") return head+"\n散布図（n = "+g.n+"、"+(g.spear? "ρ": "r")+" = "+fmt(g.r,3)+"、p = "+fmtP(g.p)+"）。点の配置はプレビューで表示されます。"+(g.note? "\n注："+g.note: "");
+return head;
+}
+function prFigSummaryHtml(bundle){
+if (!bundle) return "";
+if (bundle.off) return '<p class="small">図表は入れていません（「図表の入れ方」で「自動で入れる」に変えると、材料から図表を作成します）。</p>';
+if (!bundle.figs.length) return '<div class="notice warnbox">図表にできる数値が材料から見つからなかったため、今回は図表なしで作成しました。対象者数や群別の平均値などが文章に含まれているか確認するか、「図表の材料」で保存済み解析・データセットを選ぶか、資料欄にExcel／CSVの解析データを追加すると、そのデータから図表を作成できます。</div>';
+return '<div class="notice"><b>入れた図表（'+bundle.figs.length+'点）</b><br>' +
+bundle.figs.map(function(g){ return esc((g.no||"")+"　"+g.title+"（"+(g.kind==="table"? "表": g.kind==="flow"? "流れ図": g.kind==="bars"? "棒グラフ": "散布図")+"）"); }).join("<br>") +
+'<br><span class="small">'+(bundle.fromData? "解析データから端末内の計算で作成しました（数値は計算結果どおり）。": "抄録・原稿の文章に書かれた数値の範囲で作成しました。")+'体裁：表の題は表の上、図の題は図の下に置き、表は縦線なし、グラフは色を絞って値を直接表示しています。本文は要点のみに絞っています。</span></div>';
+}
+function prBulletsHtml(body){
+var b = (body||"").trim();
+if (!b || b==="未記載") return '<p class="pv-body">'+esc(b||"")+'</p>';
+var lines = b.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+var items = [];
+lines.forEach(function(l){
+if (l.length>95 && /。/.test(l)) l.split(/。/).map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(s){ items.push(s); });
+else items.push(l.replace(/。$/,""));
+});
+items = items.slice(0,7);
+if (items.length<=1) return '<p class="pv-body">'+esc(b)+'</p>';
+return '<ul class="pv-bullets">'+items.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("")+'</ul>';
+}
+function prTakeHtml(body){
+var b = (body||"").replace(/\s+/g," ").trim();
+if (!b || b==="未記載") return "";
+var first = b.split(/。/)[0];
+var tail = "。";
+if (first.length>90){ first = first.slice(0,90); tail = "…"; }
+return '<p class="pv-take">'+esc(first)+tail+'</p>';
+}
+/* 材料（下書きの節＋解析データ）から構成案レコードを組み立てて保存・表示する */
+function prAssemble(kind, size, title, S, secText, dsList, out, heading){
+var bundle = prBuildFigs(secText, dsList);
+var rec;
+if (kind==="slide"){
+var plan = buildSlidePlan(slideCountVal(), S, title || "未記載");
+var objs = plan.map(function(s){ return { label: s.label, body: s.body, fig: null }; });
+if (bundle.figs.length) prAttachToPlan(objs, bundle.figs);
+var minutes = minutesVal();
+var secs = allocateSecs(objs, minutes);
+var notes = objs.map(function(o){ return makeNote(o.label, o.body, !!o.fig); });
+rec = { id: uid(), kind: kind, size: size, title: title||"", sections: objs.map(function(o){ return [o.label, o.body]; }), figs: objs.map(function(o){ return o.fig||null; }), notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString() };
+} else {
+var base = [
+["タイトル・著者", (title||"未記載")], ["背景・目的", S("intro")], ["方法", S("methods")],
+["結果", S("results")], ["考察", S("discussion")], ["結論", S("conclusion")], ["参考文献・謝辞", "未記載"]];
+var secs2 = base, figs2 = base.map(function(){ return null; });
+if (bundle.figs.length){ var att = prAttachToPoster(base, bundle.figs); secs2 = att.sections; figs2 = att.figs; }
+rec = { id: uid(), kind: kind, size: size, title: title||"", sections: secs2, figs: figs2, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString() };
+}
+rec.text = presText(rec);
+store.data.presentations.push(rec); store.save(); refreshList();
+out.innerHTML = '<div class="card"><h3 style="margin-top:0">'+esc(heading)+'</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' + prFigSummaryHtml(bundle) + '</div>' + '<div id="prPv"></div>';
+showPreview(rec);
+return rec;
+}
+function prPanelDatasets(){
+var list = [];
+var selDs = prSelectedDataset(); if (selDs) list.push(selDs);
+ipItems("prIp").forEach(function(it){
+if (isTableText(it.text)){ var p = prParseTable(it.text); if (p){ p.name = it.name; list.push(p); } }
+});
+return list;
+}
 /* 構成案レコードから書き出し用テキストを組み立てる（ノート保存時にも再利用） */
 function presText(rec){
 var head = (rec.kind==="slide"? "スライド": "ポスター")+"構成案（"+rec.size+"）\n学会・提出先："+(rec.conf||"未記載")+"\n発表者・所属："+(rec.presenter||"未記載");
 if (rec.kind==="slide" && rec.minutes) head += "\nスライド枚数："+rec.sections.length+"枚／発表時間："+rec.minutes+"分";
-var body = rec.sections.map(function(t, i){ return (rec.kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1]; }).join("\n\n");
+var body = rec.sections.map(function(t, i){ var ft = rec.figs? prFigText(rec.figs[i]): ""; return (rec.kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1] + (ft? "\n\n［図表］\n"+ft: ""); }).join("\n\n");
 var out = head + "\n\n" + body;
 if (rec.kind==="slide" && rec.notes && rec.notes.some(function(x){ return x && x.trim(); })){
 out += "\n\n■ 発表者ノート（全"+rec.sections.length+"枚・発表時間"+(rec.minutes? rec.minutes+"分": "未指定")+"）\n\n" +
@@ -4866,6 +6173,7 @@ meta = "・"+p.sections.length+"枚";
 if (p.minutes) meta += "・"+p.minutes+"分";
 if (p.notes && p.notes.some(function(x){ return x && x.trim(); })) meta += "・ノート付き";
 }
+if (p.figs && p.figs.some(function(f){ return f; })) meta += "・図表"+p.figs.filter(function(f){ return f; }).length+"点";
 return '<div class="listitem"><span class="badge">'+(p.kind==="slide"?"スライド":"ポスター")+'</span><span class="grow">'+esc(p.title||"無題")+'（'+esc(p.size)+esc(meta)+'）</span>'+(p.sections? '<button type="button" class="btn sub sm" data-pv="'+p.id+'">プレビュー</button>': "")+'<button type="button" class="btn sub sm" data-exp="'+p.id+'">テキスト書き出し</button><button type="button" class="btn ghost sm" data-del="'+p.id+'">削除</button></div>';
 }).join("") || '<p class="small">まだ構成案はありません。</p>';
 $$("[data-exp]", $("#prList")).forEach(function(b){ b.addEventListener("click", function(){
@@ -4930,8 +6238,13 @@ inner = '<div class="pv-slide-title">' +
 (rec.presenter? '<p class="pv-auth">'+esc(rec.presenter)+'</p>': "") +
 '</div>';
 } else {
-inner = '<div class="pv-slide-body"><p class="pv-label">'+esc(sec[0])+'</p>' +
-'<p class="pv-body">'+esc(sec[1]||"")+'</p></div>';
+var fig = rec.figs? rec.figs[idx]: null;
+var foot = '<div class="pv-foot"><span>'+esc(String(rec.title||"").slice(0,34))+'</span><span>'+(idx+1)+' / '+rec.sections.length+'</span></div>';
+if (fig){
+inner = '<div class="pv-slide-body pv-hasfig"><p class="pv-label">'+esc(sec[0])+'</p>' + prTakeHtml(sec[1]) + prFigHtml(fig) + foot + '</div>';
+} else {
+inner = '<div class="pv-slide-body"><p class="pv-label">'+esc(sec[0])+'</p>' + prBulletsHtml(sec[1]) + foot + '</div>';
+}
 }
 return '<div class="pv-stage" id="pvStage" style="width:'+PV_STAGE_W+'px;height:'+h+'px">'+inner+'</div>';
 }
@@ -4973,6 +6286,9 @@ if (Array.isArray(rec.notes)) rec.notes.forEach(function(x){ if (x && x.trim()) 
 var total = 0;
 if (Array.isArray(rec.slideSecs)) rec.slideSecs.forEach(function(s){ total += s||0; });
 var parts = ["全"+n+"枚"];
+var figN = 0;
+if (Array.isArray(rec.figs)) rec.figs.forEach(function(f){ if (f) figN++; });
+if (figN) parts.push("図表 "+figN+"点");
 if (rec.minutes) parts.push("指定 "+rec.minutes+"分");
 if (total>0) parts.push("ノートの目安時間の合計 約"+fmtDur(total));
 parts.push("ノート入力済み "+withNotes+" / "+n+"枚");
@@ -5009,7 +6325,11 @@ box.innerHTML = '<div class="card"><div class="pv-head"><h3>ポスタープレ�
 (rec.presenter? '<p class="pv-pauth">'+esc(rec.presenter)+'</p>': "") +
 (rec.conf? '<p class="pv-pev">'+esc(rec.conf)+'</p>': "") + '</div>' +
 '<div class="pv-pgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">' +
-bodySecs.map(function(s){ return '<div class="pv-pbox"><p class="pv-plabel">'+esc(s[0])+'</p><p class="pv-pbody">'+esc(s[1]||"")+'</p></div>'; }).join("") +
+bodySecs.map(function(s, i){
+var fig = rec.figs? rec.figs[i+1]: null;
+if (fig && !s[0]) return '<div class="pv-pbox pv-pbox-wide">'+prFigHtml(fig)+'</div>';
+return '<div class="pv-pbox"><p class="pv-plabel">'+esc(s[0])+'</p><p class="pv-pbody">'+esc(s[1]||"")+'</p>'+(fig? prFigHtml(fig): "")+'</div>';
+}).join("") +
 '</div></div></div></div>';
 fitPvStage(); requestAnimationFrame(fitPvStage); observePvStage();
 }
@@ -5022,65 +6342,33 @@ var d = coll.filter(function(x){ return x.id===parts[1];})[0]; if (!d) return;
 var kind = $("#prKind").value;
 var sizeRes = currentSize();
 if (!sizeRes.ok){ out.innerHTML = '<div class="notice warnbox">カスタムサイズの幅と高さ（mm）を両方入力してください。</div>'; return;}
-var size = sizeRes.size;
 var sec = d.sections || {};
 function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var posterTpl = [
-["タイトル・著者", (d.title||"未記載")], ["背景・目的", S("intro")], ["方法", S("methods")],
-["結果", S("results")], ["考察", S("discussion")], ["結論", S("conclusion")], ["参考文献・謝辞", "未記載"]];
-var rec;
-if (kind==="slide"){
-var plan = buildSlidePlan(slideCountVal(), S, d.title || "未記載");
-var minutes = minutesVal();
-var secs = allocateSecs(plan, minutes);
-var tplS = plan.map(function(s){ return [s.label, s.body]; });
-var notes = plan.map(function(s){ return makeNote(s.label, s.body); });
-rec = { id: uid(), kind: kind, size: size, title: d.title||"", sections: tplS, notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
-} else {
-rec = { id: uid(), kind: kind, size: size, title: d.title||"", sections: posterTpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
-}
-rec.text = presText(rec);
-store.data.presentations.push(rec); store.save(); refreshList();
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' +
-'<p class="small">デザイン確認の目安：文字は詰め込みすぎず、図表は元の数値をそのまま使うこと。詳細は「資料検索」で関連する記述を検索して確認してください。</p></div>' +
-'<div id="prPv"></div>';
-showPreview(rec);
+var secText = { intro: sec.intro||"", methods: sec.methods||"", results: sec.results||"", discussion: sec.discussion||"", conclusion: sec.conclusion||"" };
+prAssemble(kind, sizeRes.size, d.title||"", S, secText, prPanelDatasets(), out, "構成案");
 });
 ipInit("prIp"); ipWire("prIp");
 $("#prGenPaste").addEventListener("click", function(){
 var out = $("#prOut");
-var text = ipCombined("prIp");
-if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">資料が追加されていません。上の欄に原稿を貼り付けて「この内容を追加」するか、ファイルを追加してください。</div>'; return;}
+var items = ipItems("prIp");
+if (!items.length){ out.innerHTML = '<div class="notice warnbox">資料が追加されていません。上の欄に原稿を貼り付けて「この内容を追加」するか、ファイルを追加してください。</div>'; return;}
 var kind = $("#prKind").value;
 var sizeRes = currentSize();
 if (!sizeRes.ok){ out.innerHTML = '<div class="notice warnbox">カスタムサイズの幅と高さ（mm）を両方入力してください。</div>'; return;}
-var size = sizeRes.size;
-var sec = splitSections(text);
+/* 表データ（Excel／CSV）の資料は文章に振り分けず、図表の材料として使う */
+var textItems = items.filter(function(it){ return !isTableText(it.text); });
+var text = textItems.map(function(it){ return it.text; }).join("\n\n");
+var sec = text.trim()? splitSections(text): {};
 var fl = text.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)[0]||"";
-var ttl = fl.length<=60 && fl? fl: "追加した資料";
+var dsList = prPanelDatasets();
+var ttl = fl.length<=60 && fl? fl: (dsList.length && dsList[0].name? dsList[0].name: "追加した資料");
 function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var posterTpl = [
-["タイトル・著者", ttl], ["背景・目的", S("intro")], ["方法", S("methods")],
-["結果", S("results")], ["考察", S("discussion")], ["結論", S("conclusion")], ["参考文献・謝辞", "未記載"]];
-var rec;
-if (kind==="slide"){
-var plan = buildSlidePlan(slideCountVal(), S, ttl);
-var minutes = minutesVal();
-var secs = allocateSecs(plan, minutes);
-var tplS = plan.map(function(s){ return [s.label, s.body]; });
-var notes = plan.map(function(s){ return makeNote(s.label, s.body); });
-rec = { id: uid(), kind: kind, size: size, title: ttl, sections: tplS, notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
-} else {
-rec = { id: uid(), kind: kind, size: size, title: ttl, sections: posterTpl, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString()};
-}
-rec.text = presText(rec);
-store.data.presentations.push(rec); store.save(); refreshList();
-out.innerHTML = '<div class="card"><h3 style="margin-top:0">構成案（追加した資料から作成）</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' +
-'<p class="small">見出し（背景・目的／方法／結果／考察／結論）で振り分けました。見出しが見つからない項目は「未記載」と表示しています。数値は元の資料からそのまま転記しています。</p></div>' +
-'<div id="prPv"></div>';
-showPreview(rec);
+var secText = { intro: sec.intro||"", methods: sec.methods||"", results: sec.results||"", discussion: sec.discussion||"", conclusion: sec.conclusion||"" };
+prAssemble(kind, sizeRes.size, ttl, S, secText, dsList, out, "構成案（追加した資料から作成）");
 });
-refreshSizes(); refreshSrc(); refreshList();
+refreshSizes(); refreshSrc(); refreshList(); prRefreshFigSrc();
+var figSrcSel = $("#prFigSrc");
+if (figSrcSel) figSrcSel.addEventListener("focus", prRefreshFigSrc);
 }
 
 /* ================= PLAN / ETHICS ================= */
@@ -5257,9 +6545,10 @@ var el = $("#tab-plan"); if (el.dataset.done) return; el.dataset.done="1";
 migrateResearchPlans();
 ensurePlanNumbers();
 el.innerHTML =
-'<h1>倫理審査申請書類</h1>' +
+'<h1>'+iconSvg("shield")+'倫理審査申請書類</h1>' +
 '<p class="small">倫理審査委員会への申請書類を、受付番号で一括管理します。番号は保存時に自動で割り振られます（申請日の令和の年＋連番、例：R8-0001）。削除した番号は再利用されません。一覧は番号順に並びます。未入力の項目は書き出し時に'+UNFILLED+'と明示されます（空欄のまま提出されることを防ぎます）。江東リハビリテーション病院の倫理様式（様式第1号〜第4号）が標準で選べます。この様式では受付番号が「R8-0001号」の形式で様式の番号欄に入り、Word書き出しで様式のレイアウト（様式番号・宛名・記・表組み）を再現します。その他の施設指定の書式は下の「書式の登録・編集」から追加できます。研究計画書の作成・編集はホーム画面の「研究計画書」でも行えますが、<b>申請書類の作成は、まず下のステップ1で研究計画書のWordファイルを取り込むのが基本</b>です。倫理審査では様式第1号〜第4号が同時に必要になるため、ステップ2の下にある「様式第1号〜第4号をまとめて作成」から、1つの計画書で<b>同じ受付番号のまま4書類を一括作成</b>できます。作成した書類は下の一覧で1件のセットとしてまとめて管理でき、共通項目（課題名・申請日・研究期間）の一括修正やセットごとの削除ができます。</p>' +
 '<div class="srcbox" id="plSrcBox"><h2>ステップ1　研究計画書のWordを取り込む（基本）</h2>' +
+
 '<p class="small" style="margin:.2rem 0 .5rem">倫理審査申請書類は、<b>研究計画書のWordファイル（.docx）を取り込んで作成します</b>。下のボタンでファイルを選ぶか、この枠の中にファイルをドロップすると、計画書の内容を読み取って、ステップ2の申請書類の各項目へ自動で反映します。読み取りはこの端末の中だけで行い、ファイルが外部に送信されることはありません。</p>' +
 '<p style="margin:.6rem 0 0"><label class="btn" for="plWordFile" style="margin:0;cursor:pointer">研究計画書のWordファイルを選ぶ（.docx）</label>' +
 '<input type="file" class="filevh" id="plWordFile" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document">' +
@@ -5932,7 +7221,7 @@ var OTHER_GROUPS = [
     { key:"sampleSize", icon:"calculator", title:"サンプルサイズ計算",     desc:"検出力と効果量から必要症例数を計算" },
     { key:"screening",  icon:"filter",     title:"文献スクリーニング",     desc:"採否判定とPRISMAフローの集計" },
     { key:"outcomes",   icon:"heartPulse", title:"アウトカム指標ライブラリ", desc:"評価指標の意味・範囲を出典付きで確認" },
-    { key:"milestones", icon:"calendar",   title:"研究スケジュール",       desc:"倫理申請から投稿までのマイルストーン管理" }
+    { key:"milestones", icon:"flag",       title:"研究スケジュール",       desc:"倫理申請から投稿までのマイルストーン管理" }
   ]},
   { heading:"データ収集・解析", items:[
     { key:"crf",        icon:"clipboard", title:"データ収集フォーム（CRF）", desc:"変数定義から入力フォームを作り症例データを収集" },
@@ -5943,7 +7232,7 @@ var OTHER_GROUPS = [
   { heading:"執筆・投稿・記録", items:[
     { key:"writing",    icon:"languages",    title:"執筆支援",               desc:"英文翻訳・ジャーナル選定・投稿前チェック・著者管理・カバーレター・変更履歴" },
     { key:"reviewer",   icon:"messageCircle", title:"査読回答支援",           desc:"査読コメントへの回答文と修正対応表の下書き" },
-    { key:"records",    icon:"notebook",     title:"記録・管理",             desc:"リハーサル記録・引用追跡・研究ノート・ファイル保管庫・バックアップ" }
+    { key:"records",    icon:"folder",       title:"記録・管理",             desc:"リハーサル記録・引用追跡・研究ノート・ファイル保管庫・バックアップ" }
   ]}
 ];
 function otherItem(key){
@@ -5956,7 +7245,7 @@ function renderOther(){
   var el = $("#tab-other");
   if (otherView){ renderOtherView(el); return; }
   el.innerHTML =
-  '<h1>その他の機能</h1>' +
+  '<h1>'+iconSvg("grid")+'その他の機能</h1>' +
   '<p class="small">研究の各段階で使う追加機能をまとめています。使いたい機能を選んでください（データはこれまでどおり保存されています）。</p>' +
   OTHER_GROUPS.map(function(g){
     return '<h2>'+esc(g.heading)+'</h2><div class="featgrid">' + g.items.map(function(it){
@@ -5984,8 +7273,8 @@ function renderOtherView(el){
    それぞれホームから開く独立した画面として描画する（中身の描画関数は従来の
    ov* をそのまま使い、保存データや操作は変わらない）。 */
 var MOVED_VIEWS = {
-  rplan:{ key:"researchPlan", icon:"fileText", title:"研究計画書" },
-  confs:{ key:"conferences", icon:"landmark", title:"学会予定" },
+  rplan:{ key:"researchPlan", icon:"notebook", title:"研究計画書" },
+  confs:{ key:"conferences", icon:"calendar", title:"学会予定" },
   qa:{ key:"qa", icon:"mic", title:"発表の想定質問" }
 };
 function renderMovedTab(tabId){
@@ -6195,11 +7484,19 @@ function ovSampleSize(body){
 
 /* ---- 文献スクリーニング ---- */
 function ovScreening(body){
+  var crit = store.data.scCriteria || { q:"", inc:"", exc:"" };
   body.innerHTML =
-  '<p class="small">文献のタイトルを登録し、採択／除外／保留を判定します。判定結果からPRISMAフロー用の集計（同定→判定→採択・除外）を表示します。</p>' +
+  '<p class="small">文献のタイトル（任意で抄録・要約）を登録し、採択／除外／保留を判定します。判定結果からPRISMAフロー用の集計（同定→判定→採択・除外）を表示します。研究疑問と選定基準を入れておくと、AI連携時は<b>AIによる一次スクリーニング判定</b>（判定＋理由）も使えます。AI連携なしの場合は、従来どおり手動判定のみです。</p>' +
   '<div class="row"><div><label for="scTitle">文献タイトル</label><input type="text" id="scTitle"></div>' +
   '<div class="fixed"><button type="button" class="btn" id="scAdd">追加</button></div></div>' +
-  '<div id="scSummary"></div><div id="scList"></div>';
+  '<label for="scAbs">抄録・要約（任意：入れるとAI判定・手動判定の材料になります）</label><textarea id="scAbs" rows="3" placeholder="例：対象は○○、介入は○○、主要評価項目は○○。結果は…"></textarea>' +
+  '<h3>選定基準（AI判定と判定の目安に使います）</h3>' +
+  '<label for="scQ">研究疑問（PICOなど）</label><textarea id="scQ" rows="2" placeholder="例：脳卒中患者に対する○○訓練は、通常訓練と比べて歩行能力を改善するか">'+esc(crit.q||"")+'</textarea>' +
+  '<div class="row"><div><label for="scInc">取り込み基準</label><textarea id="scInc" rows="2" placeholder="例：ランダム化比較試験、成人、○○を評価項目に含む">'+esc(crit.inc||"")+'</textarea></div>' +
+  '<div><label for="scExc">除外基準</label><textarea id="scExc" rows="2" placeholder="例：症例報告、小児のみ、会議録のみ">'+esc(crit.exc||"")+'</textarea></div></div>' +
+  '<p><button type="button" class="btn sub" id="scCritSave">選定基準を保存</button> <span class="small" id="scCritMsg" aria-live="polite"></span></p>' +
+  '<div id="scSummary"></div><div id="scList"></div><div id="scAiSlot"></div>';
+  function criteriaNow(){ return { q: $("#scQ").value.trim(), inc: $("#scInc").value.trim(), exc: $("#scExc").value.trim() }; }
   function render(){
     var list = store.data.screening;
     var cnt = { undecided:0, include:0, exclude:0, hold:0 };
@@ -6210,15 +7507,18 @@ function ovScreening(body){
       '<p class="small">PRISMA集計：同定 '+list.length+'件 → 判定済み '+(list.length-cnt.undecided)+'件（採択 '+cnt.include+'件／除外 '+cnt.exclude+'件／保留 '+cnt.hold+'件）</p>';
     $("#scList").innerHTML = list.slice().reverse().map(function(r){
       var st = r.status==="include" ? "採択" : r.status==="exclude" ? "除外" : r.status==="hold" ? "保留" : "未判定";
-      return '<div class="listitem"><span class="badge">'+st+'</span><span class="grow">'+esc(r.title)+'</span>' +
+      return '<div class="listitem"><span class="badge">'+st+'</span><span class="grow">'+esc(r.title) +
+        (r.abstract? ' <span class="badge">抄録あり</span>': "") +
+        (r.reason? '<span class="sc-reason">'+(r.byAi? "AI判定：": "判定理由：")+esc(r.reason)+'</span>': "") + '</span>' +
         '<button type="button" class="btn sub sm" data-sc="include" data-id="'+r.id+'">採択</button>' +
         '<button type="button" class="btn sub sm" data-sc="exclude" data-id="'+r.id+'">除外</button>' +
         '<button type="button" class="btn sub sm" data-sc="hold" data-id="'+r.id+'">保留</button>' +
+        '<button type="button" class="btn ghost sm" data-sc="undecided" data-id="'+r.id+'">未判定に戻す</button>' +
         '<button type="button" class="btn ghost sm" data-scdel="'+r.id+'">削除</button></div>';
     }).join("") || '<p class="small">文献はまだ登録されていません。</p>';
     $$("[data-sc]", body).forEach(function(b){ b.addEventListener("click", function(){
       var r = store.data.screening.filter(function(x){ return x.id===b.dataset.id; })[0];
-      if (r){ r.status = b.dataset.sc; store.save(); render(); }
+      if (r){ r.status = b.dataset.sc; if (b.dataset.sc==="undecided"){ r.reason = ""; r.byAi = false; } store.save(); render(); }
     }); });
     $$("[data-scdel]", body).forEach(function(b){ b.addEventListener("click", function(){
       store.data.screening = store.data.screening.filter(function(x){ return x.id!==b.dataset.scdel; }); store.save(); render();
@@ -6226,9 +7526,68 @@ function ovScreening(body){
   }
   $("#scAdd").addEventListener("click", function(){
     var t = $("#scTitle").value.trim(); if (!t) return;
-    store.data.screening.push({ id: uid(), title:t, status:"undecided" });
-    store.save(); $("#scTitle").value=""; render();
+    store.data.screening.push({ id: uid(), title:t, status:"undecided", abstract: $("#scAbs").value.trim() });
+    store.save(); $("#scTitle").value=""; $("#scAbs").value=""; render();
   });
+  $("#scCritSave").addEventListener("click", function(){
+    store.data.scCriteria = criteriaNow(); store.save();
+    $("#scCritMsg").textContent = "保存しました。";
+  });
+  /* AI判定（キー未設定時は aiPanelHtml がルール処理モードの案内だけを出す） */
+  var slot = $("#scAiSlot");
+  if (slot && typeof aiPanelHtml==="function"){
+    slot.innerHTML = aiPanelHtml("scAiBody");
+    if (aiConfigured()){
+      $("#scAiBody").innerHTML = '<p><button type="button" class="btn" id="scAiRun">AIで未判定の文献をスクリーニング判定する</button></p><div id="scAiOut"></div>' +
+      '<p class="small">未判定の文献を最大20件ずつ、研究疑問と選定基準に照らしてAIが一次判定し、理由と一緒に一覧へ反映します。タイトルと抄録（入力した分）が提供先に送信されます。最終判断は必ず原文で確認してください。</p>';
+      $("#scAiRun").addEventListener("click", function(){
+        var out = $("#scAiOut");
+        var targets = store.data.screening.filter(function(r){ return (r.status||"undecided")==="undecided"; });
+        if (!targets.length){ out.innerHTML = '<div class="notice warnbox">未判定の文献がありません。先に文献を追加するか、判定を「未判定に戻す」で戻してください。</div>'; return; }
+        var c = criteriaNow();
+        if (!c.q && !c.inc && !c.exc){ out.innerHTML = '<div class="notice warnbox">研究疑問と選定基準（取り込み基準・除外基準）を入力してから実行してください。基準がないと判定できません。</div>'; return; }
+        store.data.scCriteria = c; store.save();
+        var batch = targets.slice(0, 20);
+        var listText = batch.map(function(r, i){ return (i+1)+". "+r.title+(r.abstract? "\n抄録："+r.abstract: ""); }).join("\n");
+        var source = [c.q, c.inc, c.exc, listText].join("\n");
+        var user = "次の文献リストについて、研究疑問と選定基準に照らして一次スクリーニングの判定をしてください。判定は「採択」「除外」「保留」のいずれかとし、タイトル（と抄録がある場合は抄録）だけでは判断できないものは「保留」にしてください。出力は1件につき1行で、必ず次の形式だけにしてください：番号｜判定｜理由（40字以内。資料にない数値は書かないこと）\n\n研究疑問："+(c.q||"（未入力）")+"\n取り込み基準："+(c.inc||"（未入力）")+"\n除外基準："+(c.exc||"（未入力）")+"\n\n文献：\n"+listText;
+        aiRunInto(out, { system: AI_SYS, user: user, source: source,
+          fallback: function(){ scKeywordScreen(batch, c); },
+          onPass: function(txt){
+            var applied = 0;
+            txt.split(/\n/).forEach(function(line){
+              var m = /^\s*(\d+)\s*[|｜]\s*(採択|除外|保留)\s*[|｜]?\s*(.*)$/.exec(line);
+              if (!m) return;
+              var r = batch[parseInt(m[1],10)-1]; if (!r) return;
+              r.status = m[2]==="採択"? "include": m[2]==="除外"? "exclude": "hold";
+              r.reason = (m[3]||"").trim();
+              r.byAi = true;
+              applied++;
+            });
+            store.save(); render();
+            out.innerHTML = '<div class="notice">AI判定を '+applied+' 件に反映しました（対象 '+batch.length+' 件）。判定と理由は一覧に表示されます。最終判断は必ず原文で確認し、必要に応じて各文献のボタンで変更してください。'+(targets.length>batch.length? "未判定がまだ "+(targets.length-batch.length)+" 件あります。もう一度実行すると続きを判定します。": "")+'</div>';
+          }});
+      });
+    }
+  }
+  /* AIが使えない場合のルール処理フォールバック：選定基準の語との一致で参考判定する */
+  function scKeywordScreen(batch, c){
+    function kws(s){ return String(s||"").split(/[、,・／\/\s]+/).map(function(w){ return w.trim(); }).filter(function(w){ return w.length>=2; }); }
+    var incKw = kws(c.inc).concat(kws(c.q)), excKw = kws(c.exc);
+    var nIn=0, nEx=0, nHold=0;
+    batch.forEach(function(r){
+      var t = r.title + " " + (r.abstract||"");
+      var hitExc = excKw.filter(function(w){ return t.indexOf(w)>=0; });
+      var hitInc = incKw.filter(function(w){ return t.indexOf(w)>=0; });
+      if (hitExc.length && !hitInc.length){ r.status = "exclude"; r.reason = "除外基準の語「"+hitExc[0]+"」に一致（キーワード照合による参考判定）"; nEx++; }
+      else if (hitInc.length>=2){ r.status = "include"; r.reason = "取り込み基準・研究疑問の語（"+hitInc.slice(0,2).join("、")+"）に一致（キーワード照合による参考判定）"; nIn++; }
+      else { r.status = "hold"; r.reason = "キーワードだけでは判断できないため保留（キーワード照合による参考判定）"; nHold++; }
+      r.byAi = false;
+    });
+    store.save(); render();
+    var box = $("#scAiOut");
+    if (box) box.innerHTML += '<div class="notice">キーワード照合による参考判定を反映しました（採択 '+nIn+'件／除外 '+nEx+'件／保留 '+nHold+'件）。あくまで目安です。原文で確認し、必要に応じて変更してください。</div>';
+  }
   render();
 }
 
@@ -7935,14 +9294,31 @@ if (d){ srcTitle = d.title || ""; srcText = Object.keys(d.sections || {}).map(fu
 }
 if (!srcText.trim() && pasteText) srcText = pasteText;
 if (!srcText.trim()){ out.innerHTML = '<div class="notice warnbox">元の下書きを選ぶか、資料を追加してください。</div>'; return;}
+/* 図表の材料に解析データが選ばれている場合は、その要約（項目ごとのn・平均±SD・人数）も渡す */
+var figSel = document.getElementById("prFigSrc");
+if (figSel && figSel.value){
+var fp = figSel.value.split(":"); var fk = fp[0], fid = fp.slice(1).join(":");
+var dsRec = null;
+if (fk==="ds") dsRec = (store.data.datasets||[]).filter(function(x){ return x.id===fid; })[0];
+if (fk==="an"){ var an2 = (store.data.analyses||[]).filter(function(x){ return x.id===fid; })[0]; if (an2) dsRec = (store.data.datasets||[]).filter(function(x){ return x.name===an2.datasetName; })[0]; }
+if (dsRec){
+var toN = dsRec.mode==="cleaned"? toNumClean: toNumRaw;
+var dlines = dsRec.headers.map(function(h, i){
+if (dsRec.types[i]==="num"){ var vv = dsRec.rows.map(function(r){ return toN(r[i]); }).filter(function(x){ return x!==null; }); return vv.length? h+"：n="+vv.length+"、平均 "+fmt(mean(vv),2)+" ± SD "+fmt(sd(vv),2): h+"：数値なし"; }
+var cnt = {}; dsRec.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (g) cnt[g]=(cnt[g]||0)+1; });
+return h+"："+Object.keys(cnt).map(function(k){ return k+" "+cnt[k]+"件"; }).join("、");
+});
+srcText += "\n\n【図表の材料（解析データ「"+dsRec.name+"」の要約）】\n" + dlines.join("\n");
+}
+}
 var user;
 if (kind==="slide"){
 var nEl = document.getElementById("prSlides"), mEl = document.getElementById("prMinutes");
 var n = nEl? Math.min(30, Math.max(3, parseInt(nEl.value, 10) || 11)): 11;
 var mins = mEl? Math.min(60, Math.max(1, parseInt(mEl.value, 10) || 10)): 10;
-user = "次の原稿をもとに、発表スライドの文章下書きを、指定のスライド枚数（" + n + "枚）と発表時間（合計" + mins + "分）に合わせて作成してください。スライドごとに「スライド番号・見出し・本文（箇条書き中心の簡潔な文）」と、そのスライドの「発表者ノート」（話す内容と目安時間。合計が" + mins + "分に収まるよう配分する）をセットで書いてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+user = "次の原稿をもとに、発表スライドの文章下書きを、指定のスライド枚数（" + n + "枚）と発表時間（合計" + mins + "分）に合わせて作成してください。スライドごとに「スライド番号・見出し・本文（箇条書き中心の簡潔な文）」と、そのスライドの「発表者ノート」（話す内容と目安時間。合計が" + mins + "分に収まるよう配分する）をセットで書いてください。本文は1スライド7行以内・要点のみに絞ってください。各スライドには、原稿と図表材料の数値から作れる図表を1点まで指定してください（対象者の流れ図、群別平均の棒グラフ、主要数値の表、散布図など、解析の種類に合うもの）。図表は「図表：種類と内容（使う数値）」の形で具体的に書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
 } else {
-user = "次の原稿をもとに、ポスターの文章下書きを作成してください。セクションごとに見出し（背景・目的／方法／結果／考察／結論）を付け、各セクションは箇条書き中心の簡潔な文にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+user = "次の原稿をもとに、ポスターの文章下書きを作成してください。セクションごとに見出し（背景・目的／方法／結果／考察／結論）を付け、各セクションは箇条書き中心の簡潔な文にしてください。各セクションには、原稿と図表材料の数値から作れる図表（対象者の流れ図、群別平均の棒グラフ、主要数値の表、散布図など、解析の種類に合うもの）を、配置指定として「図表：種類と内容（使う数値）」の形で書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
 }
 aiRunInto(out, { system: AI_SYS, user: user, source: srcText, fallback: function(){ var b = document.getElementById(document.getElementById("prSrc").value? "prGen": "prGenPaste"); if (b) b.click(); }, onPass: function(txt){
 out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる発表資料の文章下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて原稿に存在する数値です。構成案の作成・保存は通常のボタンから行ってください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
