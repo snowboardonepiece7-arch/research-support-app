@@ -191,9 +191,15 @@ label.inline{display:inline-flex;align-items:center;gap:.45rem;font-weight:500;m
 .pill{background:var(--chip);border-radius:999px;padding:.28rem.75rem;font-size:.86rem;font-weight:600}
 .pill b{color:var(--accent)}
 table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.92rem}
+.card h4{margin:.9rem 0 .3rem;font-size:.98rem}
+.card table{font-size:.88rem}
 th,td{border:1px solid var(--line);padding:.4rem.55rem;text-align:left;vertical-align:top}
 th{background:var(--surface2)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
+table.qtable{font-size:.8rem}
+table.qtable th,table.qtable td{padding:.32rem .38rem;word-break:break-word}
+table.qtable td.num{white-space:nowrap;word-break:normal}
+@media (max-width:480px){table.qtable{font-size:.76rem}table.qtable th,table.qtable td{padding:.28rem .3rem}}
 mark{background:#ffe58a;color:#333;padding:0.1em;border-radius:2px}
 @media (prefers-color-scheme: dark){mark{background:#8a6d1a;color:#fff}}
 
@@ -649,7 +655,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
 <li><b>画面の移動（端からのスワイプ）</b>：画面の<b>左端から右へ</b>スワイプすると前の画面に<b>戻り</b>、<b>右端から左へ</b>スワイプすると次の画面へ<b>進み</b>ます（ブラウザの「戻る／進む」と同じ動きです。「その他」の中の機能画面どうしの移動も対象です）。スワイプの途中では端に矢印が出て、十分に引くと色が変わります。その状態で指を離すと移動します。ホームへ戻るときは、フローティングボタン（家のマーク）や各画面の「ホームに戻る」ボタンも使えます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
-<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング／クリーニング済みはそのまま、データセットとして保存も可能）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「やりたい事」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。</li>
+<li><b>統計解析（量的）</b>：「調べたいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で調べたいことを書くと、質問とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「やりたい事」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一度に表示し、<b>「Excelで書き出す」ボタンで全表・図・元データをシートごとの.xlsxファイルに書き出せます</b>。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「作ってほしい内容」（調べたいこと＝やりたい事、学会・文字数・強調したい点など）を指定して作成すると、<b>タイトルと本文（背景・目的・方法・結果・結論）を自動で組み立て</b>ます。タイトルは、調べたいこと・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。目的は指定内容の調べたいことから、方法はデータの項目名と行数から組み立て、結論の材料がない場合はひな形で示します。構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現、統計ソフト名・有意水準の記載、「有意傾向」の曖昧な表現、結果と考察の混在、考察での新規数値、対象者数と解析対象者数の食い違い、研究の限界、利益相反の開示、先行研究への引用）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
@@ -1118,11 +1124,12 @@ function xlsxFileToText(buf){
       return out;
     });
   }
-  /* 日付書式の判定（シリアル値 45748 を数値として解析しないため） */
+  /* 日付・パーセント書式の判定（シリアル値 45748 や 0.45 をそのまま
+     数値として解析しないため。パーセント表示は表示どおり 45% に戻す） */
   function dateStyles(){
     return zipEntryText(files, "xl/styles.xml").then(function(xml){
-      var isDate = [];
-      if (!xml) return isDate;
+      var isDate = [], isPercent = [];
+      if (!xml) return { date: isDate, percent: isPercent };
       var custom = {}, m;
       var reFmt = /<numFmt\b[^>]*>/g;
       while ((m = reFmt.exec(xml))){
@@ -1138,9 +1145,10 @@ function xlsxFileToText(buf){
           var id = xa.numFmtId || "0";
           var code = String(custom[id] || "").replace(/\[[^\]]*\]/g, "").replace(/"[^"]*"/g, "");
           isDate.push(!!builtin[id] || /[ymd]/i.test(code) && /(y|年|m\/|d\/|\/d|月|日)/i.test(code) || /h:mm/i.test(code));
+          isPercent.push(id === "9" || id === "10" || code.indexOf("%") >= 0);
         }
       }
-      return isDate;
+      return { date: isDate, percent: isPercent };
     });
   }
   function sheetFiles(){
@@ -1196,13 +1204,37 @@ function xlsxFileToText(buf){
     }
     return out;
   }
-  function sheetToText(xml, shared, isDateStyle){
-    var rowMap = {}, maxRow = 0;
+  function sheetToText(xml, shared, styles){
+    var isDateStyle = (styles && styles.date) || [], isPercentStyle = (styles && styles.percent) || [];
+    var rowMap = {}, numMap = {}, formulaMap = {}, maxRow = 0;
+    /* 非表示の列（旧データ・作業列）は読み取らない */
+    var hiddenCols = {};
+    var colsM = /<cols>([\s\S]*?)<\/cols>/.exec(xml);
+    if (colsM){
+      var reCol = /<col\b[^>]*>/g, cm0;
+      while ((cm0 = reCol.exec(colsM[1]))){
+        var ca = attrsOf(cm0[0]);
+        if (ca.hidden === "1" || ca.hidden === "true"){
+          var mn = parseInt(ca.min, 10) || 1, mx = parseInt(ca.max, 10) || mn;
+          for (var ci = mn; ci <= mx; ci++) hiddenCols[ci - 1] = 1;
+        }
+      }
+    }
+    function formatVal(val, attrs){
+      var si = attrs.s != null ? parseInt(attrs.s, 10) : -1;
+      if (si >= 0 && isDateStyle[si] && isFinite(parseFloat(val))) return serialToDate(parseFloat(val));
+      if (si >= 0 && isPercentStyle[si] && isFinite(parseFloat(val))){
+        return String(parseFloat((parseFloat(val) * 100).toFixed(4))) + "%";
+      }
+      return val;
+    }
     var re = /<row([^>]*)\/>|<row([^>]*)>([\s\S]*?)<\/row>/g, m, seq = 0;
     while ((m = re.exec(xml))){
       seq++;
       var rowAttrs = attrsOf(m[1] || m[2] || "");
       var rowNo = parseInt(rowAttrs.r, 10) || seq;
+      /* 非表示の行（フィルタで隠した行・旧データ）は読み取らない */
+      if (rowAttrs.hidden === "1" || rowAttrs.hidden === "true") continue;
       if (m[3] == null){ if (!rowMap[rowNo]) rowMap[rowNo] = {}; continue; }
       var cells = rowMap[rowNo] || (rowMap[rowNo] = {});
       var max = -1, re2 = /<c(?:\s([^>]*))?\/>|<c(?:\s([^>]*))?>([\s\S]*?)<\/c>/g, cm;
@@ -1211,19 +1243,25 @@ function xlsxFileToText(buf){
         var refM = /^([A-Z]+)\d+$/.exec(attrs.r || ""), col = refM ? cellCol(refM[1]) : (max + 1);
         var type = attrs.t || "";
         var val = "";
-        if (type === "inlineStr"){
+        if (type === "inlineStr") {
           val = richText(inner);
         } else {
           var vM = /<v>([\s\S]*?)<\/v>/.exec(inner);
-          if (vM){
+          if (vM && vM[1] !== ""){
             val = vM[1];
             if (type === "s") val = shared[parseInt(val, 10)] || "";
             else if (type === "b") val = (val === "1" || val === "true") ? "TRUE" : "FALSE";
             else if (type === "e") val = val; /* #DIV/0! などは欠測として扱われる */
             else if (type === "str") val = xmlUnescape(val);
-            else if (attrs.s != null && isDateStyle[parseInt(attrs.s, 10)] && isFinite(parseFloat(val))){
-              val = serialToDate(parseFloat(val));
+            else {
+              if (isFinite(parseFloat(val))) numMap[rowNo + "," + col] = parseFloat(val);
+              val = formatVal(val, attrs);
             }
+          } else {
+            /* 計算結果が保存されていない数式（プログラムで作ったExcelなど）は
+               簡単な四則演算・SUM等だけ端末内で計算する */
+            var fM = /<f\b[^>]*>([\s\S]*?)<\/f>/.exec(inner);
+            if (fM && fM[1].trim()) formulaMap[rowNo + "," + col] = { f: xmlUnescape(fM[1].trim()), attrs: attrs };
           }
         }
         cells[col] = xmlUnescape(String(val).replace(/<[^>]+>/g, ""));
@@ -1231,41 +1269,145 @@ function xlsxFileToText(buf){
       }
       if (rowNo > maxRow) maxRow = rowNo;
     }
-    /* 結合セル：左上の値を範囲全体に広げる（群が空白になって行が落ちないため） */
+    /* 結合セル：縦結合だけ値を下へ広げる（群が空白になって行が落ちないため）。
+       横結合（タイトル等）を広げると全列に同じ文字が入り見出しが壊れるため広げない。 */
     var reMerge = /<mergeCell\b[^>]*>/g, mm;
     while ((mm = reMerge.exec(xml))){
       var ma = attrsOf(mm[0]);
       var parts = String(ma.ref || "").split(":");
       if (parts.length !== 2) continue;
       var c1 = cellCol(parts[0]), r1 = parseInt(String(parts[0]).replace(/[^0-9]/g, ""), 10);
-      var c2 = cellCol(parts[1]), r2 = parseInt(String(parts[1]).replace(/[^0-9]/g, ""), 10);
+      var r2 = parseInt(String(parts[1]).replace(/[^0-9]/g, ""), 10);
       var topVal = rowMap[r1] ? rowMap[r1][c1] : "";
-      if (!topVal) continue;
-      for (var rr = r1; rr <= r2; rr++){
-        if (!rowMap[rr]) rowMap[rr] = {};
-        for (var cc = c1; cc <= c2; cc++){
-          if (!rowMap[rr][cc]) rowMap[rr][cc] = topVal;
-        }
-        if (rr > maxRow) maxRow = rr;
+      if (!topVal || r2 <= r1) continue;
+      for (var rr = r1 + 1; rr <= r2; rr++){
+        if (!rowMap[rr]) continue; /* 非表示行は復活させない */
+        if (!rowMap[rr][c1]) rowMap[rr][c1] = topVal;
       }
     }
+    /* 数式の計算（結果が保存されていないものだけ） */
+    function cellNum(r, c, seen){
+      var key = r + "," + c;
+      if (numMap[key] != null) return numMap[key];
+      if (formulaMap[key]) return evalFormula(key, seen);
+      var txt = rowMap[r] ? rowMap[r][c] : "";
+      if (txt == null || txt === "") return 0;
+      var v = parseFloat(String(txt).replace(/,/g, "").replace(/%$/, ""));
+      if (isNaN(v)) throw new Error("#VALUE!");
+      return /%$/.test(String(txt)) ? v / 100 : v;
+    }
+    function evalFormula(key, seen){
+      seen = seen || {};
+      if (seen[key]) throw new Error("#VALUE!");
+      seen[key] = 1;
+      var f = formulaMap[key].f.replace(/^=/, "");
+      var pos = 0;
+      function peek(){ return f.charAt(pos); }
+      function skip(){ while (f.charAt(pos) === " ") pos++; }
+      function parseExpr(){
+        var v = parseTerm();
+        for (;;){ skip(); var ch = peek();
+          if (ch === "+"){ pos++; v += parseTerm(); }
+          else if (ch === "-"){ pos++; v -= parseTerm(); }
+          else return v; }
+      }
+      function parseTerm(){
+        var v = parseFactor();
+        for (;;){ skip(); var ch = peek();
+          if (ch === "*"){ pos++; v *= parseFactor(); }
+          else if (ch === "/"){ pos++; var d = parseFactor(); if (d === 0) throw new Error("#DIV/0!"); v /= d; }
+          else return v; }
+      }
+      function parseFactor(){
+        skip();
+        if (peek() === "-"){ pos++; return -parseFactor(); }
+        if (peek() === "+"){ pos++; return parseFactor(); }
+        var v = parseAtom();
+        skip();
+        if (peek() === "^"){ pos++; v = Math.pow(v, parseFactor()); }
+        return v;
+      }
+      function refRC(ref){
+        var mm2 = /^\$?([A-Z]+)\$?(\d+)$/.exec(ref);
+        return mm2 ? { r: parseInt(mm2[2], 10), c: cellCol(mm2[1]) } : null;
+      }
+      function parseAtom(){
+        skip();
+        if (peek() === "("){ pos++; var v = parseExpr(); skip(); if (peek() === ")") pos++; return v; }
+        var rest = f.slice(pos);
+        var fm = /^([A-Z][A-Z0-9.]*)\s*\(/i.exec(rest);
+        if (fm){
+          var fname = fm[1].toUpperCase(); pos += fm[0].length;
+          var args = [], rangeVals = null;
+          for (;;){
+            skip();
+            var rm = /^\$?[A-Z]+\$?\d+\s*:\s*\$?[A-Z]+\$?\d+/.exec(f.slice(pos));
+            if (rm){
+              var pp = rm[0].split(":"), a = refRC(pp[0].trim()), b = refRC(pp[1].trim());
+              rangeVals = [];
+              for (var r = Math.min(a.r, b.r); r <= Math.max(a.r, b.r); r++)
+                for (var c = Math.min(a.c, b.c); c <= Math.max(a.c, b.c); c++){
+                  var txt2 = rowMap[r] ? rowMap[r][c] : "";
+                  if (txt2 !== "" && txt2 != null || numMap[r + "," + c] != null || formulaMap[r + "," + c])
+                    rangeVals.push(cellNum(r, c, seen));
+                }
+              pos += rm[0].length;
+            } else args.push(parseExpr());
+            skip();
+            if (peek() === "," || peek() === ";"){ pos++; continue; }
+            if (peek() === ")") pos++;
+            break;
+          }
+          var vals = rangeVals || args;
+          if (fname === "SUM") return vals.reduce(function(s2, x){ return s2 + x; }, 0);
+          if (fname === "AVERAGE") return vals.length ? vals.reduce(function(s2, x){ return s2 + x; }, 0) / vals.length : 0;
+          if (fname === "COUNT") return vals.length;
+          if (fname === "MIN") return vals.length ? Math.min.apply(null, vals) : 0;
+          if (fname === "MAX") return vals.length ? Math.max.apply(null, vals) : 0;
+          if (fname === "ABS") return Math.abs(args[0] || 0);
+          if (fname === "SQRT") return Math.sqrt(args[0] || 0);
+          if (fname === "ROUND"){ var dgt = args[1] || 0, pw = Math.pow(10, dgt); return Math.round((args[0] || 0) * pw) / pw; }
+          throw new Error("#NAME?");
+        }
+        var nm = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest);
+        if (nm){ pos += nm[0].length; return parseFloat(nm[0]); }
+        var cm3 = /^\$?[A-Z]+\$?\d+/.exec(rest);
+        if (cm3){ pos += cm3[0].length; var rc = refRC(cm3[0]); return cellNum(rc.r, rc.c, seen); }
+        throw new Error("#VALUE!");
+      }
+      var out = parseExpr();
+      skip();
+      if (pos < f.length) throw new Error("#VALUE!");
+      numMap[key] = out;
+      return out;
+    }
+    Object.keys(formulaMap).forEach(function(key){
+      var pp = key.split(","), r = parseInt(pp[0], 10), c = parseInt(pp[1], 10);
+      if (!rowMap[r]) rowMap[r] = {};
+      try {
+        var v = evalFormula(key, {});
+        rowMap[r][c] = formatVal(String(parseFloat(v.toFixed(10))), formulaMap[key].attrs);
+      } catch(e){
+        rowMap[r][c] = (e && /^#/.test(e.message)) ? e.message : "#VALUE!";
+      }
+    });
     var rows = [];
     Object.keys(rowMap).map(Number).sort(function(a,b){ return a-b; }).forEach(function(rowNo){
       var cells = rowMap[rowNo];
-      var cols = Object.keys(cells).map(Number);
+      var cols = Object.keys(cells).map(Number).filter(function(c){ return !hiddenCols[c]; });
       if (!cols.length){ rows.push(""); return; }
       var maxC = Math.max.apply(null, cols), line = [];
-      for (var i = 0; i <= maxC; i++) line.push(cells[i] || "");
+      for (var i = 0; i <= maxC; i++){ if (!hiddenCols[i]) line.push(cells[i] || ""); }
       rows.push(line.join("\t").replace(/\t+$/, ""));
     });
     return rows.join("\n");
   }
   return Promise.all([sharedStrings(), dateStyles()]).then(function(res){
-    var shared = res[0], isDateStyle = res[1];
+    var shared = res[0], styles = res[1];
     return sheetFiles().then(function(list){
       if (!list.length) throw new Error("Excelのシートが見つかりませんでした");
       return Promise.all(list.map(function(sh){
-        return zipEntryText(files, sh.path).then(function(xml){ return { name: sh.name, text: xml ? sheetToText(xml, shared, isDateStyle) : "" }; });
+        return zipEntryText(files, sh.path).then(function(xml){ return { name: sh.name, text: xml ? sheetToText(xml, shared, styles) : "" }; });
       })).then(function(sheets){
         sheets = sheets.filter(function(s){ return s.text.trim(); });
         if (sheets.length <= 1) return sheets.length ? sheets[0].text : "";
@@ -1580,9 +1722,15 @@ function splitSections(text){
 /* セルの表記ゆれをそろえる：全角英数字→半角、「介入 群」→「介入群」など。
    群名の表記ゆれで同じ群が別群として数えられるのを防ぐ（短いセルだけ）。 */
 function normCellText(c){
-  var t = String(c == null ? "" : c).trim()
+  var t = String(c == null ? "" : c);
+  /* NFKCで半角カナ・全角英数字・㎏などの互換文字をそろえる（ｲﾝﾀｰﾍﾞﾝｼｮﾝ群→インターベンション群）。
+     ゼロ幅文字・BOM・マイナス記号のゆれもここで統一する。 */
+  try { t = t.normalize("NFKC"); } catch(e){}
+  t = t.replace(/[\uFEFF\u200B-\u200D\u2060]/g, "")
     .replace(/[！-～]/g, function(ch){ return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
-    .replace(/　/g, " ").replace(/−/g, "-").replace(/\s+/g, " ");
+    .replace(/　/g, " ").replace(/[−－‐‑‒–—―]/g, "-").replace(/～/g, "~")
+    .replace(/([ァ-ヶ])-(?=[ァ-ヶ])/g, "$1ー")
+    .replace(/\s+/g, " ").trim();
   if (t.length <= 20){
     t = t.replace(/([ぁ-んァ-ヶ一-龯々ー])\s+(?=[ぁ-んァ-ヶ一-龯々ー])/g, "$1")
          .replace(/([A-Za-z0-9])\s+(?=[ぁ-んァ-ヶ一-龯々ー])/g, "$1")
@@ -1597,15 +1745,36 @@ function isMissingCell(c){
   if (c == null) return true;
   var t = normCellText(c).toLowerCase();
   if (!t) return true;
-  return /^(na|n\/a|n\.a\.|nan|null|none|-|--|—|–|―|\.|\.\.|#n\/a|#value!|#div\/0!|#ref!|#name\?|#num!|#null!|欠測|欠損|未測定|未実施|未入力|不明|中止|脱落|対象外|該当なし|測定不能|評価不能|エラー)$/.test(t);
+  if (/^#.*!$/.test(t) || /^err[:：]/.test(t)) return true; /* Excelのエラー値 */
+  if (/^(na|n\/a|n\.a\.?|nan|null|none|-|--|---|—|–|―|\.+|…|‥|\/|\?|\*|※)$/.test(t)) return true;
+  /* 「欠測（中止）」「対象外（死亡）」のような理由付きの欠測も含める。
+     「なし」「無」「×」は有無の正規の水準なので欠測にはしない。 */
+  if (/^(欠測|欠損|欠測値|欠損値|未測定|未実施|未入力|未記入|未登録|記録なし|記載なし|データなし|測定なし|評価なし|空欄|ブランク|不明|不明瞭|判定不能|測定不能|評価不能|実施不能|中止|脱落|対象外|該当なし|適応外|エラー|除外|不参加|辞退)([（(].*[）)])?$/.test(t)) return true;
+  if (/^(欠測|未測定|中止|脱落|対象外|不明)のため/.test(t)) return true;
+  return false;
 }
 /* 日付・時刻・血圧（120/80）は数値ではない（年だけ・収縮期だけを拾わない） */
 function isDateLikeCell(c){
   var t = normCellText(c);
-  return /^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}/.test(t) || /^\d{1,2}:\d{2}(:\d{2})?$/.test(t) || /^\d{2,3}\/\d{2,3}$/.test(t);
+  return /^\d{4}[\/-]\d{1,2}([\/-]\d{1,2})?/.test(t) ||
+    /^\d{4}年\d{1,2}月(\d{1,2}日)?$/.test(t) ||
+    /^(令和|平成|昭和|大正|明治)\d+年\d{1,2}月(\d{1,2}日)?$/.test(t) ||
+    /^[RHS]\d{1,2}[\/.]\d{1,2}([\/.\-]\d{1,2})?$/i.test(t) ||
+    /^\d{1,2}:\d{2}(:\d{2})?$/.test(t) ||
+    /^\d{1,3}\/\d{1,3}$/.test(t);
 }
-function isIdHeader(h){ return /^(id|番号|no\.?|症例番号|患者番号|対象者番号|氏名|名前|name)$/i.test(normCellText(h)); }
-function isDateHeader(h){ return /(日付|年月日|(入院|退院|測定|実施|評価|開始|終了)日(?!数)|生年月日|日時|時刻|date|datetime)/i.test(String(h || "")); }
+function isIdHeader(h){
+  var t = normCellText(h);
+  return /^(id|no\.?|番号|氏名|名前|患者名|対象者名|name)$/i.test(t) ||
+    /(^|[^a-z])id([^a-z]|$)/i.test(t) ||
+    /(症例|患者|対象者|研究|登録|カルテ|通し|管理|受付)番号$/.test(t) ||
+    /^(症例|患者|対象者)no\.?$/i.test(t);
+}
+function isDateHeader(h){
+  var t = normCellText(h);
+  if (/(期間|経過|日数|年数|月数|時間数)/.test(t)) return false; /* 在院日数・経過年月は数値 */
+  return /(日付|年月日|年月|生年月|日時|時刻|(入院|退院|測定|実施|評価|開始|終了|手術|発症|受診)日|date|datetime)/i.test(t);
+}
 function isGroupHeader(h){
   var t = normCellText(h);
   if (/群間/.test(t)) return false;
@@ -1614,33 +1783,96 @@ function isGroupHeader(h){
 function isCatHeader(h){
   var t = normCellText(h);
   if (isGroupHeader(t)) return true;
-  return /(性別|sex|gender|時点|時期|区分|カテゴリ|割付|割り付け)/i.test(t) ||
+  return /(性別|sex|gender|時点|時期|区分|カテゴリ|割付|割り付け|分類|転帰|診断|病名|疾患名|有無)/i.test(t) ||
          /^(施設|施設名|病棟|病棟名)$/.test(t);
+}
+/* コード（1/2/3など）で書かれていても平均を取る意味がない列。
+   「介入群」の列に数値が並ぶ表（群が列の形）はここに含めない。 */
+function isCodeCatHeader(h){
+  var t = normCellText(h);
+  return /^(群|グループ|group|割付|割り付け|割付群|研究群|性別|sex|gender|時点|時期|施設|施設名|病棟|病棟名|転帰|診断名|病名|疾患名)$/i.test(t) ||
+    /(分類|区分|有無)$/.test(t);
 }
 /* 列の型判定（量的・抄録・発表で共用）。
    ・群・性別・時点などは、1/2のようなコードで書かれていてもカテゴリ
    ・ID・日付の列は数値として解析しない
    ・欠測表記は分母に入れない（欠測が多い数値列をカテゴリと誤判定しない） */
+/* 生データのセルを数値として読む。数値＋単位（72歳・18点・3回/日）や
+   全角数字・桁区切り・小数カンマ（18,5）は読むが、文章の中の数字
+   （第3病棟・2型糖尿病）や範囲（10-20）・打ち切り（<5・5以上）・
+   平均±SD・平均(SD)・人数(%)のような集計表記からは数字だけを拾わない。
+   拾ってしまうと、対象者でない値が解析に入って結果が静かに崩れるため。 */
+var RAW_UNIT_RE = /^(歳|才|点|ポイント|kg|g|mg|μg|mcg|cm|mm|m|km|m2|%|‰|回\/日|回\/週|回|日間|日|週間|週|か月間|か月|ケ月|ヵ月|カ月|月齢|年間|年|時間|分|秒|人|名|件|例|円|度|℃|mmHg|mg\/dL|g\/dL|mL\/分|mL|L|U\/L|IU\/L|単位|歩|kcal|METs|m\/秒|m\/s|km\/h|kg\/m2|回\/分|\/分|\/日)$/i;
+function parseRawNum(s){
+  if (s == null) return null;
+  var t = normCellText(s);
+  if (!t || isMissingCell(t) || isDateLikeCell(t)) return null;
+  if (/^-?\d+\.?\d*\s*(?:±|\+-|\+\/-)\s*-?\d/.test(t)) return null;      /* 平均±SD */
+  if (/^-?\d+\.?\d*\s*\(-?\d+\.?\d*\)$/.test(t)) return null;            /* 平均(SD) */
+  if (/^-?\d+\.?\d*\s*\[[^\]]*\]$/.test(t)) return null;                 /* 中央値[IQR] */
+  if (/^\d+\s*\(\d+\.?\d*\s*%\)$/.test(t)) return null;                  /* 人数(%) */
+  if (/^[<>≦≧≤≥]/.test(t) || /(以上|以下|未満|超)$/.test(t)) return null; /* 打ち切り値 */
+  t = t.replace(/^(約|およそ|ほぼ)\s*/, "");
+  var neg = false;
+  if (/^[△▲]/.test(t)){ neg = true; t = t.slice(1).trim(); }           /* △5 は -5 */
+  var pm = /^\((.+)\)$/.exec(t);
+  if (pm) t = pm[1].trim();                                              /* (5) は 5（符号は付けない） */
+  if (/^-/.test(t)){ neg = true; t = t.slice(1).trim(); }
+  else if (/^\+/.test(t)) t = t.slice(1).trim();
+  else if (/-$/.test(t) && /\d/.test(t)){ neg = true; t = t.slice(0, -1).trim(); }
+  var sm = /^(\d+\.?\d*|\.\d+)\s*[×xX]\s*10(?:\^(-?\d+)|(-\d+))$/.exec(t); /* 1.2×10^3 */
+  if (sm) return (neg ? -1 : 1) * parseFloat(sm[1]) * Math.pow(10, parseInt(sm[2] || sm[3], 10));
+  if (/^\d{1,3}( \d{3})+(\.\d+)?$/.test(t)) t = t.replace(/ /g, "");     /* 1 234（空白の桁区切り） */
+  var m = /^(\d[\d,]*\.?\d*|\.\d+)([eE][+-]?\d+)?\s*(.*)$/.exec(t);
+  if (!m) return null;
+  var core = m[1], exp = m[2] || "", rest = (m[3] || "").trim();
+  if (core.indexOf(",") >= 0){
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(core)) core = core.replace(/,/g, "");   /* 1,234 */
+    else if (/^\d+,\d{1,2}$/.test(core)) core = core.replace(",", ".");          /* 18,5（小数カンマ） */
+    else return null;
+  }
+  if (rest){
+    var um = /^([^\s(]+)\s*(\(.+\))?$/.exec(rest);
+    var unit = um ? um[1] : rest;
+    if (!RAW_UNIT_RE.test(unit) && !/^\(.+\)$/.test(rest)) return null;  /* 18点（再測）は可、第3病棟は不可 */
+    if (unit === "年" && parseFloat(core) >= 1900) return null;          /* 2024年は暦年 */
+    if (unit === "月" && parseFloat(core) <= 12) return null;            /* 4月は月名の可能性 */
+  }
+  var v = parseFloat(core + exp);
+  if (isNaN(v)) return null;
+  return neg ? -Math.abs(v) : v;
+}
+/* p値のセル（<0.001 など打ち切り表記を含む）を数値として読む */
+function parsePValueCell(s){
+  var t = normCellText(s).replace(/^p\s*[=<>≦≧]?\s*/i, "");
+  var m = /^([<>≦≧≤≥])?\s*(\d+\.?\d*|\.\d+)$/.exec(t);
+  if (!m) return null;
+  var v = parseFloat(m[2]);
+  if (!(v >= 0 && v <= 1)) return null;
+  return v;
+}
 function columnTypes(headers, rows, mode){
   var toNum = mode === "cleaned"
     ? (typeof toNumClean === "function" ? toNumClean : null)
-    : (typeof toNumRaw === "function" ? toNumRaw : null);
+    : parseRawNum;
   return headers.map(function(h, c){
-    if (isIdHeader(h) || isDateHeader(h) || isCatHeader(h)) return "cat";
+    if (isIdHeader(h) || isDateHeader(h)) return "cat";
+    if (isCodeCatHeader(h)) return "cat";
     var nums = 0, non = 0;
     rows.forEach(function(r){
       if (isMissingCell(r[c])) return;
       if (toNum && toNum(r[c]) !== null) nums++; else non++;
     });
-    return nums > 0 && nums / (nums + non) >= 0.8 ? "num" : "cat";
+    var numeric = nums > 0 && nums / (nums + non) >= 0.8;
+    if (isCatHeader(h)){
+      /* 「介入群」「対照群」の列に数値が並ぶ表は、群名の列でも数値変数として扱う。 */
+      return numeric ? "num" : "cat";
+    }
+    return numeric ? "num" : "cat";
   });
 }
 function tableNumLike(c){
-  if (isMissingCell(c) || isDateLikeCell(c)) return false;
-  var t = normCellText(c).replace(/^[△▲]/, "-").replace(/,/g, "").replace(/%/g, "");
-  if (!t) return false;
-  if (/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return true;
-  return /^[+-]?(\d+\.?\d*|\.\d+)/.test(t) && t.length <= 12; /* 72歳・18点など単位付き */
+  return parseRawNum(c) !== null;
 }
 function extractTable(text){
   var raw = String(text == null ? "" : text).replace(/\r\n?/g, "\n");
@@ -1704,6 +1936,17 @@ function extractTable(text){
   var firstErr = null;
   parsed.forEach(function(x){ if (x.table && x.table.error && !firstErr) firstErr = x.table; });
   return firstErr || { error: "表として読み取れませんでした" };
+}
+/* 集計行の見出し（全体・平均値（SD）・介入群平均・n=20など）。対象者ではない行。 */
+function isSummaryLabel(s){
+  var t = normCellText(s);
+  return /^(全体|全症例|全対象者|全例|合計|総計|小計|平均|平均値|中央値|標準偏差|最大値|最小値|最大|最小|計|sd|mean|total|sum|median)([（(].*[）)])?$/i.test(t) ||
+    /^.+群(平均|合計|小計)$/.test(t) || /^n\s*=\s*\d+$/i.test(t);
+}
+function isKnownHeaderCell(c){
+  var t = normCellText(c);
+  return /^(群|グループ|group|年齢|性別|sex|gender|id|番号|時点|時期|施設|病棟|スコア|得点|身長|体重|bmi|転帰|診断|疾患|項目|評価|指標|変数|n|平均|平均値|中央値|標準偏差|sd|p値|p)$/i.test(t) ||
+    /(年齢|性別|スコア|得点|介入前|介入後|治療前|治療後|入院時|退院時|開始時|終了時|有無|分類|区分)$/.test(t) || /群$/.test(t);
 }
 function extractTableBlock(text){
   var notes = [];
@@ -1788,6 +2031,29 @@ function extractTableBlock(text){
   if (best) grid = best.grid;
   else grid = lines.map(function(l){ return [l.trim()]; }); /* 1列のデータ */
   var ncol = best ? best.modal : 1;
+  /* CSVで桁区切りカンマが引用符なしで入ると列が1つ増え、見出し行が
+     タイトル行として捨てられてしまう（群,歩数,スコア／介入,1,234,18）。
+     見出しより1列多いデータ行で「1〜3桁＋3桁」がそろう位置は桁区切りとして戻す。 */
+  if (best && best.cand.name === "comma" && grid.length >= 3){
+    var mergedThousands = 0;
+    while (grid[0].length >= 2 && grid[0].length < ncol &&
+           grid[0].some(function(c){ return c !== "" && !tableNumLike(c); })){
+      var dataRows = grid.slice(1).filter(function(r){ return r.length === ncol; });
+      if (dataRows.length < 2) break;
+      var mergeAt = -1;
+      for (var k = 0; k < ncol - 1 && mergeAt < 0; k++){
+        var hit = dataRows.filter(function(r){ return /^\d{1,3}$/.test(r[k]) && /^\d{3}$/.test(r[k + 1]); }).length;
+        if (hit >= Math.ceil(dataRows.length * 0.8)) mergeAt = k;
+      }
+      if (mergeAt < 0) break;
+      grid = grid.map(function(r, ri){
+        if (ri === 0 || r.length !== ncol) return r;
+        var o = r.slice(); o[mergeAt] = o[mergeAt] + "," + o[mergeAt + 1]; o.splice(mergeAt + 1, 1); return o;
+      });
+      ncol--; mergedThousands++;
+    }
+    if (mergedThousands) notes.push("桁区切りのカンマで分かれていた数値を1つの列に戻して読み取りました");
+  }
   /* 表の本体の開始行：列数がそろう最初の行。それより上はタイトル行として除く */
   var start = 0;
   if (ncol >= 2){
@@ -1812,6 +2078,27 @@ function extractTableBlock(text){
   if (!grid.length) return { error: "表として読み取れませんでした" };
   ncol = Math.max.apply(null, grid.map(function(r){ return r.length; }));
   grid = grid.map(function(r){ while (r.length < ncol) r.push(""); return r; });
+  /* Markdown表の区切り行（|---|---|）はデータではない */
+  var mdSep = 0;
+  grid = grid.filter(function(r){
+    var ne = r.filter(function(c){ return c !== ""; });
+    var isSep = ne.length >= 2 && ne.every(function(c){ return /^:?-{2,}:?$/.test(c); });
+    if (isSep) mdSep++;
+    return !isSep;
+  });
+  if (mdSep) notes.push("Markdown表の区切り行を除いて読み取りました");
+  /* 結合したタイトル行（全列に同じタイトルが入る行）は見出しではない。
+     そのままにすると「タイトル・群」のような見出しになってしまう。 */
+  var titleRows = 0;
+  while (grid.length >= 3){
+    var ne0 = grid[0].filter(function(c){ return c !== ""; });
+    var ne1 = grid[1].filter(function(c){ return c !== ""; });
+    var distinct1 = ne1.filter(function(c, i){ return ne1.indexOf(c) === i; });
+    if (ne0.length >= 2 && ne0.every(function(c){ return c === ne0[0]; }) && distinct1.length >= 2){
+      grid.shift(); titleRows++;
+    } else break;
+  }
+  if (titleRows) notes.push("表の上にあるタイトル行（" + titleRows + "行）を除いて読み取りました");
   /* 見出し行の判定：1行目が全部「純粋な数値」なら見出しなし。
      「1回目」「2回目」のような単位付き見出しをデータ行にしない。
      年（2023・2024…）だけの見出しも、2行目が年でなければ見出しとして扱う。 */
@@ -1848,24 +2135,78 @@ function extractTableBlock(text){
     noHeader = true;
     headers = grid[0].map(function(_, i){ return "列" + (i + 1); });
     rows = grid;
+  } else if (grid.length >= 3 && (function(){
+    /* 見出しなしで1行目からデータ（介入,72,18／介入,68,21…）の場合。
+       1行目を見出しにすると対象者が1人欠け、列名もデータになる。
+       数値の列が下の行でも数値で、文字のセルが同じ列で繰り返されるか
+       群・性別の値らしく、見出しらしい語が1つもない場合だけ判定する。 */
+    var r0 = grid[0], below = grid.slice(1);
+    if (r0.some(isKnownHeaderCell)) return false;
+    var numPos = r0.map(function(c, i){ return tableNumLike(c) ? i : -1; }).filter(function(i){ return i >= 0; });
+    var textCells = r0.map(function(c, i){ return { c: c, i: i }; }).filter(function(x){ return x.c !== "" && !tableNumLike(x.c); });
+    function repeatsBelow(x){ return below.some(function(r){ return r[x.i] === x.c; }); }
+    if (numPos.length){
+      var colsOk = numPos.every(function(i){
+        var vals = below.map(function(r){ return r[i]; }).filter(function(c){ return !isMissingCell(c); });
+        return vals.length && vals.filter(tableNumLike).length / vals.length >= 0.8;
+      });
+      var textOk = textCells.every(function(x){
+        return repeatsBelow(x) || /^(介入|対照|治療|通常|男|女|男性|女性|有|無|あり|なし)$/.test(x.c) || /群$/.test(x.c);
+      });
+      return colsOk && textOk;
+    }
+    return grid.length >= 4 && textCells.length === r0.filter(function(c){ return c !== ""; }).length &&
+      textCells.every(repeatsBelow);
+  })()){
+    noHeader = true;
+    headers = grid[0].map(function(_, i){ return "列" + (i + 1); });
+    rows = grid;
   } else {
     headers = grid[0].slice();
     rows = grid.slice(1);
+    /* 見出しの下の単位行（（歳）（cm）（点））は対象者ではない */
+    if (rows.length >= 3){
+      var neU = rows[0].filter(function(c){ return c !== ""; });
+      if (neU.length >= 2 && neU.every(function(c){ return /^\(.+\)$/.test(c) || RAW_UNIT_RE.test(c); })){
+        rows = rows.slice(1);
+        notes.push("見出しの下にある単位行を除いて読み取りました");
+      }
+    }
   }
   /* 集計行（平均・合計など）と、途中で繰り返される見出し行は対象者ではないので除く */
   var removedSummary = 0, removedRepeat = 0;
-  rows = rows.filter(function(r){
+  /* 転置した集計表（行に n・平均・SD、列に群）では平均行を除かない */
+  var firstLabels = rows.map(function(r){ return String(r[0] || "").trim(); });
+  var transposedSummary = rows.length <= 8 &&
+    firstLabels.some(function(l){ return /^(n|人数|対象者数|例数|症例数)$/i.test(l); }) &&
+    firstLabels.some(function(l){ return /^(平均|平均値|mean)$/i.test(l); });
+  var itemTable = /項目|評価項目|指標|変数/.test(headers[0] || "");
+  var keptRows = [], secondTable = false;
+  for (var ri2 = 0; ri2 < rows.length; ri2++){
+    var r = rows[ri2];
     var isRepeat = r.some(function(c){ return c !== ""; }) &&
       r.every(function(c, i){ return c === "" || normCellText(c) === normCellText(headers[i] || ""); }) &&
       r.filter(function(c){ return c !== ""; }).length >= 2;
-    if (isRepeat){ removedRepeat++; return false; }
-    var first = r.filter(function(c){ return c !== ""; })[0] || "";
-    if (/^(平均|合計|小計|総計|中央値|標準偏差|最大値|最小値|最大|最小|計|sd|mean|total|sum|median)$/i.test(first)){
-      removedSummary++; return false;
+    if (isRepeat){ removedRepeat++; continue; }
+    /* 2つ目の表の見出し行（群,年齢 など）が続く場合は、そこで表を終える。
+       そのまま続けると別の項目の値が同じ列に混ざってしまう。 */
+    if (keptRows.length >= 2 && r[0] !== "" && normCellText(r[0]) === normCellText(headers[0] || "") &&
+        r.filter(function(c){ return c !== "" && isKnownHeaderCell(c); }).length >= 2 &&
+        !r.some(tableNumLike)){
+      secondTable = true; break;
     }
-    return true;
-  });
-  if (removedSummary) notes.push("表の下にある集計行（平均・合計など " + removedSummary + "行）は対象者ではないため除いて読み取りました");
+    var first = r.filter(function(c){ return c !== ""; })[0] || "";
+    if (/^(※|注|備考|出典)/.test(first) && r.filter(tableNumLike).length <= 1){
+      removedSummary++; continue;
+    }
+    if (!transposedSummary && !itemTable && isSummaryLabel(first)){
+      removedSummary++; continue;
+    }
+    keptRows.push(r);
+  }
+  rows = keptRows;
+  if (secondTable) notes.push("2つ目の表が続いていたため、最初の表だけを読み取りました（2つ目の表は解析に使っていません）");
+  if (removedSummary) notes.push("集計行・注記行（平均・全体・合計など " + removedSummary + "行）は対象者ではないため除いて読み取りました");
   if (removedRepeat) notes.push("途中で繰り返されていた見出し行（" + removedRepeat + "行）を除いて読み取りました");
   /* 見出しも中身も空の列（表の左端の空白列など）は除く */
   var keepIdx = headers.map(function(h, i){ return i; }).filter(function(i){
@@ -1912,6 +2253,349 @@ function isTableText(t){
   /* 1列だけの数値データも表として扱う（文章の誤判定を避けるため数値の割合で判定） */
   var nums = ex.rows.filter(function(r){ return tableNumLike(r[0]); }).length;
   return ex.rows.length >= 3 && nums / ex.rows.length >= 0.8;
+}
+/* ================= 生データのクリーニング =================
+   取り込んだ表を実際に整えてから解析・保存・書き出しに使う。
+   以前は欠測や単位付き数値を解析のたびに読み替えるだけで、保存される
+   行そのものは生のままだったため、群名の表記ゆれ（介入／介入群・
+   女性／女／F）で同じ群が別群に分かれたり、集計行・除外行・重複行が
+   対象者として数えられたり、999などの欠測コードが平均に入ったりした。
+   ここで一括して整え、何をしたか（notes）と確認してほしい点
+   （warnings）を必ず返す。集計済みの表（n・平均・SD等）は壊さない。
+   クリーニング済みのデータにもう一度かけても結果は変わらない。 */
+function isAggregateTable(headers, rows){
+  if (!headers.length || !rows.length) return null;
+  var H = headers;
+  function hasCol(re){ return H.some(function(h){ return re.test(normCellText(h)); }); }
+  var labels = rows.map(function(r){ return normCellText(r[0] || ""); });
+  if (rows.length <= 8 && labels.some(function(l){ return /^(n|人数|対象者数|例数|症例数)$/i.test(l); }) &&
+      labels.some(function(l){ return /^(平均|平均値|mean)$/i.test(l); })) return "transposed";
+  if (/項目|評価項目|指標|変数/.test(H[0] || "") && H.filter(function(h){ return /群/.test(h); }).length >= 2) return "item";
+  if (rows.length <= 12 && hasCol(/^(n|人数|対象者数|例数|症例数|対象数)$/i) &&
+      (hasCol(/(平均|mean)/i) || hasCol(/(中央値|median)/i))) return "groups";
+  if (rows.length <= 8 && H.length >= 3 &&
+      H.filter(function(h, i){ return i > 0 && /(発生|非発生|あり|なし|成功|失敗|改善|非改善|陽性|陰性|件数|度数)/.test(h); }).length >= 2) return "counts";
+  return null;
+}
+function cleanRawTable(headersIn, rowsIn){
+  var notes = [], warnings = [];
+  function note(s){ if (notes.indexOf(s) < 0) notes.push(s); }
+  function warn(s){ if (warnings.indexOf(s) < 0) warnings.push(s); }
+  var headers = (headersIn || []).map(function(h, i){ return normCellText(h) || ("列" + (i + 1)); });
+  var rows = (rowsIn || []).map(function(r){
+    return headers.map(function(_, i){ return normCellText(r && r[i] != null ? r[i] : ""); });
+  });
+  var rowsBefore = rows.length, colsBefore = headers.length;
+  var agg = isAggregateTable(headers, rows);
+  /* --- 行の整理 --- */
+  var removed = { summary: 0, excluded: 0, empty: 0, dup: 0, unit: 0, repeat: 0 };
+  /* 除外フラグ列（除外／解析対象などに「除外・脱落・対象外」とある行） */
+  var exclCols = headers.map(function(h, i){ return i; }).filter(function(i){
+    return /^(除外|解析対象|対象|適格|採用|解析可否|対象可否)$/.test(headers[i]) ||
+      /(除外フラグ|解析対象フラグ)/.test(headers[i]);
+  });
+  function isExcludedRow(r){
+    return exclCols.some(function(c){
+      var v = r[c];
+      if (/^(解析対象|対象|適格|採用|解析可否|対象可否)$/.test(headers[c]))
+        return /^(除外|対象外|脱落|中止|不採用|いいえ|no|×|✕)$/i.test(v);
+      return /^(除外|対象外|脱落|中止|不採用|有|あり|yes|○|◯)$/i.test(v);
+    });
+  }
+  var idCol = headers.map(function(h, i){ return i; }).filter(function(i){ return isIdHeader(headers[i]); })[0];
+  var seenRow = {}, kept = [];
+  rows.forEach(function(r, ri){
+    var ne = r.filter(function(c){ return c !== ""; });
+    if (!ne.length){ removed.empty++; return; }
+    if (ri === 0 && !agg && ne.length >= 2 &&
+        ne.every(function(c){ return /^\(.+\)$/.test(c) || RAW_UNIT_RE.test(c); })){ removed.unit++; return; }
+    var isRepeat = ne.length >= 2 && r.every(function(c, i){ return c === "" || c === headers[i]; });
+    if (isRepeat){ removed.repeat++; return; }
+    var first = ne[0] || "";
+    if (/^(※|注|備考|出典)/.test(first) && r.filter(tableNumLike).length <= 1){ removed.summary++; return; }
+    if (agg !== "transposed" && agg !== "item" && isSummaryLabel(first)){ removed.summary++; return; }
+    if (!agg && exclCols.length && isExcludedRow(r)){ removed.excluded++; return; }
+    /* ID以外の全項目が欠測の行は対象者として数えない */
+    if (!agg && r.every(function(c, i){ return i === idCol || isMissingCell(c); }) &&
+        (headers.length >= 2 || r.every(isMissingCell))){
+      removed.empty++; return;
+    }
+    /* 同じIDで全項目が同一の行は二重登録として1行にする。
+       IDがない表の完全一致行は、偶然同じ値の別人の可能性があるため消さずに知らせる。 */
+    var key = r.join("\u0001");
+    if (!agg && idCol != null && !isMissingCell(r[idCol]) && seenRow[key]){ removed.dup++; return; }
+    seenRow[key] = (seenRow[key] || 0) + 1;
+    kept.push(r);
+  });
+  rows = kept;
+  if (removed.summary) note("集計行・注記行 " + removed.summary + "行を除きました（対象者ではないため）");
+  if (removed.excluded) note("除外・脱落と記録された行 " + removed.excluded + "行を解析対象から除きました");
+  if (removed.empty) note("空行・全項目が欠測の行 " + removed.empty + "行を除きました");
+  if (removed.unit) note("見出しの下の単位行を除きました");
+  if (removed.repeat) note("繰り返されていた見出し行 " + removed.repeat + "行を除きました");
+  if (removed.dup) note("同じIDで全項目が同一の重複行 " + removed.dup + "行を1行にまとめました");
+  if (!agg && idCol == null){
+    var dupNoId = Object.keys(seenRow).filter(function(k){ return seenRow[k] > 1; })
+      .reduce(function(s, k){ return s + seenRow[k] - 1; }, 0);
+    if (dupNoId) warn("全項目が同一の行が " + dupNoId + "行あります。IDの列がないため、別人の偶然の一致の可能性を考えて削除していません。二重登録の場合は元の表で確認してください");
+  }
+  if (!agg && idCol != null){
+    var idCount = {}, timeCol = headers.some(function(h){ return /(時点|時期)/.test(h); });
+    rows.forEach(function(r){ if (!isMissingCell(r[idCol])) idCount[r[idCol]] = (idCount[r[idCol]] || 0) + 1; });
+    var multiId = Object.keys(idCount).filter(function(k){ return idCount[k] > 1; }).length;
+    if (multiId && !timeCol) warn("同じIDが複数行ある対象者が " + multiId + "名います。時点の列がないため、縦持ちデータか二重登録か判別できません。内容が異なる行はそのまま残しています");
+  }
+  /* --- 列の整理：全欠測列・完全重複列 --- */
+  if (headers.length >= 2){
+    var dropCols = [];
+    headers.forEach(function(h, c){
+      if (rows.length && rows.every(function(r){ return isMissingCell(r[c]); })) dropCols.push(c);
+    });
+    /* 年齢（歳）と年齢のように、見出しの単位だけ違い値がほぼ同一の列 */
+    var baseName = function(h){ return h.replace(/\([^)]*\)$/, "").trim(); };
+    for (var a = 0; a < headers.length; a++){
+      if (dropCols.indexOf(a) >= 0) continue;
+      for (var b = a + 1; b < headers.length; b++){
+        if (dropCols.indexOf(b) >= 0) continue;
+        if (baseName(headers[a]) !== baseName(headers[b])) continue;
+        var same = 0, tot = 0;
+        rows.forEach(function(r){
+          if (isMissingCell(r[a]) && isMissingCell(r[b])) return;
+          tot++; if (r[a] === r[b]) same++;
+        });
+        if (tot && same / tot >= 0.9) dropCols.push(b);
+      }
+    }
+    if (dropCols.length && dropCols.length < headers.length){
+      note("全項目が欠測の列・値が重複する列（" + dropCols.map(function(c){ return "「" + headers[c] + "」"; }).join("、") + "）を除きました");
+      headers = headers.filter(function(_, i){ return dropCols.indexOf(i) < 0; });
+      rows = rows.map(function(r){ return r.filter(function(_, i){ return dropCols.indexOf(i) < 0; }); });
+      idCol = headers.map(function(h, i){ return i; }).filter(function(i){ return isIdHeader(headers[i]); })[0];
+    }
+  }
+  /* --- 列ごとの型判定と値の統一 --- */
+  var types = columnTypes(headers, rows, "raw");
+  /* 数値が大半だが単位付き・打ち切り表記で型判定を外れた列も数値として整える */
+  headers.forEach(function(h, c){
+    if (types[c] === "num" || isIdHeader(h) || isDateHeader(h) || isCodeCatHeader(h) || agg) return;
+    var nums = 0, non = 0, nonVals = {};
+    rows.forEach(function(r){
+      if (isMissingCell(r[c])) return;
+      if (parseRawNum(r[c]) !== null) nums++; else { non++; nonVals[r[c]] = 1; }
+    });
+    var nonAllCensored = Object.keys(nonVals).every(function(v){
+      return /^[<>≦≧≤≥]/.test(v) || /(以上|以下|未満|超)$/.test(v) || /^\d+\.?\d*\s*[-~]\s*\d/.test(v);
+    });
+    if (nums >= 3 && ((nums / (nums + non) >= 0.7 && Object.keys(nonVals).length <= 3) ||
+        (nums / (nums + non) >= 0.6 && nonAllCensored))) types[c] = "num";
+  });
+  function quantileOf(v, q){
+    var s = v.slice().sort(function(x, y){ return x - y; });
+    if (!s.length) return NaN;
+    var pos = (s.length - 1) * q, base = Math.floor(pos), rest = pos - base;
+    return s[base] + (s[base + 1] != null ? rest * (s[base + 1] - s[base]) : 0);
+  }
+  /* 既知の尺度の取りうる範囲（変化量の列には適用しない） */
+  function scaleRange(h){
+    if (/(変化|改善量|差$|増減)/.test(h)) return null;
+    if (/^(年齢|age)/i.test(h)) return [0, 120, "年齢"];
+    if (/fim/i.test(h) && /(合計|総得点|総計|total)/i.test(h)) return [18, 126, "FIM合計"];
+    if (/(^|[^a-z])mrs([^a-z]|$)|modified rankin/i.test(h)) return [0, 6, "mRS"];
+    if (/(^|[^a-z])gcs([^a-z]|$)/i.test(h)) return [3, 15, "GCS"];
+    if (/mmse|hds-?r/i.test(h)) return [0, 30, "認知機能検査"];
+    if (/barthel|バーセル/i.test(h)) return [0, 100, "Barthel Index"];
+    if (/(^|[^a-z])nrs([^a-z]|$)/i.test(h)) return [0, 10, "NRS"];
+    return null;
+  }
+  headers.forEach(function(h, c){
+    if (isIdHeader(h)) return;
+    if (isDateHeader(h)){
+      var wareki = 0;
+      rows.forEach(function(r){
+        var m = /^(令和|平成|昭和|大正|明治)(\d+)年(\d{1,2})月(?:(\d{1,2})日)?$/.exec(r[c]);
+        if (m){
+          var base = { "令和": 2018, "平成": 1988, "昭和": 1925, "大正": 1911, "明治": 1867 }[m[1]];
+          r[c] = (base + parseInt(m[2], 10)) + "/" + parseInt(m[3], 10) + (m[4] ? "/" + parseInt(m[4], 10) : "");
+          wareki++;
+        } else {
+          r[c] = r[c].replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/, "$1/$2/$3")
+                     .replace(/^(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?$/, function(_, y, mo, d){
+                       return y + "/" + parseInt(mo, 10) + (d ? "/" + parseInt(d, 10) : ""); });
+          if (isMissingCell(r[c])) r[c] = "";
+        }
+      });
+      if (wareki) note("「" + h + "」の和暦 " + wareki + "件を西暦に直しました");
+      return;
+    }
+    if (types[c] === "num" && !agg){
+      var converted = 0, toMissing = [], censored = 0, pctCells = 0;
+      var vals = [];
+      rows.forEach(function(r){
+        var cell = r[c];
+        if (isMissingCell(cell)){ if (cell !== "") converted++; r[c] = ""; return; }
+        if (/[%％]$/.test(cell)) pctCells++;
+        var v = parseRawNum(cell);
+        if (v === null){
+          if (/^[<>≦≧≤≥]/.test(cell) || /(以上|以下|未満|超)$/.test(cell)) censored++;
+          else if (toMissing.indexOf(cell) < 0 && toMissing.length < 3) toMissing.push(cell);
+          r[c] = ""; converted++;
+          return;
+        }
+        if (String(v) !== cell) converted++;
+        r[c] = String(v); vals.push(v);
+      });
+      /* 欠測コード（999・-999など）：分布から大きく外れた9並びの値だけ欠測にする */
+      if (vals.length >= 4){
+        var q1 = quantileOf(vals, 0.25), q3 = quantileOf(vals, 0.75), iqr = q3 - q1;
+        var sentinels = { "-9999": 1, "-999": 1, "-99": 1, "9999": 1, "999": 1, "888": 1, "777": 1 };
+        var sentN = 0;
+        rows.forEach(function(r){
+          if (r[c] === "" || !sentinels[r[c]]) return;
+          var v = parseFloat(r[c]);
+          var others = vals.filter(function(x){ return String(x) !== r[c]; });
+          var far = iqr > 0 ? (v < q1 - 3 * iqr || v > q3 + 3 * iqr)
+                            : (others.length && Math.abs(v) > Math.max.apply(null, others.map(Math.abs)) * 3);
+          if (far){ r[c] = ""; sentN++; }
+        });
+        if (sentN) note("「" + h + "」の欠測コードらしい値（999など）" + sentN + "件を欠測として扱いました");
+        vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); }).filter(function(v){ return v !== null; });
+      }
+      /* 身長（mとcm）・体重（gとkg）の単位混在 */
+      if (/(身長|height)/i.test(h) && vals.some(function(v){ return v >= 1 && v <= 2.5; }) &&
+          vals.some(function(v){ return v >= 80 && v <= 250; })){
+        var hn = 0;
+        rows.forEach(function(r){
+          if (r[c] === "") return;
+          var v = parseFloat(r[c]);
+          if (v >= 1 && v <= 2.5){ r[c] = String(parseFloat((v * 100).toFixed(1))); hn++; }
+        });
+        if (hn) note("「" + h + "」でm表記とcm表記が混ざっていたため、m表記 " + hn + "件をcmにそろえました");
+        vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); }).filter(function(v){ return v !== null; });
+      }
+      if (/(体重|weight)/i.test(h) && vals.some(function(v){ return v > 1000; }) &&
+          vals.some(function(v){ return v > 0 && v <= 300; })){
+        var wn = 0;
+        rows.forEach(function(r){
+          if (r[c] === "") return;
+          var v = parseFloat(r[c]);
+          if (v > 1000){ r[c] = String(parseFloat((v / 1000).toFixed(2))); wn++; }
+        });
+        if (wn) note("「" + h + "」でg表記とkg表記が混ざっていたため、g表記 " + wn + "件をkgにそろえました");
+        vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); }).filter(function(v){ return v !== null; });
+      }
+      /* 割合の混在（45%と0.52） */
+      if (vals.length >= 3 && vals.some(function(v){ return v > 1; }) &&
+          vals.some(function(v){ return v > 0 && v < 1; }) &&
+          (pctCells > 0 || /(率|割合|%|％)/.test(h))){
+        var pn = 0;
+        rows.forEach(function(r){
+          if (r[c] === "") return;
+          var v = parseFloat(r[c]);
+          if (v > 0 && v < 1){ r[c] = String(parseFloat((v * 100).toFixed(4))); pn++; }
+        });
+        if (pn) note("「" + h + "」で%表記と割合表記が混ざっていたため、割合表記 " + pn + "件を%にそろえました");
+        vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); }).filter(function(v){ return v !== null; });
+      }
+      /* 既知の尺度の範囲外（入力ミス・欠測コード） */
+      var range = scaleRange(h);
+      if (range && vals.length){
+        var outN = 0, outEx = [];
+        rows.forEach(function(r){
+          if (r[c] === "") return;
+          var v = parseFloat(r[c]);
+          if (v < range[0] || v > range[1]){
+            if (outEx.length < 3) outEx.push(r[c]);
+            r[c] = ""; outN++;
+          }
+        });
+        if (outN) warn("「" + h + "」に" + range[2] + "の範囲（" + range[0] + "〜" + range[1] + "）を外れる値が " + outN + "件（例：" + outEx.join("、") + "）あったため、欠測として扱いました。元の表を確認してください");
+      }
+      if (converted) note("「" + h + "」の表記ゆれ（全角・単位付き・欠測表記など）" + converted + "件をそろえました");
+      if (censored) warn("「" + h + "」の「<5」「5以上」のような打ち切り表記 " + censored + "件は、数値として扱わず欠測にしました");
+      if (toMissing.length) warn("「" + h + "」の数値として読めないセル（例：" + toMissing.join("、") + "）を欠測として扱いました");
+      var missN = rows.filter(function(r){ return r[c] === ""; }).length;
+      if (rows.length >= 4 && missN / rows.length > 0.5)
+        warn("「" + h + "」は欠測が " + missN + "/" + rows.length + "件と半数を超えています");
+      return;
+    }
+    /* 集計表の数値列（n・平均・SD）は書かれた値をそのまま使う */
+    if (agg && types[c] === "num"){
+      rows.forEach(function(r){ if (isMissingCell(r[c])) r[c] = ""; });
+      return;
+    }
+    /* カテゴリ列：欠測の統一と表記ゆれの統一 */
+    var levels = [];
+    rows.forEach(function(r){ if (!isMissingCell(r[c]) && levels.indexOf(r[c]) < 0) levels.push(r[c]); });
+    var map = {};
+    var isSex = /(性別|sex|gender)/i.test(h);
+    var isTime = /(時点|時期)/.test(h);
+    levels.forEach(function(lv){
+      var t = lv;
+      if (isSex){
+        if (/^(男性|男|male|m|♂)$/i.test(t)) t = "男";
+        else if (/^(女性|女|female|f|♀)$/i.test(t)) t = "女";
+      }
+      if (isTime){
+        if (/^前$/.test(t) && levels.indexOf("介入前") >= 0) t = "介入前";
+        else if (/^後$/.test(t) && levels.indexOf("介入後") >= 0) t = "介入後";
+        else if (/^ベースライン$/.test(t) && levels.indexOf("介入前") >= 0) t = "介入前";
+        else if (/^pre$/i.test(t)) t = "介入前";
+        else if (/^post$/i.test(t)) t = "介入後";
+      }
+      /* 介入と介入群のように「群」の有無だけ違う水準はそろえる（治療群と介入群は別群として残す） */
+      if (!/群$/.test(t) && levels.indexOf(t + "群") >= 0) t = t + "群";
+      if (/^コントロール群?$/.test(t) && levels.indexOf("対照群") >= 0) t = "対照群";
+      map[lv] = t;
+    });
+    /* 有無の表記ゆれ（有／あり／○ と 無／なし／×） */
+    var yesTokens = { "有": 1, "あり": 1, "有り": 1, "はい": 1, "yes": 1, "y": 1, "true": 1 };
+    var noTokens = { "無": 1, "なし": 1, "無し": 1, "いいえ": 1, "no": 1, "n": 1, "false": 1 };
+    var circleTokens = { "○": 1, "◯": 1, "◎": 1, "〇": 1 };
+    var crossTokens = { "×": 1, "✕": 1, "✖": 1, "x": 1 };
+    var lowerLevels = levels.map(function(l){ return l.toLowerCase(); });
+    var allYesNo = levels.length >= 2 && lowerLevels.every(function(l){
+      return yesTokens[l] || noTokens[l] || circleTokens[l] || crossTokens[l];
+    });
+    if (allYesNo){
+      var hasWord = lowerLevels.some(function(l){ return yesTokens[l] || noTokens[l]; });
+      levels.forEach(function(lv){
+        var l = lv.toLowerCase();
+        if (yesTokens[l]) map[lv] = "有";
+        else if (noTokens[l]) map[lv] = "無";
+        else if (circleTokens[l]) map[lv] = hasWord ? "有" : "○";
+        else if (crossTokens[l]) map[lv] = hasWord ? "無" : "×";
+      });
+    }
+    /* 英字の大文字小文字だけ違う水準（Male／maleなど） */
+    var byLower = {};
+    levels.forEach(function(lv){
+      var k = map[lv].toLowerCase();
+      if (!byLower[k]) byLower[k] = map[lv];
+    });
+    levels.forEach(function(lv){ map[lv] = byLower[map[lv].toLowerCase()]; });
+    var changed = 0, missUnified = 0;
+    rows.forEach(function(r){
+      if (isMissingCell(r[c])){ if (r[c] !== "") missUnified++; r[c] = ""; return; }
+      if (map[r[c]] && map[r[c]] !== r[c]){ r[c] = map[r[c]]; changed++; }
+    });
+    if (changed) note("「" + h + "」の表記ゆれ " + changed + "件をそろえました（" +
+      levels.filter(function(l){ return map[l] !== l; }).slice(0, 4)
+        .map(function(l){ return l + "→" + map[l]; }).join("、") + "）");
+    if (missUnified) note("「" + h + "」の欠測表記 " + missUnified + "件を空欄に統一しました");
+    var lvAfter = [];
+    rows.forEach(function(r){ if (r[c] !== "" && lvAfter.indexOf(r[c]) < 0) lvAfter.push(r[c]); });
+    if (isGroupHeader(h) && lvAfter.length > 8)
+      warn("群の列「" + h + "」に " + lvAfter.length + "種類の値があります。群名の表記ゆれが残っていないか確認してください（" + lvAfter.slice(0, 8).join("、") + "…）");
+    var nonMissN = rows.filter(function(r){ return r[c] !== ""; }).length;
+    if (!agg && rows.length >= 4 && lvAfter.length === 1 && nonMissN >= rows.length * 0.8 &&
+        exclCols.indexOf(c) < 0)
+      warn("「" + h + "」は全員が「" + lvAfter[0] + "」で、比較には使えません");
+  });
+  types = columnTypes(headers, rows, "raw");
+  return {
+    headers: headers, rows: rows, types: types, notes: notes, warnings: warnings,
+    aggregate: agg, rowsBefore: rowsBefore, colsBefore: colsBefore
+  };
 }
 /* ================= 数値ガード（生成文の数値が入力資料に実在するか検証） =================
    ルール処理・AI生成のどちらにも使う。生成文中の数値トークンを抽出し、
@@ -3221,6 +3905,7 @@ var qdata = null;      /* {headers:[], rows:[[string]], types:[], toNum:fn, mode
 var qUnsaved = null;   /* 取り込んだが未保存のデータ */
 var qMode = "raw";     /* 取り込み時のデータの扱い */
 var qLastRaw = "";     /* 最後に取り込んだ貼り付け内容（未取り込み判定用） */
+var qLastMode = "";    /* 最後に取り込んだときのデータの扱い */
 function qStepsPaint(){
   var box = $("#qSteps"); if (!box) return;
   var hasData = !!qdata || !!($("#qInput") && $("#qInput").value.trim());
@@ -3237,7 +3922,7 @@ var qParseError = "";   /* 貼り付けたのに読み取れなかった理由�
 /* 貼り付け欄に未取り込みのデータがあれば、先に取り込んでから実行する */
 function ensureQuantData(){
   var ta = $("#qInput");
-  if (ta && ta.value.trim() && (!qdata || ta.value !== qLastRaw)) parseQuant(true);
+  if (ta && ta.value.trim() && (!qdata || ta.value !== qLastRaw || qMode !== qLastMode)) parseQuant(true);
   return !!qdata;
 }
 /* データ不足の案内：貼り付け済みなのに読めない場合は理由を具体的に示す */
@@ -3250,7 +3935,7 @@ function quantNeedMsg(){
   return "まだデータが入っていません。①の欄にExcelの表を貼り付けるか、「ファイルを選ぶ」からファイルを選んでから、もう一度このボタンを押してください。";
 }
 var tqDatasetId = null, tqMode = "raw"; /* 質的研究へ送る対象と扱い */
-var METHOD_LABELS = { desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析（ANOVA）", kruskal:"Kruskal-Wallis検定", chi2:"カイ二乗検定（分割表）", fisher:"Fisherの正確検定（2×2）", corr:"Pearson相関・単回帰", spearman:"Spearman順位相関", reg:"重回帰分析（最小二乗法）", change:"変化量の群間比較（Welchのt検定）", changeMw:"変化量の群間比較（Mann-Whitney U検定）", longpaired:"対応のある比較（縦持ちデータ）", longchange:"変化量の群間比較（縦持ちデータ）" };
+var METHOD_LABELS = { full:"一括解析（記述統計〜重回帰）", summary:"集計値からの群間比較", desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析（ANOVA）", kruskal:"Kruskal-Wallis検定", chi2:"カイ二乗検定（分割表）", fisher:"Fisherの正確検定（2×2）", corr:"Pearson相関・単回帰", spearman:"Spearman順位相関", reg:"重回帰分析（最小二乗法）", change:"変化量の群間比較（Welchのt検定）", changeMw:"変化量の群間比較（Mann-Whitney U検定）", longpaired:"対応のある比較（縦持ちデータ）", longchange:"変化量の群間比較（縦持ちデータ）" };
 function sigSentence(p){
   if (p==null || isNaN(p)) return "";
   if (p<0.001) return "解釈：p＜0.001であり、有意水準5%で統計学的に有意です。効果量の大きさとあわせて、臨床的な意味も検討してください。";
@@ -3258,23 +3943,8 @@ function sigSentence(p){
   return "解釈："+fmtPeq(p)+"であり、有意水準5%では統計学的に有意ではありませんでした。これは「差や関連がない」ことの証明ではないため、効果量と信頼区間の観点からも結果を解釈してください。";
 }
 var MISSING_TOKENS = {"":1,"NA":1,"N/A":1,"null":1,"-":1,"—":1};
-function toNumRaw(s){ /* 生データ用：欠測表記を統一し、全角数字を半角化して数値化 */
-  if (s==null) return null;
-  var t = normCellText(s);
-  if (isMissingCell(t) || isDateLikeCell(t)) return null;
-  t = t.replace(/,/g, "");
-  var neg = false;
-  if (/^[△▲]/.test(t)){ neg = true; t = t.slice(1); }        /* △5 は -5 */
-  if (/^\((.+)\)$/.test(t)){ neg = true; t = t.slice(1, -1); } /* (5) は -5 */
-  if (/^-/.test(t)){ neg = true; t = t.slice(1).trim(); }
-  else if (/-$/.test(t) && /\d/.test(t)){ neg = true; t = t.slice(0, -1).trim(); }
-  var v = parseFloat(t);
-  if (isNaN(v)){
-    var m = /(\d+\.?\d*|\.\d+)/.exec(t); /* 約72・72歳など */
-    if (!m) return null;
-    v = parseFloat(m[0]);
-  }
-  return neg ? -Math.abs(v) : v;
+function toNumRaw(s){ /* 生データ用：parseRawNum（表の抽出部で定義）に統一 */
+  return parseRawNum(s);
 }
 function toNumClean(s){ /* クリーニング済み用：加工せず、そのまま数値として読めるセルだけを数値化 */
   if (s==null) return null;
@@ -3292,7 +3962,7 @@ function renderQuant(){
   var el = $("#tab-quant"); if (el.dataset.done) return; el.dataset.done="1";
   el.innerHTML =
   '<h1>'+iconSvg("chart")+'統計解析（量的研究）</h1>' +
-  '<p><b>データを貼って、調べたいことを書いて、下の大きなボタンを押すだけ</b>で、手法の選択から計算まで自動で行います。</p>' +
+  '<p><b>データを貼って、調べたいことを書いて、下の大きなボタンを押すだけ</b>で、<b>記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析</b>までを一括で実施し、表と図をその場で表示します。結果は<b>Excel（.xlsx）にも書き出せます</b>。群ごとにまとめた集計値の表（n・平均・SD）でも群間検定まで計算します。</p>' +
   '<div class="stepflow" id="qSteps"><span class="st now" data-st="1"><span class="no">1</span>データを入れる</span><span class="st" data-st="2"><span class="no">2</span>調べたいことを書く</span><span class="st" data-st="3"><span class="no">3</span>自動で解析する</span></div>' +
   '<details class="more"><summary>くわしい説明（計算の仕組み・Rコードなど）</summary><p class="small">計算はすべてこの端末内で行います（サーバー送信なし）。R／Pythonは実行しません。Rで実行したい場合は、下の「Rコードを作成」で、生データと「やりたい事」から、そのまま実行できるRコードを作成できます（手法の自動選択つき）。外れ値（IQR法）は報告のみで、自動削除はしません。質問からの手法の自動選択はAIではなく端末内のルール処理で、質問のキーワードとデータの性質（変数の型・群の数・分布の歪み・対応の有無）から判定し、そのまま統計エンジンで実行します。選べない・実行できない場合は、その理由を明示します。</p></details>' +
   '<h2>① データを入れる</h2>' +
@@ -3305,7 +3975,7 @@ function renderQuant(){
   '<div class="chips" role="group" aria-label="データの扱い">' +
   '<button type="button" data-qmode="raw" aria-pressed="true">生データ（自動クリーニング）</button>' +
   '<button type="button" data-qmode="cleaned" aria-pressed="false">クリーニング済み（そのまま）</button></div>' +
-  '<p class="small">生データは、欠測表記の統一・空行の除去・全角数字の半角化などのクリーニングをしてから取り込みます。クリーニング済みは、内容を変えずそのまま取り込みます（解析時は、数値として読めるセルだけを数値として扱います）。</p>' +
+  '<p class="small">生データは、欠測表記の統一（NA・未測定・欠測（中止）など）・全角/半角カナや群名・性別の表記ゆれの統一・単位付き数値（72歳・18点）の数値化・集計行（全体・平均など）と除外行・空行・重複行の除去・欠測コード（999など）の欠測化などのクリーニングをしてから取り込み、何をしたかと確認してほしい点をその場で表示します。クリーニング済みは、内容を変えずそのまま取り込みます（解析時は、数値として読めるセルだけを数値として扱います）。</p>' +
   '<div class="intoolbar">' +
   ipPlusHtml("q", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qSample","サンプルデータを入れる") + ipMenuItem("focus","qSavedPick","保存済みデータセットから選ぶ")) +
   '<label class="btn" for="qFile">ファイルを選ぶ（Excel・CSV）</label><input type="file" class="filevh" id="qFile">' +
@@ -3331,7 +4001,9 @@ function renderQuant(){
   '<button type="button" data-qq="介入前後で変化したか知りたい">介入前後の変化</button>' +
   '<button type="button" data-qq="年齢とスコアの相関を見たい">2つの項目の相関</button>' +
   '<button type="button" data-qq="割合に差があるか知りたい">割合の差</button>' +
-  '<button type="button" data-qq="まず全体の様子を知りたい">まず全体の様子（記述統計）</button></div>' +
+  '<button type="button" data-qq="まず全体の様子を知りたい">まず全体の様子（記述統計）</button>' +
+  '<button type="button" data-qq="記述統計から正規性の確認、群間比較、重回帰分析まで全部やってほしい">記述統計〜重回帰まで全部</button>' +
+  '<button type="button" data-qq="重回帰分析で関連する要因を見たい">重回帰で要因を見る</button></div>' +
   '<div class="actionbar"><button type="button" class="btn big" id="qAutoRun">'+iconSvg("sparkles")+'③ 自動で解析する</button></div>' +
   '<div id="qAutoOut"></div>' +
   '<div id="qAiSlot"></div>' +
@@ -3350,7 +4022,7 @@ function renderQuant(){
   '<div id="qRcManual" hidden>' +
   '<div class="row">' +
   '<div><label for="qRcMethod">解析方法</label><select id="qRcMethod">' +
-    '<option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
+    '<option value="full">一括解析（記述統計〜重回帰）</option><option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
     '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
     '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
     '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
@@ -3377,7 +4049,7 @@ function renderQuant(){
   '<p class="small">現在の解析対象のデータに対して、方法を自分で選んで実行します。</p>' +
   '<div class="row">' +
   '<div><label for="qMethod">解析方法</label><select id="qMethod">' +
-    '<option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
+    '<option value="full">一括解析（記述統計〜重回帰・正規性・箱ひげ図・Excel書き出し）</option><option value="desc">記述統計</option><option value="welch">t検定（対応なし・Welch）</option>' +
     '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
     '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
     '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
@@ -3409,6 +4081,9 @@ function renderQuant(){
   $$("[data-qmode]", el).forEach(function(b){ b.addEventListener("click", function(){
     qMode = b.dataset.qmode;
     $$("[data-qmode]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    /* 入力済みのデータは、選んだ扱いでその場で取り込み直す */
+    var ta = $("#qInput");
+    if (ta && ta.value.trim()) parseQuant(true);
   }); });
   $("#qSample").addEventListener("click", function(){
     $("#qInput").value = "群,年齢,スコア,性別\n介入,72,18,女\n介入,68,21,女\n介入,75,19,男\n介入,70,22,女\n介入,66,17,男\n介入,74,20,女\n対照,73,25,男\n対照,69,27,女\n対照,76,24,男\n対照,71,28,女\n対照,67,23,男\n対照,75,26,女";
@@ -3423,7 +4098,7 @@ function renderQuant(){
     if (pend) pend.innerHTML = this.value.trim() ? '<span class="okline" style="display:block">✓ データを受け付けました。②に調べたいことを書いて、大きなボタンを押してください。</span>' : "";
     clearTimeout(qInputTimer);
     var v = this.value;
-    qInputTimer = setTimeout(function(){ if (v.trim() && v !== qLastRaw) parseQuant(true); qStepsPaint(); }, 400);
+    qInputTimer = setTimeout(function(){ if (v.trim() && (v !== qLastRaw || qMode !== qLastMode)) parseQuant(true); qStepsPaint(); }, 400);
   });
   $("#qQuestion").addEventListener("input", qStepsPaint);
   $$("#qQChips [data-qq]").forEach(function(b){ b.addEventListener("click", function(){
@@ -3452,7 +4127,10 @@ function renderQuant(){
     var id = this.value; if (!id) return;
     var rec = store.data.datasets.filter(function(x){ return x.id===id; })[0]; if (!rec) return;
     loadDataset(id); refreshTargetSelect(id);
-    $("#qClean").innerHTML = '<div class="notice"><b>読み取った内容</b>（保存済みデータセット「'+esc(rec.name)+'」）：'+rec.rows.length+'行 × '+rec.headers.length+'列（見出し：'+esc(rec.headers.join("、"))+'）／データの扱い：'+esc(modeLabel(rec.mode))+'。解析対象に設定しました。そのままステップ2へ進めます。</div>';
+    $("#qClean").innerHTML = '<div class="notice"><b>読み取った内容</b>（保存済みデータセット「'+esc(rec.name)+'」）：'+qdata.rows.length+'行 × '+qdata.headers.length+'列（見出し：'+esc(qdata.headers.join("、"))+'）／データの扱い：'+esc(modeLabel(rec.mode))+'。解析対象に設定しました。そのままステップ2へ進めます。' +
+      (qdata.cleanNotes && qdata.cleanNotes.length ? '<br><b>クリーニングで行った処理</b><br>' + qdata.cleanNotes.map(function(n){ return "・" + esc(n); }).join("<br>") : "") + '</div>' +
+      (qdata.cleanWarnings && qdata.cleanWarnings.length ? '<div class="notice warnbox"><b>確認してください</b><br>' + qdata.cleanWarnings.map(function(w){ return "・" + esc(w); }).join("<br>") + '</div>' : "") +
+      '<div class="card"><h3 style="margin-top:0">解析に使うデータ</h3>' + cleanPreviewHtml(qdata.headers, qdata.rows) + '</div>';
     this.value = "";
   });
   $("#qParse").addEventListener("click", parseQuant);
@@ -3501,6 +4179,7 @@ function renderQuant(){
 }
 function quantHint(){
   var m = $("#qMethod").value; var hints = {
+    full:"記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施し、Excelにも書き出せます。変数A＝主要評価項目、群変数＝群の列を選んでください。",
     desc:"全数値変数の記述統計を表示します（変数の選択は不要）。",
     welch:"変数A＝値の列、群変数＝2群の列を選んでください。",
     paired:"変数A・変数B＝対応する2つの数値列を選んでください。",
@@ -3512,7 +4191,7 @@ function quantHint(){
     fisher:"変数A・群変数＝それぞれ2水準のカテゴリ列を選んでください（2×2分割表の正確検定）。",
     corr:"変数A・変数B＝2つの数値列を選んでください。",
     spearman:"変数A・変数B＝2つの数値列を選んでください（順位に基づく相関）。",
-    reg:"変数A＝目的変数（数値）。説明変数には、データ内の他の数値変数をすべて使います（最大5つ）。"
+    reg:"変数A＝目的変数（数値）。説明変数には、他の数値変数と群・性別などのカテゴリ変数（ダミー化）の中から、対象者数に合わせて自動選択します。"
   };
   $("#qHint").textContent = hints[m]||"";
 }
@@ -3522,11 +4201,13 @@ function fillQuantSelects(){
     var sel = $("#"+id); if (!sel) return;
     sel.innerHTML = qdata.headers.map(function(h,i){ return '<option value="'+i+'">'+esc(h)+'</option>'; }).join("");
   });
-  var g = qdata.headers.findIndex(function(h,i){ return qdata.types[i]==="cat"; });
+  var g = (typeof qBestGroup==="function") ? qBestGroup() : qdata.headers.findIndex(function(h,i){ return qdata.types[i]==="cat"; });
   if (g>=0) $("#qColG").value = g;
   var numsIdx = qdata.headers.map(function(h,i){return i;}).filter(function(i){ return qdata.types[i]==="num"; });
-  if (numsIdx[0]!=null) $("#qColA").value = numsIdx[0];
-  if (numsIdx[1]!=null) $("#qColB").value = numsIdx[1];
+  var defA = (typeof qDefaultOutcome==="function" && numsIdx.length) ? qDefaultOutcome() : numsIdx[0];
+  if (defA!=null) $("#qColA").value = defA;
+  var defB = numsIdx.filter(function(i){ return i!==defA; })[0];
+  if (defB!=null) $("#qColB").value = defB;
 }
 function afterLoad(){
   fillQuantSelects();
@@ -3534,6 +4215,14 @@ function afterLoad(){
   if (n) n.textContent = qdata ? (qdata.name + "（" + qdata.rows.length + "行 × " + qdata.headers.length + "列）") : "まだデータが入っていません";
   if (m) m.textContent = qdata ? modeLabel(qdata.mode) : "—";
   if (typeof rcRefreshQuantPanel==="function") rcRefreshQuantPanel();
+}
+function cleanPreviewHtml(headers, rows){
+  var head = '<tr>' + headers.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join("") + '</tr>';
+  var body = rows.slice(0, 8).map(function(r){
+    return '<tr>' + headers.map(function(_, i){ return '<td>' + esc(r[i] || "") + '</td>'; }).join("") + '</tr>';
+  }).join("");
+  return '<table class="qtable">' + head + body + '</table>' +
+    (rows.length > 8 ? '<p class="small">先頭8行を表示しています（全' + rows.length + '行）。</p>' : "");
 }
 function parseQuant(silent){
   var raw = $("#qInput").value;
@@ -3555,28 +4244,55 @@ function parseQuant(silent){
   }
   qParseError = "";
   var headers = ex.headers, rowsAll = ex.rows, extractNotes = ex.notes || [];
-  var rows = rowsAll.filter(function(r){ return r.some(function(c){ return c!==""; }); });
-  var emptyRemoved = rowsAll.length - rows.length;
+  if (typeof reshapeGroupColumns==="function"){
+    var reshaped = reshapeGroupColumns(headers, rowsAll);
+    if (reshaped){ headers = reshaped.headers; rowsAll = reshaped.rows; extractNotes = extractNotes.concat([reshaped.note]); }
+  }
   var toNum = mode==="cleaned" ? toNumClean : toNumRaw;
-  var ncol = headers.length;
-  var types = columnTypes(headers, rows, mode), colReport = [];
+  var rows, types, cleanNotes = extractNotes.slice(), cleanWarnings = [], beforeText = "";
+  if (mode === "raw"){
+    /* 生データは実際に整えた行を解析・保存・書き出しに使う */
+    var cl = cleanRawTable(headers, rowsAll);
+    headers = cl.headers; rows = cl.rows; types = cl.types;
+    cleanNotes = cleanNotes.concat(cl.notes);
+    cleanWarnings = cl.warnings;
+    if (cl.rowsBefore !== rows.length || cl.colsBefore !== headers.length)
+      beforeText = "（読み取り時 " + cl.rowsBefore + "行 × " + cl.colsBefore + "列 → クリーニング後 " + rows.length + "行 × " + headers.length + "列）";
+  } else {
+    rows = rowsAll.filter(function(r){ return r.some(function(c){ return c!==""; }); });
+    types = columnTypes(headers, rows, mode);
+  }
+  if (!rows.length){
+    qParseError = "クリーニングの結果、解析できる行が残りませんでした";
+    out.innerHTML = '<div class="notice warnbox">読み取れた行が、集計行・除外行・空行ばかりで、解析できる対象者の行が残りませんでした。1行＝1人分のデータ行が入っているか確認してください。</div>';
+    return false;
+  }
+  var ncol = headers.length, colReport = [];
   if (mode==="raw"){
-    var seen = {}, dup = 0;
-    rows.forEach(function(r){ var k = r.join("\u0001"); if (seen[k]) dup++; seen[k]=1; });
     for (var c=0;c<ncol;c++){
-      var miss = rows.filter(function(r){ return isMissingCell(r[c]); }).length;
+      var miss = rows.filter(function(r){ return r[c]===""; }).length;
       if (types[c]==="num"){
         var vals = rows.map(function(r){ return toNum(r[c]); }).filter(function(v){ return v!==null; });
-        var q1 = quantile(vals,0.25), q3 = quantile(vals,0.75), iqr = q3-q1;
-        var outN = vals.filter(function(v){ return v<q1-1.5*iqr || v>q3+1.5*iqr; }).length;
+        var outN = 0;
+        if (vals.length >= 4){
+          var q1 = quantile(vals,0.25), q3 = quantile(vals,0.75), iqr = q3-q1;
+          outN = vals.filter(function(v){ return v<q1-1.5*iqr || v>q3+1.5*iqr; }).length;
+        }
         colReport.push("「"+headers[c]+"」数値：有効 "+vals.length+"件、欠測 "+miss+"件、IQR外れ値 "+outN+"件（削除せず報告のみ）");
       } else {
         var lv = [];
-        rows.forEach(function(r){ if (!isMissingCell(r[c]) && lv.indexOf(r[c])<0) lv.push(r[c]); });
+        rows.forEach(function(r){ if (r[c]!=="" && lv.indexOf(r[c])<0) lv.push(r[c]); });
         colReport.push("「"+headers[c]+"」カテゴリ："+(lv.length<=8 ? lv.join("／") : lv.length+"種類")+"、欠測 "+miss+"件");
       }
     }
-    out.innerHTML = '<div class="notice"><b>クリーニング結果</b>（生データ）：'+rows.length+'行 × '+ncol+'列（空行 '+emptyRemoved+'行を除去、重複行 '+dup+'行を検出※削除はしていません）。欠測表記（空欄・NA・欠測・未測定・不明・中止など）は欠測として統一し、全角数字・群名の表記ゆれはそろえました。群・性別などのコード（1/2）はカテゴリとして扱います。<br>'+colReport.map(esc).join("<br>")+'</div>';
+    out.innerHTML = '<div class="notice"><b>クリーニング結果</b>（生データ）：'+rows.length+'行 × '+ncol+'列'+esc(beforeText)+'。' +
+      (cleanNotes.length ? '<br><b>行った処理</b><br>' + cleanNotes.map(function(n){ return "・" + esc(n); }).join("<br>") : '<br>表記ゆれや集計行など、直すところはありませんでした。') +
+      '<br><b>列の状態</b><br>' + colReport.map(esc).join("<br>") + '</div>' +
+      (cleanWarnings.length ? '<div class="notice warnbox"><b>確認してください</b><br>' +
+        cleanWarnings.map(function(w){ return "・" + esc(w); }).join("<br>") + '</div>' : "") +
+      '<div class="card"><h3 style="margin-top:0">クリーニング後のデータ（解析に使う内容）</h3>' +
+      cleanPreviewHtml(headers, rows) +
+      '<p><button type="button" class="btn sub" id="qCleanDl">クリーニング後のデータをCSVでダウンロード</button></p></div>';
   } else {
     for (var c2=0;c2<ncol;c2++){
       var nums2 = 0, nonNum = 0;
@@ -3584,16 +4300,22 @@ function parseQuant(silent){
       colReport.push(types[c2]==="num" ? "「"+headers[c2]+"」数値：数値として読めるセル "+nums2+"件／読めないセル "+nonNum+"件"
                             : "「"+headers[c2]+"」カテゴリ：値のあるセル "+(nums2+nonNum)+"件");
     }
-    out.innerHTML = '<div class="notice"><b>取り込み結果</b>（クリーニング済み・そのまま）：'+rows.length+'行 × '+ncol+'列（空行 '+emptyRemoved+'行を除く）。欠測の統一・重複の検出・数値化などの加工は行っていません。内容は入力のまま保存され、解析時は数値として読めるセルだけを数値として扱います。<br>'+colReport.map(esc).join("<br>")+'</div>';
+    out.innerHTML = '<div class="notice"><b>取り込み結果</b>（クリーニング済み・そのまま）：'+rows.length+'行 × '+ncol+'列。欠測の統一・重複の検出・数値化などの加工は行っていません。内容は入力のまま保存され、解析時は数値として読めるセルだけを数値として扱います。<br>'+colReport.map(esc).join("<br>")+'</div>' +
+      '<div class="card"><h3 style="margin-top:0">取り込んだデータ</h3>' + cleanPreviewHtml(headers, rows) + '</div>';
   }
-  qdata = {headers:headers, rows:rows, types:types, toNum:toNum, mode:mode, name:"取り込んだデータ（未保存）", savedId:null};
+  qdata = {headers:headers, rows:rows, types:types, toNum:toNum, mode:mode, name:"取り込んだデータ（未保存）", savedId:null,
+           cleanNotes:cleanNotes, cleanWarnings:cleanWarnings};
   qUnsaved = qdata;
   qLastRaw = raw;
+  qLastMode = mode;
   afterLoad();
   refreshTargetSelect();
   qStepsPaint();
-  if (out) out.innerHTML = '<div class="okline">✓ '+rows.length+'行 × '+ncol+'列のデータを受け付けました（項目：'+esc(headers.join("、"))+'）。②に調べたいことを書いて、大きなボタンを押してください。' +
-    (extractNotes.length ? '<br><span class="small">' + extractNotes.map(esc).join("／") + '</span>' : '') + '</div>' + out.innerHTML;
+  if (out) out.innerHTML = '<div class="okline">✓ '+rows.length+'行 × '+ncol+'列のデータを受け付けました（項目：'+esc(headers.join("、"))+'）。②に調べたいことを書いて、大きなボタンを押してください。</div>' + out.innerHTML;
+  var dlBtn = document.getElementById("qCleanDl");
+  if (dlBtn) dlBtn.addEventListener("click", function(){
+    download("クリーニング後データ.csv", "\uFEFF" + datasetCsvText(), "text/csv");
+  });
   var pend2 = $("#qPending");
   if (pend2) pend2.innerHTML = '<span class="okline" style="display:block">✓ データを受け付けました（'+rows.length+'行 × '+ncol+'列）。②に調べたいことを書いて、大きなボタンを押してください。</span>';
   return true;
@@ -3603,7 +4325,7 @@ function saveDataset(){
   var msg = $("#qDsMsg");
   if (!qdata || qdata.savedId){ msg.innerHTML = '<div class="notice warnbox">保存するデータがありません。①の欄にデータを貼り付けてください（保存済みのデータが選択中の場合は、そのまま一覧に残っています）。</div>'; return; }
   var name = $("#qDsName").value.trim() || ("データセット " + todayStr());
-  var rec = { id: uid(), name: name, headers: qdata.headers, rows: qdata.rows, types: qdata.types, mode: qdata.mode, created: todayStr() };
+  var rec = { id: uid(), name: name, headers: qdata.headers, rows: qdata.rows, types: qdata.types, mode: qdata.mode, created: todayStr(), cleanNotes: qdata.cleanNotes || [], cleanWarnings: qdata.cleanWarnings || [] };
   store.data.datasets.push(rec); store.save();
   qdata.savedId = rec.id; qdata.name = name; qUnsaved = null;
   afterLoad(); renderDsList(); refreshTargetSelect(rec.id);
@@ -3612,7 +4334,22 @@ function saveDataset(){
 function loadDataset(id){
   var rec = store.data.datasets.filter(function(x){ return x.id===id; })[0];
   if (!rec) return;
-  qdata = { headers: rec.headers, rows: rec.rows, types: columnTypes(rec.headers, rec.rows, rec.mode), toNum: rec.mode==="cleaned" ? toNumClean : toNumRaw, mode: rec.mode, name: rec.name, savedId: rec.id };
+  var dsHeaders = rec.headers, dsRows = rec.rows, dsNotes = [], dsWarnings = [];
+  if (typeof reshapeGroupColumns==="function"){
+    var reshapedDs = reshapeGroupColumns(dsHeaders, dsRows);
+    if (reshapedDs){ dsHeaders = reshapedDs.headers; dsRows = reshapedDs.rows; dsNotes.push(reshapedDs.note); }
+  }
+  var dsTypes;
+  if (rec.mode !== "cleaned"){
+    /* 以前に保存した生データも、読み込むときに今のクリーニングをかける */
+    var cl = cleanRawTable(dsHeaders, dsRows);
+    dsHeaders = cl.headers; dsRows = cl.rows; dsTypes = cl.types;
+    dsNotes = dsNotes.concat(cl.notes); dsWarnings = cl.warnings;
+  } else {
+    dsTypes = columnTypes(dsHeaders, dsRows, rec.mode);
+  }
+  qdata = { headers: dsHeaders, rows: dsRows, types: dsTypes, toNum: rec.mode==="cleaned" ? toNumClean : toNumRaw,
+            mode: rec.mode, name: rec.name, savedId: rec.id, cleanNotes: dsNotes, cleanWarnings: dsWarnings };
   afterLoad();
 }
 function refreshTargetSelect(selectId){
@@ -3647,7 +4384,9 @@ function renderDsList(){
       if (qdata && qdata.savedId===id){ qdata = null; var n=$("#qCurName"), m=$("#qCurMode"); if(n) n.textContent="未選択"; if(m) m.textContent="—"; }
       renderDsList(); refreshTargetSelect(); $("#qDsPreview").innerHTML=""; $("#qToQual").innerHTML="";
     } else if (!rec){ return; }
-    else if (act==="use"){ loadDataset(id); refreshTargetSelect(id); $("#qDsPreview").innerHTML = '<div class="notice">「'+esc(rec.name)+'」を解析対象にしました。</div>'; }
+    else if (act==="use"){ loadDataset(id); refreshTargetSelect(id); $("#qDsPreview").innerHTML = '<div class="notice">「'+esc(rec.name)+'」を解析対象にしました（'+qdata.rows.length+'行 × '+qdata.headers.length+'列）。' +
+      (qdata.cleanNotes && qdata.cleanNotes.length ? '<br>クリーニングで行った処理：' + qdata.cleanNotes.map(esc).join("／") : "") + '</div>' +
+      (qdata.cleanWarnings && qdata.cleanWarnings.length ? '<div class="notice warnbox"><b>確認してください</b><br>' + qdata.cleanWarnings.map(function(w){ return "・" + esc(w); }).join("<br>") + '</div>' : ""); }
     else if (act==="preview"){ previewDataset(rec); }
     else if (act==="toqual"){ openToQual(rec); }
   }); });
@@ -3655,10 +4394,16 @@ function renderDsList(){
 }
 function previewDataset(rec){
   var box = $("#qDsPreview");
-  var head = '<tr>' + rec.headers.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join("") + '</tr>';
-  var body = rec.rows.slice(0,8).map(function(r){ return '<tr>' + rec.headers.map(function(_,i){ return '<td>'+esc(r[i]||"")+'</td>'; }).join("") + '</tr>'; }).join("");
-  box.innerHTML = '<div class="card"><h3 style="margin-top:0">'+esc(rec.name)+'（先頭8行）</h3><table>'+head+body+'</table>' +
-    '<p class="small">全'+rec.rows.length+'行 ／ データの扱い：'+esc(modeLabel(rec.mode))+'</p></div>';
+  var headers = rec.headers, rows = rec.rows, notes = [], warnings = [];
+  if (rec.mode !== "cleaned"){
+    var cl = cleanRawTable(headers, rows);
+    headers = cl.headers; rows = cl.rows; notes = cl.notes; warnings = cl.warnings;
+  }
+  box.innerHTML = '<div class="card"><h3 style="margin-top:0">'+esc(rec.name)+'（解析に使う内容・先頭8行）</h3>' +
+    cleanPreviewHtml(headers, rows) +
+    '<p class="small">全'+rows.length+'行 ／ データの扱い：'+esc(modeLabel(rec.mode))+'</p>' +
+    (notes.length ? '<p class="small">クリーニングで行った処理：' + notes.map(esc).join("／") + '</p>' : "") +
+    (warnings.length ? '<p class="small">確認してください：' + warnings.map(esc).join("／") + '</p>' : "") + '</div>';
 }
 function openToQual(rec){
   tqDatasetId = rec.id; tqMode = "raw";
@@ -3782,22 +4527,20 @@ function autoSelect(question){
     if (isPreHeader(H[i]) && !/前/.test(q)) sc -= 2;
     return sc;
   }
-  if (/全体|様子|概要|記述統計|平均と|分布を見|まず.*知りたい/.test(q) && !/差|相関|関連|前後|割合/.test(q) && numIdx.length>=1){
+  if (/全体|様子|概要|記述統計|平均と|分布を見|まず.*知りたい/.test(q) && !/差|相関|関連|前後|割合|重回帰|群間|比較|検定|全部|一括|要因/.test(q) && numIdx.length>=1){
     why.push("質問に「まず全体の様子を知りたい」という意図が読み取れるため、全数値変数の記述統計を選んだ");
     return { method:"desc", A:defaultOutcome(), B:numIdx[1]||0, G:groupPick(), why:why, kw:["記述統計","検定の選び方"] };
   }
   var namedNum = numIdx.filter(function(i){ return headerHit(H[i]); })
     .sort(function(a,b){ return namedScore(b)-namedScore(a); }); /* 質問文で指定された列を優先 */
   var namedCat = catIdx.filter(function(i){ return headerHit(H[i]); });
-  if (/重回帰|多変量|予測|影響|要因|説明変数/.test(q) && numIdx.length>=3){
-    var rA = namedNum.length ? namedNum[0] : defaultOutcome();
+  if (/重回帰|多変量|予測|影響|要因|説明変数/.test(q) && numIdx.length>=1 && (numIdx.length>=2 || catIdx.length>=1)){
+    var postNamed = namedNum.filter(function(i){ return isPostHeader(H[i]); });
+    var nonPreNamed = namedNum.filter(function(i){ return !isPreHeader(H[i]); });
+    var rA = postNamed.length ? postNamed[0] : (nonPreNamed.length ? nonPreNamed[0] : defaultOutcome());
     why.push("質問に「予測・影響要因・多変量」の意図が読み取れるため");
-    why.push("目的変数「"+H[rA]+"」に対し、他の数値変数（最大5つ）を説明変数とする重回帰分析を選んだ");
-    return { method:"reg", A:rA, B:numIdx[0], G:catIdx[0]||0, why:why, kw:["回帰","検定の選び方"] };
-  }
-  if (/重回帰|多変量|予測|影響|要因|説明変数/.test(q) && numIdx.length===2){
-    why.push("「要因・予測」の意図が読み取れるが、数値変数が2つだけのため重回帰は行えず、2変数の相関で関係の強さを示す方法を選んだ（説明変数を増やすと重回帰が選ばれる）");
-    return { method:"corr", A:numIdx[0], B:numIdx[1], G:catIdx[0]||0, why:why, kw:["相関","回帰","検定の選び方"] };
+    why.push("目的変数「"+H[rA]+"」に対し、他の数値変数と群・性別などのカテゴリ変数（ダミー化）の中から、対象者数に合わせて説明変数を自動選択する重回帰分析を選んだ（説明変数が1つだけの場合は単回帰として実行する）");
+    return { method:"reg", A:rA, B:numIdx[0], G:groupPick(), why:why, kw:["回帰","検定の選び方"] };
   }
   if (/相関|関連|関係/.test(q) && numIdx.length>=2){
     var namedByMention = namedNum.slice().sort(function(a,b){
@@ -3817,8 +4560,9 @@ function autoSelect(question){
     why.push("質問に「相関・関連」の意図が読み取れるため");
     why.push("数値変数「"+H[cA]+"」と「"+H[cB]+"」を使用"+(namedNum.length? "（質問文で指定された列を優先）" : ""));
     var skC = Math.max(Math.abs(colSkew(cA)), Math.abs(colSkew(cB)));
-    if (/順位|スピアマン|Spearman/i.test(q) || skC > 1.5){
-      why.push("分布の歪みが大きい（最大歪度 "+fmt(skC,2)+"）か順位相関の指定があるため、正規分布を仮定しないSpearman順位相関を選んだ");
+    var normC = [normalityP(colNums(cA)), normalityP(colNums(cB))];
+    if (/順位|スピアマン|Spearman/i.test(q) || skC > 1.5 || normC.some(function(p){ return p!==null&&p<0.05; })){
+      why.push("正規性の確認（Anderson-Darling検定）で棄却されたか、分布の歪みが大きい（最大歪度 "+fmt(skC,2)+"）ため、正規分布を仮定しないSpearman順位相関を選んだ");
       return { method:"spearman", A:cA, B:cB, G:catIdx[0]||0, why:why, kw:["相関","検定の選び方"] };
     }
     why.push("どちらの変数も分布の歪みは大きくないため、Pearson相関を選んだ");
@@ -3882,8 +4626,11 @@ function autoSelect(question){
     why.push("質問に「対応のある2時点・ペア」の意図が読み取れるため");
     why.push("数値変数が2つあるため（「"+H[pA]+"」と「"+H[pB]+"」の差を検定）"+(namedNum.length? "（質問文で指定された列を優先）": ""));
     var dsk = pairDiffSkew(pA, pB);
-    if (/中央値|ノンパラ|順位/.test(q) || Math.abs(dsk) > 1.5){
-      why.push("差の分布の歪みが大きい（歪度 "+fmt(dsk,2)+"）か、ノンパラメトリックな指定があるため、Wilcoxon符号付順位検定を選んだ");
+    var diffVals = [];
+    qdata.rows.forEach(function(r){ var a=qdata.toNum(r[pA]), b=qdata.toNum(r[pB]); if(a!==null&&b!==null) diffVals.push(b-a); });
+    var normD = normalityP(diffVals);
+    if (/中央値|ノンパラ|順位/.test(q) || Math.abs(dsk) > 1.5 || (normD!==null&&normD<0.05)){
+      why.push("差の正規性が棄却された（Anderson-Darling検定 "+(normD!==null?fmtPeq(normD):"")+"）か、歪みが大きい（歪度 "+fmt(dsk,2)+"）ため、Wilcoxon符号付順位検定を選んだ");
       return { method:"wilcoxon", A:pA, B:pB, G:groupPick(), why:why, kw:["Wilcoxon","検定の選び方"] };
     }
     why.push("差の分布の歪みは大きくない（歪度 "+fmt(dsk,2)+"）ため、対応のあるt検定を選んだ");
@@ -3977,20 +4724,24 @@ function autoSelect(question){
         return { method:"mw", A:A, B:numIdx[1]||0, G:G, why:why, kw:["Mann-Whitney","検定の選び方"] };
       }
       var sk = colSkew(A);
-      if (Math.abs(sk) > 1.5){
-        why.push("値「"+H[A]+"」の分布の歪みが大きい（歪度 "+fmt(sk,2)+"）ため、正規分布を仮定しない方法を選んだ");
+      var grpMapN = grouped(A,G);
+      var normG = Object.keys(grpMapN).map(function(k){ return normalityP(grpMapN[k]); });
+      if (Math.abs(sk) > 1.5 || normG.some(function(p){ return p!==null&&p<0.05; })){
+        why.push("値「"+H[A]+"」の正規性が群内で棄却された（Anderson-Darling検定）か、分布の歪みが大きい（歪度 "+fmt(sk,2)+"）ため、正規分布を仮定しない方法を選んだ");
         why.push("群変数「"+H[G]+"」が2群のため");
         return { method:"mw", A:A, B:numIdx[1]||0, G:G, why:why, kw:["Mann-Whitney","検定の選び方"] };
       }
       why.push("群変数「"+H[G]+"」が2群で、値「"+H[A]+"」が数値のため");
-      why.push("分布の歪みは大きくない（歪度 "+fmt(sk,2)+"）ため、平均値の比較を選んだ");
+      why.push("正規性は棄却されず、分布の歪みも大きくない（歪度 "+fmt(sk,2)+"）ため、平均値の比較を選んだ");
       return { method:"welch", A:A, B:numIdx[1]||0, G:G, why:why, kw:["t検定","検定の選び方"] };
     }
     if (levels.length>=3){
       why.push("群変数「"+H[G]+"」が"+levels.length+"群で、値「"+H[A]+"」が数値のため");
       var sk3 = colSkew(A);
-      if (/中央値|ノンパラ|順位/.test(q) || Math.abs(sk3) > 1.5){
-        why.push("分布の歪みが大きい（歪度 "+fmt(sk3,2)+"）か、ノンパラメトリックな指定があるため、Kruskal-Wallis検定を選んだ");
+      var grpMap3 = grouped(A,G);
+      var normG3 = Object.keys(grpMap3).map(function(k){ return normalityP(grpMap3[k]); });
+      if (/中央値|ノンパラ|順位/.test(q) || Math.abs(sk3) > 1.5 || normG3.some(function(p){ return p!==null&&p<0.05; })){
+        why.push("正規性が棄却されたか、分布の歪みが大きい（歪度 "+fmt(sk3,2)+"）ため、Kruskal-Wallis検定を選んだ");
         return { method:"kruskal", A:A, B:numIdx[1]||0, G:G, why:why, kw:["Kruskal","検定の選び方"] };
       }
       why.push("分布の歪みは大きくない（歪度 "+fmt(sk3,2)+"）ため、一元配置分散分析を選んだ");
@@ -4028,16 +4779,27 @@ function runAutoAnalysis(){
   var out = $("#qAutoOut");
   if (!ensureQuantData()){ needInput($("#qInput"), out, quantNeedMsg()); return; }
   var question = $("#qQuestion").value.trim();
-  var sel = autoSelect(question);
+  var sumData = (typeof detectSummary==="function") ? detectSummary() : null;
+  var sel = sumData
+    ? { method:"summary", A:0, B:0, G:0,
+        why:["入力は群ごとにまとめた集計値の表（n・平均・SDなど）として読み取ったため、集計値から群間検定・効果量・信頼区間を計算する",
+             "記述統計から図・結果のまとめ文までを一括で実施し、Excelにも書き出せる"],
+        kw:["t検定","検定の選び方"] }
+    : autoSelect(question);
+  if (!sumData && /全部|一括|すべて|全て/.test(question)){
+    sel.why = sel.why.concat(["「全部やってほしい」という指定のため、記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施する"]);
+  }
   var rationaleHtml = '<div class="card"><h3 style="margin-top:0">自動選択の結果</h3>' +
     '<p class="small">これはAIではなく、端末内のルール処理による自動選択です。判定の根拠は下に表示されます。</p>' +
-    '<p>選択した手法：<b>'+esc(METHOD_LABELS[sel.method])+'</b></p>' +
+    '<p>主な手法：<b>'+esc(METHOD_LABELS[sel.method])+'</b>（あわせて、記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施します）</p>' +
     '<p class="small" style="margin-bottom:.2rem">選択の根拠（質問のキーワードとデータの性質から判定）</p>' +
     '<ul class="check">' + sel.why.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join("") + '</ul>' +
     '<p class="small">対象データ：'+esc(qdata.name)+' ／ データの扱い：'+esc(modeLabel(qdata.mode))+' ／ 調べたいこと：'+esc(question || "（未入力：データの性質のみで選択）")+'</p>' +
     '<div id="qAutoResult"></div><div id="qAutoRefs"></div></div>';
-  out.innerHTML = '<div class="okline">✓ 解析できました。結果は下に表示しています（手法：'+esc(METHOD_LABELS[sel.method])+'）。</div>' + rationaleHtml;
-  executeAnalysis(sel.method, sel.A, sel.B, sel.G, $("#qAutoResult"), sel.T);
+  out.innerHTML = '<div class="okline">✓ 一括解析ができました。記述統計から重回帰分析まで、結果は下に順番に表示しています（主な手法：'+esc(METHOD_LABELS[sel.method])+'）。Excelへの書き出しもできます。</div>' + rationaleHtml;
+  var fullResult = fullPipeline(sel, question);
+  $("#qAutoResult").innerHTML = fullResult.html;
+  var qPrimaryHtml = fullResult.primaryHtml;
   /* 別の項目でもすぐ解析できるチップ（項目の選び直しで迷わない） */
   var numCols = qdata.headers.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="num"; });
   if (numCols.length > 1 && ["welch","mw","anova","kruskal"].indexOf(sel.method) >= 0){
@@ -4053,7 +4815,7 @@ function runAutoAnalysis(){
   }
   showResult(out);
   var rec = { id: uid(), at: todayStr(), datasetName: qdata.name, mode: qdata.mode, question: question, method: sel.method,
-    why: sel.why, html: $("#qAutoResult").innerHTML };
+    why: sel.why, html: qPrimaryHtml };
   store.data.analyses.push(rec); store.save(); renderSavedAnalyses();
   var navCard = document.createElement("div");
   navCard.className = "card";
@@ -4113,7 +4875,7 @@ function runQuant(){
   showResult(out);
   executeAnalysis($("#qMethod").value, parseInt($("#qColA").value,10), parseInt($("#qColB").value,10), parseInt($("#qColG").value,10), out);
 }
-function executeAnalysis(m, A, B, G, out, T){
+function executeAnalysisOnce(m, A, B, G, out, T){
   var H = qdata.headers;
   function welchCard(x, y, keys, title){
     if (x.length<2 || y.length<2) throw new Error("各群2名以上の有効データが必要です（現在 "+keys[0]+" "+x.length+"名、"+keys[1]+" "+y.length+"名）。欠測の多い列や群の分け方を確認してください。");
@@ -4127,7 +4889,7 @@ function executeAnalysis(m, A, B, G, out, T){
     return '<div class="card"><h3 style="margin-top:0">'+esc(title)+'</h3><table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>' +
       '<tr><td>'+esc(keys[0])+'</td><td class="num">'+x.length+'</td><td class="num">'+fmt(mx,2)+'</td><td class="num">'+fmt(sd(x),2)+'</td></tr>' +
       '<tr><td>'+esc(keys[1])+'</td><td class="num">'+y.length+'</td><td class="num">'+fmt(my,2)+'</td><td class="num">'+fmt(sd(y),2)+'</td></tr></table>' +
-      '<p>平均差 ' + fmt(mx-my,2) + '、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>' + fmtPeq(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
+      '<p>平均差 ' + fmt(mx-my,2) + '（95%信頼区間 ' + fmt((mx-my)-tCrit(df)*se,2) + ' 〜 ' + fmt((mx-my)+tCrit(df)*se,2) + '）、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>' + fmtPeq(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
       '<p class="small">' + sigSentence(p) + '</p></div>';
   }
   function mwCard(x, y, keys, title){
@@ -4156,8 +4918,21 @@ function executeAnalysis(m, A, B, G, out, T){
         var missN = qdata.rows.length - v.length;
         return '<tr><td>'+esc(h)+'</td><td class="num">'+v.length+'</td><td class="num">'+missN+'</td><td class="num">'+fmt(mean(v),2)+'</td><td class="num">'+fmt(sd(v),2)+'</td><td class="num">'+fmt(median(v),2)+'</td><td class="num">'+fmt(quantile(v,0.25),2)+' 〜 '+fmt(quantile(v,0.75),2)+'</td><td class="num">'+fmt(Math.min.apply(null,v),2)+' 〜 '+fmt(Math.max.apply(null,v),2)+'</td></tr>';
       }).join("");
-      if (!rowsHtml) throw new Error("数値として解析できる列がありません。欠測表記や列の形を確認してください。");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">記述統計</h3><table><tr><th>変数</th><th>有効n</th><th>欠測</th><th>平均</th><th>SD</th><th>中央値</th><th>IQR</th><th>範囲</th></tr>'+rowsHtml+'</table></div>';
+      var catHtml = "";
+      qdata.headers.forEach(function(h,i){
+        if (qdata.types[i]==="num" || isIdHeader(h) || isDateHeader(h)) return;
+        var lv = [], tot = 0;
+        qdata.rows.forEach(function(r){ if(!isMissingCell(r[i])){ tot++; if(lv.indexOf(r[i])<0) lv.push(r[i]); } });
+        lv.slice(0,10).forEach(function(l){
+          var c = qdata.rows.filter(function(r){ return r[i]===l; }).length;
+          catHtml += '<tr><td>'+esc(h)+'</td><td>'+esc(l)+'</td><td class="num">'+c+'</td><td class="num">'+fmt(tot?100*c/tot:0,1)+'%</td></tr>';
+        });
+      });
+      if (!rowsHtml && !catHtml) throw new Error("解析できる列がありません。欠測表記や列の形を確認してください。");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">記述統計</h3>'+
+        (rowsHtml? '<table><tr><th>変数</th><th>有効n</th><th>欠測</th><th>平均</th><th>SD</th><th>中央値</th><th>IQR</th><th>範囲</th></tr>'+rowsHtml+'</table>' : '')+
+        (catHtml? '<h4>カテゴリ変数の度数</h4><table><tr><th>変数</th><th>水準</th><th>人数</th><th>割合</th></tr>'+catHtml+'</table>' : '')+
+        '</div>';
     }
     else if (m==="change" || m==="changeMw"){
       var diffMap = {};
@@ -4228,7 +5003,7 @@ function executeAnalysis(m, A, B, G, out, T){
         out.innerHTML = '<div class="card"><h3 style="margin-top:0">Welchのt検定（'+esc(H[A])+'）</h3><table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>' +
           '<tr><td>'+esc(keys[0])+'</td><td class="num">'+x.length+'</td><td class="num">'+fmt(mx,2)+'</td><td class="num">'+fmt(sd(x),2)+'</td></tr>' +
           '<tr><td>'+esc(keys[1])+'</td><td class="num">'+y.length+'</td><td class="num">'+fmt(my,2)+'</td><td class="num">'+fmt(sd(y),2)+'</td></tr></table>' +
-          '<p>平均差 ' + fmt(mx-my,2) + '、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>' + fmtPeq(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
+          '<p>平均差 ' + fmt(mx-my,2) + '（95%信頼区間 ' + fmt((mx-my)-tCrit(df)*se,2) + ' 〜 ' + fmt((mx-my)+tCrit(df)*se,2) + '）、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>' + fmtPeq(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
           '<p class="small">' + sigSentence(p) + '</p></div>';
       } else {
         var all = x.map(function(v){return {v:v,g:0};}).concat(y.map(function(v){return {v:v,g:1};}));
@@ -4252,7 +5027,7 @@ function executeAnalysis(m, A, B, G, out, T){
       qdata.rows.forEach(function(r){ var a=qdata.toNum(r[A]), b=qdata.toNum(r[B]); if(a!==null&&b!==null) pairs.push(b-a); });
       if (pairs.length<2) throw new Error("対応のあるペアが不足しています。");
       var md = mean(pairs), sdd = sd(pairs), tp = md/(sdd/Math.sqrt(pairs.length)), pp = tPval(tp, pairs.length-1);
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">対応のあるt検定（'+esc(H[B])+' − '+esc(H[A])+'）</h3><p>n='+pairs.length+'、差の平均 '+fmt(md,3)+'、SD '+fmt(sdd,3)+'、t = '+fmt(tp,3)+'、df = '+(pairs.length-1)+'、<b>' + fmtPeq(pp)+'</b>、効果量 d = '+fmt(md/sdd,3)+'</p><p class="small">'+sigSentence(pp)+'</p></div>';
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">対応のあるt検定（'+esc(H[B])+' − '+esc(H[A])+'）</h3><p>n='+pairs.length+'、差の平均 '+fmt(md,3)+'（95%信頼区間 '+fmt(md-tCrit(pairs.length-1)*sdd/Math.sqrt(pairs.length),3)+' 〜 '+fmt(md+tCrit(pairs.length-1)*sdd/Math.sqrt(pairs.length),3)+'）、SD '+fmt(sdd,3)+'、t = '+fmt(tp,3)+'、df = '+(pairs.length-1)+'、<b>' + fmtPeq(pp)+'</b>、効果量 d = '+fmt(md/sdd,3)+'</p><p class="small">'+sigSentence(pp)+'</p></div>';
     }
     else if (m==="anova"){
       var map2 = grouped(A,G); var ks = Object.keys(map2);
@@ -4295,7 +5070,7 @@ function executeAnalysis(m, A, B, G, out, T){
       var r = sxy/Math.sqrt(sxx*syy), tr = r*Math.sqrt((xs.length-2)/(1-r*r)), pr = tPval(tr, xs.length-2);
       var slope = sxy/sxx, inter = my2 - slope*mx2;
       out.innerHTML = '<div class="card"><h3 style="margin-top:0">Pearson相関・単回帰（'+esc(H[A])+' と '+esc(H[B])+'）</h3>' +
-        '<p>n='+xs.length+'、r = '+fmt(r,3)+'、<b>' + fmtPeq(pr)+'</b>、決定係数 R² = '+fmt(r*r,3)+'</p>' +
+        '<p>n='+xs.length+'、r = '+fmt(r,3)+(corrPair(xs,ys)? '（95%信頼区間 '+fmt(corrPair(xs,ys).lo,3)+' 〜 '+fmt(corrPair(xs,ys).hi,3)+'）':'')+'、<b>' + fmtPeq(pr)+'</b>、決定係数 R² = '+fmt(r*r,3)+'</p>' +
         '<p>回帰式：'+esc(H[B])+' = '+fmt(inter,3)+' + '+fmt(slope,3)+' × '+esc(H[A])+'</p>' +
         '<p class="small">'+sigSentence(pr)+'</p></div>';
     }
@@ -4365,54 +5140,1316 @@ function executeAnalysis(m, A, B, G, out, T){
         '<p class="small">'+sigSentence(pF)+'</p></div>';
     }
     else if (m==="reg"){
-      var predIdx = qdata.headers.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="num" && i!==A && !isIdHeader(H[i]) && !isDateHeader(H[i]); }).slice(0,5);
-      if (!predIdx.length) throw new Error("説明変数にできる数値変数がありません。重回帰分析は実行できません。");
-      var rowsR = [];
-      qdata.rows.forEach(function(r){
-        var yv = qdata.toNum(r[A]); if (yv===null) return;
-        var xsr = predIdx.map(function(pi){ return qdata.toNum(r[pi]); });
-        if (xsr.some(function(v){ return v===null; })) return;
-        rowsR.push({y:yv, x:xsr});
-      });
-      var kR = predIdx.length, nR = rowsR.length;
-      if (nR < kR+3) throw new Error("完全なデータ行が不足しています（n="+nR+"、説明変数"+kR+"個）。重回帰分析は実行できません。");
-      var dim = kR+1;
-      var XtX = [], XtY = [];
-      for (var i1=0;i1<dim;i1++){ XtX.push(new Array(dim).fill(0)); XtY.push(0); }
-      rowsR.forEach(function(rw){
-        var xv = [1].concat(rw.x);
-        for (var i2=0;i2<dim;i2++){ XtY[i2]+=xv[i2]*rw.y; for (var j2=0;j2<dim;j2++) XtX[i2][j2]+=xv[i2]*xv[j2]; }
-      });
-      /* Gauss-Jordanで逆行列を求める */
-      var aug = XtX.map(function(row,i){ return row.concat([0,0,0,0,0,0].slice(0,dim).map(function(_,j){ return i===j?1:0; })); });
-      var singular = false;
-      for (var col=0; col<dim; col++){
-        var piv = col; for (var rr=col+1; rr<dim; rr++) if (Math.abs(aug[rr][col])>Math.abs(aug[piv][col])) piv = rr;
-        if (Math.abs(aug[piv][col])<1e-12){ singular = true; break; }
-        var tmpR = aug[col]; aug[col]=aug[piv]; aug[piv]=tmpR;
-        var dv = aug[col][col]; for (var cc=0; cc<2*dim; cc++) aug[col][cc]/=dv;
-        for (var rr2=0; rr2<dim; rr2++){ if (rr2===col) continue; var fct = aug[rr2][col]; if (fct===0) continue; for (var cc2=0; cc2<2*dim; cc2++) aug[rr2][cc2]-=fct*aug[col][cc2]; }
+      var qNow = "";
+      try{ var qEl2=document.getElementById("qQuestion"); if(qEl2) qNow=qEl2.value.trim(); }catch(e2){}
+      var regFit2 = fitRegression(A, qNow);
+      if (regFit2.ok) out.innerHTML = regFit2.html;
+      else {
+        var descTemp = { innerHTML:"" };
+        executeAnalysisOnce("desc", A, B, G, descTemp);
+        out.innerHTML = '<div class="notice warnbox">重回帰分析は実施できませんでした：'+esc(regFit2.reason)+
+          '。代わりに記述統計を表示します。数値変数をもう1つ、または群・性別などのカテゴリ変数を追加すると重回帰まで実施できます。</div>'+descTemp.innerHTML;
       }
-      if (singular) throw new Error("説明変数同士の相関が強すぎる（多重共線性）等の理由で、逆行列を計算できませんでした。説明変数を減らして手動で試してください。");
-      var inv = aug.map(function(row){ return row.slice(dim); });
-      var beta = []; for (var i3=0;i3<dim;i3++){ var s3=0; for (var j3=0;j3<dim;j3++) s3+=inv[i3][j3]*XtY[j3]; beta.push(s3); }
-      var ybar = mean(rowsR.map(function(rw){ return rw.y; })), sse=0, sst=0;
-      rowsR.forEach(function(rw){ var xv=[1].concat(rw.x); var fit=0; for (var i4=0;i4<dim;i4++) fit+=beta[i4]*xv[i4]; sse+=(rw.y-fit)*(rw.y-fit); sst+=(rw.y-ybar)*(rw.y-ybar); });
-      var dofR = nR-dim, mse = sse/dofR, R2 = 1-sse/sst, adjR2 = 1-(1-R2)*(nR-1)/dofR;
-      var FR = (R2/kR)/((1-R2)/dofR), pFR = fPval(FR, kR, dofR);
-      var coefRows = predIdx.map(function(pi, j){
-        var se = Math.sqrt(mse*inv[j+1][j+1]), tv = beta[j+1]/se, pv = tPval(tv, dofR);
-        return '<tr><td>'+esc(H[pi])+'</td><td class="num">'+fmt(beta[j+1],3)+'</td><td class="num">'+fmt(se,3)+'</td><td class="num">'+fmt(tv,3)+'</td><td class="num">'+fmtP(pv)+'</td></tr>';
-      }).join("");
-      var se0 = Math.sqrt(mse*inv[0][0]), t0 = beta[0]/se0;
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">重回帰分析（目的変数：'+esc(H[A])+'）</h3>' +
-        '<table><tr><th>説明変数</th><th>偏回帰係数</th><th>標準誤差</th><th>t値</th><th>p値</th></tr>' +
-        '<tr><td>（切片）</td><td class="num">'+fmt(beta[0],3)+'</td><td class="num">'+fmt(se0,3)+'</td><td class="num">'+fmt(t0,3)+'</td><td class="num">'+fmtP(tPval(t0,dofR))+'</td></tr>' + coefRows + '</table>' +
-        '<p>n='+nR+'、R² = '+fmt(R2,3)+'、調整済みR² = '+fmt(adjR2,3)+'、F('+kR+', '+dofR+') = '+fmt(FR,3)+'、モデル全体の <b>' + fmtPeq(pFR)+'</b></p>' +
-        '<p class="small">'+sigSentence(pFR)+'説明変数は「データ内の他の数値変数（最大5つ）」を自動で使っています。多重共線性や残差の確認は別途行ってください。</p></div>';
     }
-  } catch(e){ out.innerHTML = '<div class="notice warnbox">'+esc(e.message)+'</div>'; }
+  } catch(e){ out.__error = e.message; out.innerHTML = '<div class="notice warnbox">'+esc(e.message)+'</div>'; }
 }
+/* ================= 一括解析（記述統計→正規性→検定→図→相関→重回帰） =================
+   手順として必要な確認（欠測・外れ値・正規性・等分散）をすべて実施し、
+   表と箱ひげ図をその場で表示して、Excel（.xlsx）へ書き出せる。
+   変数が1つしかない・行が足りない等の理由で止まらないよう、
+   説明変数の自動選択（カテゴリ変数のダミー化を含む）・代替手法への
+   自動切替・集計済み表（n・平均・SD）からの検定に対応する。 */
+var qLastExport = null;
+function qRound(v){ return (v==null || isNaN(v) || !isFinite(v)) ? null : Math.round(v*1000000)/1000000; }
+function stripHtmlText(html){
+  return String(html||"").replace(/<[^>]+>/g, " ").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+}
+function tCrit(df){
+  if (!(df>0)) return NaN;
+  var lo=0, hi=100;
+  for (var i=0;i<80;i++){ var mid=(lo+hi)/2; if (tPval(mid,df)>0.05) lo=mid; else hi=mid; }
+  return (lo+hi)/2;
+}
+function skewKurt(v){
+  if (!v || v.length<3) return { skew:0, kurt:0 };
+  var m=mean(v), n=v.length, m2=0, m3=0, m4=0;
+  v.forEach(function(x){ var d=x-m; m2+=d*d; m3+=d*d*d; m4+=d*d*d*d; });
+  m2/=n; m3/=n; m4/=n;
+  if (!(m2>0)) return { skew:0, kurt:0 };
+  var g1=m3/Math.pow(m2,1.5);
+  var skew=g1*Math.sqrt(n*(n-1))/(n-2);
+  var g2=m4/(m2*m2)-3;
+  var kurt=(n>3)? ((n-1)/((n-2)*(n-3)))*((n+1)*g2+6) : g2;
+  return { skew:skew, kurt:kurt };
+}
+function andersonDarling(v){
+  if (!v || v.length<3) return null;
+  var s=v.slice().sort(function(a,b){return a-b;}), n=s.length;
+  var m=mean(s), sdv=sd(s);
+  if (!(sdv>0)) return { A2:0, Astar:0, p:1, qqR:1, n:n };
+  var sum=0;
+  for (var i=0;i<n;i++){
+    var z1=(s[i]-m)/sdv, z2=(s[n-1-i]-m)/sdv;
+    var c1=Math.min(1-1e-12, Math.max(1e-12, normCdf(z1)));
+    var c2=Math.min(1-1e-12, Math.max(1e-12, 1-normCdf(z2)));
+    sum += (2*i+1)*(Math.log(c1)+Math.log(c2));
+  }
+  var A2=-n-sum/n;
+  var Astar=A2*(1+0.75/n+2.25/(n*n));
+  var p;
+  if (Astar<0.2) p=1-Math.exp(-13.436+101.14*Astar-223.73*Astar*Astar);
+  else if (Astar<0.34) p=1-Math.exp(-8.318+42.796*Astar-59.938*Astar*Astar);
+  else if (Astar<0.6) p=Math.exp(0.9177-4.279*Astar-1.38*Astar*Astar);
+  else p=Math.exp(1.2937-5.709*Astar+0.0186*Astar*Astar);
+  p=Math.min(1, Math.max(0, p));
+  var q=s.map(function(_,i){ return normInv((i+1-0.375)/(n+0.25)); });
+  var mq=mean(q), ms=mean(s), sqq=0, sss=0, sqs=0;
+  q.forEach(function(x,i){ sqq+=(x-mq)*(x-mq); sss+=(s[i]-ms)*(s[i]-ms); sqs+=(x-mq)*(s[i]-ms); });
+  var qqR=(sqq>0&&sss>0)? sqs/Math.sqrt(sqq*sss) : NaN;
+  return { A2:A2, Astar:Astar, p:p, qqR:qqR, n:n };
+}
+function normalityP(v){ var ad=andersonDarling(v); return ad? ad.p : null; }
+function leveneBF(groups){
+  var gs=groups.filter(function(g){ return g && g.length>=1; });
+  if (gs.length<2) return null;
+  var devs=gs.map(function(g){ var med=median(g); return g.map(function(x){ return Math.abs(x-med); }); });
+  var all=[]; devs.forEach(function(d){ all=all.concat(d); });
+  if (all.length<=gs.length) return null;
+  var gm=mean(all), ssb=0, ssw=0;
+  devs.forEach(function(d){ var mk=mean(d); ssb+=d.length*(mk-gm)*(mk-gm); d.forEach(function(x){ ssw+=(x-mk)*(x-mk); }); });
+  if (!(ssw>0)) return { F:0, p:1, d1:gs.length-1, d2:all.length-gs.length };
+  var F=(ssb/(gs.length-1))/(ssw/(all.length-gs.length));
+  return { F:F, p:fPval(F, gs.length-1, all.length-gs.length), d1:gs.length-1, d2:all.length-gs.length };
+}
+function permTestP(x,y){
+  var n=x.length, m=y.length, N=n+m;
+  if (!n||!m||N>24) return null;
+  var all=x.concat(y), obs=Math.abs(mean(x)-mean(y));
+  var total=0, extreme=0, idx=[];
+  function comb(start, chosen){
+    if (chosen===n){
+      total++;
+      var inSet={}, sx=0;
+      idx.forEach(function(i){ inSet[i]=1; sx+=all[i]; });
+      var sy=0; for (var i=0;i<N;i++) if(!inSet[i]) sy+=all[i];
+      if (Math.abs(sx/n-sy/m) >= obs-1e-12) extreme++;
+      return;
+    }
+    for (var i=start;i<=N-(n-chosen);i++){ idx.push(i); comb(i+1,chosen+1); idx.pop(); if(total>200000) return; }
+  }
+  comb(0,0);
+  if (!total||total>200000) return null;
+  return extreme/total;
+}
+function qLevels(i){
+  var lv=[];
+  qdata.rows.forEach(function(r){ if(!isMissingCell(r[i]) && lv.indexOf(r[i])<0) lv.push(r[i]); });
+  return lv;
+}
+function qNumCols(){
+  return qdata.headers.map(function(h,i){return i;}).filter(function(i){
+    return qdata.types[i]==="num" && !isIdHeader(qdata.headers[i]) && !isDateHeader(qdata.headers[i]);
+  });
+}
+function qCatCols(){
+  return qdata.headers.map(function(h,i){return i;}).filter(function(i){
+    return qdata.types[i]==="cat" && !isIdHeader(qdata.headers[i]) && !isDateHeader(qdata.headers[i]);
+  });
+}
+function qDefaultOutcome(){
+  var numIdx=qNumCols(); if(!numIdx.length) return 0;
+  var post=numIdx.filter(function(i){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(qdata.headers[i]); });
+  if(post.length) return post[post.length-1];
+  var nonDemo=numIdx.filter(function(i){ return !/(年齢|age|身長|height|体重|weight|bmi|介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(qdata.headers[i]); });
+  if(nonDemo.length) return nonDemo[nonDemo.length-1];
+  return numIdx[numIdx.length-1];
+}
+function qBestGroup(){
+  var catIdx=qCatCols();
+  var named=catIdx.filter(function(i){ return isGroupHeader(qdata.headers[i]) && qLevels(i).length>=2 && qLevels(i).length<=8; });
+  if(named.length) return named[0];
+  var cand=catIdx.filter(function(i){ var lv=qLevels(i).length; return lv>=2&&lv<=6&&!/(性別|sex|gender|時点|時期)/i.test(qdata.headers[i]); });
+  if(cand.length) return cand[0];
+  var any=catIdx.filter(function(i){ var lv=qLevels(i).length; return lv>=2&&lv<=8; });
+  return any.length? any[0] : -1;
+}
+function parseMeanSd(cell){
+  var t=normCellText(cell);
+  var m=/^(-?\d+\.?\d*)\s*(?:±|\+-|\+\/-)\s*(-?\d+\.?\d*)$/.exec(t);
+  if(m) return { mean:parseFloat(m[1]), sd:parseFloat(m[2]) };
+  m=/^(-?\d+\.?\d*)\s*[（(](-?\d+\.?\d*)[）)]$/.exec(t);
+  if(m) return { mean:parseFloat(m[1]), sd:parseFloat(m[2]) };
+  return null;
+}
+function headerN(h){
+  var m=/n\s*=\s*(\d+)/i.exec(String(h||""));
+  return m? parseInt(m[1],10) : null;
+}
+/* 集計済み表の判定：群ごとの n・平均・SD（行＝群／列＝群／項目×群の平均±SD／度数表） */
+function detectSummary(){
+  if(!qdata || !qdata.rows.length) return null;
+  var H=qdata.headers, rows=qdata.rows;
+  function findCol(re, excl){ return H.map(function(h,i){return i;}).filter(function(i){ return re.test(String(H[i]).trim()) && !(excl&&excl(H[i])); })[0]; }
+  var nI=findCol(/^(n|人数|対象者数|例数|症例数|対象数)$/i);
+  var meanI=findCol(/(平均|mean)/i, function(h){ return /年齢|age/i.test(h); });
+  var sdI=findCol(/^(sd|s\.d\.|標準偏差)$/i);
+  if(sdI==null) sdI=findCol(/(標準偏差|sd)/i);
+  var medI=findCol(/(中央値|median)/i);
+  /* 行＝群 */
+  if(nI!=null && meanI!=null && rows.length>=2 && rows.length<=12){
+    var gI=-1;
+    H.forEach(function(h,i){
+      if(gI>=0||i===nI||i===meanI||i===sdI||i===medI) return;
+      var lv=[]; rows.forEach(function(r){ if(!isMissingCell(r[i])&&lv.indexOf(r[i])<0)lv.push(r[i]); });
+      if(lv.length===rows.length && rows.every(function(r){ return qdata.toNum(r[nI])!==null && qdata.toNum(r[meanI])!==null; })) gI=i;
+    });
+    if(gI>=0){
+      var groups=rows.map(function(r){
+        return { name:String(r[gI]), n:qdata.toNum(r[nI]), mean:qdata.toNum(r[meanI]),
+          sd:(sdI!=null? qdata.toNum(r[sdI]) : null), median:(medI!=null? qdata.toNum(r[medI]) : null) };
+      });
+      if(groups.every(function(g){ return g.n>=1 && g.mean!==null; })){
+        var outcome=String(H[meanI]).replace(/(平均値|平均|mean)/gi,"").replace(/[（(].*[）)]/,"").trim()||"主要評価項目";
+        return { kind:"groups", outcome:outcome, groups:groups };
+      }
+    }
+  }
+  /* 列＝群（転置：行に n・平均・SD） */
+  if(H.length>=3 && rows.length>=2 && rows.length<=8){
+    var labelOf=function(r){ return String(r[0]||"").trim(); };
+    var nRow=rows.filter(function(r){ return /^(n|人数|対象者数|例数|症例数)$/i.test(labelOf(r)); })[0];
+    var meanRow=rows.filter(function(r){ return /^(平均|平均値|mean)$/i.test(labelOf(r)); })[0];
+    var sdRow=rows.filter(function(r){ return /^(sd|s\.d\.|標準偏差)$/i.test(labelOf(r)); })[0];
+    var medRow=rows.filter(function(r){ return /^(中央値|median)$/i.test(labelOf(r)); })[0];
+    if(nRow && meanRow){
+      var groups2=[];
+      for(var c=1;c<H.length;c++){
+        if(/^(p値|p)$/i.test(String(H[c]).trim())) continue;
+        var nv=qdata.toNum(nRow[c]), mv=qdata.toNum(meanRow[c]);
+        if(nv===null||mv===null) continue;
+        groups2.push({ name:String(H[c]).replace(/[（(]n\s*=\s*\d+[）)]/i,"").trim(), n:nv, mean:mv,
+          sd:sdRow? qdata.toNum(sdRow[c]) : null, median:medRow? qdata.toNum(medRow[c]) : null });
+      }
+      if(groups2.length>=2) return { kind:"groups", outcome:"主要評価項目", groups:groups2 };
+    }
+  }
+  /* 項目×群（平均±SD） */
+  if(H.length>=3 && rows.length>=1 && rows.length<=40){
+    var grpCols=H.map(function(h,i){return i;}).filter(function(i){ return i>0 && (/群/.test(H[i])||headerN(H[i])!==null) && !/^(p値|p)$/i.test(String(H[i]).trim()); });
+    if(grpCols.length>=2){
+      var msCells=0, totCells=0;
+      rows.forEach(function(r){ grpCols.forEach(function(c){ if(String(r[c]||"").trim()){ totCells++; if(parseMeanSd(r[c])) msCells++; } }); });
+      var nRow2=rows.filter(function(r){ return /^(n|人数|対象者数|例数|症例数)$/i.test(String(r[0]||"").trim()); })[0];
+      if(totCells && msCells/totCells>=0.5){
+        var items=rows.filter(function(r){ return r!==nRow2 && String(r[0]||"").trim(); }).map(function(r){
+          return { name:String(r[0]).trim(), cells:grpCols.map(function(c){
+            var ms=parseMeanSd(r[c]);
+            return ms? ms : { mean:qdata.toNum(r[c]), sd:null, raw:String(r[c]||"") };
+          }) };
+        });
+        var gnames=grpCols.map(function(c){ return String(H[c]).replace(/[（(]n\s*=\s*\d+[）)]/i,"").trim(); });
+        var gns=grpCols.map(function(c){
+          var hn=headerN(H[c]);
+          if(hn!==null) return hn;
+          return nRow2? qdata.toNum(nRow2[c]) : null;
+        });
+        if(items.length) return { kind:"table1", groups:gnames, ns:gns, items:items };
+      }
+    }
+  }
+  /* 度数表（群×発生/非発生など） */
+  if(rows.length>=2 && rows.length<=8 && H.length>=3){
+    var countCols=H.map(function(h,i){return i;}).filter(function(i){
+      return i>0 && /(発生|非発生|あり|なし|有|無|成功|失敗|改善|非改善|転倒|退院|死亡|生存|陽性|陰性|該当|件数|人数|度数)/.test(H[i]) && !/^(n|合計|総計)$/i.test(String(H[i]).trim());
+    });
+    var gI2=-1;
+    H.forEach(function(h,i){ if(gI2<0 && i!==countCols[0] && countCols.indexOf(i)<0 && qdata.types[i]==="cat") gI2=i; });
+    if(countCols.length>=2 && gI2>=0 && rows.every(function(r){
+      return countCols.every(function(c){ var v=qdata.toNum(r[c]); return v!==null && v>=0 && Math.round(v)===v; });
+    })){
+      return { kind:"counts", groupCol:gI2, countCols:countCols,
+        table:rows.map(function(r){ return countCols.map(function(c){ return qdata.toNum(r[c]); }); }),
+        rowNames:rows.map(function(r){ return String(r[gI2]); }),
+        colNames:countCols.map(function(c){ return H[c]; }) };
+    }
+  }
+  return null;
+}
+/* 群が列になっている表（介入群／対照群の列に値が並ぶ形）を縦持ちに直す */
+function reshapeGroupColumns(headers, rows){
+  if(!headers || headers.length<2 || !rows.length) return null;
+  var groupCols=headers.map(function(h,i){return i;}).filter(function(i){
+    return /群$|^(介入|対照|通常|比較|治療|訓練|A|B|C|D)群?$/.test(String(headers[i]).trim()) && /群/.test(headers[i]);
+  });
+  if(groupCols.length<2) return null;
+  var other=headers.map(function(h,i){return i;}).filter(function(i){ return groupCols.indexOf(i)<0; });
+  var otherOk=other.every(function(i){ return isIdHeader(headers[i]) || /^(対象者|患者|症例|no\.?|番号|id)$/i.test(String(headers[i]).trim()); });
+  if(!otherOk) return null;
+  var numericOk=groupCols.every(function(c){
+    var nums=0, tot=0;
+    rows.forEach(function(r){ if(!isMissingCell(r[c])){ tot++; if(toNumRaw(r[c])!==null && !parseMeanSd(r[c])) nums++; } });
+    return tot>=2 && nums/tot>=0.8;
+  });
+  if(!numericOk) return null;
+  var newRows=[];
+  groupCols.forEach(function(c){
+    rows.forEach(function(r){ if(!isMissingCell(r[c])) newRows.push([String(headers[c]).trim(), r[c]]); });
+  });
+  if(newRows.length<4) return null;
+  return { headers:["群","値"], rows:newRows,
+    note:"群が列になっている表として読み取り、「群」と「値」の形に直しました（"+groupCols.map(function(c){return headers[c];}).join("／")+"）" };
+}
+function solveOLS(X, y){
+  var n=X.length, dim=X[0].length;
+  var XtX=[], XtY=[];
+  for(var i=0;i<dim;i++){ XtX.push(new Array(dim).fill(0)); XtY.push(0); }
+  X.forEach(function(xv,ri){
+    for(var a=0;a<dim;a++){ XtY[a]+=xv[a]*y[ri]; for(var b=0;b<dim;b++) XtX[a][b]+=xv[a]*xv[b]; }
+  });
+  var aug=XtX.map(function(row,i){
+    var id=[]; for(var j=0;j<dim;j++) id.push(i===j?1:0);
+    return row.concat(id);
+  });
+  for(var col=0;col<dim;col++){
+    var piv=col;
+    for(var rr=col+1;rr<dim;rr++) if(Math.abs(aug[rr][col])>Math.abs(aug[piv][col])) piv=rr;
+    if(Math.abs(aug[piv][col])<1e-10) return null;
+    var tmp=aug[col]; aug[col]=aug[piv]; aug[piv]=tmp;
+    var dv=aug[col][col];
+    for(var cc=0;cc<2*dim;cc++) aug[col][cc]/=dv;
+    for(var r2=0;r2<dim;r2++){
+      if(r2===col) continue;
+      var f=aug[r2][col]; if(f===0) continue;
+      for(var c2=0;c2<2*dim;c2++) aug[r2][c2]-=f*aug[col][c2];
+    }
+  }
+  var inv=aug.map(function(row){ return row.slice(dim); });
+  var beta=[];
+  for(var i2=0;i2<dim;i2++){ var s=0; for(var j2=0;j2<dim;j2++) s+=inv[i2][j2]*XtY[j2]; beta.push(s); }
+  var fitted=X.map(function(xv){ var f=0; xv.forEach(function(v,i){ f+=beta[i]*v; }); return f; });
+  var resid=y.map(function(v,i){ return v-fitted[i]; });
+  return { beta:beta, inv:inv, fitted:fitted, resid:resid };
+}
+function corrPair(xs, ys){
+  var n=xs.length;
+  if(n<3) return null;
+  var mx=mean(xs), my=mean(ys), sxy=0, sxx=0, syy=0;
+  xs.forEach(function(v,i){ sxy+=(v-mx)*(ys[i]-my); sxx+=(v-mx)*(v-mx); syy+=(ys[i]-my)*(ys[i]-my); });
+  if(!(sxx>0&&syy>0)) return null;
+  var r=sxy/Math.sqrt(sxx*syy);
+  r=Math.max(-0.999999, Math.min(0.999999, r));
+  var t=r*Math.sqrt((n-2)/(1-r*r)), p=tPval(t,n-2);
+  var z=0.5*Math.log((1+r)/(1-r)), sez=1/Math.sqrt(n-3);
+  var lo=Math.tanh? Math.tanh(z-1.96*sez) : (Math.exp(2*(z-1.96*sez))-1)/(Math.exp(2*(z-1.96*sez))+1);
+  var hi=Math.tanh? Math.tanh(z+1.96*sez) : (Math.exp(2*(z+1.96*sez))-1)/(Math.exp(2*(z+1.96*sez))+1);
+  return { r:r, p:p, n:n, lo:lo, hi:hi };
+}
+/* 重回帰：数値変数＋カテゴリ変数（群・性別などはダミー化）を候補にし、
+   完全ケース数に合わせて説明変数を自動選択する。行数が足りない場合も
+   変数を絞って必ず推定できる形にし、絞った変数と理由を明示する。 */
+function fitRegression(A, question){
+  var H=qdata.headers, q=question||"";
+  if(qdata.types[A]!=="num") return { ok:false, reason:"目的変数が数値ではありません" };
+  var yAll=qdata.rows.map(function(r){ return qdata.toNum(r[A]); });
+  var candidates=[], dropped=[];
+  H.forEach(function(h,i){
+    if(i===A || isIdHeader(h) || isDateHeader(h)) return;
+    if(qdata.types[i]==="num"){
+      var vals=qdata.rows.map(function(r){ return qdata.toNum(r[i]); });
+      var pairs=[]; vals.forEach(function(v,ri){ if(v!==null&&yAll[ri]!==null) pairs.push([v,yAll[ri]]); });
+      if(pairs.length<3){ dropped.push(h+"（有効データが"+pairs.length+"件のみ）"); return; }
+      var xs=pairs.map(function(p){return p[0];});
+      if(!(sd(xs)>0)){ dropped.push(h+"（値がすべて同じ）"); return; }
+      var cp=corrPair(xs, pairs.map(function(p){return p[1];}));
+      var miss=1-pairs.length/Math.max(1,qdata.rows.length);
+      var pri=Math.abs(cp?cp.r:0)*40 - miss*20;
+      if(/(介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(h)) pri+=60;
+      if(/(年齢|age)/i.test(h)) pri+=30;
+      if(/(性別|sex|gender)/i.test(h)) pri+=30;
+      if(/変化量|改善量/.test(h)) pri-=20;
+      if(q && q.indexOf(h)>=0) pri+=50;
+      candidates.push({ col:i, name:h, kind:"num", pri:pri, cols:[{ name:h, col:i, level:null }] });
+    } else {
+      var lv=qLevels(i);
+      if(lv.length<2){ dropped.push(h+"（水準が1つだけ）"); return; }
+      if(lv.length>5){ dropped.push(h+"（水準が"+lv.length+"種類と多い）"); return; }
+      var counts=lv.map(function(l){ return qdata.rows.filter(function(r){ return r[i]===l; }).length; });
+      if(counts.some(function(c){ return c<1; })) return;
+      var pri2=0;
+      if(isGroupHeader(h)) pri2+=80;
+      if(/(性別|sex|gender)/i.test(h)) pri2+=40;
+      if(/(時点|時期)/i.test(h)) pri2+=20;
+      if(q && q.indexOf(h)>=0) pri2+=50;
+      if(lv.length===2){
+        var g0=[], g1=[];
+        qdata.rows.forEach(function(r,ri){ if(yAll[ri]===null) return; if(r[i]===lv[0])g0.push(yAll[ri]); else if(r[i]===lv[1])g1.push(yAll[ri]); });
+        var yv=yAll.filter(function(v){return v!==null;});
+        if(g0.length&&g1.length&&sd(yv)>0) pri2+=Math.abs(mean(g1)-mean(g0))/sd(yv)*15;
+      }
+      candidates.push({ col:i, name:h, kind:"cat", pri:pri2, base:lv[0],
+        cols:lv.slice(1).map(function(l){ return { name:h+"（"+l+"／基準："+lv[0]+"）", col:i, level:l }; }) });
+    }
+  });
+  candidates.sort(function(a,b){ return b.pri-a.pri; });
+  function completeRows(sel){
+    var rows=[];
+    qdata.rows.forEach(function(r,ri){
+      var y=yAll[ri]; if(y===null) return;
+      var x=[1], ok=true;
+      sel.forEach(function(cand){
+        cand.cols.forEach(function(c){
+          if(c.level===null){ var v=qdata.toNum(r[c.col]); if(v===null) ok=false; else x.push(v); }
+          else { if(isMissingCell(r[c.col])) ok=false; else x.push(r[c.col]===c.level?1:0); }
+        });
+      });
+      if(ok) rows.push({ y:y, x:x });
+    });
+    return rows;
+  }
+  var selected=[], warnDof=false;
+  candidates.forEach(function(cand){
+    var trial=selected.concat([cand]);
+    var k=trial.reduce(function(s,c){return s+c.cols.length;},0);
+    if(k>10){ dropped.push(cand.name+"（説明変数の上限10列を超えるため）"); return; }
+    var rows=completeRows(trial);
+    if(rows.length>=k+3){ selected=trial; return; }
+    if(!selected.length && rows.length>=k+2){ selected=trial; warnDof=true; return; }
+    dropped.push(cand.name+"（入れると完全なデータが"+rows.length+"行となり、説明変数"+k+"個に対して不足するため）");
+  });
+  if(!selected.length){
+    return { ok:false, dropped:dropped,
+      reason:"説明変数にできる変数がありません（目的変数「"+H[A]+"」以外の数値変数、または群・性別などのカテゴリ変数が必要です）" };
+  }
+  var fit=null, rowsR=null, kR=0;
+  while(selected.length){
+    kR=selected.reduce(function(s,c){return s+c.cols.length;},0);
+    rowsR=completeRows(selected);
+    if(rowsR.length<kR+2){ dropped.push(selected[selected.length-1].name+"（行数不足のため）"); selected=selected.slice(0,-1); continue; }
+    fit=solveOLS(rowsR.map(function(r){return r.x;}), rowsR.map(function(r){return r.y;}));
+    if(fit) break;
+    dropped.push(selected[selected.length-1].name+"（他の変数との相関が強すぎる多重共線性のため）");
+    selected=selected.slice(0,-1);
+  }
+  if(!fit||!selected.length){
+    return { ok:false, dropped:dropped, reason:"説明変数同士の相関が強すぎて推定できませんでした" };
+  }
+  var nR=rowsR.length, dim=kR+1, dof=nR-dim;
+  var ybar=mean(rowsR.map(function(r){return r.y;}));
+  var sse=0, sst=0;
+  rowsR.forEach(function(r,i){ sse+=fit.resid[i]*fit.resid[i]; sst+=(r.y-ybar)*(r.y-ybar); });
+  var mse=dof>0? sse/dof : NaN;
+  var R2=sst>0? 1-sse/sst : NaN;
+  var adjR2=(dof>0&&nR>1)? 1-(1-R2)*(nR-1)/dof : NaN;
+  var FR=(kR>0&&dof>0&&R2<1)? (R2/kR)/((1-R2)/dof) : NaN;
+  var pFR=isNaN(FR)? NaN : fPval(FR,kR,dof);
+  var cols=[];
+  selected.forEach(function(cand){ cand.cols.forEach(function(c){ cols.push(c); }); });
+  var ySd=sd(rowsR.map(function(r){return r.y;}));
+  var coefRows=cols.map(function(c,j){
+    var se=Math.sqrt(mse*fit.inv[j+1][j+1]);
+    var tv=se>0? fit.beta[j+1]/se : NaN;
+    var pv=isNaN(tv)? NaN : tPval(tv,dof);
+    var xcol=rowsR.map(function(r){return r.x[j+1];});
+    var betaStd=(ySd>0&&sd(xcol)>0)? fit.beta[j+1]*sd(xcol)/ySd : NaN;
+    var tc=tCrit(dof);
+    var vif=null;
+    if(kR>=2 && nR>kR+1){
+      var others=cols.map(function(_,jj){return jj;}).filter(function(jj){return jj!==j;});
+      var Xo=rowsR.map(function(r){ return [1].concat(others.map(function(jj){return r.x[jj+1];})); });
+      var fo=solveOLS(Xo,xcol);
+      if(fo){
+        var xb=mean(xcol), sseO=0, sstO=0;
+        xcol.forEach(function(v,i){ sseO+=fo.resid[i]*fo.resid[i]; sstO+=(v-xb)*(v-xb); });
+        var r2o=sstO>0? 1-sseO/sstO : 0;
+        vif=r2o<0.999? 1/(1-r2o) : Infinity;
+      }
+    }
+    return { name:c.name, col:c.col, level:c.level, beta:fit.beta[j+1], se:se, t:tv, p:pv,
+      betaStd:betaStd, lo:fit.beta[j+1]-tc*se, hi:fit.beta[j+1]+tc*se, vif:vif };
+  });
+  var se0=Math.sqrt(mse*fit.inv[0][0]), t0=se0>0? fit.beta[0]/se0 : NaN;
+  var residAD=andersonDarling(fit.resid);
+  var label=kR===1? "単回帰分析（説明変数1つ）" : "重回帰分析";
+  var sheetRows=[[label+"（目的変数："+H[A]+"）"],
+    ["説明変数","偏回帰係数","標準誤差","t値","p値","標準化β","95%信頼区間 下限","95%信頼区間 上限","VIF"],
+    ["（切片）",qRound(fit.beta[0]),qRound(se0),qRound(t0),qRound(isNaN(t0)?NaN:tPval(t0,dof)),null,null,null,null]];
+  coefRows.forEach(function(c){
+    sheetRows.push([c.name,qRound(c.beta),qRound(c.se),qRound(c.t),qRound(c.p),qRound(c.betaStd),qRound(c.lo),qRound(c.hi),qRound(c.vif)]);
+  });
+  sheetRows.push(["n",nR],["R²",qRound(R2)],["調整済みR²",qRound(adjR2)],["F値",qRound(FR)],["モデル全体のp値",qRound(pFR)],
+    ["残差の正規性（Anderson-Darling）A²",residAD?qRound(residAD.A2):null,"p値",residAD?qRound(residAD.p):null]);
+  if(dropped.length) sheetRows.push(["使わなかった変数と理由",dropped.join("／")]);
+  var trs=coefRows.map(function(c){
+    return '<tr><td>'+esc(c.name)+'</td><td class="num">'+fmt(c.beta,3)+'</td><td class="num">'+fmt(c.se,3)+
+      '</td><td class="num">'+fmt(c.lo,3)+' 〜 '+fmt(c.hi,3)+'</td><td class="num">'+fmtP(c.p)+'</td><td class="num">'+fmt(c.betaStd,3)+
+      '</td><td class="num">'+(c.vif==null?"—":fmt(c.vif,2))+'</td></tr>';
+  }).join("");
+  var html='<div class="card"><h3 style="margin-top:0">'+label+'（目的変数：'+esc(H[A])+'）</h3>'+
+    '<table class="qtable"><tr><th>説明変数</th><th>偏回帰係数</th><th>標準誤差</th><th>95%信頼区間</th><th>p値</th><th>標準化β</th><th>VIF</th></tr>'+
+    '<tr><td>（切片）</td><td class="num">'+fmt(fit.beta[0],3)+'</td><td class="num">'+fmt(se0,3)+'</td><td class="num">—</td><td class="num">'+fmtP(isNaN(t0)?NaN:tPval(t0,dof))+'</td><td class="num">—</td><td class="num">—</td></tr>'+trs+'</table>'+
+    '<p>n='+nR+'、R² = '+fmt(R2,3)+'、調整済みR² = '+fmt(adjR2,3)+'、F('+kR+', '+dof+') = '+fmt(FR,3)+'、モデル全体の <b>'+fmtPeq(pFR)+'</b></p>'+
+    '<p class="small">'+sigSentence(pFR)+
+    '説明変数は、群・性別などのカテゴリ変数（ダミー化）と数値変数の中から、完全なデータ行数に合わせて自動選択しました'+
+    (warnDof? '（対象者数が少ないため、推定できる最小限の形に絞っています。結果の解釈には注意してください）':'')+'。'+
+    (dropped.length? '使わなかった変数：'+esc(dropped.join("／"))+'。':'')+
+    (residAD? '残差の正規性（Anderson-Darling検定）は A²='+fmt(residAD.A2,3)+'、'+fmtPeq(residAD.p)+' でした。':'')+
+    'VIFが10を超える変数がある場合は多重共線性に注意してください。</p></div>';
+  return { ok:true, html:html, sheetRows:sheetRows, n:nR, k:kR, R2:R2, adjR2:adjR2, F:FR, p:pFR,
+    coefRows:coefRows, dropped:dropped, resid:fit.resid, fitted:fit.fitted, residAD:residAD,
+    predNames:selected.map(function(c){return c.name;}), predCols:selected.map(function(c){return c.col;}) };
+}
+function qFigScale(vals, lo, hi){
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+  if(mn===mx){ mn-=1; mx+=1; }
+  var pad=(mx-mn)*0.12; mn-=pad; mx+=pad;
+  return { mn:mn, mx:mx, y:function(v){ return hi-(v-mn)/(mx-mn)*(hi-lo); } };
+}
+function qTicks(mn,mx){
+  var step=Math.pow(10,Math.floor(Math.log10(mx-mn)));
+  var cand=[step/2,step,step*2,step*5];
+  var s=cand[0];
+  cand.forEach(function(c){ if((mx-mn)/c>=4&&(mx-mn)/c<=8) s=c; });
+  var out=[], v=Math.ceil(mn/s)*s;
+  while(v<=mx&&out.length<9){ out.push(Math.round(v*1000)/1000); v+=s; }
+  return out;
+}
+function boxplotSvg(series, title, yLabel){
+  var W=640,H=370,L=64,R=18,T=34,B=54;
+  var all=[]; series.forEach(function(s){ all=all.concat(s.values); });
+  if(!all.length) return "";
+  var sc=qFigScale(all,T,H-B);
+  var slot=(W-L-R)/series.length, bw=Math.min(110,slot*0.52);
+  var colors=["#00703c","#2f7fb8","#c46a1b","#7a5aa6","#8a8d3b","#b84a6e"];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff">';
+  s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="16" font-weight="700" fill="#222">'+esc(title)+'</text>';
+  qTicks(sc.mn,sc.mx).forEach(function(v){
+    var y=sc.y(v);
+    s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e3e6e3" stroke-width="1"/>';
+    s+='<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#555">'+fmt(v,Math.abs(v)<10&&v%1?1:0)+'</text>';
+  });
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#999"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#999"/>';
+  s+='<text x="16" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="13" fill="#333" transform="rotate(-90 16 '+((T+H-B)/2)+')">'+esc(yLabel||"")+'</text>';
+  series.forEach(function(sr,si){
+    var v=sr.values.slice().sort(function(a,b){return a-b;});
+    var cx=L+slot*si+slot/2, x0=cx-bw/2;
+    var q1=quantile(v,0.25), med=median(v), q3=quantile(v,0.75), iqr=q3-q1;
+    var loF=q1-1.5*iqr, hiF=q3+1.5*iqr;
+    var inliers=v.filter(function(x){return x>=loF&&x<=hiF;});
+    var wLo=inliers.length?Math.min.apply(null,inliers):v[0];
+    var wHi=inliers.length?Math.max.apply(null,inliers):v[v.length-1];
+    var col=colors[si%colors.length];
+    s+='<line x1="'+cx+'" y1="'+sc.y(wHi)+'" x2="'+cx+'" y2="'+sc.y(wLo)+'" stroke="'+col+'" stroke-width="2"/>';
+    s+='<line x1="'+(cx-bw*0.28)+'" y1="'+sc.y(wHi)+'" x2="'+(cx+bw*0.28)+'" y2="'+sc.y(wHi)+'" stroke="'+col+'" stroke-width="2"/>';
+    s+='<line x1="'+(cx-bw*0.28)+'" y1="'+sc.y(wLo)+'" x2="'+(cx+bw*0.28)+'" y2="'+sc.y(wLo)+'" stroke="'+col+'" stroke-width="2"/>';
+    s+='<rect x="'+x0+'" y="'+sc.y(q3)+'" width="'+bw+'" height="'+Math.max(2,sc.y(q1)-sc.y(q3))+'" fill="'+col+'" fill-opacity="0.18" stroke="'+col+'" stroke-width="2"/>';
+    s+='<line x1="'+x0+'" y1="'+sc.y(med)+'" x2="'+(x0+bw)+'" y2="'+sc.y(med)+'" stroke="'+col+'" stroke-width="3"/>';
+    var mnv=mean(v), my=sc.y(mnv);
+    s+='<path d="M '+(cx-6)+' '+(my-6)+' L '+(cx+6)+' '+(my+6)+' M '+(cx+6)+' '+(my-6)+' L '+(cx-6)+' '+(my+6)+'" stroke="#222" stroke-width="2"/>';
+    v.forEach(function(x,i){
+      var jitter=((Math.sin(i*127.1+si*311.7)*43758.5453)%1)*bw*0.62;
+      var out=(x<loF||x>hiF);
+      s+='<circle cx="'+(cx+jitter)+'" cy="'+sc.y(x)+'" r="'+(out?4.5:3.6)+'" fill="'+(out?"#fff":col)+'" fill-opacity="0.75" stroke="'+col+'" stroke-width="1.4"/>';
+    });
+    s+='<text x="'+cx+'" y="'+(H-B+22)+'" text-anchor="middle" font-size="14" fill="#222">'+esc(sr.name)+'</text>';
+    s+='<text x="'+cx+'" y="'+(H-B+40)+'" text-anchor="middle" font-size="12" fill="#666">n='+v.length+'</text>';
+  });
+  s+='<text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" font-size="11" fill="#666">箱＝四分位範囲、太線＝中央値、×＝平均、点＝対象者</text>';
+  return s+'</svg>';
+}
+function qqSvg(values, title){
+  var v=values.slice().sort(function(a,b){return a-b;}), n=v.length;
+  if(n<3) return "";
+  var W=460,H=340,L=56,R=16,T=32,B=46;
+  var q=v.map(function(_,i){ return normInv((i+1-0.375)/(n+0.25)); });
+  var scY=qFigScale(v,T,H-B), scX=qFigScale(q,L,W-R);
+  var xOf=function(x){ return L+(x-scX.mn)/(scX.mx-scX.mn)*(W-R-L); };
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff">';
+  s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#222">'+esc(title)+'</text>';
+  var m=mean(v), sdv=sd(v);
+  s+='<line x1="'+xOf(scX.mn)+'" y1="'+scY.y(m+sdv*scX.mn)+'" x2="'+xOf(scX.mx)+'" y2="'+scY.y(m+sdv*scX.mx)+'" stroke="#b84a6e" stroke-width="2" stroke-dasharray="6 4"/>';
+  v.forEach(function(y,i){ s+='<circle cx="'+xOf(q[i])+'" cy="'+scY.y(y)+'" r="4" fill="#00703c" fill-opacity="0.8"/>'; });
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#999"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#999"/>';
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#555">正規分布の理論分位点</text>';
+  s+='<text x="14" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="12" fill="#555" transform="rotate(-90 14 '+((T+H-B)/2)+')">観測値</text>';
+  return s+'</svg>';
+}
+function scatterSvg(xs, ys, xLabel, yLabel, title){
+  if(xs.length<3) return "";
+  var W=560,H=350,L=60,R=18,T=32,B=50;
+  var scY=qFigScale(ys,T,H-B), scX=qFigScale(xs,L,W-R);
+  var xOf=function(x){ return L+(x-scX.mn)/(scX.mx-scX.mn)*(W-R-L); };
+  var cp=corrPair(xs,ys);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff">';
+  s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#222">'+esc(title)+'</text>';
+  qTicks(scY.mn,scY.mx).forEach(function(v){
+    s+='<line x1="'+L+'" y1="'+scY.y(v)+'" x2="'+(W-R)+'" y2="'+scY.y(v)+'" stroke="#e3e6e3"/>';
+    s+='<text x="'+(L-8)+'" y="'+(scY.y(v)+4)+'" text-anchor="end" font-size="12" fill="#555">'+fmt(v,Math.abs(v)<10&&v%1?1:0)+'</text>';
+  });
+  if(cp){
+    var mx=mean(xs), my=mean(ys), sxy=0, sxx=0;
+    xs.forEach(function(x,i){ sxy+=(x-mx)*(ys[i]-my); sxx+=(x-mx)*(x-mx); });
+    var slope=sxx>0?sxy/sxx:0, inter=my-slope*mx;
+    s+='<line x1="'+xOf(scX.mn)+'" y1="'+scY.y(inter+slope*scX.mn)+'" x2="'+xOf(scX.mx)+'" y2="'+scY.y(inter+slope*scX.mx)+'" stroke="#b84a6e" stroke-width="2"/>';
+    s+='<text x="'+(W-R-4)+'" y="'+(T+14)+'" text-anchor="end" font-size="13" fill="#333">r = '+fmt(cp.r,3)+'、'+fmtPeq(cp.p)+'</text>';
+  }
+  xs.forEach(function(x,i){ s+='<circle cx="'+xOf(x)+'" cy="'+scY.y(ys[i])+'" r="4.2" fill="#00703c" fill-opacity="0.78"/>'; });
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#999"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#999"/>';
+  s+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" fill="#333">'+esc(xLabel)+'</text>';
+  s+='<text x="15" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="13" fill="#333" transform="rotate(-90 15 '+((T+H-B)/2)+')">'+esc(yLabel)+'</text>';
+  return s+'</svg>';
+}
+function meanSdSvg(groups, title, yLabel){
+  var W=640,H=360,L=64,R=18,T=34,B=54;
+  var vals=[];
+  groups.forEach(function(g){ vals.push(g.mean-(g.sd||0)); vals.push(g.mean+(g.sd||0)); });
+  var sc=qFigScale(vals,T,H-B);
+  var slot=(W-L-R)/groups.length, bw=Math.min(110,slot*0.5);
+  var colors=["#00703c","#2f7fb8","#c46a1b","#7a5aa6"];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;background:#fff">';
+  s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="16" font-weight="700" fill="#222">'+esc(title)+'</text>';
+  qTicks(sc.mn,sc.mx).forEach(function(v){
+    s+='<line x1="'+L+'" y1="'+sc.y(v)+'" x2="'+(W-R)+'" y2="'+sc.y(v)+'" stroke="#e3e6e3"/>';
+    s+='<text x="'+(L-8)+'" y="'+(sc.y(v)+4)+'" text-anchor="end" font-size="12" fill="#555">'+fmt(v,Math.abs(v)<10&&v%1?1:0)+'</text>';
+  });
+  var zeroY=sc.y(Math.max(sc.mn,Math.min(sc.mx,0)));
+  groups.forEach(function(g,si){
+    var cx=L+slot*si+slot/2, col=colors[si%colors.length];
+    s+='<rect x="'+(cx-bw/2)+'" y="'+Math.min(sc.y(g.mean),zeroY)+'" width="'+bw+'" height="'+Math.abs(zeroY-sc.y(g.mean))+'" fill="'+col+'" fill-opacity="0.75"/>';
+    if(g.sd!=null){
+      s+='<line x1="'+cx+'" y1="'+sc.y(g.mean+g.sd)+'" x2="'+cx+'" y2="'+sc.y(g.mean-g.sd)+'" stroke="#222" stroke-width="2"/>';
+      s+='<line x1="'+(cx-14)+'" y1="'+sc.y(g.mean+g.sd)+'" x2="'+(cx+14)+'" y2="'+sc.y(g.mean+g.sd)+'" stroke="#222" stroke-width="2"/>';
+      s+='<line x1="'+(cx-14)+'" y1="'+sc.y(g.mean-g.sd)+'" x2="'+(cx+14)+'" y2="'+sc.y(g.mean-g.sd)+'" stroke="#222" stroke-width="2"/>';
+    }
+    s+='<text x="'+cx+'" y="'+(sc.y(g.mean+(g.sd||0))-8)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#222">'+fmt(g.mean,2)+'</text>';
+    s+='<text x="'+cx+'" y="'+(H-B+22)+'" text-anchor="middle" font-size="14" fill="#222">'+esc(g.name)+'</text>';
+    s+='<text x="'+cx+'" y="'+(H-B+40)+'" text-anchor="middle" font-size="12" fill="#666">n='+g.n+'</text>';
+  });
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#999"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#999"/>';
+  s+='<text x="16" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="13" fill="#333" transform="rotate(-90 16 '+((T+H-B)/2)+')">'+esc(yLabel||"")+'</text>';
+  s+='<text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" font-size="11" fill="#666">棒＝平均、ひげ＝±SD（集計値から作成）</text>';
+  return s+'</svg>';
+}
+function htmlTableRows(rows, headerIdx){
+  var head=rows[headerIdx]||[];
+  return '<table class="qtable">'+rows.map(function(r,ri){
+    var tag=(ri===headerIdx)? "th":"td";
+    return '<tr>'+r.map(function(c,ci){
+      var txt;
+      if(typeof c==="number"){
+        if(/p値/.test(String(head[ci]||"")) && c>0 && c<0.001) txt="<0.001";
+        else if(Math.round(c)===c) txt=String(c);
+        else txt=fmt(c, Math.abs(c)<1?4:(Math.abs(c)>=100?1:3));
+      } else txt=String(c==null?"":c);
+      return '<'+tag+(ci>0?' class="num"':'')+'>'+esc(txt)+'</'+tag+'>';
+    }).join("")+'</tr>';
+  }).join("")+'</table>';
+}
+function summaryWelch(g1,g2){
+  var vx=g1.sd*g1.sd, vy=g2.sd*g2.sd;
+  var se=Math.sqrt(vx/g1.n+vy/g2.n);
+  var t=(g1.mean-g2.mean)/se;
+  var df=Math.pow(vx/g1.n+vy/g2.n,2)/(Math.pow(vx/g1.n,2)/(g1.n-1)+Math.pow(vy/g2.n,2)/(g2.n-1));
+  var p=tPval(t,df);
+  var pooled=Math.sqrt(((g1.n-1)*vx+(g2.n-1)*vy)/(g1.n+g2.n-2));
+  var tc=tCrit(df);
+  return { t:t, df:df, p:p, diff:g1.mean-g2.mean, d:(g1.mean-g2.mean)/pooled,
+    lo:(g1.mean-g2.mean)-tc*se, hi:(g1.mean-g2.mean)+tc*se };
+}
+function summaryPrimary(sum, question){
+  var sheetRows=[], html="", svg="", sentence="";
+  if(sum.kind==="groups"){
+    var gs=sum.groups;
+    sheetRows=[["群別集計値（"+sum.outcome+"）"],["群","n","平均","SD","中央値"]];
+    gs.forEach(function(g){ sheetRows.push([g.name,g.n,qRound(g.mean),qRound(g.sd),qRound(g.median)]); });
+    var tableHtml=htmlTableRows(sheetRows.slice(1),0);
+    if(gs.length===2 && gs.every(function(g){return g.sd!=null&&g.n>=2;})){
+      var w=summaryWelch(gs[0],gs[1]);
+      html='<div class="card"><h3 style="margin-top:0">Welchのt検定（'+esc(sum.outcome)+'）</h3>'+tableHtml+
+        '<p>平均差 '+fmt(w.diff,2)+'（95%信頼区間 '+fmt(w.lo,2)+' 〜 '+fmt(w.hi,2)+'）、t = '+fmt(w.t,3)+'、df = '+fmt(w.df,1)+'、<b>'+fmtPeq(w.p)+'</b>、効果量 Cohen\'s d = '+fmt(w.d,3)+'</p>'+
+        '<p class="small">'+sigSentence(w.p)+'集計値（n・平均・SD）から計算しています。</p></div>';
+      sheetRows.push(["平均差",qRound(w.diff)],["95%信頼区間 下限",qRound(w.lo)],["95%信頼区間 上限",qRound(w.hi)],
+        ["t値",qRound(w.t)],["自由度",qRound(w.df)],["p値",qRound(w.p)],["効果量 Cohen's d",qRound(w.d)]);
+      sentence="対象は"+(gs[0].n+gs[1].n)+"名（"+gs[0].name+" "+gs[0].n+"名、"+gs[1].name+" "+gs[1].n+"名）であった。"+
+        sum.outcome+"は"+gs[0].name+" "+fmt(gs[0].mean,2)+"±"+fmt(gs[0].sd,2)+"、"+gs[1].name+" "+fmt(gs[1].mean,2)+"±"+fmt(gs[1].sd,2)+
+        "であり、群間に"+(w.p<0.05?"有意な差を認めた":"有意な差は認めなかった")+"（Welchのt検定、"+fmtPeq(w.p)+"、平均差"+fmt(w.diff,2)+"、95%信頼区間"+fmt(w.lo,2)+"〜"+fmt(w.hi,2)+"）。";
+    } else if(gs.length>=3 && gs.every(function(g){return g.sd!=null&&g.n>=2;})){
+      var N=gs.reduce(function(s,g){return s+g.n;},0);
+      var gm=gs.reduce(function(s,g){return s+g.n*g.mean;},0)/N;
+      var ssb=gs.reduce(function(s,g){return s+g.n*(g.mean-gm)*(g.mean-gm);},0);
+      var ssw=gs.reduce(function(s,g){return s+(g.n-1)*g.sd*g.sd;},0);
+      var d1=gs.length-1, d2=N-gs.length, F=(ssb/d1)/(ssw/d2), p=fPval(F,d1,d2);
+      html='<div class="card"><h3 style="margin-top:0">一元配置分散分析（'+esc(sum.outcome)+'）</h3>'+tableHtml+
+        '<p>F('+d1+', '+d2+') = '+fmt(F,3)+'、<b>'+fmtPeq(p)+'</b>、η² = '+fmt(ssb/(ssb+ssw),3)+'</p>'+
+        '<p class="small">'+sigSentence(p)+'集計値（n・平均・SD）から計算しています。有意な場合は多重比較で群間差を確認してください。</p></div>';
+      sheetRows.push(["F値",qRound(F)],["p値",qRound(p)],["η²",qRound(ssb/(ssb+ssw))]);
+      sentence="対象は"+N+"名であった。"+sum.outcome+"は"+gs.map(function(g){return g.name+" "+fmt(g.mean,2)+"±"+fmt(g.sd,2);}).join("、")+
+        "であり、群間に"+(p<0.05?"有意な差を認めた":"有意な差は認めなかった")+"（一元配置分散分析、"+fmtPeq(p)+"）。";
+    } else {
+      html='<div class="card"><h3 style="margin-top:0">記述統計（'+esc(sum.outcome)+'、集計値）</h3>'+tableHtml+
+        '<p class="small">SDまたは人数が不足しているため検定は行わず、集計値をそのまま表示しています。n・平均・SDがそろえば、この画面で群間検定まで自動で計算します。</p></div>';
+      sentence=sum.outcome+"は"+gs.map(function(g){return g.name+" "+fmt(g.mean,2)+(g.sd!=null?"±"+fmt(g.sd,2):"");}).join("、")+"であった。";
+    }
+    svg=meanSdSvg(gs, sum.outcome+"（平均±SD）", sum.outcome);
+  } else if(sum.kind==="table1"){
+    sheetRows=[["項目×群の集計値"],["項目"].concat(sum.groups.map(function(g,i){ return g+(sum.ns[i]!=null?"（n="+sum.ns[i]+"）":""); })).concat(["p値（Welchのt検定）"])];
+    var mainItem=null, mainW=null;
+    sum.items.forEach(function(it){
+      var p=null, w=null;
+      if(sum.groups.length===2 && sum.ns[0]!=null && sum.ns[1]!=null &&
+         it.cells[0].mean!=null && it.cells[1].mean!=null && it.cells[0].sd!=null && it.cells[1].sd!=null){
+        w=summaryWelch({name:sum.groups[0],n:sum.ns[0],mean:it.cells[0].mean,sd:it.cells[0].sd},
+                       {name:sum.groups[1],n:sum.ns[1],mean:it.cells[1].mean,sd:it.cells[1].sd});
+        p=w.p;
+        if(!/(年齢|age|身長|体重|bmi)/i.test(it.name)){ mainItem=it; mainW=w; }
+      }
+      sheetRows.push([it.name].concat(it.cells.map(function(c){
+        return c.mean==null? (c.raw||"") : fmt(c.mean,2)+(c.sd!=null?"±"+fmt(c.sd,2):"");
+      })).concat([qRound(p)]));
+    });
+    if(!mainItem && sum.items.length){ mainItem=sum.items[sum.items.length-1]; }
+    html='<div class="card"><h3 style="margin-top:0">群間比較（集計値から計算）</h3>'+htmlTableRows(sheetRows.slice(1),0)+
+      '<p class="small">各項目の平均±SDと人数から、Welchのt検定でp値を計算しています（人数が書かれていない項目は検定せず集計値のみ表示）。</p></div>';
+    if(mainItem && mainW){
+      var gs2=sum.groups.map(function(g,i){ return { name:g, n:sum.ns[i], mean:mainItem.cells[i].mean, sd:mainItem.cells[i].sd }; });
+      svg=meanSdSvg(gs2, mainItem.name+"（平均±SD）", mainItem.name);
+      sentence="対象は"+(sum.ns[0]+sum.ns[1])+"名（"+sum.groups[0]+" "+sum.ns[0]+"名、"+sum.groups[1]+" "+sum.ns[1]+"名）であった。"+
+        mainItem.name+"は"+sum.groups[0]+" "+fmt(mainItem.cells[0].mean,2)+"±"+fmt(mainItem.cells[0].sd,2)+"、"+
+        sum.groups[1]+" "+fmt(mainItem.cells[1].mean,2)+"±"+fmt(mainItem.cells[1].sd,2)+"であり、群間に"+
+        (mainW.p<0.05?"有意な差を認めた":"有意な差は認めなかった")+"（Welchのt検定、"+fmtPeq(mainW.p)+"）。";
+      /* 抄録作成が読める形（群・n・平均・SDの表）も先頭に置く */
+      html='<div class="card"><h3 style="margin-top:0">Welchのt検定（'+esc(mainItem.name)+'）</h3>'+
+        '<table><tr><th>群</th><th>n</th><th>平均</th><th>SD</th></tr>'+
+        gs2.map(function(g){ return '<tr><td>'+esc(g.name)+'</td><td class="num">'+g.n+'</td><td class="num">'+fmt(g.mean,2)+'</td><td class="num">'+fmt(g.sd,2)+'</td></tr>'; }).join("")+'</table>'+
+        '<p>平均差 '+fmt(mainW.diff,2)+'（95%信頼区間 '+fmt(mainW.lo,2)+' 〜 '+fmt(mainW.hi,2)+'）、t = '+fmt(mainW.t,3)+'、df = '+fmt(mainW.df,1)+'、<b>'+fmtPeq(mainW.p)+'</b>、効果量 Cohen\'s d = '+fmt(mainW.d,3)+'</p>'+
+        '<p class="small">'+sigSentence(mainW.p)+'</p></div>'+html;
+    }
+  } else if(sum.kind==="counts"){
+    var table=sum.table, R=table.length, C=table[0].length;
+    var rowSum=table.map(function(r){return r.reduce(function(s,v){return s+v;},0);});
+    var colSum=table[0].map(function(_,j){return table.reduce(function(s,r){return s+r[j];},0);});
+    var N2=rowSum.reduce(function(s,v){return s+v;},0), chi=0, minE=Infinity;
+    table.forEach(function(r,i){ r.forEach(function(o,j){ var e=rowSum[i]*colSum[j]/N2; chi+=(o-e)*(o-e)/e; minE=Math.min(minE,e); }); });
+    var dfc=(R-1)*(C-1), pc=chi2Pval(chi,dfc);
+    var head=[""].concat(sum.colNames);
+    sheetRows=[["分割表（度数）"],head];
+    table.forEach(function(r,i){ sheetRows.push([sum.rowNames[i]].concat(r)); });
+    sheetRows.push(["χ²値",qRound(chi)],["自由度",dfc],["p値",qRound(pc)],["期待度数の最小値",qRound(minE)]);
+    html='<div class="card"><h3 style="margin-top:0">カイ二乗検定（分割表）</h3>'+htmlTableRows(sheetRows.slice(1,1+R+1),0)+
+      '<p>χ² = '+fmt(chi,3)+'、df = '+dfc+'、<b>'+fmtPeq(pc)+'</b>、Cramér\'s V = '+fmt(Math.sqrt(chi/(N2*Math.min(R-1,C-1))),3)+'</p>'+
+      '<p class="small">'+sigSentence(pc)+(minE<5?'期待度数の最小値が'+fmt(minE,1)+'と5未満のため、結果の解釈には注意し、Fisherの正確検定も検討してください。':'')+'</p></div>';
+    sentence="対象は"+N2+"名であった。群間に"+(pc<0.05?"有意な差を認めた":"有意な差は認めなかった")+"（カイ二乗検定、"+fmtPeq(pc)+"）。";
+    svg=meanSdSvg(sum.rowNames.map(function(nm,i){
+      return { name:nm, n:rowSum[i], mean:rowSum[i]?100*table[i][0]/rowSum[i]:0, sd:null };
+    }), sum.colNames[0]+"の割合（%）", "%");
+  }
+  return { html:html, sheetRows:sheetRows, svg:svg, sentence:sentence };
+}
+function qExcelButtonHtml(){
+  return '<p><button type="button" class="btn" data-qexcel="1">'+iconSvg("download")+'Excelで書き出す（.xlsx）</button> '+
+    '<button type="button" class="btn sub" data-qcopy="1">'+iconSvg("copy")+'結果のまとめ文をコピー</button></p>'+
+    '<p class="small">Excelには、結果まとめ・記述統計・正規性などの前提確認・検定結果・箱ひげ図（図とデータ）・相関・重回帰・元データをシートごとに書き出します。</p>';
+}
+function summaryPipeline(sum, requested, question){
+  var prim=summaryPrimary(sum, question);
+  var note="";
+  if(requested && requested!=="summary" && requested!=="full"){
+    note='<div class="notice">入力は「1人1行」の生データではなく、群ごとにまとめた集計値（n・平均・SDなど）の表として読み取りました。そのため「'+
+      esc(METHOD_LABELS[requested]||requested)+'」は、集計値から計算できる形（群間検定・効果量・信頼区間）に置き換えて実行しています。</div>';
+  } else {
+    note='<div class="notice">入力は群ごとにまとめた集計値の表として読み取りました。集計値から計算できる記述統計・群間検定・効果量・図までを一括で実施しています。</div>';
+  }
+  var sheets=[
+    { name:"結果まとめ", rows:[["統計解析結果（集計値から計算）"],["調べたいこと",question||""],["結果のまとめ文",prim.sentence]] },
+    { name:"検定結果", rows:prim.sheetRows },
+    { name:"図データ", rows:[["図は「図」シートに画像として入っています。集計値は「検定結果」シートを確認してください。"]] },
+    { name:"元データ", rows:[qdata.headers].concat(qdata.rows) }
+  ];
+  qLastExport={ title:"統計解析結果", sheets:sheets, svg:prim.svg, summaryText:prim.sentence };
+  var html=qExcelButtonHtml()+note+
+    '<div class="card"><h3 style="margin-top:0">① 記述統計・群間比較（集計値から）</h3><p class="small">書かれた人数・平均・標準偏差をそのまま使い、行を対象者として数えていません。</p></div>'+
+    prim.html+
+    (prim.svg? '<div class="card"><h3 style="margin-top:0">② 図（平均±SD）</h3>'+prim.svg+'</div>' : "")+
+    '<div class="card"><h3 style="margin-top:0">③ 正規性の確認・相関・重回帰について</h3>'+
+    '<p>正規性の確認（分布の形の点検）と、相関・重回帰分析は、対象者ごとの値（1行＝1人分の生データ）がないと計算できません。集計値だけから数値を作ることはしないため、この表では実施していません。</p>'+
+    '<p class="small">生データ（例：1行目「群　年齢　介入前　介入後」、2行目以降に対象者ごとの値）を貼り付けると、記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施し、Excelにも書き出せます。</p></div>'+
+    '<div class="card"><h3 style="margin-top:0">④ 結果のまとめ文（抄録・論文にそのまま使える形）</h3><p>'+esc(prim.sentence)+'</p></div>'+
+    qExcelButtonHtml();
+  return { html:html, primaryHtml:prim.html, sheets:sheets };
+}
+function unwrapCard(html){
+  var t=String(html||"").trim();
+  if(t.indexOf('<div class="card">')===0 && t.slice(-6)==="</div>") return t.slice(18,-6);
+  return html;
+}
+function qGroupTestMethod(A,G){
+  var map=grouped(A,G), keys=Object.keys(map);
+  if(keys.length===2){
+    var ps=keys.map(function(k){ return normalityP(map[k]); });
+    var sk=Math.abs(colSkew(A));
+    if(sk>1.5 || ps.some(function(p){ return p!==null&&p<0.05; })) return "mw";
+    return "welch";
+  }
+  if(keys.length>=3){
+    var ps3=keys.map(function(k){ return normalityP(map[k]); });
+    if(Math.abs(colSkew(A))>1.5 || ps3.some(function(p){ return p!==null&&p<0.05; })) return "kruskal";
+    return "anova";
+  }
+  return null;
+}
+function fullPipeline(sel, question){
+  var sum=detectSummary();
+  if(sum) return summaryPipeline(sum, sel.method, question);
+  var H=qdata.headers;
+  var numCols=qNumCols(), catCols=qCatCols();
+  var A=(sel.A!=null && qdata.types[sel.A]==="num")? sel.A : (numCols.length? qDefaultOutcome() : sel.A);
+  var G=(sel.G!=null && qdata.types[sel.G]==="cat" && qLevels(sel.G).length>=2)? sel.G : qBestGroup();
+  var B=sel.B;
+  var outcomeName=(A!=null&&H[A])? H[A] : "主要評価項目";
+  var groupKeys=(G>=0&&A!=null&&qdata.types[A]==="num")? Object.keys(grouped(A,G)) : [];
+  var preIdx=numCols.filter(function(i){ return /(介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(H[i]); })[0];
+  var postIdx=numCols.filter(function(i){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(H[i]); })[0];
+  var regFit=(A!=null&&qdata.types[A]==="num")? fitRegression(A, question) : null;
+  /* 主な検定（質問への回答） */
+  var primaryTemp={ innerHTML:"" };
+  executeAnalysis(sel.method, sel.A, sel.B, sel.G, primaryTemp, sel.T);
+  var primaryHtml=primaryTemp.innerHTML;
+  var sections=[], sheets=[];
+  /* ① データ確認・記述統計 */
+  var checkRows=[["変数","型","有効n","欠測","欠測率(%)","外れ値(IQR法)","水準数"]];
+  H.forEach(function(h,i){
+    if(isIdHeader(h)||isDateHeader(h)){
+      checkRows.push([h,"ID・日付（解析対象外）",qdata.rows.filter(function(r){return !isMissingCell(r[i]);}).length,
+        qdata.rows.filter(function(r){return isMissingCell(r[i]);}).length,null,null,qLevels(i).length]);
+      return;
+    }
+    if(qdata.types[i]==="num"){
+      var v=colNums(i), miss=qdata.rows.length-v.length;
+      var outN=0;
+      if(v.length>=4){ var q1=quantile(v,0.25),q3=quantile(v,0.75),iqr=q3-q1;
+        outN=v.filter(function(x){return x<q1-1.5*iqr||x>q3+1.5*iqr;}).length; }
+      checkRows.push([h,"数値",v.length,miss,qRound(qdata.rows.length?100*miss/qdata.rows.length:0),outN,null]);
+    } else {
+      var miss2=qdata.rows.filter(function(r){return isMissingCell(r[i]);}).length;
+      checkRows.push([h,"カテゴリ",qdata.rows.length-miss2,miss2,qRound(qdata.rows.length?100*miss2/qdata.rows.length:0),null,qLevels(i).length]);
+    }
+  });
+  var descRows=[["変数","有効n","欠測","平均","SD","中央値","第1四分位","第3四分位","最小","最大","歪度"]];
+  numCols.forEach(function(i){
+    var v=colNums(i);
+    if(!v.length){ descRows.push([H[i],0,qdata.rows.length,null,null,null,null,null,null,null,null]); return; }
+    descRows.push([H[i],v.length,qdata.rows.length-v.length,qRound(mean(v)),qRound(sd(v)),qRound(median(v)),
+      qRound(quantile(v,0.25)),qRound(quantile(v,0.75)),qRound(Math.min.apply(null,v)),qRound(Math.max.apply(null,v)),qRound(colSkew(i))]);
+  });
+  var groupDescRows=null;
+  if(G>=0 && groupKeys.length>=2){
+    groupDescRows=[["変数","群","n","平均","SD","中央値","第1四分位","第3四分位"]];
+    numCols.slice(0,15).forEach(function(i){
+      var map=grouped(i,G);
+      Object.keys(map).forEach(function(k){
+        var v=map[k];
+        groupDescRows.push([H[i],k,v.length,qRound(mean(v)),qRound(sd(v)),qRound(median(v)),qRound(quantile(v,0.25)),qRound(quantile(v,0.75))]);
+      });
+    });
+  }
+  var catRows=null;
+  if(catCols.length){
+    catRows=[["変数","水準","人数","割合(%)"]];
+    catCols.forEach(function(i){
+      var lv=qLevels(i), tot=qdata.rows.filter(function(r){return !isMissingCell(r[i]);}).length;
+      lv.slice(0,10).forEach(function(l){
+        var c=qdata.rows.filter(function(r){return r[i]===l;}).length;
+        catRows.push([H[i],l,c,qRound(tot?100*c/tot:0)]);
+      });
+    });
+  }
+  var descSheet=[["データ確認（欠測・外れ値）"]].concat(checkRows).concat([[],["記述統計（全体）"]]).concat(descRows);
+  if(groupDescRows) descSheet=descSheet.concat([[],["群別記述統計（"+H[G]+"）"]]).concat(groupDescRows);
+  if(catRows) descSheet=descSheet.concat([[],["カテゴリ変数の度数"]]).concat(catRows);
+  sheets.push({ name:"記述統計", rows:descSheet });
+  sections.push({ title:"① データ確認・記述統計",
+    body:'<p class="small">対象 '+qdata.rows.length+' 行 × '+H.length+' 列。欠測は除外して計算し、外れ値（IQR法）は削除せず件数だけ報告します。</p>'+
+      '<h4>データ確認（欠測・外れ値）</h4>'+htmlTableRows(checkRows.map(function(r,ri){
+        return ri===0? ["変数","型","有効n","欠測（%）","外れ値"] :
+          [r[0],r[1],r[2],r[3]+"（"+(r[4]==null?"—":r[4])+"%）",r[5]==null?(r[6]==null?"—":r[6]+"水準"):r[5]];
+      }),0)+
+      (numCols.length? '<h4>記述統計（全体）</h4>'+htmlTableRows(descRows.map(function(r,ri){
+        return ri===0? ["変数","n","平均","SD","中央値［Q1–Q3］","範囲"] :
+          [r[0],r[1],r[3],r[4],(r[5]==null?"—":r[5]+"［"+r[6]+"–"+r[7]+"］"),(r[8]==null?"—":r[8]+"–"+r[9])];
+      }),0)+'<p class="small">欠測数・歪度など全項目はExcel書き出しに入ります。</p>' : '<p>数値変数はありません。カテゴリ変数の度数を下に表示します。</p>')+
+      (groupDescRows? '<h4>群別記述統計（'+esc(H[G])+'）</h4>'+htmlTableRows(groupDescRows.map(function(r,ri){
+        return ri===0? ["変数","群","n","平均","SD","中央値［Q1–Q3］"] :
+          [r[0],r[1],r[2],r[3],r[4],r[5]+"［"+r[6]+"–"+r[7]+"］"];
+      }),0) : "")+
+      (catRows? '<h4>カテゴリ変数の度数</h4>'+htmlTableRows(catRows,0) : "") });
+  /* ② 正規性・前提確認 */
+  var dists=[];
+  if(G>=0 && groupKeys.length>=2 && qdata.types[A]==="num"){
+    var mapA=grouped(A,G);
+    groupKeys.forEach(function(k){ dists.push({ name:outcomeName+"（"+k+"）", values:mapA[k] }); });
+  } else if(preIdx!=null && postIdx!=null){
+    var diffs=[];
+    qdata.rows.forEach(function(r){ var a=qdata.toNum(r[preIdx]), b=qdata.toNum(r[postIdx]); if(a!==null&&b!==null) diffs.push(b-a); });
+    dists.push({ name:"変化量（"+H[postIdx]+"−"+H[preIdx]+"）", values:diffs });
+    if(A!=null&&qdata.types[A]==="num") dists.push({ name:outcomeName+"（全体）", values:colNums(A) });
+  } else if(A!=null && qdata.types[A]==="num"){
+    dists.push({ name:outcomeName+"（全体）", values:colNums(A) });
+  }
+  if(regFit && regFit.ok) dists.push({ name:"重回帰の残差", values:regFit.resid });
+  var normRows=[["対象","n","Anderson-Darling A²","p値","QQ相関","歪度","過剰尖度","判定"]];
+  var anyNonNormal=false;
+  dists.forEach(function(d){
+    var ad=andersonDarling(d.values), sk=skewKurt(d.values);
+    var judge="—";
+    if(ad){
+      judge=(ad.p<0.05)? "正規性は棄却（p<0.05）" : "正規性は棄却されず";
+      if(ad.p<0.05 && !/残差/.test(d.name)) anyNonNormal=true;
+    } else judge="nが小さいため判定不可";
+    normRows.push([d.name,d.values.length,ad?qRound(ad.A2):null,ad?qRound(ad.p):null,ad?qRound(ad.qqR):null,
+      qRound(sk.skew),qRound(sk.kurt),judge]);
+  });
+  var lev=null;
+  if(G>=0 && groupKeys.length>=2 && qdata.types[A]==="num"){
+    var mapL=grouped(A,G);
+    lev=leveneBF(groupKeys.map(function(k){ return mapL[k]; }));
+  }
+  var normSheet=[["正規性・前提確認"]].concat(normRows);
+  if(lev) normSheet.push([],["等分散性（Levene検定・中央値中心）","F値",qRound(lev.F),"p値",qRound(lev.p)]);
+  normSheet.push([],["判定の目安","Anderson-Darling検定 p<0.05、または歪度の絶対値が1.5を超える場合は、ノンパラメトリック検定（Mann-Whitney U検定など）を優先します。等分散が棄却されても、Welchのt検定は等分散を仮定しないためそのまま使えます。"]);
+  sheets.push({ name:"正規性・前提確認", rows:normSheet });
+  var qqValues=null, qqTitle="";
+  if(G>=0 && groupKeys.length>=2 && qdata.types[A]==="num"){
+    var mapQ=grouped(A,G); qqValues=[];
+    groupKeys.forEach(function(k){ var m=mean(mapQ[k]); mapQ[k].forEach(function(v){ qqValues.push(v-m); }); });
+    qqTitle="QQプロット（"+outcomeName+"、群平均からの偏差）";
+  } else if(dists.length){ qqValues=dists[0].values; qqTitle="QQプロット（"+dists[0].name+"）"; }
+  var qq=qqValues? qqSvg(qqValues, qqTitle) : "";
+  sections.push({ title:"② 正規性・前提確認",
+    body:'<p class="small">正規性はAnderson-Darling検定とQQ相関・歪度で確認します（RコードではShapiro-Wilk検定も実行できます）。'+
+      (anyNonNormal? '正規性が棄却された分布があるため、検定はノンパラメトリックな方法を優先しています。':'正規性は棄却されなかったため、パラメトリック検定を使えます。')+'</p>'+
+      htmlTableRows(normRows.map(function(r,ri){
+        return ri===0? ["対象","n","A²","p値","QQ相関","判定"] :
+          [r[0],r[1],r[2],r[3],r[4],String(r[7]).replace("正規性は棄却（p<0.05）","棄却").replace("正規性は棄却されず","棄却なし")];
+      }),0)+'<p class="small">歪度・過剰尖度はExcel書き出しに入ります。</p>'+
+      (lev? '<p>等分散性（Levene検定・中央値中心）：F('+lev.d1+', '+lev.d2+') = '+fmt(lev.F,3)+'、<b>'+fmtPeq(lev.p)+'</b>'+
+        (lev.p<0.05? '（等分散は棄却。Welchのt検定は等分散を仮定しないため問題ありません）':'（等分散は棄却されず）')+'</p>' : "")+
+      (qq? qq+'<p class="small">点が破線に沿っていれば正規分布に近い形です。</p>' : "") });
+  /* ③ 差の検定・群間比較 */
+  var testHtml="", testMethodLabel=METHOD_LABELS[sel.method]||sel.method;
+  var primaryIsTest=["welch","mw","anova","kruskal","paired","wilcoxon","chi2","fisher","change","changeMw","longpaired","longchange"].indexOf(sel.method)>=0;
+  if(primaryIsTest){
+    testHtml=primaryHtml;
+  } else if(G>=0 && groupKeys.length>=2 && qdata.types[A]==="num"){
+    var gm=qGroupTestMethod(A,G);
+    var tTemp={ innerHTML:"" };
+    executeAnalysis(gm,A,B,G,tTemp);
+    testHtml=tTemp.innerHTML; testMethodLabel=METHOD_LABELS[gm];
+  } else if(preIdx!=null && postIdx!=null){
+    var diffs2=[];
+    qdata.rows.forEach(function(r){ var a=qdata.toNum(r[preIdx]), b=qdata.toNum(r[postIdx]); if(a!==null&&b!==null) diffs2.push(b-a); });
+    var pm=(normalityP(diffs2)!==null&&normalityP(diffs2)<0.05)? "wilcoxon":"paired";
+    var pTemp={ innerHTML:"" };
+    executeAnalysis(pm,preIdx,postIdx,G,pTemp);
+    testHtml=pTemp.innerHTML; testMethodLabel=METHOD_LABELS[pm];
+  } else if(catCols.length>=2){
+    var cTemp={ innerHTML:"" };
+    executeAnalysis("chi2",catCols[0],B,catCols[1],cTemp);
+    testHtml=cTemp.innerHTML; testMethodLabel=METHOD_LABELS.chi2;
+  } else {
+    testHtml='<div class="card"><p>比較できる群変数や前後のペアがないため、差の検定は行わず記述統計を表示しています。群の列（介入群／対照群など）や介入前・介入後の列があれば、この手順で自動的に検定まで実施します。</p></div>';
+    testMethodLabel="記述統計のみ";
+  }
+  sheets.push({ name:"検定結果", rows:[["差の検定・群間比較"],["手法",testMethodLabel],["結果",stripHtmlText(testHtml)]] });
+  sections.push({ title:"③ 差の検定・群間比較", body:unwrapCard(testHtml) });
+  /* ④ 箱ひげ図 */
+  var series=[], boxTitle="", boxSheetRows=[["箱ひげ図データ"],["系列","n","最小","第1四分位","中央値","第3四分位","最大","平均","SD"]];
+  if(G>=0 && groupKeys.length>=2 && qdata.types[A]==="num"){
+    var mapB=grouped(A,G);
+    series=groupKeys.map(function(k){ return { name:k, values:mapB[k] }; });
+    boxTitle=outcomeName+"の箱ひげ図（"+H[G]+"別）";
+  } else if(preIdx!=null && postIdx!=null){
+    series=[{name:H[preIdx],values:colNums(preIdx)},{name:H[postIdx],values:colNums(postIdx)}];
+    boxTitle="介入前後の箱ひげ図";
+  } else if(A!=null && qdata.types[A]==="num"){
+    series=[{name:outcomeName,values:colNums(A)}];
+    boxTitle=outcomeName+"の箱ひげ図";
+  }
+  series.forEach(function(sr){
+    var v=sr.values;
+    if(v.length) boxSheetRows.push([sr.name,v.length,qRound(Math.min.apply(null,v)),qRound(quantile(v,0.25)),
+      qRound(median(v)),qRound(quantile(v,0.75)),qRound(Math.max.apply(null,v)),qRound(mean(v)),qRound(sd(v))]);
+  });
+  sheets.push({ name:"箱ひげ図データ", rows:boxSheetRows });
+  var boxSvg=series.length? boxplotSvg(series, boxTitle, outcomeName) : "";
+  sections.push({ title:"④ 図（箱ひげ図）",
+    body:(boxSvg? boxSvg+htmlTableRows(boxSheetRows.slice(1).map(function(r,ri){
+        return ri===0? ["系列","n","中央値［Q1–Q3］","平均","SD","範囲"] :
+          [r[0],r[1],r[4]+"［"+r[3]+"–"+r[5]+"］",r[7],r[8],r[2]+"–"+r[6]];
+      }),0) :
+      '<p>数値変数がないため箱ひげ図は作成できませんでした。カテゴリ変数の度数は①に表示しています。</p>') });
+  /* ⑤ 相関 */
+  var corrRows=[["変数","n","Pearson r","95%信頼区間 下限","95%信頼区間 上限","p値","Spearman ρ","p値（Spearman）"]];
+  var bestPair=null;
+  if(A!=null && qdata.types[A]==="num"){
+    numCols.filter(function(i){return i!==A;}).forEach(function(i){
+      var xs=[],ys=[];
+      qdata.rows.forEach(function(r){ var a=qdata.toNum(r[i]), b=qdata.toNum(r[A]); if(a!==null&&b!==null){xs.push(a);ys.push(b);} });
+      var cp=corrPair(xs,ys);
+      var sp=corrPair(ranks(xs),ranks(ys));
+      corrRows.push([H[i],xs.length,cp?qRound(cp.r):null,cp?qRound(cp.lo):null,cp?qRound(cp.hi):null,cp?qRound(cp.p):null,
+        sp?qRound(sp.r):null,sp?qRound(sp.p):null]);
+      if(cp && (!bestPair || Math.abs(cp.r)>Math.abs(bestPair.cp.r))) bestPair={ col:i, xs:xs, ys:ys, cp:cp };
+    });
+  }
+  sheets.push({ name:"相関", rows:[["相関（目的変数："+outcomeName+"）"]].concat(corrRows) });
+  var scatter=bestPair? scatterSvg(bestPair.xs,bestPair.ys,H[bestPair.col],outcomeName,
+    H[bestPair.col]+"と"+outcomeName+"の散布図") : "";
+  sections.push({ title:"⑤ 相関",
+    body:(corrRows.length>1? '<p class="small">「'+esc(outcomeName)+'」と他の数値変数との相関です。分布の歪みが大きい変数はSpearman順位相関も確認してください。</p>'+
+      htmlTableRows(corrRows.map(function(r,ri){
+        return ri===0? ["変数","n","Pearson r","95%信頼区間","p値","Spearman ρ"] :
+          [r[0],r[1],r[2],(r[3]==null?"—":r[3]+" 〜 "+r[4]),r[5],r[6]];
+      }),0)+scatter :
+      '<p>相関を計算できる数値変数の組み合わせがありません（数値変数が1つだけの場合は、③の群間比較と⑥の回帰で関係を評価します）。</p>') });
+  /* ⑥ 重回帰 */
+  var regHtml="", regSheet=null;
+  if(regFit && regFit.ok){
+    regHtml=regFit.html; regSheet=regFit.sheetRows;
+  } else {
+    regHtml='<div class="card"><p>重回帰分析は実施できませんでした：'+esc(regFit?regFit.reason:"目的変数が数値ではありません")+'。</p>'+
+      '<p class="small">数値変数をもう1つ、または群・性別などのカテゴリ変数を追加すると、この手順で自動的に重回帰まで実施します。'+
+      (regFit&&regFit.dropped&&regFit.dropped.length? '使えなかった変数：'+esc(regFit.dropped.join("／"))+'。':'')+'</p></div>';
+    regSheet=[["重回帰分析"],["実施できませんでした",regFit?regFit.reason:""]];
+  }
+  sheets.push({ name:"重回帰", rows:regSheet });
+  sections.push({ title:"⑥ 重回帰分析", body:unwrapCard(regHtml) });
+  /* ⑦ まとめ文 */
+  var summaryText="";
+  if(typeof analysisProse==="function"){
+    try{
+      var prose=analysisProse({ method:sel.method, html:primaryHtml, question:question||"" });
+      if(prose) summaryText=[prose.methods,prose.results,prose.conclusion].filter(Boolean).join("");
+    }catch(e){ summaryText=""; }
+  }
+  if(!summaryText) summaryText=stripHtmlText(primaryHtml);
+  sections.push({ title:"⑦ 結果のまとめ文（抄録・論文にそのまま使える形）",
+    body:'<p>'+esc(summaryText)+'</p><p class="small">「この結果で抄録を作成」を押すと、背景・目的／方法／結果／結論まで文章で組み立てられます。</p>' });
+  var rawRows=[H.slice()];
+  qdata.rows.forEach(function(r){
+    rawRows.push(H.map(function(h,i){
+      if(qdata.types[i]==="num"){ var v=qdata.toNum(r[i]); return v===null? null : v; }
+      return isMissingCell(r[i])? null : r[i];
+    }));
+  });
+  sheets.unshift({ name:"結果まとめ", rows:[
+    ["統計解析結果"],["調べたいこと",question||""],["対象データ",qdata.name+"（"+qdata.rows.length+"行 × "+H.length+"列）"],
+    ["主な手法",METHOD_LABELS[sel.method]||sel.method],["実施した手順","①データ確認・記述統計 ②正規性・前提確認 ③差の検定・群間比較 ④箱ひげ図 ⑤相関 ⑥重回帰分析 ⑦結果のまとめ文"],
+    ["結果のまとめ文",summaryText]] });
+  sheets.push({ name:"元データ", rows:rawRows });
+  qLastExport={ title:"統計解析結果", sheets:sheets, svg:boxSvg, summaryText:summaryText };
+  var html=qExcelButtonHtml()+
+    sections.map(function(sec){
+      return '<div class="card"><h3 style="margin-top:0">'+esc(sec.title)+'</h3>'+sec.body+'</div>';
+    }).join("")+qExcelButtonHtml();
+  return { html:html, primaryHtml:primaryHtml, sheets:sheets };
+}
+/* ================= Excel（.xlsx）書き出し =================
+   外部ライブラリなしで、ZIP（無圧縮）＋OOXMLを組み立てて書き出す。
+   箱ひげ図はPNG画像として「図」シートに入れる（失敗時は表のみ）。 */
+var qCrcTable=null;
+function qCrc32(bytes){
+  if(!qCrcTable){
+    qCrcTable=[];
+    for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)? (0xEDB88320^(c>>>1)) : (c>>>1); qCrcTable[n]=c>>>0; }
+  }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc=qCrcTable[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function qZipStore(files){
+  var enc=new TextEncoder(), chunks=[], central=[], offset=0;
+  files.forEach(function(f){
+    var nameBytes=enc.encode(f.name);
+    var data=(f.data instanceof Uint8Array)? f.data : enc.encode(String(f.data));
+    var crc=qCrc32(data);
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true); local.setUint16(4,20,true); local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true); local.setUint16(10,0,true); local.setUint16(12,0x21,true);
+    local.setUint32(14,crc,true); local.setUint32(18,data.length,true); local.setUint32(22,data.length,true);
+    local.setUint16(26,nameBytes.length,true); local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true); cen.setUint16(10,0,true); cen.setUint16(12,0,true); cen.setUint16(14,0x21,true);
+    cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true); cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameBytes.length,true); cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset+=30+nameBytes.length+data.length;
+  });
+  var centralSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true); end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),
+    { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function qXmlEsc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+}
+function qColName(i){
+  var s="", n=i+1;
+  while(n>0){ var r=(n-1)%26; s=String.fromCharCode(65+r)+s; n=Math.floor((n-1)/26); }
+  return s;
+}
+function qSheetXml(rows, hasDrawing){
+  var widths=[];
+  rows.forEach(function(r){ (r||[]).forEach(function(c,i){
+    var len=String(c==null?"":c).length;
+    widths[i]=Math.min(52, Math.max(widths[i]||10, len*1.7+3));
+  }); });
+  var cols=widths.map(function(w,i){ return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w.toFixed(1)+'" customWidth="1"/>'; }).join("");
+  var body=rows.map(function(r,ri){
+    var cells=(r||[]).map(function(c,ci){
+      if(c===null||c===undefined||c==="") return "";
+      var ref=qColName(ci)+(ri+1);
+      var isTitle=((r||[]).filter(function(x){return x!==null&&x!==undefined&&x!=="";}).length===1 && ci===0 && rows.length>1);
+      var nextRow=rows[ri+1]||[];
+      var isHead=!isTitle && (r||[]).filter(function(x){return typeof x==="string"&&x!=="";}).length>=2 &&
+        nextRow.some(function(x){return typeof x==="number";});
+      var style=isTitle? ' s="2"' : (isHead? ' s="1"' : "");
+      if(typeof c==="number"&&isFinite(c)) return '<c r="'+ref+'"'+style+'><v>'+c+'</v></c>';
+      return '<c r="'+ref+'"'+style+' t="inlineStr"><is><t xml:space="preserve">'+qXmlEsc(c)+'</t></is></c>';
+    }).join("");
+    return '<row r="'+(ri+1)+'">'+cells+'</row>';
+  }).join("");
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+    '<cols>'+cols+'</cols><sheetData>'+body+'</sheetData>'+
+    (hasDrawing? '<drawing r:id="rId1"/>' : "")+'</worksheet>';
+}
+function qXlsxBlob(sheets, pngBytes){
+  var used={}, cleanSheets=sheets.map(function(sh){
+    var name=String(sh.name||"シート").replace(/[\\\/\?\*\[\]:]/g,"").slice(0,31)||"シート";
+    var base=name, k=2;
+    while(used[name]){ name=(base.slice(0,28)+" "+k); k++; }
+    used[name]=1;
+    return { name:name, rows:sh.rows||[] };
+  });
+  if(pngBytes) cleanSheets.push({ name:"図", rows:[["箱ひげ図"],["図は下の画像を確認してください。数値は「箱ひげ図データ」シートに入っています。"]] });
+  var files=[];
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    (pngBytes? '<Default Extension="png" ContentType="image/png"/>' : "")+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+    cleanSheets.map(function(_,i){ return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("")+
+    (pngBytes? '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : "")+
+    '</Types>';
+  files.push({ name:"[Content_Types].xml", data:contentTypes });
+  files.push({ name:"_rels/.rels", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' });
+  files.push({ name:"xl/workbook.xml", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+
+    cleanSheets.map(function(sh,i){ return '<sheet name="'+qXmlEsc(sh.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'; }).join("")+
+    '</sheets></workbook>' });
+  files.push({ name:"xl/_rels/workbook.xml.rels", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    cleanSheets.map(function(_,i){ return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'; }).join("")+
+    '<Relationship Id="rId'+(cleanSheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' });
+  files.push({ name:"xl/styles.xml", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<fonts count="3"><font><sz val="11"/><name val="Yu Gothic"/></font>'+
+    '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Yu Gothic"/></font>'+
+    '<font><b/><sz val="14"/><color rgb="FF00703C"/><name val="Yu Gothic"/></font></fonts>'+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF00703C"/><bgColor rgb="FF00703C"/></patternFill></fill></fills>'+
+    '<borders count="2"><border/><border><left style="thin"><color rgb="FFD9DEDA"/></left><right style="thin"><color rgb="FFD9DEDA"/></right><top style="thin"><color rgb="FFD9DEDA"/></top><bottom style="thin"><color rgb="FFD9DEDA"/></bottom></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>'+
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' });
+  cleanSheets.forEach(function(sh,i){
+    var hasDrawing=!!(pngBytes && i===cleanSheets.length-1);
+    files.push({ name:"xl/worksheets/sheet"+(i+1)+".xml", data:qSheetXml(sh.rows, hasDrawing) });
+    if(hasDrawing){
+      files.push({ name:"xl/worksheets/_rels/sheet"+(i+1)+".xml.rels", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>' });
+    }
+  });
+  if(pngBytes){
+    files.push({ name:"xl/drawings/drawing1.xml", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" '+
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '+
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+      '<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>2</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>'+
+      '<xdr:ext cx="6096000" cy="3429000"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="箱ひげ図"/><xdr:cNvPicPr/></xdr:nvPicPr>'+
+      '<xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'+
+      '<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="6096000" cy="3429000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>' });
+    files.push({ name:"xl/drawings/_rels/drawing1.xml.rels", data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/></Relationships>' });
+    files.push({ name:"xl/media/image1.png", data:pngBytes });
+  }
+  return qZipStore(files);
+}
+function qSvgToPng(svg){
+  return new Promise(function(resolve){
+    if(!svg || typeof Image==="undefined" || typeof document==="undefined"){ resolve(null); return; }
+    try{
+      var blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});
+      var url=URL.createObjectURL(blob);
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var canvas=document.createElement("canvas");
+          canvas.width=1280; canvas.height=740;
+          var ctx=canvas.getContext("2d");
+          ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          URL.revokeObjectURL(url);
+          if(canvas.toBlob){
+            canvas.toBlob(function(b){
+              if(!b){ resolve(null); return; }
+              b.arrayBuffer().then(function(buf){ resolve(new Uint8Array(buf)); }, function(){ resolve(null); });
+            },"image/png");
+          } else resolve(null);
+        }catch(e){ resolve(null); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); resolve(null); };
+      img.src=url;
+    }catch(e){ resolve(null); }
+  });
+}
+function downloadQuantExcel(btn){
+  if(!qLastExport) return;
+  var old=btn? btn.innerHTML : "";
+  if(btn) btn.innerHTML="Excelを作成しています…";
+  qSvgToPng(qLastExport.svg).then(function(png){
+    var blob=qXlsxBlob(qLastExport.sheets, png);
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="統計解析結果_"+todayStr()+".xlsx";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },600);
+    if(btn){ btn.innerHTML=iconSvg("check")+"Excelを書き出しました"; setTimeout(function(){ btn.innerHTML=old; },2200); }
+  }).catch(function(){
+    if(btn) btn.innerHTML=old;
+  });
+}
+if(typeof document!=="undefined" && !window.__qExcelWired){
+  window.__qExcelWired=true;
+  document.addEventListener("click", function(e){
+    var t=e.target;
+    var xb=t.closest? t.closest("[data-qexcel]") : null;
+    if(xb){ downloadQuantExcel(xb); return; }
+    var cb=t.closest? t.closest("[data-qcopy]") : null;
+    if(cb && qLastExport && qLastExport.summaryText) copyCodeText(qLastExport.summaryText, cb);
+  });
+}
+/* 手動選択がこのデータに合わない場合の自動修正（止まらずに実行できる形へ） */
+function correctSelection(m,A,B,G){
+  var H=qdata.headers, notes=[];
+  function valid(i){ return i!=null && !isNaN(i) && i>=0 && i<H.length; }
+  if(!valid(A)) A=qDefaultOutcome();
+  if(!valid(B)) B=qNumCols().filter(function(i){return i!==A;})[0];
+  if(B==null) B=A;
+  if(!valid(G)) G=qBestGroup();
+  var numA=qdata.types[A]==="num";
+  if(["welch","mw","anova","kruskal","paired","wilcoxon","corr","spearman","reg"].indexOf(m)>=0 && !numA){
+    var na=qDefaultOutcome();
+    if(qdata.types[na]==="num"){ notes.push("変数Aを数値変数「"+H[na]+"」に変更しました"); A=na; numA=true; }
+  }
+  if(["paired","wilcoxon","corr","spearman"].indexOf(m)>=0){
+    if(qdata.types[B]!=="num"||B===A){
+      var nb=qNumCols().filter(function(i){return i!==A;})[0];
+      if(nb!=null){ notes.push("変数Bを数値変数「"+H[nb]+"」に変更しました"); B=nb; }
+      else if(G>=0&&numA){ notes.push("数値変数が1つだけのため、群間比較に変更しました"); m=qGroupTestMethod(A,G)||"desc"; }
+      else { notes.push("数値変数が1つだけのため、記述統計に変更しました"); m="desc"; }
+    }
+  }
+  if(["welch","mw","anova","kruskal"].indexOf(m)>=0){
+    var lv=(G>=0 && qdata.types[G]==="cat")? qLevels(G).length : 0;
+    if(lv<2){
+      var ng=qBestGroup();
+      if(ng>=0){ G=ng; lv=qLevels(G).length; notes.push("群変数を「"+H[G]+"」に変更しました"); }
+    }
+    if(lv<2){
+      var preC=qNumCols().filter(function(i){ return /(介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(H[i]); })[0];
+      var postC=qNumCols().filter(function(i){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(H[i]); })[0];
+      if(preC!=null&&postC!=null){ notes.push("比較できる群がないため、介入前後の対応のある比較に変更しました"); m="paired"; A=preC; B=postC; }
+      else if(qNumCols().length>=2){ notes.push("比較できる群がないため、相関分析に変更しました"); m="corr";
+        if(B===A) B=qNumCols().filter(function(i){return i!==A;})[0]; }
+      else { notes.push("比較できる群がないため、記述統計に変更しました"); m="desc"; }
+    } else if(lv===2 && (m==="anova"||m==="kruskal")){
+      m=(m==="anova")?"welch":"mw"; notes.push("2群のため"+METHOD_LABELS[m]+"に変更しました");
+    } else if(lv>=3 && (m==="welch"||m==="mw")){
+      m=(m==="welch")?"anova":"kruskal"; notes.push(lv+"群のため"+METHOD_LABELS[m]+"に変更しました");
+    }
+  }
+  if(m==="chi2"||m==="fisher"){
+    function catOk(i){ return valid(i) && qLevels(i).length>=2 && qLevels(i).length<=10 &&
+      (qdata.types[i]==="cat" || qLevels(i).length<=2); }
+    if(!catOk(A)||!catOk(G)||A===G){
+      var cats=qCatCols().filter(function(i){ return qLevels(i).length>=2&&qLevels(i).length<=10; });
+      if(cats.length>=2){ A=cats[0]; G=(isGroupHeader(H[cats[1]])?cats[1]:cats[1]); notes.push("カテゴリ変数の組み合わせに変更しました"); }
+      else if(numA&&G>=0){ m=qGroupTestMethod(A,G)||"desc"; notes.push("分割表を作れるカテゴリ変数が不足しているため、"+METHOD_LABELS[m]+"に変更しました"); }
+      else { m="desc"; notes.push("分割表を作れる変数が不足しているため、記述統計に変更しました"); }
+    }
+    if(m==="fisher" && (qLevels(A).length!==2||qLevels(G).length!==2)){
+      m="chi2"; notes.push("2×2表ではないため、カイ二乗検定に変更しました");
+    }
+  }
+  if(m==="reg" && !numA){ m="desc"; notes.push("目的変数が数値ではないため、記述統計に変更しました"); }
+  return { method:m, A:A, B:B, G:G, notes:notes };
+}
+var Q_FALLBACK={ welch:"mw", mw:"desc", anova:"kruskal", kruskal:"desc", paired:"wilcoxon",
+  wilcoxon:"desc", corr:"spearman", spearman:"desc", chi2:"fisher", fisher:"chi2",
+  change:"changeMw", changeMw:"desc", longpaired:"desc", longchange:"desc", reg:"desc" };
+function executeAnalysis(m,A,B,G,out,T){
+  var question="";
+  try{ var qEl=document.getElementById("qQuestion"); if(qEl) question=qEl.value.trim(); }catch(e){}
+  if(m==="full"){
+    var corrF=correctSelection("welch",A,B,G);
+    var selF={ method:(qdata.types[corrF.A]==="num"&&corrF.G>=0? (qGroupTestMethod(corrF.A,corrF.G)||"desc") : "desc"),
+      A:corrF.A, B:corrF.B, G:corrF.G, T:T };
+    var fp=fullPipeline(selF, question);
+    out.innerHTML=fp.html;
+    return;
+  }
+  var sum=detectSummary();
+  if(sum){
+    var sp=summaryPipeline(sum, m, question);
+    out.innerHTML=sp.html;
+    return;
+  }
+  var corr=correctSelection(m,A,B,G);
+  var notice=corr.notes.length? '<div class="notice">'+esc(corr.notes.join("。"))+'。</div>' : "";
+  var temp={ innerHTML:"" };
+  executeAnalysisOnce(corr.method,corr.A,corr.B,corr.G,temp,T);
+  if(temp.__error && Q_FALLBACK[corr.method]){
+    var fb=Q_FALLBACK[corr.method];
+    var corr2=correctSelection(fb,corr.A,corr.B,corr.G);
+    var temp2={ innerHTML:"" };
+    executeAnalysisOnce(corr2.method,corr2.A,corr2.B,corr2.G,temp2,T);
+    if(!temp2.__error){
+      out.innerHTML=notice+'<div class="notice">「'+esc(METHOD_LABELS[corr.method]||corr.method)+'」はこのデータでは計算できないため（'+
+        esc(temp.__error)+'）、代わりに「'+esc(METHOD_LABELS[corr2.method]||corr2.method)+'」で計算しました。</div>'+temp2.innerHTML;
+      return;
+    }
+  }
+  out.innerHTML=notice+temp.innerHTML;
+}
+
 /* ================= Rコード作成（量的・質的 共通部品） =================
    方針：手法・解析の種類の選択は、端末内のルール処理（自動解析と同じ
    autoSelect）か手動選択か、AI連携時はAIの提案（検証を通った場合のみ）で決め、
@@ -4503,8 +6540,9 @@ function buildQuantRCode(sel, question){
   var H = qdata.headers, m = sel.method;
   var A = H[sel.A], B = H[sel.B], G = H[sel.G];
   var need = ["readr"];
-  if (["welch","mw","anova","kruskal","chi2"].indexOf(m) >= 0) need.push("effectsize");
-  if (["welch","mw","corr"].indexOf(m) >= 0) need.push("ggplot2");
+  if (["welch","mw","anova","kruskal","chi2","full"].indexOf(m) >= 0) need.push("effectsize");
+  if (["welch","mw","corr","full"].indexOf(m) >= 0) need.push("ggplot2");
+  if (m === "full" || m === "reg") need.push("car");
   var L = [];
   L.push("# ============================================================");
   L.push("# 統計解析 Rコード：" + METHOD_LABELS[m]);
@@ -4538,11 +6576,83 @@ function buildQuantRCode(sel, question){
   L.push(qdata.mode === "raw"
     ? "# アプリ側で欠測表記の統一・空行の除去・全角数字の半角化を行ったデータです。欠測は na= / na.strings で NA として読みます。"
     : "# アプリ側でクリーニング済みとしてそのまま取り込んだデータです。欠測は na= / na.strings で NA として読みます。");
-  if (["welch","mw","anova","kruskal","chi2","fisher","change","changeMw","longchange"].indexOf(m) >= 0) L.push("df$" + rBt(G) + " <- factor(df$" + rBt(G) + ")  # 群変数を因子にする");
+  if (["welch","mw","anova","kruskal","chi2","fisher","change","changeMw","longchange","full"].indexOf(m) >= 0 && G) L.push("df$" + rBt(G) + " <- factor(df$" + rBt(G) + ")  # 群変数を因子にする");
   if (m === "chi2" || m === "fisher") L.push("df$" + rBt(A) + " <- factor(df$" + rBt(A) + ")  # もう一方のカテゴリ変数も因子にする");
   L.push("");
   var bA = rBt(A), bB = rBt(B), bG = rBt(G);
-  if (m === "desc"){
+  var sumR = (typeof detectSummary==="function") ? detectSummary() : null;
+  if (sumR && sumR.kind==="groups" && sumR.groups.length===2 && sumR.groups.every(function(g){return g.sd!=null;})){
+    var g1=sumR.groups[0], g2=sumR.groups[1];
+    L.push("# ---- 3. 集計値（n・平均・SD）からのWelchのt検定 ----");
+    L.push("n1 <- "+g1.n+"; m1 <- "+g1.mean+"; s1 <- "+g1.sd+"  # "+g1.name);
+    L.push("n2 <- "+g2.n+"; m2 <- "+g2.mean+"; s2 <- "+g2.sd+"  # "+g2.name);
+    L.push("se <- sqrt(s1^2/n1 + s2^2/n2)");
+    L.push("t_stat <- (m1 - m2) / se");
+    L.push("df_w <- (s1^2/n1 + s2^2/n2)^2 / ((s1^2/n1)^2/(n1-1) + (s2^2/n2)^2/(n2-1))");
+    L.push("p_value <- 2 * pt(-abs(t_stat), df_w)");
+    L.push("c(mean_diff = m1-m2, t = t_stat, df = df_w, p = p_value)");
+    L.push("c(lower = (m1-m2) - qt(0.975, df_w)*se, upper = (m1-m2) + qt(0.975, df_w)*se)  # 平均差の95%信頼区間");
+    L.push("# 正規性の確認・相関・重回帰は対象者ごとの生データが必要です。");
+  }
+  else if (m === "full"){
+    var corrR = correctSelection("welch", sel.A, sel.B, sel.G);
+    var aR = corrR.A, gR = corrR.G;
+    var aName = H[aR], gName = (gR>=0? H[gR] : null);
+    var regR = (qdata.types[aR]==="num") ? fitRegression(aR, question) : null;
+    L.push("# ---- 3. 記述統計（全体・群別） ----");
+    L.push("num_cols <- names(df)[sapply(df, is.numeric)]");
+    L.push("summary(df[, num_cols, drop = FALSE])");
+    if (gName){
+      L.push("aggregate(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df,");
+      L.push("          function(x) c(n = length(x), mean = mean(x), sd = sd(x), median = median(x),");
+      L.push("                        q1 = quantile(x, 0.25), q3 = quantile(x, 0.75)))");
+    }
+    L.push("");
+    L.push("# ---- 4. 正規性の確認（Shapiro-Wilk検定）と等分散性の確認 ----");
+    if (gName){
+      L.push("by(df$" + rBt(aName) + ", df$" + rBt(gName) + ", shapiro.test)  # 群ごとの正規性");
+      L.push("car::leveneTest(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df, center = median)  # 等分散性");
+      L.push("qqnorm(residuals(lm(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df))); qqline(residuals(lm(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df)))  # QQプロット");
+    } else {
+      L.push("shapiro.test(df$" + rBt(aName) + ")");
+      L.push("qqnorm(df$" + rBt(aName) + "); qqline(df$" + rBt(aName) + ")");
+    }
+    L.push("");
+    L.push("# ---- 5. 差の検定・群間比較と箱ひげ図 ----");
+    if (gName){
+      var gmR = qGroupTestMethod(aR, gR);
+      if (gmR==="mw") L.push("res <- wilcox.test(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df, exact = FALSE)  # 正規性が棄却されたためMann-Whitney U検定");
+      else if (gmR==="kruskal") L.push("res <- kruskal.test(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df)");
+      else if (gmR==="anova") L.push("res <- summary(aov(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df))");
+      else L.push("res <- t.test(" + rBt(aName) + " ~ " + rBt(gName) + ", data = df)  # Welchのt検定");
+      L.push("res");
+      L.push("ggplot(df, aes(x = " + rBt(gName) + ", y = " + rBt(aName) + ")) +");
+      L.push("  geom_boxplot(outlier.shape = NA) +");
+      L.push("  geom_jitter(width = 0.15, alpha = 0.6) +");
+      L.push('  labs(x = "' + gName + '", y = "' + aName + '")');
+    } else {
+      L.push("# 群変数がないため、群間比較は行いません。");
+    }
+    L.push("");
+    L.push("# ---- 6. 相関 ----");
+    L.push("cor(df[, num_cols, drop = FALSE], use = \"pairwise.complete.obs\")  # Pearson相関行列");
+    L.push("cor(df[, num_cols, drop = FALSE], use = \"pairwise.complete.obs\", method = \"spearman\")  # Spearman順位相関");
+    L.push("");
+    L.push("# ---- 7. 重回帰分析 ----");
+    if (regR && regR.ok){
+      regR.predCols.forEach(function(ci){ if (qdata.types[ci]==="cat") L.push("df$" + rBt(H[ci]) + " <- factor(df$" + rBt(H[ci]) + ")"); });
+      L.push("# 目的変数：" + aName + " ／ 説明変数：" + regR.predNames.join("、") + "（アプリの一括解析で自動選択した変数）");
+      L.push("model <- lm(" + rBt(aName) + " ~ " + regR.predCols.map(function(ci){ return rBt(H[ci]); }).join(" + ") + ", data = df)");
+      L.push("summary(model)  # 偏回帰係数・標準誤差・t値・p値、R²・調整済みR²");
+      L.push("confint(model)  # 偏回帰係数の95%信頼区間");
+      L.push("car::vif(model)  # 多重共線性（VIF）");
+      L.push("shapiro.test(residuals(model))  # 残差の正規性");
+      L.push("par(mfrow = c(2, 2)); plot(model)  # 残差の確認");
+    } else {
+      L.push("# 説明変数にできる変数が不足しているため、重回帰分析は行いません。");
+    }
+  }
+  else if (m === "desc"){
     L.push("# ---- 3. 記述統計 ----");
     L.push("num_cols <- names(df)[sapply(df, is.numeric)]");
     L.push("summary(df[, num_cols, drop = FALSE])");
@@ -4708,17 +6818,22 @@ function buildQuantRCode(sel, question){
     }
   }
   else if (m === "reg"){
-    var predIdx = qdata.headers.map(function(h, i){ return i; }).filter(function(i){ return qdata.types[i] === "num" && i !== sel.A && !isIdHeader(H[i]) && !isDateHeader(H[i]); }).slice(0, 5);
+    var regFitR = fitRegression(sel.A, question);
+    var predIdx = (regFitR && regFitR.ok) ? regFitR.predCols
+      : qdata.headers.map(function(h, i){ return i; }).filter(function(i){ return qdata.types[i] === "num" && i !== sel.A && !isIdHeader(H[i]) && !isDateHeader(H[i]); }).slice(0, 5);
     L.push("# ---- 3. 重回帰分析 ----");
     if (!predIdx.length){
-      L.push("# 説明変数にできる数値変数がありません。数値変数を追加してから作成し直してください。");
+      L.push("# 説明変数にできる変数がありません。数値変数、または群・性別などのカテゴリ変数を追加してから作成し直してください。");
     } else {
-      L.push("# 目的変数：" + A + " ／ 説明変数：" + predIdx.map(function(i){ return H[i]; }).join("、") + "（アプリの重回帰と同じく、他の数値変数を最大5つ）");
+      predIdx.forEach(function(ci){ if (qdata.types[ci]==="cat") L.push("df$" + rBt(H[ci]) + " <- factor(df$" + rBt(H[ci]) + ")  # カテゴリ変数を因子にする（ダミー化）"); });
+      L.push("# 目的変数：" + A + " ／ 説明変数：" + predIdx.map(function(i){ return H[i]; }).join("、") + "（アプリの重回帰と同じく、対象者数に合わせて自動選択した変数）");
       L.push("model <- lm(" + bA + " ~ " + predIdx.map(function(i){ return rBt(H[i]); }).join(" + ") + ", data = df)");
       L.push("summary(model)  # 偏回帰係数・標準誤差・t値・p値、R²・調整済みR²");
+      L.push("confint(model)  # 偏回帰係数の95%信頼区間");
       L.push("");
       L.push("# ---- 4. 前提の確認 ----");
       L.push('if (requireNamespace("car", quietly = TRUE)) car::vif(model)  # 多重共線性（VIF）');
+      L.push("shapiro.test(residuals(model))  # 残差の正規性");
       L.push("par(mfrow = c(2, 2)); plot(model)  # 残差の確認");
     }
   }
@@ -4750,17 +6865,20 @@ function fillRcSelects(){
     var sel = document.getElementById(id); if (!sel) return;
     sel.innerHTML = qdata.headers.map(function(h, i){ return '<option value="' + i + '">' + esc(h) + '</option>'; }).join("");
   });
-  var g = qdata.headers.findIndex(function(h, i){ return qdata.types[i] === "cat"; });
+  var g = (typeof qBestGroup==="function") ? qBestGroup() : qdata.headers.findIndex(function(h, i){ return qdata.types[i] === "cat"; });
   var gSel = document.getElementById("qRcColG"); if (g >= 0 && gSel) gSel.value = g;
   var numsIdx = qdata.headers.map(function(h, i){ return i; }).filter(function(i){ return qdata.types[i] === "num"; });
   var aSel = document.getElementById("qRcColA"), bSel = document.getElementById("qRcColB");
-  if (numsIdx[0] != null && aSel) aSel.value = numsIdx[0];
-  if (numsIdx[1] != null && bSel) bSel.value = numsIdx[1];
+  var defA2 = (typeof qDefaultOutcome==="function" && numsIdx.length) ? qDefaultOutcome() : numsIdx[0];
+  if (defA2 != null && aSel) aSel.value = defA2;
+  var defB2 = numsIdx.filter(function(i){ return i!==defA2; })[0];
+  if (defB2 != null && bSel) bSel.value = defB2;
 }
 function rcHint(){
   var mEl = document.getElementById("qRcMethod"), hEl = document.getElementById("qRcHint");
   if (!mEl || !hEl) return;
   var hints = {
+    full: "記述統計・正規性の確認（Shapiro-Wilk）・群間比較・箱ひげ図・相関・重回帰までを実行するRコードを作成します。",
     desc: "全数値変数の記述統計を表示します（変数の選択は不要）。",
     welch: "変数A＝値の列、群変数＝2群の列を選んでください。",
     paired: "変数A・変数B＝対応する2つの数値列を選んでください。",
@@ -4772,7 +6890,7 @@ function rcHint(){
     fisher: "変数A・群変数＝それぞれ2水準のカテゴリ列を選んでください（2×2分割表）。",
     corr: "変数A・変数B＝2つの数値列を選んでください。",
     spearman: "変数A・変数B＝2つの数値列を選んでください。",
-    reg: "変数A＝目的変数（数値）。説明変数には、データ内の他の数値変数をすべて使います（最大5つ）。"
+    reg: "変数A＝目的変数（数値）。説明変数はアプリの一括解析と同じく、対象者数に合わせて自動選択した変数を使います。"
   };
   hEl.textContent = hints[mEl.value] || "";
 }
@@ -4846,6 +6964,8 @@ function quantCode(){
   else if (m==="kruskal"){ rCode = 'kruskal.test(`'+A+'` ~ `'+G+'`, data = df)'; pyCode = 'from scipy import stats\nstats.kruskal(*[g["'+A+'"] for _, g in df.groupby("'+G+'")])'; }
   else if (m==="spearman"){ rCode = 'cor.test(df$`'+A+'`, df$`'+B+'`, method = "spearman")'; pyCode = 'from scipy import stats\nstats.spearmanr(df["'+A+'"], df["'+B+'"])'; }
   else if (m==="fisher"){ rCode = 'fisher.test(table(df$`'+A+'`, df$`'+G+'`))'; pyCode = 'from scipy import stats\nstats.fisher_exact(pd.crosstab(df["'+A+'"], df["'+G+'"]))'; }
+  else if (m==="full"){ rCode = 'by(df$`'+A+'`, df$`'+G+'`, shapiro.test)  # 正規性\nt.test(`'+A+'` ~ `'+G+'`, data = df)  # 群間比較（正規性が棄却されたら wilcox.test）\nboxplot(`'+A+'` ~ `'+G+'`, data = df)  # 箱ひげ図\ncor(df[, sapply(df, is.numeric)], use = "pairwise.complete.obs")  # 相関\nsummary(lm(`'+A+'` ~ ., data = df))  # 重回帰（説明変数は必要なものに絞ってください）';
+    pyCode = 'from scipy import stats\nstats.shapiro(df["'+A+'"])  # 正規性\n# 群間比較・箱ひげ図・相関・重回帰は、アプリの「Rコードを作成」の一括解析コードが手順までそろっています'; }
   else if (m==="reg"){ rCode = 'summary(lm(`'+A+'` ~ ., data = df[, sapply(df, is.numeric)]))  # 目的変数='+A; pyCode = 'import statsmodels.api as sm\nX = sm.add_constant(df.select_dtypes("number").drop(columns=["'+A+'"]))\nsm.OLS(df["'+A+'"], X).fit().summary()'; }
   else if (m==="corr"){ rCode = 'cor.test(df$`'+A+'`, df$`'+B+'`)\nsummary(lm(`'+B+'` ~ `'+A+'`, data = df))'; pyCode = 'from scipy import stats\nstats.pearsonr(df["'+A+'"], df["'+B+'"])'; }
   else { rCode = 'summary(df)  # 記述統計'; pyCode = 'df.describe()'; }
@@ -4867,32 +6987,50 @@ function sampleSize(){
 function table1(){
   var out = $("#t1Out");
   if (!ensureQuantData()){ needInput($("#qInput"), out, quantNeedMsg()); return; }
+  var sumT = (typeof detectSummary==="function") ? detectSummary() : null;
+  if (sumT){
+    var spT = summaryPipeline(sumT, "full", "");
+    out.innerHTML = spT.html;
+    showResult(out);
+    return;
+  }
   var G = parseInt($("#qColG").value,10), H = qdata.headers;
-  var levels = [];
-  qdata.rows.forEach(function(r){ if (!isMissingCell(r[G]) && levels.indexOf(r[G])<0) levels.push(r[G]); });
-  if (levels.length!==2){ out.innerHTML = '<div class="notice warnbox">Table 1 は群変数がちょうど2群のときに作成できます（現在 '+levels.length+' 群）。</div>'; return; }
+  if (!(G>=0 && qdata.types[G]==="cat" && qLevels(G).length>=2)) G = qBestGroup();
+  if (G<0){ out.innerHTML = '<div class="notice warnbox">群変数が見つかりません。群の列（介入群／対照群など）を含むデータを入れてください。記述統計は「一括解析」で表示できます。</div>'; return; }
+  var levels = qLevels(G);
   var rowsHtml = "";
   H.forEach(function(h, i){
     if (i===G || isIdHeader(h) || isDateHeader(h)) return;
     if (qdata.types[i]==="num"){
-      var g1 = grouped(i,G)[levels[0]]||[], g2 = grouped(i,G)[levels[1]]||[];
-      var vx=sd(g1)*sd(g1), vy=sd(g2)*sd(g2);
-      var se=Math.sqrt(vx/g1.length+vy/g2.length), t=(mean(g1)-mean(g2))/se;
-      var df=Math.pow(vx/g1.length+vy/g2.length,2)/(Math.pow(vx/g1.length,2)/(g1.length-1)+Math.pow(vy/g2.length,2)/(g2.length-1));
-      rowsHtml += '<tr><td>'+esc(h)+'</td><td class="num">'+fmt(mean(g1),1)+' ± '+fmt(sd(g1),1)+'</td><td class="num">'+fmt(mean(g2),1)+' ± '+fmt(sd(g2),1)+'</td><td class="num">'+fmtP(tPval(t,df))+'</td></tr>';
+      var mapT = grouped(i,G);
+      var cells = levels.map(function(l){
+        var v = mapT[l]||[];
+        return '<td class="num">'+(v.length? fmt(mean(v),1)+' ± '+fmt(sd(v),1) : '—')+'</td>';
+      }).join("");
+      var pTxt = "—";
+      var tempT = { innerHTML:"" };
+      var gmT = qGroupTestMethod(i,G);
+      if (gmT){ executeAnalysis(gmT, i, i, G, tempT);
+        var pm = /p\s*[<＜=]\s*([0-9.]+)/.exec(stripHtmlText(tempT.innerHTML));
+        if (pm) pTxt = (tempT.innerHTML.indexOf("p&lt;0.001")>=0 || tempT.innerHTML.indexOf("p<0.001")>=0) ? "<0.001" : fmt(parseFloat(pm[1]),3);
+      }
+      rowsHtml += '<tr><td>'+esc(h)+'</td>'+cells+'<td class="num">'+pTxt+'</td></tr>';
     } else {
-      var cats = []; qdata.rows.forEach(function(r){ if (!isMissingCell(r[i]) && cats.indexOf(r[i])<0) cats.push(r[i]); });
+      var cats = qLevels(i);
       cats.slice(0,6).forEach(function(cat, ci){
-        var c1 = qdata.rows.filter(function(r){ return r[G]===levels[0] && r[i]===cat; }).length;
-        var n1 = qdata.rows.filter(function(r){ return r[G]===levels[0] && !isMissingCell(r[i]); }).length;
-        var c2 = qdata.rows.filter(function(r){ return r[G]===levels[1] && r[i]===cat; }).length;
-        var n2 = qdata.rows.filter(function(r){ return r[G]===levels[1] && !isMissingCell(r[i]); }).length;
-        rowsHtml += '<tr><td>'+(ci===0? esc(h)+"：" : "　") + esc(cat)+'</td><td class="num">'+c1+' ('+fmt(100*c1/n1,1)+'%)</td><td class="num">'+c2+' ('+fmt(100*c2/n2,1)+'%)</td><td></td></tr>';
+        var cells2 = levels.map(function(l){
+          var c = qdata.rows.filter(function(r){ return r[G]===l && r[i]===cat; }).length;
+          var nn = qdata.rows.filter(function(r){ return r[G]===l && !isMissingCell(r[i]); }).length;
+          return '<td class="num">'+c+' ('+fmt(nn?100*c/nn:0,1)+'%)</td>';
+        }).join("");
+        rowsHtml += '<tr><td>'+(ci===0? esc(h)+"：" : "　") + esc(cat)+'</td>'+cells2+'<td></td></tr>';
       });
     }
   });
-  out.innerHTML = '<div class="card"><h3 style="margin-top:0">Table 1</h3><table><tr><th>変数</th><th>'+esc(levels[0])+'</th><th>'+esc(levels[1])+'</th><th>p値</th></tr>'+rowsHtml+'</table><p class="small">数値変数は平均 ± SD、p値はWelchのt検定。カテゴリ変数は人数（%）。</p></div>';
-    showResult(out);
+  out.innerHTML = '<div class="card"><h3 style="margin-top:0">Table 1（'+esc(H[G])+'別）</h3><table><tr><th>変数</th>'+
+    levels.map(function(l){ return '<th>'+esc(l)+'</th>'; }).join("")+'<th>p値</th></tr>'+rowsHtml+'</table>'+
+    '<p class="small">数値変数は平均 ± SD、p値は正規性の確認結果に応じてWelchのt検定／Mann-Whitney U検定／分散分析／Kruskal-Wallis検定。カテゴリ変数は人数（%）。Excelへの書き出しは「一括解析」の結果からできます。</p></div>';
+  showResult(out);
 }
 function randomize(){
   var n = parseInt($("#rzN").value,10), block = parseInt($("#rzBlock").value,10), seed = parseInt($("#rzSeed").value,10);
@@ -6359,7 +8497,13 @@ return "本研究では、"+core+(core.slice(-1)==="を"? "明らかにする": 
 /* 表データの先頭行（項目名）とデータ行数を読み取る */
 function tableHeads(text){
 var ex = extractTable(text);
-if (ex && !ex.error) return { heads: ex.headers, rows: ex.rows.length };
+if (ex && !ex.error){
+var hh = ex.headers, rr = ex.rows;
+var reshH = reshapeGroupColumns(hh, rr);
+if (reshH){ hh = reshH.headers; rr = reshH.rows; }
+var clH = cleanRawTable(hh, rr);
+return { heads: clH.headers, rows: clH.rows.length };
+}
 var lines = String(text||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
 if (!lines.length) return { heads: [], rows: 0 };
 var heads = lines[0].split(/\t|,/).map(function(s){ return s.trim(); }).filter(Boolean);
@@ -6374,6 +8518,7 @@ if (!hs.length) return "";
 var b = String(brief||"");
 var cand = hs.filter(function(h){
 return !isIdHeader(h) && !isDateHeader(h) && !isGroupHeader(h) && !isCatHeader(h) &&
+!/除外|脱落|対象外|備考|メモ|フラグ|解析対象/.test(h) &&
 !/^(年齢|身長|体重|BMI|性別|生年月日|施設|病棟)$/i.test(h.trim());
 });
 var pool = cand.length? cand: hs;
@@ -6413,7 +8558,7 @@ if (ctx.heads && ctx.heads.length>=2){
 var last = mainHeadOf(ctx.heads, ctx.brief);
 if (last && ctx.heads.some(function(h){ return isGroupHeader(h); }) && !ctx.qCore) add(last+"の群間比較に関する検討");
 if (last) add(last+"に関する"+(ctx.designShort||"検討"));
-var other = ctx.heads.filter(function(h){ return h!==last && !isIdHeader(h) && !isDateHeader(h) && !isGroupHeader(h) && !isCatHeader(h) && !/^(年齢|身長|体重|BMI|性別)$/i.test(h.trim()); })[0];
+var other = ctx.heads.filter(function(h){ return h!==last && !isIdHeader(h) && !isDateHeader(h) && !isGroupHeader(h) && !isCatHeader(h) && !/除外|脱落|対象外|備考|メモ|フラグ|解析対象/.test(h) && !/^(年齢|身長|体重|BMI|性別)$/i.test(h.trim()); })[0];
 if (other && last && (/関連|相関/.test(ctx.brief||"") || !ctx.qCore)) add(other+"と"+last+"の関連の検討");
 }
 if (ctx.datasetName) add("「"+ctx.datasetName+"」のデータを用いた検討");
@@ -6569,6 +8714,16 @@ tableMethodNote = ""; tableSummaryInfo = null; tableSummaryNote = "";
 var ex = extractTable(dataText);
 if (!ex || ex.error || !ex.rows.length) return "";
 var H = ex.headers, rows = ex.rows;
+var cleanNoteText = "";
+if (typeof reshapeGroupColumns === "function"){
+var reshapedT = reshapeGroupColumns(H, rows);
+if (reshapedT){ H = reshapedT.headers; rows = reshapedT.rows; cleanNoteText += reshapedT.note + "。"; }
+}
+var clT = cleanRawTable(H, rows);
+H = clT.headers; rows = clT.rows;
+if (!rows.length) return "";
+if (clT.notes.length) cleanNoteText += "生データのクリーニング：" + clT.notes.join("／") + "。";
+if (clT.warnings.length) cleanNoteText += "確認してください：" + clT.warnings.join("／") + "。";
 var briefStr = String(brief || "");
 function num(v){ return toNumRaw(v); }
 var colType = columnTypes(H, rows, "raw");
@@ -6608,7 +8763,7 @@ return { g:g, n:num(r[nI]), v:num(r[valI]), sd: sdI!=null? num(r[sdI]): null };
 if (per.every(function(x){ return x.n!==null && x.v!==null; })){
 var totN = per.reduce(function(a,x){ return a+x.n; },0);
 var pAgg = null;
-if (pI!=null){ rows.forEach(function(r){ var pv = num(r[pI]); if (pv!==null && pAgg===null) pAgg = pv; }); }
+if (pI!=null){ rows.forEach(function(r){ var pv = parsePValueCell(r[pI]); if (pv!==null && pAgg===null) pAgg = pv; }); }
 var sentAgg = "対象は"+totN+"名（"+per.map(function(x){ return x.g+" "+x.n+"名"; }).join("、")+"）であった。";
 sentAgg += labelA+"は"+per.map(function(x){
 return x.g+" "+fmt(x.v,2)+(x.sd!==null? "±"+fmt(x.sd,2): "");
@@ -6616,7 +8771,7 @@ return x.g+" "+fmt(x.v,2)+(x.sd!==null? "±"+fmt(x.sd,2): "");
 tableSummaryInfo = { kind:"group", main:labelA, groups:per.map(function(x){return x.g;}), means:per.map(function(x){return x.v;}),
 p:pAgg, sig:pAgg!==null? pAgg<0.05: null, n:totN, aggregate:true,
 heads:H.filter(function(h){ return !/^(n|人数|対象者数|例数|症例数|p値|p)$/i.test(String(h).trim()); }) };
-tableSummaryNote = "集計済みの表として読み取り、書かれた人数・平均・標準偏差・p値をそのまま使いました（行を対象者として数えていません）。";
+tableSummaryNote = "集計済みの表として読み取り、書かれた人数・平均・標準偏差・p値をそのまま使いました（行を対象者として数えていません）。" + cleanNoteText;
 tableMethodNote = "群間比較を行った。";
 /* summarizeTable の戻り値として使うため、後段の生データ集計を止める印を付ける */
 tableSummaryInfo.__sent = sentAgg;
@@ -6646,7 +8801,7 @@ var valsT = grpCols.map(function(c){ return String(r[c]||"").trim(); });
 if (!valsT.some(Boolean)) return;
 var pTxt = "";
 if (pCol!=null && String(r[pCol]||"").trim()){
-var pvT = num(r[pCol]);
+var pvT = parsePValueCell(r[pCol]);
 pTxt = pvT!==null? "（p"+(pvT<0.001? "<0.001": "="+fmt(pvT,3))+"）": "（p="+String(r[pCol]).trim()+"）";
 if (!mainT && pvT!==null){
 var meansT = valsT.map(function(v){ var mm = String(v).match(/-?\d+\.?\d*/); return mm? parseFloat(mm[0]): null; });
@@ -6658,7 +8813,7 @@ sentsT.push(labelT+"は"+grpCols.map(function(c,i){ return H[c]+" "+valsT[i]; })
 });
 if (sentsT.length){
 tableSummaryInfo = mainT || { kind:"aggregate", main:"", groups:grpCols.map(function(c){return H[c];}), n:totT, aggregate:true, heads:itemRows.map(function(r){return String(r[0]).trim();}) };
-tableSummaryNote = "項目×群の集計表として読み取り、書かれた集計値をそのまま使いました。";
+tableSummaryNote = "項目×群の集計表として読み取り、書かれた集計値をそのまま使いました。" + cleanNoteText;
 tableMethodNote = "群間比較を行った。";
 tableSummaryInfo.__sent = sentsT.join("");
 }
@@ -6845,7 +9000,7 @@ if (t1 && t2 && t1[1] === t2[1] && /群間比較/.test(mu[0]) && /変化量/.tes
 mu = ["群間比較および変化量の群間比較には"+t1[1]+"を用いた"];
 }
 if (mu.length) tableMethodNote = mu.join("。")+"。";
-tableSummaryNote = "数値は表データ（"+rows.length+"行×"+H.length+"列）から端末内で集計しました。";
+tableSummaryNote = "数値は表データ（"+rows.length+"行×"+H.length+"列）から端末内で集計しました。" + cleanNoteText;
 if (ex.notes && ex.notes.length) tableSummaryNote += "読み取り時の処理："+ex.notes.join("／")+"。";
 tableSummaryNote += "主要評価項目が別の列の場合は、「作ってほしい内容」に項目名を書いて作り直すか、統計解析画面で解析し直してください。";
 if (!tableSummaryInfo) tableSummaryInfo = { kind:"descriptive", main: mainIdx>=0? H[mainIdx]: "", n: subjectN,
@@ -7123,7 +9278,7 @@ if (!an) return null;
 var div = document.createElement("div"); div.innerHTML = an.html || "";
 var h3 = div.querySelector("h3");
 var title = h3? h3.textContent.trim(): "";
-var METHOD_PROSE = { welch:"Welchのt検定", paired:"対応のあるt検定", mw:"Mann-Whitney U検定",
+var METHOD_PROSE = { full:"一括解析", summary:"Welchのt検定", welch:"Welchのt検定", paired:"対応のあるt検定", mw:"Mann-Whitney U検定",
 wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析", kruskal:"Kruskal-Wallis検定",
 chi2:"カイ二乗検定", fisher:"Fisherの正確検定", corr:"Pearson相関", spearman:"Spearman順位相関",
 reg:"重回帰分析", change:"変化量の群間比較（Welchのt検定）", changeMw:"変化量の群間比較（Mann-Whitney U検定）",
@@ -8360,12 +10515,27 @@ return g + "\n伝える内容：" + b;
 function prParseTable(text){
 var ex = extractTable(text);
 if (!ex || ex.error || ex.headers.length < 2 || ex.rows.length < 2) return null;
-var headers = ex.headers, rows = ex.rows, ncol = headers.length;
-var types = columnTypes(headers, rows, "raw");
-if (types.indexOf("num")<0) return null;
-return { headers: headers, rows: rows, types: types, toNum: toNumRaw, name: "" };
+var headers = ex.headers, rows = ex.rows;
+if (typeof reshapeGroupColumns === "function"){
+var reshapedP = reshapeGroupColumns(headers, rows);
+if (reshapedP){ headers = reshapedP.headers; rows = reshapedP.rows; }
 }
-function prDsFromSaved(rec){ return { headers: rec.headers, rows: rec.rows, types: columnTypes(rec.headers, rec.rows, rec.mode), toNum: rec.mode==="cleaned"? toNumClean: toNumRaw, name: rec.name||"" }; }
+var clP = cleanRawTable(headers, rows);
+if (clP.types.indexOf("num")<0) return null;
+return { headers: clP.headers, rows: clP.rows, types: clP.types, toNum: toNumRaw, name: "",
+cleanNotes: clP.notes, cleanWarnings: clP.warnings };
+}
+function prDsFromSaved(rec){
+if (rec.mode === "cleaned") return { headers: rec.headers, rows: rec.rows, types: columnTypes(rec.headers, rec.rows, rec.mode), toNum: toNumClean, name: rec.name||"" };
+var headers = rec.headers, rows = rec.rows;
+if (typeof reshapeGroupColumns === "function"){
+var reshapedS = reshapeGroupColumns(headers, rows);
+if (reshapedS){ headers = reshapedS.headers; rows = reshapedS.rows; }
+}
+var clS = cleanRawTable(headers, rows);
+return { headers: clS.headers, rows: clS.rows, types: clS.types, toNum: toNumRaw, name: rec.name||"",
+cleanNotes: clS.notes, cleanWarnings: clS.warnings };
+}
 function prColVals(ds, i){ return ds.rows.map(function(r){ return ds.toNum(r[i]); }).filter(function(v){ return v!==null; }); }
 function prGroups(ds, vi, gi){
 var map = {}, order = [];
@@ -10213,7 +12383,10 @@ function ovResearchPlan(body){
   function rpSelectedDataset(){
     var sel = $("#rpDsSel"); if (!sel || !sel.value) return null;
     var rec = (store.data.datasets||[]).filter(function(x){ return x.id===sel.value; })[0];
-    return rec? { name: rec.name, headers: rec.headers, types: rec.types, rows: rec.rows }: null;
+    if (!rec) return null;
+    if (rec.mode === "cleaned") return { name: rec.name, headers: rec.headers, types: rec.types, rows: rec.rows };
+    var clR = cleanRawTable(rec.headers, rec.rows);
+    return { name: rec.name, headers: clR.headers, types: clR.types, rows: clR.rows };
   }
   function rpInputs(){
     return {
@@ -12345,10 +14518,12 @@ if (fk==="ds") dsRec = (store.data.datasets||[]).filter(function(x){ return x.id
 if (fk==="an"){ var an2 = (store.data.analyses||[]).filter(function(x){ return x.id===fid; })[0]; if (an2) dsRec = (store.data.datasets||[]).filter(function(x){ return x.name===an2.datasetName; })[0]; }
 if (dsRec){
 var toN = dsRec.mode==="cleaned"? toNumClean: toNumRaw;
-var dsTypes = columnTypes(dsRec.headers, dsRec.rows, dsRec.mode);
-var dlines = dsRec.headers.map(function(h, i){
-if (dsTypes[i]==="num"){ var vv = dsRec.rows.map(function(r){ return toN(r[i]); }).filter(function(x){ return x!==null; }); return vv.length? h+"：n="+vv.length+"、平均 "+fmt(mean(vv),2)+" ± SD "+fmt(sd(vv),2): h+"：数値なし"; }
-var cnt = {}; dsRec.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (g && !isMissingCell(g)) cnt[g]=(cnt[g]||0)+1; });
+var dsClean = dsRec.mode==="cleaned"? { headers: dsRec.headers, rows: dsRec.rows, types: columnTypes(dsRec.headers, dsRec.rows, dsRec.mode) }
+  : cleanRawTable(dsRec.headers, dsRec.rows);
+var dsTypes = dsClean.types;
+var dlines = dsClean.headers.map(function(h, i){
+if (dsTypes[i]==="num"){ var vv = dsClean.rows.map(function(r){ return toN(r[i]); }).filter(function(x){ return x!==null; }); return vv.length? h+"：n="+vv.length+"、平均 "+fmt(mean(vv),2)+" ± SD "+fmt(sd(vv),2): h+"：数値なし"; }
+var cnt = {}; dsClean.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (g && !isMissingCell(g)) cnt[g]=(cnt[g]||0)+1; });
 return h+"："+Object.keys(cnt).map(function(k){ return k+" "+cnt[k]+"件"; }).join("、");
 });
 srcText += "\n\n【図表の材料（解析データ「"+dsRec.name+"」の要約）】\n" + dlines.join("\n");
