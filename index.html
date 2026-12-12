@@ -709,7 +709,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>Anthropic</b>：<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> でアカウントを作成し、Settings → API Keys からキーを発行します。利用にはクレジット（残高）の購入が必要な場合があります。</li>
 <li><b>Google Gemini</b>：<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> でGoogleアカウントでログインし、「APIキーを作成」から発行します。無料枠の範囲でも試せます。</li>
 </ol>
-<p class="small">料金はすべてキー所有者ご本人の負担で、提供先の従量課金（使った分だけ課金）です。このアプリへの支払いはありません。モデル名は各提供先の案内で利用可能なものを指定してください。</p>
+<p class="small">料金はすべてキー所有者ご本人の負担で、提供先の従量課金（使った分だけ課金）です。このアプリへの支払いはありません。モデル名は各提供先の案内で利用可能なものを指定してください。抄録・論文のAI組み立てでは、初稿の作成に加えて査読観点での推敲をもう1回行うため、通常の生成より通信回数と料金が増えます（推敲に失敗した場合は初稿を使います）。</p>
 <h4>設定と保存について</h4>
 <p class="small">提供先を選び、必要ならモデル名を入れ、キーを上の欄に貼り付けて「キーを保存して連携する」を押すだけです。キーは<b>この端末のブラウザ内（localStorageの専用領域）にだけ</b>保存され、アプリ本体のデータとは分けて管理します。<b>バックアップ書き出しには絶対に含まれません</b>（書き出したJSONにキーが混ざることはありません）。解除は「連携を解除（キーを削除）」でいつでもでき、削除するとAI生成は選べなくなり、ルール処理に戻ります。端末を替えた場合は、新しい端末でキーを入れ直してください。</p>
 <h4>注意点</h4>
@@ -775,6 +775,8 @@ function uid(){
 }
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function download(name, text, mime){
+  /* Excelで日本語CSVが文字化けしないようBOMを付ける */
+  if (/\.csv$/i.test(name||"") && String(text).charCodeAt(0)!==0xFEFF) text = "\uFEFF" + text;
   var blob = new Blob([text], {type:(mime||"text/plain")+";charset=utf-8"});
   var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click();
@@ -2636,6 +2638,8 @@ var store = (function(){
   if (!data.settings) data.settings = {font:"normal", layout:"auto"};
   if (!data.pico) data.pico = {p:"",i:"",c:"",o:"",question:""};
   if (!data.qualDict) data.qualDict = {stop:"", syn:""};
+  if (!data.qualCorpus) data.qualCorpus = null; /* 質的コーパス（文書・出どころ） */
+  if (!data.qualCodes) data.qualCodes = null;   /* 選択済みコード候補 */
   if (!data.screening) data.screening = [];   /* 文献スクリーニング */
   if (!data.milestones) data.milestones = []; /* 研究スケジュール */
   if (!data.dataDict) data.dataDict = [];     /* データ辞書 */
@@ -2660,6 +2664,9 @@ function ensureData(){
   if (!d.settings) d.settings = {font:"normal", layout:"auto"};
   if (!d.pico) d.pico = {p:"",i:"",c:"",o:"",question:""};
   if (!d.qualDict) d.qualDict = {stop:"", syn:""};
+  if (!d.qualCorpus || !Array.isArray(d.qualCorpus.docs)) d.qualCorpus = null;
+  else d.qualCorpus.docs = d.qualCorpus.docs.filter(function(x){ return typeof x==="string" && x.trim(); });
+  if (!d.qualCodes || !Array.isArray(d.qualCodes.selected)) d.qualCodes = null;
   if (!d.planSeq || typeof d.planSeq!=="object" || Array.isArray(d.planSeq)) d.planSeq = {};
   /* 旧バージョンで保存された下書き等に項目が欠けていても、画面が
      エラーで開けなくならないよう、読み込み時に形を整える
@@ -3319,6 +3326,17 @@ $("#btnGuide").addEventListener("click", function(){ switchTab("guide"); });
      場合に備え、click でも受け付ける。pointer 系で処理済みのタップは
      suppressClickUntil までの間 click 側で無視し、二重発火を防ぐ。 */
   var suppressClickUntil = 0;
+  var suppressNextClick = false;
+  /* pointerupでホームへ移るとFABが消え、直後のclickがホーム画面の
+     タイルへ素通りして別の画面を開いてしまう。そのclickは
+     キャプチャ段階で1回だけ止める（時間で止めると、ホームへ戻った
+     直後に素早く押した次のタップまで無効になってしまうため）。 */
+  document.addEventListener("click", function(e){
+    if (suppressNextClick){
+      suppressNextClick = false;
+      e.preventDefault(); e.stopPropagation();
+    }
+  }, true);
   function goHome(){
     suppressClickUntil = Date.now() + 600;
     switchTab("home");
@@ -3350,6 +3368,7 @@ $("#btnGuide").addEventListener("click", function(){ switchTab("guide"); });
     var wasDrag = drag.moved; drag = null;
     fab.classList.remove("dragging");
     suppressClickUntil = Date.now() + 600;
+    suppressNextClick = true;
     if (wasDrag) savePos();
     else switchTab("home");
     wake();
@@ -3727,7 +3746,7 @@ function sentencesMatching(pages, kws, cap){
   var out = [];
   pages.forEach(function(t){
     if (!t || out.length >= cap) return;
-    String(t).split(/(?<=。)/).forEach(function(s){
+    (String(t).match(/[^。]+。|[^。]+$/g)||[]).forEach(function(s){
       if (out.length >= cap) return;
       var ss = s.replace(/\s+/g, " ").trim();
       if (ss.length < 15 || ss.length > 220) return;
@@ -3780,7 +3799,7 @@ function renderLibrary(){
     if (!text.trim()){ needInput($("#libIpText"), out, "まだ資料が入っていません。欄に文章を貼り付けるかファイルを選んでから、もう一度大きなボタンを押してください。"); return; }
     var topWords = keywordsFrom(text);
     var sents = [];
-    text.split(/(?<=。)/).forEach(function(s){
+    (text.match(/[^。]+。|[^。]+$/g)||[]).forEach(function(s){
       var ss = s.replace(/\s+/g," ").trim();
       if (ss.length<15 || ss.length>220) return;
       var score = 0;
@@ -3936,7 +3955,7 @@ function quantNeedMsg(){
   return "まだデータが入っていません。①の欄にExcelの表を貼り付けるか、「ファイルを選ぶ」からファイルを選んでから、もう一度このボタンを押してください。";
 }
 var tqDatasetId = null, tqMode = "raw"; /* 質的研究へ送る対象と扱い */
-var METHOD_LABELS = { full:"一括解析（記述統計〜重回帰）", summary:"集計値からの群間比較", desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析（ANOVA）", kruskal:"Kruskal-Wallis検定", chi2:"カイ二乗検定（分割表）", fisher:"Fisherの正確検定（2×2）", corr:"Pearson相関・単回帰", spearman:"Spearman順位相関", reg:"重回帰分析（最小二乗法）", change:"変化量の群間比較（Welchのt検定）", changeMw:"変化量の群間比較（Mann-Whitney U検定）", longpaired:"対応のある比較（縦持ちデータ）", longchange:"変化量の群間比較（縦持ちデータ）" };
+var METHOD_LABELS = { full:"一括解析（記述統計〜重回帰）", summary:"集計値からの群間比較", desc:"記述統計", welch:"t検定（対応なし・Welch）", paired:"t検定（対応あり）", mw:"Mann-Whitney U検定", wilcoxon:"Wilcoxon符号付順位検定", anova:"一元配置分散分析（ANOVA）", kruskal:"Kruskal-Wallis検定", chi2:"カイ二乗検定（分割表）", fisher:"Fisherの正確検定", corr:"Pearson相関・単回帰", spearman:"Spearman順位相関", reg:"重回帰分析（最小二乗法）", change:"変化量の群間比較（Welchのt検定）", changeMw:"変化量の群間比較（Mann-Whitney U検定）", longpaired:"対応のある比較（縦持ちデータ）", longchange:"変化量の群間比較（縦持ちデータ）" };
 function sigSentence(p){
   if (p==null || isNaN(p)) return "";
   if (p<0.001) return "解釈：p＜0.001であり、有意水準5%で統計学的に有意です。効果量の大きさとあわせて、臨床的な意味も検討してください。";
@@ -4027,7 +4046,7 @@ function renderQuant(){
     '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
     '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
     '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
-    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定（2×2）</option>' +
+    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定</option>' +
     '<option value="corr">Pearson相関・単回帰</option><option value="spearman">Spearman順位相関</option>' +
     '<option value="reg">重回帰分析（最小二乗法）</option></select></div>' +
   '<div><label for="qRcColA">変数A（数値／値）</label><select id="qRcColA"></select></div>' +
@@ -4054,7 +4073,7 @@ function renderQuant(){
     '<option value="paired">t検定（対応あり）</option><option value="mw">Mann-Whitney U検定</option>' +
     '<option value="wilcoxon">Wilcoxon符号付順位検定</option>' +
     '<option value="anova">一元配置分散分析（ANOVA）</option><option value="kruskal">Kruskal-Wallis検定</option>' +
-    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定（2×2）</option>' +
+    '<option value="chi2">カイ二乗検定（分割表）</option><option value="fisher">Fisherの正確検定</option>' +
     '<option value="corr">Pearson相関・単回帰</option><option value="spearman">Spearman順位相関</option>' +
     '<option value="reg">重回帰分析（最小二乗法）</option></select></div>' +
   '<div><label for="qColA">変数A（数値／値）</label><select id="qColA"></select></div>' +
@@ -5152,7 +5171,7 @@ function executeAnalysisOnce(m, A, B, G, out, T){
       var chiWarn = "";
       if (cellN>0 && lowE/cellN >= 0.2){
         chiWarn = '注意：期待度数が5未満のセルが '+lowE+'／'+cellN+' セルあります。教科書では、この割合が20%以上ある場合はFisherの正確確率検定を用いるとされています' +
-          (rk2.length===2 && ck.length===2 ? '（この表は2×2なので、手法を「Fisherの正確検定（2×2）」に変えて実行してください）。' : '。カテゴリの統合や、正確確率検定（Fisher-Freeman-Halton法など）の使用を検討し、この結果の解釈には注意してください。');
+          (rk2.length===2 && ck.length===2 ? '（手法を「Fisherの正確検定」に変えて実行してください）。' : '。手法を「Fisherの正確検定」に変えて実行し、この結果の解釈には注意してください。');
       }
       setFacts({ kind:"categorical", outcome:H[A], groupVar:H[G], n:N,
         rowLevels:rk2, colLevels:ck, counts:table,
@@ -5252,22 +5271,23 @@ function executeAnalysisOnce(m, A, B, G, out, T){
       var rkF = {}, ckF = {};
       qdata.rows.forEach(function(r){ if(!isMissingCell(r[A])&&!isMissingCell(r[G])){ rkF[r[A]]=1; ckF[r[G]]=1; } });
       var rKeys = Object.keys(rkF), cKeys = Object.keys(ckF);
-      if (rKeys.length!==2 || cKeys.length!==2) throw new Error("Fisherの正確検定は2×2分割表専用です（現在 "+rKeys.length+"×"+cKeys.length+"）。3水準以上ではカイ二乗検定を使ってください。");
-      var tb = [[0,0],[0,0]];
+      if (rKeys.length<2 || cKeys.length<2) throw new Error("Fisherの正確検定には、行・列とも2水準以上が必要です（現在 "+rKeys.length+"×"+cKeys.length+"）。");
+      var tb = rKeys.map(function(){ return cKeys.map(function(){ return 0; }); });
       qdata.rows.forEach(function(r){ if(!isMissingCell(r[A])&&!isMissingCell(r[G])) tb[rKeys.indexOf(r[A])][cKeys.indexOf(r[G])]++; });
-      var a1=tb[0][0], b1=tb[0][1], c1=tb[1][0], d1v=tb[1][1];
-      var r1=a1+b1, r2=c1+d1v, c1s=a1+c1, NF=a1+b1+c1+d1v;
-      function hyper(x){ return Math.exp(lgamma(r1+1)+lgamma(r2+1)+lgamma(c1s+1)+lgamma(NF-c1s+1)-lgamma(x+1)-lgamma(r1-x+1)-lgamma(c1s-x+1)-lgamma(NF-r1-c1s+x+1)-lgamma(NF+1)); }
-      var pObs = hyper(a1), pF = 0;
-      var lo = Math.max(0, r1+c1s-NF), hi = Math.min(r1, c1s);
-      for (var xv=lo; xv<=hi; xv++){ var pv = hyper(xv); if (pv <= pObs*1.0000001) pF += pv; }
-      var OR = (b1===0||c1===0||d1v===0) ? NaN : (a1*d1v)/(b1*c1);
+      var NF = tb.reduce(function(sum,row){ return sum+row.reduce(function(s2,v){return s2+v;},0); },0);
+      var pF = (typeof fisherExactTable==="function") ? fisherExactTable(tb) : null;
+      if (pF==null) throw new Error("表が大きすぎて正確検定を列挙できませんでした。カイ二乗検定を使ってください。");
+      var OR = NaN;
+      if (rKeys.length===2 && cKeys.length===2){
+        var a1=tb[0][0], b1=tb[0][1], c1=tb[1][0], d1v=tb[1][1];
+        OR = (b1===0||c1===0||d1v===0) ? NaN : (a1*d1v)/(b1*c1);
+      }
       setFacts({ kind:"categorical", outcome:H[A], groupVar:H[G], n:NF,
         rowLevels:rKeys, colLevels:cKeys, counts:tb, oddsRatio:isNaN(OR)? null:qRound(OR),
         p:qRound(pF), pText:fmtPeq(pF), statText:"Fisherの正確検定（両側）" });
       var headF = '<tr><th>'+esc(H[A])+' ＼ '+esc(H[G])+'</th>' + cKeys.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join("") + '</tr>';
       var bodyF = tb.map(function(row,i){ return '<tr><td>'+esc(rKeys[i])+'</td>' + row.map(function(v){ return '<td class="num">'+v+'</td>'; }).join("") + '</tr>'; }).join("");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Fisherの正確検定（2×2分割表）</h3><table>'+headF+bodyF+'</table>' +
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">Fisherの正確検定（'+rKeys.length+'×'+cKeys.length+'分割表）</h3><table>'+headF+bodyF+'</table>' +
         '<p><b>' + fmtPeq(pF)+'</b>（両側・正確確率）'+(isNaN(OR)? "" : '、オッズ比 = '+fmt(OR,3))+'</p>' +
         '<p class="small">'+sigSentence(pF)+'</p></div>';
     }
@@ -5310,6 +5330,27 @@ function tCrit(df){
   var lo=0, hi=100;
   for (var i=0;i<80;i++){ var mid=(lo+hi)/2; if (tPval(mid,df)>0.05) lo=mid; else hi=mid; }
   return (lo+hi)/2;
+}
+function tQuantile(prob, df){
+  if (!(df>0) || !(prob>0 && prob<1)) return NaN;
+  if (prob===0.5) return 0;
+  if (prob<0.5) return -tQuantile(1-prob, df);
+  var target = 2*(1-prob), lo=0, hi=100;
+  for (var i=0;i<80;i++){ var mid=(lo+hi)/2; if (tPval(mid,df)>target) lo=mid; else hi=mid; }
+  return (lo+hi)/2;
+}
+/* 2群平均比較の必要症例数（1群あたり）。正規近似から始め、
+   t分布の分位点で反復して、標準的な計算（G*Power等）に合わせる。 */
+function sampleSizeN(diff, sd, alpha, power){
+  var za = normInv(1-alpha/2), zb = normInv(power);
+  var n = Math.max(2, Math.ceil(2*Math.pow((za+zb)*sd/diff, 2)));
+  for (var i=0;i<50;i++){
+    var df = 2*n-2;
+    var nn = Math.max(2, Math.ceil(2*Math.pow((tQuantile(1-alpha/2,df)+tQuantile(power,df))*sd/diff, 2)));
+    if (nn===n) break;
+    n = nn;
+  }
+  return n;
 }
 function skewKurt(v){
   if (!v || v.length<3) return { skew:0, kurt:0 };
@@ -6656,9 +6697,6 @@ function correctSelection(m,A,B,G){
       else if(numA&&G>=0){ m=qGroupTestMethod(A,G)||"desc"; notes.push("分割表を作れるカテゴリ変数が不足しているため、"+METHOD_LABELS[m]+"に変更しました"); }
       else { m="desc"; notes.push("分割表を作れる変数が不足しているため、記述統計に変更しました"); }
     }
-    if(m==="fisher" && (qLevels(A).length!==2||qLevels(G).length!==2)){
-      m="chi2"; notes.push("2×2表ではないため、カイ二乗検定に変更しました");
-    }
   }
   if(m==="reg" && !numA){ m="desc"; notes.push("目的変数が数値ではないため、記述統計に変更しました"); }
   return { method:m, A:A, B:B, G:G, notes:notes };
@@ -7236,9 +7274,8 @@ function sampleSize(){
   var diff = parseFloat($("#ssDiff").value), sdv = parseFloat($("#ssSd").value), al = parseFloat($("#ssAlpha").value), pw = parseFloat($("#ssPower").value);
   var out = $("#ssOut");
   if (!(diff>0 && sdv>0 && al>0 && al<1 && pw>0 && pw<1)){ out.innerHTML = '<div class="notice warnbox">入力値を確認してください。</div>'; return; }
-  var za = normInv(1-al/2), zb = normInv(pw);
-  var n = Math.ceil(2*Math.pow((za+zb)*sdv/diff, 2));
-  out.innerHTML = '<div class="notice">正規近似（両側）による必要症例数：<b>1群 '+n+' 名（合計 '+(2*n)+' 名）</b>。効果量 d = '+fmt(diff/sdv,3)+'。脱落を見込む場合は n ÷（1 − 脱落率）で割り増してください。</div>';
+  var n = sampleSizeN(diff, sdv, al, pw);
+  out.innerHTML = '<div class="notice">2群の平均値比較（両側検定・t分布で反復計算）による必要症例数：<b>1群 '+n+' 名（合計 '+(2*n)+' 名）</b>。効果量 d = '+fmt(diff/sdv,3)+'。脱落を見込む場合は n ÷（1 − 脱落率）で割り増してください。</div>';
     showResult(out);
 }
 function table1(){
@@ -7317,9 +7354,20 @@ function randomize(){
 var qualDocs = [];
 var qualCorpusNote = ""; /* コーパスの出どころ・登録方法の表示用 */
 /* 量的タブのデータセットからコーパスを受け取る（登録方法はそちらで選択済み） */
+function saveQualCorpus(){
+  try {
+    var totalChars = qualDocs.join("").length;
+    if (totalChars > 800000){ store.data.qualCorpus = null; return false; }
+    store.data.qualCorpus = qualDocs.length? { docs: qualDocs.slice(), note: qualCorpusNote, updated: new Date().toISOString() }: null;
+    store.save(); return true;
+  } catch(e){ return false; }
+}
 function setQualCorpus(docs, note){
-  qualDocs = docs;
+  qualDocs = (docs||[]).filter(function(x){ return String(x||"").trim(); });
   qualCorpusNote = note || "";
+  saveQualCorpus();
+  var ta0 = $("#qlText");
+  if (ta0 && qualDocs.length) ta0.value = qualDocs.join("\n");
   var info = $("#qlInfo");
   if (info){
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(doc).length; }, 0);
@@ -7334,8 +7382,51 @@ function tokenizeJa(text){
   else { out = (String(text||"").match(/[一-龠ぁ-んァ-ヶーA-Za-z0-9]{2,}/g) || []); }
   return out;
 }
+/* 表形式（Excel・CSV）の自由記述から、ID・数値・集計行を除いて
+   テキスト列だけをコーパスにする。量的データのクリーニングと同じ考え方。 */
+function qualDocsFromTableText(text){
+  if (typeof isTableText!=="function" || !isTableText(text)) return null;
+  var ex = extractTable(text);
+  if (!ex || ex.error || !ex.rows.length) return null;
+  var H = ex.headers, rows = ex.rows;
+  var cl = (typeof cleanRawTable==="function")? cleanRawTable(H, rows): { headers:H, rows:rows, notes:[], warnings:[] };
+  H = cl.headers; rows = cl.rows;
+  var textIdx = H.map(function(h,i){ return i; }).filter(function(i){
+    return /(自由記述|回答|内容|語り|テキスト|コメント|感想|意見|記述|インタビュー|逐語|発言|理由|その他)/.test(H[i]);
+  });
+  if (!textIdx.length){
+    var best = -1, bestScore = 0;
+    H.forEach(function(h,i){
+      if (isIdHeader(h) || isDateHeader(h)) return;
+      var vals = rows.map(function(r){ return String(r[i]==null?"":r[i]).trim(); }).filter(Boolean);
+      if (!vals.length) return;
+      var numRatio = vals.filter(function(v){ return toNumRaw(v)!==null; }).length / vals.length;
+      var avgLen = vals.reduce(function(a,v){ return a+v.length; },0) / vals.length;
+      var score = avgLen * (1-numRatio);
+      if (score > bestScore){ bestScore = score; best = i; }
+    });
+    if (best>=0 && bestScore>=4) textIdx = [best];
+  }
+  if (!textIdx.length) return null;
+  var docs = rows.map(function(r){
+    return textIdx.map(function(i){ return String(r[i]==null?"":r[i]).trim(); })
+      .filter(function(v){ return v && !isMissingCell(v) && !/^(全体|平均|合計|除外|対象外)$/.test(v); }).join("。");
+  }).filter(function(v){ return v.length>=2; });
+  if (!docs.length) return null;
+  return { docs: docs, note: "表データの列「"+textIdx.map(function(i){ return H[i]; }).join("、")+"」から取り込み（ID・数値列・集計行は除きました）" };
+}
+var QUAL_STOP = {"こと":1,"もの":1,"ため":1,"よう":1,"これ":1,"それ":1,"あれ":1,"ここ":1,"そこ":1,"ある":1,"いる":1,"する":1,"なる":1,"できる":1,"れる":1,"せる":1,"です":1,"ます":1,"した":1,"して":1,"から":1,"まで":1,"など":1,"とき":1,"ところ":1,"さん":1,"私":1,"自分":1,"今":1,"前":1,"後":1,"中":1,"上":1,"下":1,"方":1,"人":1,"日":1,"年":1,"月":1,"回":1,"点":1,"くれる":1,"もらう":1,"しまう":1,"ほしい":1,"つながり":1,"してき":1,"あって":1,"あった":1,"思う":1,"感じる":1,"言う":1,"話す":1,"見る":1,"行く":1,"来る":1,"出る":1,"入る":1,"分かる":1,"わかる":1,"持つ":1,"使う":1,"多く":1,"多い":1,"少ない":1,"高い":1,"低い":1,"大きい":1,"小さい":1};
+function qualSentences(doc){
+  return String(doc||"").split(/[。！？\n]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length>=2; });
+}
 function renderQual(){
-  var el = $("#tab-qual"); if (el.dataset.done) return; el.dataset.done="1";
+  var el = $("#tab-qual");
+  if (el.dataset.done){ if (window.__qualRefresh) window.__qualRefresh(); return; }
+  el.dataset.done="1";
+  if (!qualDocs.length && store.data.qualCorpus && store.data.qualCorpus.docs.length){
+    qualDocs = store.data.qualCorpus.docs.slice();
+    qualCorpusNote = store.data.qualCorpus.note || "保存済みコーパス";
+  }
   var d = store.data.qualDict;
   el.innerHTML =
   '<h1>'+iconSvg("messages")+'統計解析（質的研究）</h1>' +
@@ -7366,26 +7457,30 @@ function renderQual(){
   '<p class="small">「整形して登録」は、全角→半角・空白・句読点の整形のみを行い、言葉自体は変えません。「量的」画面のデータセットから送る場合も、送る際に同じ選択ができます。</p></details>' +
   '</div>' +
   '<div id="qlInfo"></div>' +
-  '<h2>2. 辞書（任意）</h2>' +
+  '<h2>② 辞書（任意）</h2>' +
   '<div class="row"><div><label for="qlStop">除外語（1行に1語）</label><textarea id="qlStop" rows="4">'+esc(d.stop)+'</textarea></div>' +
   '<div><label for="qlSyn">同義語（「代表語=語1,語2」形式・1行ずつ）</label><textarea id="qlSyn" rows="4">'+esc(d.syn)+'</textarea></div></div>' +
   '<p><button type="button" class="btn sub" id="qlDictSave">辞書を保存</button></p>' +
   '<h2>③ コード候補を自動で作る</h2>' +
   '<p class="small">AIではなく、頻出語・共起パターンと内蔵辞書（感情・家族支援・症状・ADL・社会参加など）に基づく<b>候補の自動提案</b>です。まずここで候補を生成し、必要なものだけを選んで使うのが基本の流れです。最終的なコードの採否は研究者が判断してください。感情分析などの既存の解析結果と矛盾する場合は、原文を確認してください。</p>' +
   '<button type="button" class="btn big" id="qlCodeGen">'+iconSvg("sparkles")+'コード候補を自動で作る</button><div id="qlCodeOut"></div><div id="qlAiSlot"></div>' +
-  '<h2>②③ 解析の種類を選んで解析する</h2>' +
+  '<h2>④ 解析の種類を選んで解析する</h2>' +
   '<div class="chips" role="group" aria-label="質的解析の種類">' +
   '<button type="button" data-qa="freq" aria-pressed="true">頻出語リスト</button>' +
   '<button type="button" data-qa="kwic" aria-pressed="false">KWIC</button>' +
-  '<button type="button" data-qa="cooc" aria-pressed="false">共起（同一文書内）</button>' +
+  '<button type="button" data-qa="cooc" aria-pressed="false">共起（同一文内）</button>' +
   '<button type="button" data-qa="sent" aria-pressed="false">感情分析（簡易辞書）</button></div>' +
   '<div class="row"><div><label for="qlKw">KWICのキーワード</label><input type="text" id="qlKw" placeholder="例：家族"></div>' +
   '</div><div class="actionbar"><button type="button" class="btn big" id="qlRun">'+iconSvg("play")+'解析する</button></div>' +
   '<div id="qlOut"></div>' +
-  '<h2>5. 書き出し</h2>' +
+  '<h2>⑤ 結果の書き出し・抄録／論文への連携</h2>' +
   '<p><button type="button" class="btn sub" id="qlExpTxt">'+iconSvg("download")+'KH Coder用テキストをダウンロード</button> ' +
-  '<button type="button" class="btn sub" id="qlExpCsv">'+iconSvg("download")+'文書×語彙 行列CSVをダウンロード</button></p>' +
-  '<h2>6. Rコードを作成</h2>' +
+  '<button type="button" class="btn sub" id="qlExpCsv">'+iconSvg("download")+'文書×語彙 行列CSVをダウンロード</button> ' +
+  '<button type="button" class="btn sub" id="qlExpResultCsv">'+iconSvg("download")+'直近の解析結果をCSVでダウンロード</button></p>' +
+  '<p><button type="button" class="btn" id="qlToAbstract">この質的結果で抄録を作成</button> ' +
+  '<button type="button" class="btn" id="qlToPaper">この質的結果で論文を作成</button></p>' +
+  '<p class="small">抄録・論文画面の「混合研究法で作成する場合」の質的パートへ、選択済みコード（なければ頻出語）を取り込める状態で移動します。単独の質的研究として書く場合は、取り込んだ内容を結果欄へ移して使ってください。</p><div id="qlLinkOut"></div>' +
+  '<h2>⑥ Rコードを作成</h2>' +
   '<p class="small">登録したコーパス（生データ）と「やりたい事」から、そのままRで実行できるコードを作成します。解析の種類は自動で選ぶことも、自分で選ぶこともできます。アプリ内ではRを実行しません（量的研究のRコードは「統計解析（量的研究）」画面で作成できます）。</p>' +
   '<div class="inpanel" id="qlRcPanel">' +
   '<div id="qlRcData"></div>' +
@@ -7399,7 +7494,7 @@ function renderQual(){
   '<div id="qlRcManual" hidden>' +
   '<div class="row"><div><label for="qlRcType">解析の種類</label><select id="qlRcType">' +
   '<option value="freq">頻出語リスト</option><option value="kwic">KWIC（キーワードの文脈）</option>' +
-  '<option value="cooc">共起（同一文書内）</option><option value="sent">感情分析（簡易辞書）</option>' +
+  '<option value="cooc">共起（同一文内）</option><option value="sent">感情分析（簡易辞書）</option>' +
   '<option value="dtm">文書×語彙行列と発展分析（対応分析・クラスター）</option></select></div></div>' +
   '</div>' +
   '<div class="row"><div><label for="qlRcKw">KWICのキーワード（KWICを選んだとき）</label><input type="text" id="qlRcKw" placeholder="例：家族"></div></div>' +
@@ -7407,7 +7502,7 @@ function renderQual(){
   '<div class="chips" role="group" aria-label="Rコードへのコーパスの入れ方">' +
   '<button type="button" data-qlrcembed="on" aria-pressed="true">コーパスをコードに埋め込む</button>' +
   '<button type="button" data-qlrcembed="off" aria-pressed="false">テキストファイルを読み込む形にする</button></div>' +
-  '<p class="small">頻出語・共起・行列のコードは、アプリが出力する「文書×語彙 行列CSV」を読み込む形で作成します（語の切り分けがアプリと同じになり、結果が一致します）。本格的な形態素解析が必要な場合は、コード内の注記（KH Coder／RMeCab）をご覧ください。</p>' +
+  '<p class="small">頻出語・行列のコードは、アプリが出力する「文書×語彙 行列CSV」を読み込む形で作成します。共起は文単位で数えるため、文ごとの語リストをコードに埋め込みます（どちらも語の切り分けがアプリと同じになり、結果が一致します）。本格的な形態素解析が必要な場合は、コード内の注記（KH Coder／RMeCab）をご覧ください。</p>' +
   '<button type="button" class="btn big" id="qlRcGen">'+iconSvg("code")+'Rコードを自動で作成する</button><p>' +
   '<span id="qlRcAiBtn"></span>' +
   '<button type="button" class="btn sub" id="qlRcTxtDl">'+iconSvg("download")+'コーパスをダウンロード</button> ' +
@@ -7424,20 +7519,38 @@ function renderQual(){
   $$("[data-qreg]", el).forEach(function(b){ b.addEventListener("click", function(){
     qualRegMode = b.dataset.qreg;
     $$("[data-qreg]", el).forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    qlLastText = null;
+    if ($("#qlText").value.trim()) registerCorpus();
   }); });
   var qlLastText = null;
   function registerCorpus(){
     var t = $("#qlText").value, sp = $("#qlSplit").value;
-    if (sp==="line") qualDocs = t.split("\n").map(function(s){return s.trim();}).filter(Boolean);
-    else if (sp==="blank") qualDocs = t.split(/\n\s*\n/).map(function(s){return s.trim();}).filter(Boolean);
-    else qualDocs = t.trim() ? [t.trim()] : [];
+    var tableRes = qualDocsFromTableText(t);
+    if (tableRes){
+      qualDocs = tableRes.docs;
+      qualCorpusNote = tableRes.note;
+    } else {
+      if (sp==="line") qualDocs = t.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+      else if (sp==="blank") qualDocs = t.split(/\n\s*\n/).map(function(s){return s.trim();}).filter(Boolean);
+      else qualDocs = t.trim() ? [t.trim()] : [];
+      qualCorpusNote = qualRegMode==="formatted" ? "整形して登録" : "原文のまま登録";
+    }
+    /* 空行・重複行・見出しだけの行を除く（原文の言葉は変えない） */
+    var seenDoc = {}, dupN = 0;
+    qualDocs = qualDocs.filter(function(doc){
+      var k = doc.replace(/\s+/g,"");
+      if (!k || /^(自由記述|回答|内容|テキスト|逐語録)$/.test(k)) return false;
+      if (seenDoc[k]){ dupN++; return false; }
+      seenDoc[k] = 1; return true;
+    });
+    if (dupN) qualCorpusNote += "／完全一致の重複 "+dupN+"件を除きました";
     if (qualRegMode==="formatted") qualDocs = qualDocs.map(formatQualText);
-    qualCorpusNote = qualRegMode==="formatted" ? "整形して登録" : "原文のまま登録";
     qlLastText = t;
+    var savedQ = saveQualCorpus();
     var total = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
     var chTotal = qualDocs.join("").length;
     $("#qlInfo").innerHTML = qualDocs.length
-      ? '<div class="okline">✓ 文章を受け付けました（'+qualDocs.length+'文書・延べ '+total+' 語・合計 '+chTotal.toLocaleString()+'字）。下の大きなボタンで解析できます。</div>'
+      ? '<div class="okline">✓ 文章を受け付けました（'+qualDocs.length+'文書・延べ '+total+' 語・合計 '+chTotal.toLocaleString()+'字'+(qualCorpusNote? '／'+esc(qualCorpusNote): '')+'）。下の大きなボタンで解析できます。'+(savedQ? 'この端末に保存したため、次に開いたときもそのまま使えます。': '容量が大きいため端末への保存はしていません（この画面を開いている間は使えます）。')+'</div>'
       : "";
     qlRcRefreshStatus();
     return qualDocs.length > 0;
@@ -7445,11 +7558,17 @@ function renderQual(){
   /* 貼り付けた文章が未登録なら、実行前に自動で登録する */
   function ensureQualCorpus(){
     var ta = $("#qlText");
+    if (ta && !ta.value.trim() && qlLastText){
+      qualDocs = []; qualCorpusNote = ""; qlLastText = ""; saveQualCorpus();
+      var infoC = $("#qlInfo"); if (infoC) infoC.innerHTML = "";
+      qlRcRefreshStatus();
+    }
     if (ta && ta.value.trim() && ta.value !== qlLastText) registerCorpus();
     return qualDocs.length > 0;
   }
   window.__ensureQualCorpus = ensureQualCorpus;
   $("#qlLoad").addEventListener("click", registerCorpus);
+  $("#qlSplit").addEventListener("change", function(){ qlLastText = null; if ($("#qlText").value.trim()) registerCorpus(); });
   var qlTimer = null;
   $("#qlText").addEventListener("input", function(){
     var pend = $("#qlPending");
@@ -7461,9 +7580,11 @@ function renderQual(){
   ipInit("ql", { onAdd: function(item){
       var ta = $("#qlText");
       ta.value = (ta.value && !/\n$/.test(ta.value) ? ta.value + "\n" : ta.value) + item.text;
+      qlLastText = null; registerCorpus();
     }, onRemove: function(item){
       var ta = $("#qlText"); var i = ta.value.indexOf(item.text);
       if (i>=0) ta.value = (ta.value.slice(0,i) + ta.value.slice(i+item.text.length)).replace(/\n{3,}/g,"\n\n");
+      qlLastText = null; registerCorpus();
     } });
   $("#qlFile").addEventListener("change", function(){ var inp = this; ipReadFiles(inp.files, function(n,t){ ipAdd("ql", n, t); }, function(n, m){ ipFlash("ql", "「"+n+"」を取り込めませんでした："+m); }); inp.value = ""; });
   ipDrop($("#qlPanel"), function(n,t){ ipAdd("ql", n, t); }, function(n, m){ ipFlash("ql", "「"+n+"」を取り込めませんでした："+m); });
@@ -7479,11 +7600,14 @@ function renderQual(){
       '<div class="fixed"><button type="button" class="btn" id="qlDsUse">この列をコーパスに登録</button></div></div>';
     $("#qlDsUse").addEventListener("click", function(){
       var col = parseInt($("#qlDsCol").value,10);
-      var docs = rec.rows.map(function(r){ return String(r[col]==null?"":r[col]).trim(); }).filter(Boolean);
+      var docs = rec.rows.map(function(r){ return String(r[col]==null?"":r[col]).trim(); })
+        .filter(function(v){ return v && !isMissingCell(v) && !/^(全体|平均|合計|除外|対象外)$/.test(v); });
       if (!docs.length){ $("#qlInfo").innerHTML = '<div class="notice warnbox">選んだ列にテキストがありません。</div>'; return; }
       if (qualRegMode==="formatted") docs = docs.map(formatQualText);
       qualDocs = docs;
       qualCorpusNote = "データセット「"+rec.name+"」の列「"+rec.headers[col]+"」／"+(qualRegMode==="formatted" ? "整形して登録" : "原文のまま登録");
+      $("#qlText").value = qualDocs.join("\n"); qlLastText = $("#qlText").value;
+      saveQualCorpus();
       var total2 = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(applyDict(doc)).length; }, 0);
       var chars2 = qualDocs.join("").length;
       $("#qlInfo").innerHTML = '<div class="notice">コーパス登録：'+qualDocs.length+'文書・延べ '+total2+' 語・合計 '+chars2.toLocaleString()+'字（'+esc(qualCorpusNote)+'）。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
@@ -7494,69 +7618,178 @@ function renderQual(){
     var total0 = qualDocs.reduce(function(a,doc){ return a + tokenizeJa(doc).length; }, 0);
     $("#qlInfo").innerHTML = '<div class="notice">コーパス登録済み：'+qualDocs.length+'文書・延べ '+total0+' 語'+(qualCorpusNote? '（'+esc(qualCorpusNote)+'）': '')+'。下の「3. コーディング候補（自動提案）」や「4. 解析」から実行できます。</div>';
   }
+  if (qualDocs.length && !$("#qlText").value){
+    $("#qlSplit").value = "blank";
+    $("#qlText").value = qualDocs.join("\n\n");
+    qlLastText = $("#qlText").value;
+  }
+  function refreshQualScreen(){
+    var pick = $("#qlSavedPick");
+    if (pick){
+      var cur = pick.value;
+      pick.innerHTML = '<option value="">データセットを選ぶ</option>' + store.data.datasets.map(function(d){ return '<option value="'+d.id+'">'+esc(d.name)+'</option>'; }).join("");
+      pick.value = cur;
+    }
+    if (document.activeElement !== $("#qlStop")) $("#qlStop").value = store.data.qualDict.stop || "";
+    if (document.activeElement !== $("#qlSyn")) $("#qlSyn").value = store.data.qualDict.syn || "";
+    if (!qualDocs.length && store.data.qualCorpus && store.data.qualCorpus.docs.length){
+      qualDocs = store.data.qualCorpus.docs.slice();
+      qualCorpusNote = store.data.qualCorpus.note || "保存済みコーパス";
+      $("#qlSplit").value = "blank";
+      $("#qlText").value = qualDocs.join("\n\n");
+      qlLastText = $("#qlText").value;
+    }
+    if (qualDocs.length){
+      var totR = qualDocs.reduce(function(a,doc){ return a + tokensOf(doc).length; }, 0);
+      $("#qlInfo").innerHTML = '<div class="notice">コーパス登録済み：'+qualDocs.length+'文書・延べ '+totR+' 語'+(qualCorpusNote? '（'+esc(qualCorpusNote)+'）': '')+'。下の「③ コード候補」や「④ 解析」から実行できます。</div>';
+    }
+    if (typeof aiMountQual==="function") aiMountQual();
+    qlRcRefreshStatus();
+    renderRCodeList("qual", "qlRcList");
+  }
+  window.__qualRefresh = refreshQualScreen;
   $("#qlDictSave").addEventListener("click", function(){
     store.data.qualDict = { stop: $("#qlStop").value, syn: $("#qlSyn").value }; store.save();
-    $("#qlInfo").innerHTML = '<div class="notice">辞書を保存しました。コーパス登録をやり直すと反映されます。</div>';
+    $("#qlInfo").innerHTML = '<div class="notice">辞書を保存しました。次の解析からそのまま反映されます（登録し直しは不要です）。</div>';
   });
-  function applyDict(text){
-    var synLines = store.data.qualDict.syn.split("\n");
-    var out = text;
-    synLines.forEach(function(line){
-      var parts = line.split("="); if (parts.length!==2) return;
-      var rep = parts[0].trim(); parts[1].split(",").forEach(function(w){ w=w.trim(); if (w) out = out.split(w).join(rep); });
+  ["qlStop","qlSyn"].forEach(function(id){
+    $("#"+id).addEventListener("input", function(){
+      store.data.qualDict = { stop: $("#qlStop").value, syn: $("#qlSyn").value }; store.save();
     });
+  });
+  function synMap(){
+    var map = {};
+    String(store.data.qualDict.syn||"").split("\n").forEach(function(line){
+      var idx = line.indexOf("="); if (idx<0) return;
+      var rep = line.slice(0,idx).trim(); if (!rep) return;
+      line.slice(idx+1).split(/[,、]/).forEach(function(w){ w=w.trim(); if (w && w!==rep) map[w]=rep; });
+    });
+    return map;
+  }
+  function applyDict(text){
+    var map = synMap();
+    var keys = Object.keys(map).sort(function(a,b){ return b.length-a.length; });
+    var out = String(text||""), holders = [];
+    keys.forEach(function(w,i){
+      var holder = "\uE000"+i+"\uE001";
+      if (out.indexOf(w)>=0){ out = out.split(w).join(holder); holders.push([holder, map[w]]); }
+    });
+    holders.forEach(function(pr){ out = out.split(pr[0]).join(pr[1]); });
     return out;
   }
   function tokensOf(doc){
-    var stop = {}; store.data.qualDict.stop.split("\n").forEach(function(w){ w=w.trim(); if(w) stop[w]=1; });
-    return tokenizeJa(applyDict(doc)).filter(function(w){ return w.length>=2 && !stop[w] && !/^[0-9]+$/.test(w); });
+    var stop = {}; String(store.data.qualDict.stop||"").split(/[\n,、]/).forEach(function(w){ w=w.trim(); if(w) stop[w]=1; });
+    return tokenizeJa(applyDict(doc)).filter(function(w){
+      return w.length>=2 && !stop[w] && !QUAL_STOP[w] && !/^[0-9０-９]+$/.test(w) && !/^[ぁ-ん]{2}$/.test(w);
+    });
   }
+  var qlLastResultCsv = "", qlLastResultName = "qual_result.csv";
+  function qualCsvCell(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
   $("#qlRun").addEventListener("click", function(){
     var out = $("#qlOut");
     if (!ensureQualCorpus()){ needInput($("#qlText"), out, "まだ文章が入っていません。①の欄に逐語録や自由記述を貼り付けてから、もう一度押してください。"); return; }
     showResult(out);
     var docTokens = qualDocs.map(tokensOf);
+    var totalTokens = docTokens.reduce(function(a,ts){ return a+ts.length; },0);
+    if (!totalTokens){
+      out.innerHTML = '<div class="notice warnbox">解析できる語がありませんでした。文章が短すぎるか、除外語で全て除かれている可能性があります。①の文章と②の辞書を確認してください。</div>';
+      return;
+    }
     if (mode==="freq"){
-      var freq = {};
-      docTokens.forEach(function(ts){ ts.forEach(function(w){ freq[w]=(freq[w]||0)+1; }); });
-      var list = Object.keys(freq).map(function(w){ return [w, freq[w]]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,50);
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">頻出語リスト（上位50）</h3><table><tr><th>語</th><th>出現回数</th><th>出現文書数</th></tr>' +
-        list.map(function(pair){ var dc = docTokens.filter(function(ts){ return ts.indexOf(pair[0])>=0; }).length;
-          return '<tr><td>'+esc(pair[0])+'</td><td class="num">'+pair[1]+'</td><td class="num">'+dc+'</td></tr>'; }).join("") + '</table></div>';
+      var freq = {}, docFreq = {};
+      docTokens.forEach(function(ts){
+        var seen = {};
+        ts.forEach(function(w){ freq[w]=(freq[w]||0)+1; if(!seen[w]){ docFreq[w]=(docFreq[w]||0)+1; seen[w]=1; } });
+      });
+      var list = Object.keys(freq).map(function(w){ return [w, freq[w]]; }).sort(function(a,b){ return b[1]-a[1] || a[0].localeCompare(b[0],"ja"); }).slice(0,50);
+      qlLastResultName = "頻出語リスト.csv";
+      qlLastResultCsv = "語,出現回数,出現文書数,出現率(%)\n" + list.map(function(pair){
+        return [qualCsvCell(pair[0]), pair[1], docFreq[pair[0]], (100*pair[1]/totalTokens).toFixed(2)].join(",");
+      }).join("\n");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">頻出語リスト（上位50）</h3>' +
+        '<p class="small">'+qualDocs.length+'文書・延べ '+totalTokens.toLocaleString()+' 語・異なり語数 '+Object.keys(freq).length.toLocaleString()+' 語。機能語（こと・もの等）と除外語は除いています。出現文書数が多い語ほど、多くの対象者に共通するテーマの手がかりになります。</p>' +
+        '<table><tr><th>語</th><th>出現回数</th><th>出現文書数</th><th>出現率</th></tr>' +
+        list.map(function(pair){
+          return '<tr><td>'+esc(pair[0])+'</td><td class="num">'+pair[1]+'</td><td class="num">'+docFreq[pair[0]]+'</td><td class="num">'+(100*pair[1]/totalTokens).toFixed(1)+'%</td></tr>';
+        }).join("") + '</table></div>';
     } else if (mode==="kwic"){
       var kw = $("#qlKw").value.trim();
       if (!kw){ out.innerHTML = '<div class="notice warnbox">KWICのキーワードを入力してください。</div>'; return; }
-      var rows = [];
+      var mapK = synMap(), variants = [kw];
+      Object.keys(mapK).forEach(function(w){ if (mapK[w]===kw && variants.indexOf(w)<0) variants.push(w); });
+      if (mapK[kw] && variants.indexOf(mapK[kw])<0) variants.push(mapK[kw]);
+      var rows = [], totalHits = 0, csvRows = [];
       qualDocs.forEach(function(doc, di){
-        var idx = doc.indexOf(kw);
-        while (idx>=0 && rows.length<60){
-          rows.push('<tr><td class="num">文書'+(di+1)+'</td><td>'+esc(doc.slice(Math.max(0,idx-30), idx))+'<mark>'+esc(kw)+'</mark>'+esc(doc.slice(idx+kw.length, idx+kw.length+30))+'</td></tr>');
-          idx = doc.indexOf(kw, idx+kw.length);
-        }
+        variants.forEach(function(v){
+          var idx = doc.indexOf(v);
+          while (idx>=0){
+            totalHits++;
+            var left = doc.slice(Math.max(0,idx-30), idx), right = doc.slice(idx+v.length, idx+v.length+30);
+            csvRows.push([di+1, qualCsvCell(v), qualCsvCell(left), qualCsvCell(right)].join(","));
+            if (rows.length<100) rows.push('<tr><td class="num">文書'+(di+1)+'</td><td>'+esc(left)+'<mark>'+esc(v)+'</mark>'+esc(right)+'</td></tr>');
+            idx = doc.indexOf(v, idx+v.length);
+          }
+        });
       });
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">KWIC「'+esc(kw)+'」（'+rows.length+'件）</h3>' + (rows.length? '<table>'+rows.join("")+'</table>' : '<p class="small">出現箇所がありません。</p>') + '</div>';
+      qlLastResultName = "KWIC_"+kw+".csv";
+      qlLastResultCsv = "文書,キーワード,前文脈,後文脈\n" + csvRows.join("\n");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">KWIC「'+esc(kw)+'」（全'+totalHits+'件'+(totalHits>rows.length? '／先頭'+rows.length+'件を表示': '')+'）</h3>' +
+        (variants.length>1? '<p class="small">同義語辞書により「'+variants.map(esc).join("、")+'」をまとめて検索しました。</p>': '') +
+        (rows.length? '<table>'+rows.join("")+'</table>' : '<p class="small">出現箇所がありません。表記ゆれがある場合は、②の同義語辞書に登録するか、別の語で検索してください。</p>') + '</div>';
     } else if (mode==="cooc"){
-      var pairCount = {};
-      docTokens.forEach(function(ts){
-        var uniq = []; ts.forEach(function(w){ if (uniq.indexOf(w)<0) uniq.push(w); });
-        for (var i=0;i<uniq.length;i++) for (var j=i+1;j<uniq.length;j++){
-          var k = uniq[i] < uniq[j] ? uniq[i]+"｜"+uniq[j] : uniq[j]+"｜"+uniq[i];
-          pairCount[k] = (pairCount[k]||0)+1;
-        }
+      var freqC = {};
+      docTokens.forEach(function(ts){ ts.forEach(function(w){ freqC[w]=(freqC[w]||0)+1; }); });
+      var topVocab = {};
+      Object.keys(freqC).sort(function(a,b){ return freqC[b]-freqC[a]; }).slice(0,200).forEach(function(w){ topVocab[w]=1; });
+      var pairCount = {}, unitN = 0;
+      qualDocs.forEach(function(doc){
+        qualSentences(doc).forEach(function(sent){
+          var uniq = [];
+          tokensOf(sent).forEach(function(w){ if (topVocab[w] && uniq.indexOf(w)<0) uniq.push(w); });
+          if (uniq.length<2) return;
+          unitN++;
+          uniq.sort();
+          for (var i=0;i<uniq.length;i++) for (var j=i+1;j<uniq.length;j++){
+            var k = uniq[i]+"｜"+uniq[j];
+            pairCount[k] = (pairCount[k]||0)+1;
+          }
+        });
       });
       var list2 = Object.keys(pairCount).map(function(k){ return [k, pairCount[k]]; }).filter(function(p){ return p[1]>=2; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,40);
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">共起ペア（同一文書内・2回以上、上位40）</h3>' +
-        (list2.length? '<table><tr><th>語ペア</th><th>共起文書数</th></tr>' + list2.map(function(p){ return '<tr><td>'+esc(p[0])+'</td><td class="num">'+p[1]+'</td></tr>'; }).join("") + '</table>' : '<p class="small">2回以上共起するペアがありません。</p>') + '</div>';
+      qlLastResultName = "共起ペア.csv";
+      qlLastResultCsv = "語ペア,共起文数\n" + list2.map(function(p){ return qualCsvCell(p[0])+","+p[1]; }).join("\n");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">共起ペア（同一文内・2回以上、上位40）</h3>' +
+        '<p class="small">文を単位として数えています（対象 '+unitN+' 文）。1文書だけの逐語録でも、文ごとの共起として解析できます。共起が多い語の組み合わせは、テーマやカテゴリーの手がかりになりますが、意味の解釈は原文の文脈で確認してください。</p>' +
+        (list2.length? '<table><tr><th>語ペア</th><th>共起文数</th></tr>' + list2.map(function(p){ return '<tr><td>'+esc(p[0])+'</td><td class="num">'+p[1]+'</td></tr>'; }).join("") + '</table>' : '<p class="small">2回以上共起するペアがありません。文章量を増やすか、頻出語リストとコード候補を手がかりにしてください。</p>') + '</div>';
     } else if (mode==="sent"){
-      var POS = ["楽しい","嬉しい","安心","前向き","支え","励まし","安定","軽くなった","希望","感謝","良くなった","改善"];
-      var NEG = ["不安","痛み","つらい","心配","申し訳","眠れない","困難","悪化","恐怖","孤独","疲れ","悩み"];
+      var POS = ["軽くなった","良くなった","楽しい","嬉しい","安心","前向き","支え","励まし","安定","希望","感謝","改善"];
+      var NEG = ["眠れない","申し訳","不安","痛み","つらい","心配","困難","悪化","恐怖","孤独","疲れ","悩み"];
+      function countSent(doc, words){
+        var masked = String(doc), count = 0;
+        words.forEach(function(w){
+          var idx = masked.indexOf(w);
+          while (idx>=0){
+            var after = masked.slice(idx+w.length, idx+w.length+8);
+            if (!/^(ではない|じゃない|なく|ない|ありません)/.test(after)) count++;
+            masked = masked.slice(0,idx) + "　".repeat(w.length) + masked.slice(idx+w.length);
+            idx = masked.indexOf(w, idx+w.length);
+          }
+        });
+        return count;
+      }
+      var totP=0, totN=0, csvS=[];
       var rowsS = qualDocs.map(function(doc, di){
-        var p=0, n=0;
-        POS.forEach(function(w){ p += doc.split(w).length-1; });
-        NEG.forEach(function(w){ n += doc.split(w).length-1; });
+        var p=countSent(doc,POS), n=countSent(doc,NEG);
+        totP+=p; totN+=n;
+        csvS.push([di+1,p,n,p-n].join(","));
         return '<tr><td class="num">文書'+(di+1)+'</td><td class="num">'+p+'</td><td class="num">'+n+'</td><td class="num">'+(p-n)+'</td><td>'+esc(doc.slice(0,60))+'…</td></tr>';
       }).join("");
-      out.innerHTML = '<div class="card"><h3 style="margin-top:0">感情分析（簡易辞書による語の出現数）</h3><table><tr><th>文書</th><th>肯定語</th><th>否定語</th><th>スコア</th><th>冒頭</th></tr>'+rowsS+'</table><p class="small">内蔵の簡易辞書（肯定12語・否定12語）で数えた出現回数です。文脈は考慮しません。</p></div>';
+      qlLastResultName = "感情分析.csv";
+      qlLastResultCsv = "文書,肯定語,否定語,スコア\n" + csvS.join("\n");
+      out.innerHTML = '<div class="card"><h3 style="margin-top:0">感情分析（簡易辞書による語の出現数）</h3>' +
+        '<p class="small">全体では肯定語 '+totP+' 回・否定語 '+totN+' 回（スコア '+(totP-totN)+'）。「不安ではない」のような否定表現は数えていません。</p>' +
+        '<table><tr><th>文書</th><th>肯定語</th><th>否定語</th><th>スコア</th><th>冒頭</th></tr>'+rowsS+'</table>' +
+        '<p class="small">内蔵の簡易辞書（肯定12語・否定12語）による補助的な集計です。皮肉・文脈・語りの意味までは判定できないため、原文とあわせて解釈してください。</p></div>';
     }
   });
   $("#qlExpTxt").addEventListener("click", function(){
@@ -7572,6 +7805,27 @@ function renderQual(){
     docTokens.forEach(function(ts, i){ var c={}; ts.forEach(function(w){ c[w]=(c[w]||0)+1; }); csv += (i+1) + "," + words.map(function(w){ return c[w]||0; }).join(",") + "\n"; });
     download("doc_term_matrix.csv", csv, "text/csv");
   });
+  $("#qlExpResultCsv").addEventListener("click", function(){
+    if (!qlLastResultCsv){ $("#qlLinkOut").innerHTML = '<div class="notice warnbox">まだ解析結果がありません。④で解析を実行してから書き出してください。</div>'; return; }
+    download(qlLastResultName, qlLastResultCsv, "text/csv");
+  });
+  function gotoDraftFromQual(tab){
+    if (!ensureQualCorpus()){ needInput($("#qlText"), $("#qlLinkOut"), "まだ文章が入っていません。①の欄に文章を入れてから押してください。"); return; }
+    switchTab(tab);
+    /* 自動作成画面を開き、混合パネルの質的パートへ取り込む */
+    setTimeout(function(){
+      var autoBtn = $$("#tab-"+tab+" button").filter(function(b){ return /自動で作る/.test(b.textContent); })[0];
+      if (autoBtn) autoBtn.click();
+      setTimeout(function(){
+        var imp = document.getElementById(tab+"MixedQualImport");
+        if (imp) imp.click();
+        var typeEl = document.getElementById(tab+"MixedType");
+        if (typeEl && !typeEl.value){ typeEl.value = "mixed"; typeEl.dispatchEvent(new Event("change", {bubbles:true})); }
+      }, 60);
+    }, 60);
+  }
+  $("#qlToAbstract").addEventListener("click", function(){ gotoDraftFromQual("abstract"); });
+  $("#qlToPaper").addEventListener("click", function(){ gotoDraftFromQual("paper"); });
   var codeCandidates = []; /* {code, basis, count, example, selected} */
   if (typeof aiMountQual==="function") aiMountQual();
   $("#qlCodeGen").addEventListener("click", function(){
@@ -7584,14 +7838,35 @@ function renderQual(){
       var seen = {};
       ts.forEach(function(w){ freq[w]=(freq[w]||0)+1; if (!seen[w]){ docFreq[w]=(docFreq[w]||0)+1; seen[w]=1; } });
     });
-    /* 共起（同一文書）ペア */
+    /* 共起（同一文）ペア：1文書の逐語録でも文単位で数える */
     var cooc = {};
-    docTokens.forEach(function(ts){
-      var uniq = []; ts.forEach(function(w){ if (uniq.indexOf(w)<0) uniq.push(w); });
-      for (var i=0;i<uniq.length;i++) for (var j=i+1;j<uniq.length;j++){
-        var k = uniq[i]+"\u0001"+uniq[j]; cooc[k]=(cooc[k]||0)+1;
-      }
+    var topV = {};
+    Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,200).forEach(function(w){ topV[w]=1; });
+    qualDocs.forEach(function(doc){
+      qualSentences(doc).forEach(function(sent){
+        var uniq = [];
+        tokensOf(sent).forEach(function(w){ if (topV[w] && uniq.indexOf(w)<0) uniq.push(w); });
+        uniq.sort();
+        for (var i=0;i<uniq.length;i++) for (var j=i+1;j<uniq.length;j++){
+          var k = uniq[i]+"\u0001"+uniq[j]; cooc[k]=(cooc[k]||0)+1;
+        }
+      });
     });
+    function exampleOf(word){
+      for (var di=0; di<qualDocs.length; di++){
+        var idx = qualDocs[di].indexOf(word);
+        if (idx>=0) return "文書"+(di+1)+"「…"+qualDocs[di].slice(Math.max(0,idx-25), idx+word.length+35)+"…」";
+      }
+      return "";
+    }
+    function countInDocs(word){
+      var total=0, docsN=0;
+      qualDocs.forEach(function(doc){
+        var c = doc.split(word).length-1;
+        total += c; if (c) docsN++;
+      });
+      return { total:total, docs:docsN };
+    }
     var coocTop = Object.keys(cooc).filter(function(k){ return cooc[k]>=2; }).sort(function(a,b){ return cooc[b]-cooc[a]; }).slice(0,8)
       .map(function(k){ var p = k.split("\u0001"); return {a:p[0], b:p[1], n:cooc[k]}; });
     /* 内蔵辞書カテゴリ */
@@ -7606,22 +7881,20 @@ function renderQual(){
     ];
     codeCandidates = [];
     DICT.forEach(function(d){
-      var hits = d.words.filter(function(w){ return freq[w]; });
+      var hits = d.words.map(function(w){ return { w:w, c:countInDocs(w) }; }).filter(function(x){ return x.c.total>0; });
       if (!hits.length) return;
-      var total = hits.reduce(function(s,w){ return s+freq[w]; }, 0);
-      var exDoc = -1;
-      for (var di=0; di<qualDocs.length && exDoc<0; di++){ for (var hi=0; hi<hits.length; hi++){ if (qualDocs[di].indexOf(hits[hi])>=0){ exDoc = di; break; } } }
-      codeCandidates.push({ code:d.cat, basis:"内蔵辞書に一致："+hits.join("、"), count:total, example: exDoc>=0? "文書"+(exDoc+1)+"「"+qualDocs[exDoc].slice(0,60)+"…」": "", selected:false });
+      var total = hits.reduce(function(s2,x){ return s2+x.c.total; }, 0);
+      codeCandidates.push({ code:d.cat,
+        basis:"内蔵辞書に一致："+hits.map(function(x){ return x.w+"（"+x.c.total+"回・"+x.c.docs+"文書）"; }).join("、"),
+        count:total, example: exampleOf(hits[0].w), selected:false });
     });
     Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,15).forEach(function(w){
       if (w.length<2) return;
       if (codeCandidates.some(function(c){ return c.basis.indexOf(w)>=0; })) return;
-      var exDoc2 = -1;
-      for (var di=0; di<qualDocs.length; di++){ if (qualDocs[di].indexOf(w)>=0){ exDoc2 = di; break; } }
-      codeCandidates.push({ code:w, basis:"頻出語（出現 "+freq[w]+"回・"+docFreq[w]+"文書）", count:freq[w], example: exDoc2>=0? "文書"+(exDoc2+1)+"「"+qualDocs[exDoc2].slice(0,60)+"…」": "", selected:false });
+      codeCandidates.push({ code:w, basis:"頻出語（出現 "+freq[w]+"回・"+docFreq[w]+"文書）", count:freq[w], example: exampleOf(w), selected:false });
     });
     coocTop.forEach(function(c){
-      codeCandidates.push({ code:c.a+"×"+c.b, basis:"共起パターン（同一文書に "+c.n+"回共起）", count:c.n, example:"", selected:false });
+      codeCandidates.push({ code:c.a+"×"+c.b, basis:"共起パターン（同一文に "+c.n+"回共起）", count:c.n, example: exampleOf(c.a), selected:false });
     });
     function renderCodes(){
       out.innerHTML = '<div class="card"><h3 style="margin-top:0">コード候補（'+codeCandidates.length+'件）― 使う候補を選んでください</h3>' +
@@ -7629,11 +7902,20 @@ function renderQual(){
           return '<div class="listitem"><span class="grow"><b>'+esc(c.code)+'</b><br><span class="small">根拠：'+esc(c.basis)+(c.example? '<br>例：'+esc(c.example): "")+'</span></span>' +
             '<button type="button" class="btn '+(c.selected? "": "sub")+' sm" data-code="'+i+'" aria-pressed="'+(c.selected? "true": "false")+'">'+(c.selected? "使う（選択中）": "使わない")+'</button></div>';
         }).join("") : '<p class="small">候補が生成できませんでした（コーパスが短すぎる可能性があります）。</p>') +
-        '<p><button type="button" class="btn sub" id="qlCodeDl">選んだコードをテキストで書き出す</button></p>' +
-        '<p class="small">候補はあくまで提案です。選んだコードは書き出して、質的分析のコーディングに使えます。</p></div>';
+        '<p><button type="button" class="btn sub" id="qlCodeAll">全て使う</button> <button type="button" class="btn sub" id="qlCodeNone">全て解除</button> ' +
+        '<button type="button" class="btn sub" id="qlCodeDl">選んだコードをテキストで書き出す</button></p>' +
+        '<p class="small">候補はあくまで提案です。選んだコードはこの端末に保存され、⑤の「この質的結果で抄録／論文を作成」から質的パートへ取り込めます。最終的なコードの採否とカテゴリー化は、原文に基づいて研究者が判断してください。</p></div>';
+      function saveSelectedCodes(){
+        var chosen = codeCandidates.filter(function(c){ return c.selected; });
+        store.data.qualCodes = chosen.length? { selected: chosen.map(function(c){ return { code:c.code, basis:c.basis, example:c.example }; }), updated:new Date().toISOString() }: null;
+        store.save();
+      }
       $$("[data-code]", out).forEach(function(b){ b.addEventListener("click", function(){
-        var c = codeCandidates[parseInt(b.dataset.code,10)]; c.selected = !c.selected; renderCodes();
+        var c = codeCandidates[parseInt(b.dataset.code,10)]; c.selected = !c.selected; saveSelectedCodes(); renderCodes();
       }); });
+      var allBtn = $("#qlCodeAll", out), noneBtn = $("#qlCodeNone", out);
+      if (allBtn) allBtn.addEventListener("click", function(){ codeCandidates.forEach(function(c){ c.selected=true; }); saveSelectedCodes(); renderCodes(); });
+      if (noneBtn) noneBtn.addEventListener("click", function(){ codeCandidates.forEach(function(c){ c.selected=false; }); saveSelectedCodes(); renderCodes(); });
       var dl = $("#qlCodeDl");
       if (dl) dl.addEventListener("click", function(){
         var chosen = codeCandidates.filter(function(c){ return c.selected; });
@@ -7674,7 +7956,7 @@ function renderQual(){
    単語分割・辞書適用後の行列）をRで読み込む形にし、アプリの結果と一致させる。
    KWIC・感情分析はコーパス本文そのものを対象にするため、埋め込み／
    テキストファイル読み込みの2形を用意する。 */
-var QL_RC_LABELS = { freq: "頻出語リスト", kwic: "KWIC（キーワード文脈表示）", cooc: "共起（同一文書内）", sent: "感情分析（簡易辞書）", dtm: "文書×語彙行列と発展分析" };
+var QL_RC_LABELS = { freq: "頻出語リスト", kwic: "KWIC（キーワード文脈表示）", cooc: "共起（同一文内）", sent: "感情分析（簡易辞書）", dtm: "文書×語彙行列と発展分析" };
 var qlRcMode = "auto", qlRcEmbed = "on";
 function qlRcRefreshStatus(){
   var st = document.getElementById("qlRcData"); if (!st) return;
@@ -7708,7 +7990,7 @@ function buildQualRCode(sel, question){
   L.push("# ---- 0. パッケージの準備（初回だけ、先頭の # を外して実行） ----");
   if (needsGgplot){ L.push('# install.packages("ggplot2")'); L.push("library(ggplot2)"); L.push(""); }
   else { L.push("# このコードは追加パッケージなし（基本機能だけ）で実行できます。"); L.push(""); }
-  if (sel.type === "freq" || sel.type === "cooc" || sel.type === "dtm"){
+  if (sel.type === "freq" || sel.type === "dtm"){
     L.push("# ---- 1. 文書×語彙行列の読み込み ----");
     L.push("# アプリの「行列CSVをダウンロード」で保存した doc_term_matrix.csv を、");
     L.push("# このスクリプトと同じフォルダ（作業ディレクトリ）に置いてください。");
@@ -7755,16 +8037,49 @@ function buildQualRCode(sel, question){
     L.push('  labs(x = NULL, y = "出現回数")');
   }
   else if (sel.type === "cooc"){
-    L.push("# ---- 2. 共起（同一文書内）の集計 ----");
-    L.push("b <- (m > 0) * 1  # 文書ごとに「語がある=1／ない=0」");
-    L.push("co <- t(b) %*% b  # 語×語の共起文書数");
-    L.push("diag(co) <- 0");
-    L.push("idx <- which(upper.tri(co) & co >= 2, arr.ind = TRUE)");
-    L.push("cooc_tbl <- data.frame(word1 = rownames(co)[idx[, 1]],");
-    L.push("                       word2 = colnames(co)[idx[, 2]],");
-    L.push("                       docs = as.integer(co[idx]))");
-    L.push("cooc_tbl <- cooc_tbl[order(-cooc_tbl$docs), ]");
-    L.push("head(cooc_tbl, 40)  # 共起の多いペア（アプリと同じ基準：2文書以上）");
+    /* アプリと同じく文単位・上位200語で数えるため、文ごとの語リストを埋め込む */
+    var stopQ = {}; String(store.data.qualDict.stop||"").split(/[\n,、]/).forEach(function(w){ w=w.trim(); if(w) stopQ[w]=1; });
+    var synQ = {};
+    String(store.data.qualDict.syn||"").split("\n").forEach(function(line){
+      var ix = line.indexOf("="); if (ix<0) return;
+      var repW = line.slice(0,ix).trim();
+      line.slice(ix+1).split(/[,、]/).forEach(function(w){ w=w.trim(); if(w) synQ[w]=repW; });
+    });
+    function qTokens(text){
+      var t = String(text||"");
+      Object.keys(synQ).sort(function(a,b){ return b.length-a.length; }).forEach(function(w){ t = t.split(w).join(synQ[w]); });
+      return tokenizeJa(t).filter(function(w){ return w.length>=2 && !stopQ[w] && !QUAL_STOP[w] && !/^[0-9０-９]+$/.test(w) && !/^[ぁ-ん]{2}$/.test(w); });
+    }
+    var freqAll = {};
+    qualDocs.forEach(function(d){ qTokens(d).forEach(function(w){ freqAll[w]=(freqAll[w]||0)+1; }); });
+    var topQ = {};
+    Object.keys(freqAll).sort(function(a,b){ return freqAll[b]-freqAll[a]; }).slice(0,200).forEach(function(w){ topQ[w]=1; });
+    var sentTokens = [];
+    qualDocs.forEach(function(doc){
+      qualSentences(doc).forEach(function(sent){
+        var uniq = [];
+        qTokens(sent).forEach(function(w){ if (topQ[w] && uniq.indexOf(w)<0) uniq.push(w); });
+        if (uniq.length>=2) sentTokens.push(uniq.sort());
+      });
+    });
+    L.push("# ---- 2. 共起（同一文内）の集計 ----");
+    L.push("# アプリと同じ定義です：文を単位とし、頻出上位200語の中で、同じ文に現れた語のペアを数えます。");
+    L.push("# 文ごとの語リストは、アプリと同じ単語分割・辞書適用後に埋め込んでいます。");
+    L.push("sent_words <- list(");
+    sentTokens.forEach(function(ws,i){
+      L.push("  c(" + ws.map(rStr).join(", ") + ")" + (i<sentTokens.length-1? ",": ""));
+    });
+    L.push(")");
+    L.push("pair_list <- lapply(sent_words, function(ws) {");
+    L.push("  if (length(ws) < 2) return(NULL)");
+    L.push("  cb <- combn(sort(ws), 2)");
+    L.push("  paste(cb[1, ], cb[2, ], sep = \"｜\")");
+    L.push("})");
+    L.push("pair_counts <- sort(table(unlist(pair_list)), decreasing = TRUE)");
+    L.push("pair_counts <- pair_counts[pair_counts >= 2]");
+    L.push("cooc_tbl <- data.frame(pair = names(pair_counts),");
+    L.push("                       sentences = as.integer(pair_counts), row.names = NULL)");
+    L.push("head(cooc_tbl, 40)  # 共起の多いペア（アプリと同じ基準：同一文に2回以上）");
     L.push("");
     L.push("# ---- 3. 共起ネットワーク図（任意・igraph が必要） ----");
     L.push('# if (requireNamespace("igraph", quietly = TRUE)) {');
@@ -7790,11 +8105,11 @@ function buildQualRCode(sel, question){
     L.push("}");
     L.push("kwic_tbl <- if (length(hits)) do.call(rbind, hits) else data.frame()");
     L.push("nrow(kwic_tbl)  # ヒット件数");
-    L.push("head(kwic_tbl, 60)  # アプリと同じく最大60件まで表示");
+    L.push("head(kwic_tbl, 100)  # アプリと同じく先頭100件まで表示（全件数は nrow で確認）");
   }
   else if (sel.type === "sent"){
     L.push("# ---- 2. 感情分析（簡易辞書による語の出現数） ----");
-    L.push("# 辞書はアプリ内蔵の簡易辞書と同じ語を使います。文脈は考慮しません。");
+    L.push("# 辞書はアプリ内蔵の簡易辞書と同じ語を使います。アプリは「不安ではない」等の否定表現を除きますが、このRコードは単純出現数です。");
     L.push('POS <- c("楽しい", "嬉しい", "安心", "前向き", "支え", "励まし", "安定", "軽くなった", "希望", "感謝", "良くなった", "改善")');
     L.push('NEG <- c("不安", "痛み", "つらい", "心配", "申し訳", "眠れない", "困難", "悪化", "恐怖", "孤独", "疲れ", "悩み")');
     L.push("count_fixed <- function(text, w) {");
@@ -8230,11 +8545,13 @@ function acceptanceCheck(d){
     if (!defRe.test(win) && !defRe2.test(win)) abBad.push(a2);
   }
   rec(!abBad.length, "略語が初出で定義されている"+(abBad.length? "（未定義："+abBad.slice(0, 5).join("、")+"）": ""), "略語は初出で「正式名称（略語）」と併記し、以後は略語のみを使います。");
-  if (!d.isPaper){
+  {
     var totalLen = all.replace(/\s/g, "").length;
     if (d.totalTarget>0){
       must(totalLen <= d.totalTarget, "全体の文字数が目標（"+d.totalTarget+"字）以内（現在"+totalLen+"字）", (totalLen-d.totalTarget)+"字超過しています。背景の重複と、結果の副次的な数値から削ります（主要評価項目の数値は削りません）。");
       rec(totalLen >= Math.floor(d.totalTarget*0.6), "全体の文字数が目標の6割以上ある（現在"+totalLen+"字）", "文字数が少なすぎる場合は、方法（対象・評価項目・統計）と結果（主要評価項目の実測値）の不足を疑ってください。");
+    } else if (d.isPaper) {
+      rec(totalLen >= 2000, "論文全体の分量が最低限ある（現在"+totalLen+"字）", "論文は背景・方法・結果・考察をそれぞれ十分に書き、一般的には数千字規模になります。2,000字未満では、方法の再現性・結果の詳細・考察の深さが不足している可能性が高いため、材料にある範囲で各節を充実させてください。投稿先の規定字数があれば目標文字数に入れると、超過・不足も判定できます。");
     } else {
       rec(totalLen >= 400, "抄録全体の分量が最低限ある（現在"+totalLen+"字）", "多くの学会の抄録は800〜1,200字程度です。400字未満では必須要素が不足している可能性が高く、提出先の文字数に合わせて目標文字数を設定すると、このチェックで超過・不足も判定できます。");
     }
@@ -8466,9 +8783,9 @@ $("#"+cfg.tab+"TgtTitle").value = d && d.targets? (d.targets.title||""): "";
 $("#"+cfg.tab+"TgtTotal").value = d && d.targets? (d.targets.total||""): "";
 }
 if (cfg.autoKind==="paper"){ autoRefs = d && d.refs? d.refs.slice(): []; renderAutoRefs(); }
-if (cfg.autoKind){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; if (cfg.autoKind==="abstract") mixedLoad(d? (d.mixed||null): null); }
+if (cfg.autoKind){ var bEl3 = $("#"+cfg.tab+"Brief"); if (bEl3) bEl3.value = d? (d.brief||""): ""; mixedLoad(d? (d.mixed||null): null); }
 if (cfg.autoKind) designPickerSet(cfg.tab, d? (d.design||null): null);
-if (cfg.autoKind==="abstract" && d && d.design && d.design.key && String(d.design.key).indexOf("mixed")===0){ var mtL = $("#"+cfg.tab+"MixedType"); if (mtL && !mtL.value) mtL.value = String(d.design.key); mixedPanelPaint(); }
+if (d && d.design && d.design.key && String(d.design.key).indexOf("mixed")===0){ var mtL = $("#"+cfg.tab+"MixedType"); if (mtL && !mtL.value) mtL.value = String(d.design.key); mixedPanelPaint(); }
 counts();
 }
 function counts(){
@@ -8506,12 +8823,12 @@ if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) |
 var title = $("#"+cfg.tab+"Title").value;
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
-if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; } if (cfg.autoKind==="abstract") d.mixed = mixedCollect(); if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
+if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; } d.mixed = mixedCollect(); if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
 } else {
 var nd = { id: uid(), title: title, sections: sections, targets: targets, updated: new Date().toISOString()};
 if (cfg.autoKind==="paper") nd.refs = autoRefs.slice();
 if (cfg.autoKind){ var bSv2 = $("#"+cfg.tab+"Brief"); nd.brief = bSv2? bSv2.value: ""; }
-if (cfg.autoKind==="abstract") nd.mixed = mixedCollect();
+nd.mixed = mixedCollect();
 if (cfg.autoKind) nd.design = designSaveObj();
 list().push(nd); currentId = nd.id;
 }
@@ -8655,16 +8972,16 @@ parts.push(ipCombined(cfg.tab+"Ip"));
 if (manualDirty || !hasFreshD) cfg.sections.forEach(function(s){ var ta = $("#"+cfg.tab+"-"+s.key); if (ta && ta.value) parts.push(ta.value); });
 return parts.filter(Boolean).join("\n");
 }
-/* ===== 混合研究法（抄録専用）：型・量的パート・質的パート・統合の入力 =====
+/* ===== 混合研究法（抄録・論文共通）：型・量的パート・質的パート・統合の入力 =====
    入力値は下書きの mixed フィールドに一緒に保存する（旧下書きには無いので空扱い）。 */
 var MIXED_FIELDS = ["MixedQuantM","MixedQuantR","MixedQualM","MixedQualR","MixedIntegText"];
 function mixedCollect(){
-if (cfg.autoKind!=="abstract") return null;
+if (!cfg.autoKind) return null;
 function g(suf){ var e = $("#"+cfg.tab+suf); return e? e.value: ""; }
 return { type: g("MixedType"), integ: g("MixedInteg"), quantM: g("MixedQuantM"), quantR: g("MixedQuantR"), qualM: g("MixedQualM"), qualR: g("MixedQualR"), integText: g("MixedIntegText") };
 }
 function mixedLoad(m){
-if (cfg.autoKind!=="abstract") return;
+if (!cfg.autoKind) return;
 function s(suf, v){ var e = $("#"+cfg.tab+suf); if (e) e.value = v||""; }
 m = m || {};
 s("MixedType", m.type); s("MixedInteg", m.integ); s("MixedQuantM", m.quantM); s("MixedQuantR", m.quantR); s("MixedQualM", m.qualM); s("MixedQualR", m.qualR); s("MixedIntegText", m.integText);
@@ -8673,8 +8990,8 @@ mixedPanelPaint();
 function mixedPanelHtml(pfx){
 return '<div style="border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;margin:.7rem 0">' +
 '<h3 style="margin:.1rem 0 .3rem">混合研究法で作成する場合</h3>' +
-'<p class="small">量的研究と質的研究を組み合わせた研究は、ここで型を選んで、量的パート・質的パート・統合結果を分けて入れてください。組み立てると、「方法」は【量的パート】【質的パート】【統合の方法】、「結果」は【量的結果】【質的結果】【統合結果】の構成になり、統合結果は結論にも反映されます。通常の（単一手法の）抄録では、この欄は空のままで大丈夫です。上の「研究デザイン」で混合研究法が選ばれた場合も、ここが自動で開きます。入力内容は下書きと一緒に保存されます。</p>' +
-'<label for="'+pfx+'MixedType">混合研究法の型</label><select id="'+pfx+'MixedType"><option value="">使わない（通常の抄録）</option><option value="mixed">混合研究法（型を指定しない）</option><option value="mixed-convergent">収束型（並行型）：量的・質的をほぼ同時に行い、結果を突き合わせて統合</option><option value="mixed-explanatory">説明的順次型：量的のあとに質的を行い、量的結果を説明</option><option value="mixed-exploratory">探索的順次型：質的のあとに量的を行い、質的結果を検証・一般化</option><option value="mixed-embedded">埋め込み型：一方の研究の中にもう一方を組み込む</option></select>' +
+'<p class="small">量的研究と質的研究を組み合わせた研究は、ここで型を選んで、量的パート・質的パート・統合結果を分けて入れてください。組み立てると、「方法」は【量的パート】【質的パート】【統合の方法】、「結果」は【量的結果】【質的結果】【統合結果】の構成になり、統合結果は結論にも反映されます。通常の（単一手法の）研究では、この欄は空のままで大丈夫です。上の「研究デザイン」で混合研究法が選ばれた場合も、ここが自動で開きます。入力内容は下書きと一緒に保存されます。</p>' +
+'<label for="'+pfx+'MixedType">混合研究法の型</label><select id="'+pfx+'MixedType"><option value="">使わない（通常の研究）</option><option value="mixed">混合研究法（型を指定しない）</option><option value="mixed-convergent">収束型（並行型）：量的・質的をほぼ同時に行い、結果を突き合わせて統合</option><option value="mixed-explanatory">説明的順次型：量的のあとに質的を行い、量的結果を説明</option><option value="mixed-exploratory">探索的順次型：質的のあとに量的を行い、質的結果を検証・一般化</option><option value="mixed-embedded">埋め込み型：一方の研究の中にもう一方を組み込む</option></select>' +
 '<p class="small" id="'+pfx+'MixedHint">型を選ぶと、パート別の入力欄が開きます。</p>' +
 '<div id="'+pfx+'MixedFields" style="display:none">' +
 '<label for="'+pfx+'MixedQuantM">量的パートの方法</label><textarea id="'+pfx+'MixedQuantM" rows="3" placeholder="例：対象者○名を対象に質問紙調査を行い、○○尺度の得点を主要評価項目として群間比較した（Welchのt検定）。"></textarea>' +
@@ -8737,6 +9054,9 @@ s = s.replace(/に違いがある$/, "の違い");
 if (!/(する|ある|いる|なる|できる|れる|せる|である|だ)$/.test(s)){
 s = s.replace(/を$/,"");
 }
+/* 「脳卒中患者で早期離床プログラムが…」のような対象の「で」は、
+   タイトル・目的文では「における」にそろえる（口語的な助詞の残りを防ぐ） */
+s = s.replace(/^([^、]{2,24}?(?:患者|高齢者|対象者|入院患者|利用者))で(?=[^、]{2,})/, "$1における");
 return s.trim();
 }
 /* 主題（名詞句／述語のどちらでも）から目的文を作る */
@@ -8829,7 +9149,7 @@ var im = text.match(/(早期離床プログラム|離床プログラム|[一-龯
 if (im) interv = im[1];
 var hasGroups = (ctx.groups||[]).length >= 2;
 if (interv && outcome){
-parts.push(interv+"が"+outcome+"に及ぼす影響については、対象集団の特性や実施方法によって結果が変わりうるため、実際の臨床対象における検討が求められる。");
+parts.push(interv+"は、"+meaning+"の改善を目的として臨床で用いられることがあるが、その効果の程度は対象集団の特性、実施時期や実施方法、併用される治療・支援によって変わりうる。したがって、実際の臨床対象において、"+outcome+"を主要評価項目として効果の大きさを定量的に示すことが、介入の位置づけを判断するうえで重要である。");
 } else if (ctx.kind==="change" && outcome){
 parts.push("一方で、"+outcome+"の変化量の群間差は対象集団の特性や背景因子の影響を受けるため、実際の対象における検討が必要である。");
 } else if (hasGroups && outcome){
@@ -8849,7 +9169,7 @@ else if (ctx.kind==="prepost" || ctx.kind==="change") purpose = "本研究では
 else purpose = "本研究では、"+outcome+"の実態を明らかにすることを目的とした。";
 }
 if (purpose) parts.push(purpose);
-return parts.join("");
+return parts.join(ctx.paper? "\n\n": "");
 }
 /* 「作ってほしい内容」の中から、研究の目的にあたる一文を探して目的文にする。
    学会名・文字数・「入れてください」等の作成指示の文は目的に使わない。 */
@@ -8996,6 +9316,29 @@ var tEl = $("#"+cfg.tab+"Title");
 if (tEl && !tEl.value.trim()){ tEl.value = cands[0]; counts(); }
 if (out) out.innerHTML = '<div class="notice">タイトル候補を'+cands.length+'件作りました。タイトル欄の下の候補から選び直せます。本文も作る場合は、このパネルの作成ボタンを押してください。</div>';
 }
+/* 質的コーパス／保存済みコード候補を混合研究法の質的パートへ取り込む（抄録・論文共通）。
+   選択済みコードがあればそれを優先し、なければ頻出語と代表的な原文を渡す。 */
+function importQualToMixed(){
+var outM = $("#"+cfg.tab+"AutoOut");
+var docs = (typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.filter(function(x){ return String(x||"").trim(); }): [];
+var savedCodes = (store.data.qualCodes && Array.isArray(store.data.qualCodes.selected))? store.data.qualCodes.selected: [];
+if (!docs.length && !savedCodes.length){ if (outM) outM.innerHTML = '<div class="notice warnbox">取り込めるコーパスがありません。先に「統計解析（質的研究）」画面で文章を入れてください（登録したコーパスはこの端末に保存され、次に開いたときも使えます）。質的パートの結果は、この欄へ直接貼り付けても作成できます。</div>'; return; }
+var ta = $("#"+cfg.tab+"MixedQualR"); if (!ta) return;
+var add = "";
+if (savedCodes.length){
+add = "質的分析では、" + savedCodes.map(function(c){ return "【"+c.code+"】"; }).join("、") + "のコード／カテゴリーが得られた。" +
+savedCodes.map(function(c){ return "【"+c.code+"】は"+(c.basis||"")+(c.example? "。代表例："+c.example: "")+"。"; }).join("") +
+"各カテゴリーの内容と相互の関係を、原文に基づいて文章に書き直してください。";
+} else {
+var freq = {};
+docs.forEach(function(doc){ tokenizeJa(String(doc)).forEach(function(w){ if (w.length>=2 && !/^[0-9]+$/.test(w)) freq[w] = (freq[w]||0)+1; }); });
+var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,15);
+add = "【質的コーパスより取り込み："+docs.length+"文書】頻出語（上位）："+top.map(function(w){ return w+"（"+freq[w]+"回）"; }).join("、")+"。これらの語が示すテーマ／カテゴリーの内容を、原文に基づいて文章に書き直してください。";
+}
+ta.value = (ta.value.trim()? ta.value.trim()+"\n": "") + add;
+mixedPanelPaint();
+if (outM) outM.innerHTML = '<div class="notice">質的解析の材料（'+(savedCodes.length? "選択済みコード"+savedCodes.length+"件": "コーパス"+docs.length+"文書の頻出語")+'）を「質的パートの結果」欄へ取り込みました。原文に基づいてテーマ／カテゴリーの文章へ書き直してから、組み立てを実行してください。</div>';
+}
 function buildAutoPanel(){
 var box = $("#"+cfg.tab+"Auto"); if (!box) return;
 var isPaper = cfg.autoKind==="paper";
@@ -9037,19 +9380,7 @@ designPickerPaint(cfg.tab);
 });
 MIXED_FIELDS.forEach(function(suf){ var fe = $("#"+cfg.tab+suf); if (fe) fe.addEventListener("input", mixedPanelPaint); });
 var mxImp = $("#"+cfg.tab+"MixedQualImport");
-if (mxImp) mxImp.addEventListener("click", function(){
-var outM = $("#"+cfg.tab+"AutoOut");
-var docs = (typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.filter(function(x){ return String(x||"").trim(); }): [];
-if (!docs.length){ if (outM) outM.innerHTML = '<div class="notice warnbox">取り込めるコーパスがありません。先に「統計解析（質的研究）」画面でコーパスを登録してください（この端末・このセッション内で登録したコーパスが対象です）。質的パートの結果は、この欄へ直接貼り付けても作成できます。</div>'; return; }
-var freq = {};
-docs.forEach(function(doc){ tokenizeJa(String(doc)).forEach(function(w){ if (w.length>=2 && !/^[0-9]+$/.test(w)) freq[w] = (freq[w]||0)+1; }); });
-var top = Object.keys(freq).sort(function(a,b){ return freq[b]-freq[a]; }).slice(0,15);
-var ta = $("#"+cfg.tab+"MixedQualR"); if (!ta) return;
-var add = "【質的コーパスより取り込み："+docs.length+"文書】頻出語（上位）："+top.map(function(w){ return w+"（"+freq[w]+"回）"; }).join("、")+"。これらの語が示すテーマ／カテゴリーの内容を、原文に基づいて文章に書き直してください。";
-ta.value = (ta.value.trim()? ta.value.trim()+"\n": "") + add;
-mixedPanelPaint();
-if (outM) outM.innerHTML = '<div class="notice">質的コーパス（'+docs.length+'文書）の頻出語を「質的パートの結果」欄へ取り込みました。原文に基づいてテーマ／カテゴリーの文章へ書き直してから、組み立てを実行してください。</div>';
-});
+if (mxImp) mxImp.addEventListener("click", function(){ importQualToMixed(); });
 mixedPanelPaint();
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
 var briefElW = $("#"+cfg.tab+"Brief"); if (briefElW) briefElW.addEventListener("input", function(){ briefDirty = true; });
@@ -9064,8 +9395,9 @@ ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル
 '<label for="'+cfg.tab+'Brief">作ってほしい内容（どんな論文にするか・調べたいこと）</label><textarea id="'+cfg.tab+'Brief" rows="3" placeholder="例：○○と△△の関連を調べたい。対象と介入の概要を中心に、結果は主要評価項目の数値を必ず入れて。／症例報告として、経過と転帰が分かる構成で。"></textarea>' +
 '<p class="small">投稿先、強調したい点、構成の希望などを自由に書いてください。<b>調べたいこと（やりたい事）を書くと、そこからタイトル候補と「背景・目的」の目的文を作ります。</b>自分のAPIキーを登録している場合は、AIでの組み立てにもこの指定が反映されます。指定内容は下書きと一緒に保存されます。</p>' +
 '<div id="'+cfg.tab+'AutoSelNote"></div>' +
-'<details class="more"><summary>研究デザイン・保存済みの材料・引用文献（任意）</summary>' +
+'<details class="more"><summary>研究デザイン・混合研究法・保存済みの材料・引用文献（任意）</summary>' +
 designPickerHtml(cfg.tab) +
+mixedPanelHtml(cfg.tab) +
 '<label for="'+cfg.tab+'AutoPlan">研究計画書</label><select id="'+cfg.tab+'AutoPlan"></select>' +
 '<label for="'+cfg.tab+'AutoAn">解析結果（保存済み解析）</label><select id="'+cfg.tab+'AutoAn"></select>' +
 '<label for="'+cfg.tab+'AutoSrc">'+(isPaper? "抄録（結論などの取り込み元）": "論文下書き（結論などの取り込み元）")+'</label><select id="'+cfg.tab+'AutoSrc"></select>' +
@@ -9078,7 +9410,22 @@ refreshAutoSelects();
 if (isPaper) renderAutoRefs();
 ipInit(cfg.tab+"Ip", { onAdd: function(item){ saveWordAsPlan(item); } });
 ipWire(cfg.tab+"Ip");
-designPickerWire(cfg.tab, { getText: designSourceText });
+designPickerWire(cfg.tab, { getText: designSourceText, onResolve: function(d){
+if (d && d.key && d.key.indexOf("mixed")===0){ var mt0 = $("#"+cfg.tab+"MixedType"); if (mt0 && !mt0.value) mt0.value = d.key; mixedPanelPaint(); }
+} });
+var mxTypeElP = $("#"+cfg.tab+"MixedType");
+if (mxTypeElP) mxTypeElP.addEventListener("change", function(){
+mixedPanelPaint();
+if (this.value){
+var stM = designState(cfg.tab); stM.mode = "manual"; stM.key = this.value;
+var mdEl = $("#"+cfg.tab+"DesignMode"); if (mdEl) mdEl.value = "manual";
+designPickerPaint(cfg.tab);
+}
+});
+MIXED_FIELDS.forEach(function(suf){ var fe = $("#"+cfg.tab+suf); if (fe) fe.addEventListener("input", mixedPanelPaint); });
+var mxImpP = $("#"+cfg.tab+"MixedQualImport");
+if (mxImpP) mxImpP.addEventListener("click", function(){ importQualToMixed(); });
+mixedPanelPaint();
 $("#"+cfg.tab+"AutoRun").addEventListener("click", runAutoAssembly);
 var briefElW = $("#"+cfg.tab+"Brief"); if (briefElW) briefElW.addEventListener("input", function(){ briefDirty = true; });
 $("#"+cfg.tab+"TitleRun").addEventListener("click", runTitleCands);
@@ -9147,11 +9494,24 @@ var totN = per.reduce(function(a,x){ return a+x.n; },0);
 var pAgg = null;
 if (pI!=null){ rows.forEach(function(r){ var pv = parsePValueCell(r[pI]); if (pv!==null && pAgg===null) pAgg = pv; }); }
 var sentAgg = "対象は"+totN+"名（"+per.map(function(x){ return x.g+" "+x.n+"名"; }).join("、")+"）であった。";
+var aggEff=null, aggTxt="";
+if (per.length===2 && meanI!=null && per.every(function(x){ return x.sd!==null && x.n>=2; })){
+var vxA=per[0].sd*per[0].sd, vyA=per[1].sd*per[1].sd;
+var seA=Math.sqrt(vxA/per[0].n+vyA/per[1].n);
+if (seA>0){
+var dfA=(vxA/per[0].n+vyA/per[1].n)*(vxA/per[0].n+vyA/per[1].n)/((vxA/per[0].n)*(vxA/per[0].n)/(per[0].n-1)+(vyA/per[1].n)*(vyA/per[1].n)/(per[1].n-1));
+var tcA=(typeof tCrit==="function")? tCrit(dfA): 1.96;
+var pooledA=Math.sqrt(((per[0].n-1)*vxA+(per[1].n-1)*vyA)/(per[0].n+per[1].n-2));
+aggEff=pooledA>0? (per[0].v-per[1].v)/pooledA: null;
+aggTxt="平均差（"+per[0].g+"−"+per[1].g+"）は"+fmt(per[0].v-per[1].v,2)+"（95%信頼区間 "+fmt((per[0].v-per[1].v)-tcA*seA,2)+"〜"+fmt((per[0].v-per[1].v)+tcA*seA,2)+"）、効果量Cohen's dは"+fmt(aggEff,3)+"であった。";
+if (pAgg===null) pAgg=tPval((per[0].v-per[1].v)/seA, dfA);
+}
+}
 sentAgg += labelA+"は"+per.map(function(x){
 return x.g+" "+fmt(x.v,2)+(x.sd!==null? "±"+fmt(x.sd,2): "");
-}).join("、")+"であり、"+(pAgg!==null? "群間に"+(pAgg<0.05? "有意な差を認めた": "有意な差は認めなかった")+"（p"+(pAgg<0.001? "<0.001": "="+fmt(pAgg,3))+"）。": "群間で差が見られた。");
+}).join("、")+"であり、"+(pAgg!==null? "群間に"+(pAgg<0.05? "有意な差を認めた": "有意な差は認めなかった")+"（p"+(pAgg<0.001? "<0.001": "="+fmt(pAgg,3))+"）。": "群間で差が見られた。")+aggTxt;
 tableSummaryInfo = { kind:"group", main:labelA, groups:per.map(function(x){return x.g;}), means:per.map(function(x){return x.v;}),
-p:pAgg, sig:pAgg!==null? pAgg<0.05: null, n:totN, aggregate:true,
+p:pAgg, sig:pAgg!==null? pAgg<0.05: null, n:totN, aggregate:true, effect:aggEff, effectLabel:"d",
 heads:H.filter(function(h){ return !/^(n|人数|対象者数|例数|症例数|p値|p)$/i.test(String(h).trim()); }) };
 tableSummaryNote = "集計済みの表として読み取り、書かれた人数・平均・標準偏差・p値をそのまま使いました（行を対象者として数えていません）。" + cleanNoteText;
 tableMethodNote = "群間比較を行った。";
@@ -9280,6 +9640,53 @@ var lo = Math.max(0, r1+c1-N), hi = Math.min(r1, c1);
 for (var x=lo; x<=hi; x++){ var pv = hyper(x); if (pv <= pObs*1.0000001) p += pv; }
 return p;
 }
+/* Fisher-Freeman-Halton正確検定（周辺度数を固定した全表の列挙）。
+   表が大きすぎて列挙できない場合は null を返し、カイ二乗検定に任せる。 */
+function fisherExactTable(table){
+var R=table.length, C=table[0].length;
+var rowSum=table.map(function(r){ return r.reduce(function(s,v){return s+v;},0); });
+var colSum=table[0].map(function(_,j){ return table.reduce(function(s,r){return s+r[j];},0); });
+var N=rowSum.reduce(function(s,v){return s+v;},0);
+if (!N || N>200) return null;
+function logProb(t){
+var lp=0;
+rowSum.forEach(function(v){ lp+=lgamma(v+1); });
+colSum.forEach(function(v){ lp+=lgamma(v+1); });
+lp-=lgamma(N+1);
+t.forEach(function(r){ r.forEach(function(v){ lp-=lgamma(v+1); }); });
+return lp;
+}
+var lpObs=logProb(table), p=0, count=0, aborted=false;
+var cur=table.map(function(r){ return r.map(function(){ return 0; }); });
+var remCol=colSum.slice();
+function rec(i,j,remRow){
+if (aborted) return;
+if (i===R){
+count++;
+if (count>300000){ aborted=true; return; }
+var lp=logProb(cur);
+if (lp<=lpObs+1e-9) p+=Math.exp(lp);
+return;
+}
+if (j===C-1){
+var v=remRow;
+if (v<0 || v>remCol[j]) return;
+cur[i][j]=v; remCol[j]-=v;
+rec(i+1,0,i+1<R?rowSum[i+1]:0);
+remCol[j]+=v; cur[i][j]=0;
+return;
+}
+var maxV=Math.min(remRow, remCol[j]);
+for (var v=0; v<=maxV; v++){
+cur[i][j]=v; remCol[j]-=v;
+rec(i,j+1,remRow-v);
+remCol[j]+=v; cur[i][j]=0;
+if (aborted) return;
+}
+}
+rec(0,0,rowSum[0]);
+return aborted? null: Math.min(1,p);
+}
 function chi2Test(table){
 var R = table.length, C = table[0].length;
 var rowSum = table.map(function(r){ return r.reduce(function(s,v){return s+v;},0); });
@@ -9329,6 +9736,36 @@ var z = Math.max(0, Math.abs(Wp-mu)-0.5)/Math.sqrt(varW);
 return 2*(1-normCdf(z));
 }
 function sigText(p){ return p<0.05 ? "有意な差を認めた" : "有意な差は認めなかった"; }
+/* 査読水準の結果文に必要な効果の大きさ（平均差・95%信頼区間・効果量）を
+   端末内で計算する。p値だけの結果文にしないための共通部品。 */
+function welchStats(x, y){
+if (x.length<2 || y.length<2) return null;
+var mx=mean(x), my=mean(y), vx=sd(x)*sd(x), vy=sd(y)*sd(y);
+var se=Math.sqrt(vx/x.length+vy/y.length); if (!(se>0)) return null;
+var df=(vx/x.length+vy/y.length)*(vx/x.length+vy/y.length)/((vx/x.length)*(vx/x.length)/(x.length-1)+(vy/y.length)*(vy/y.length)/(y.length-1));
+var pooled=Math.sqrt(((x.length-1)*vx+(y.length-1)*vy)/(x.length+y.length-2));
+var tc=(typeof tCrit==="function")? tCrit(df): 1.96;
+return { diff:mx-my, lo:(mx-my)-tc*se, hi:(mx-my)+tc*se, d:pooled>0? (mx-my)/pooled: NaN, df:df };
+}
+function mwStats(x, y){
+if (!x.length || !y.length) return null;
+var diffs=[]; x.forEach(function(a){ y.forEach(function(b){ diffs.push(a-b); }); });
+var all=x.map(function(v){return {v:v,g:0};}).concat(y.map(function(v){return {v:v,g:1};}));
+var rk=ranks(all.map(function(o){return o.v;})); var r1=0;
+all.forEach(function(o,i){ if(o.g===0) r1+=rk[i]; });
+var U=r1-x.length*(x.length+1)/2;
+return { diff:median(diffs), rbc: 2*U/(x.length*y.length)-1 };
+}
+function pairedStats(d){
+if (d.length<2 || !(sd(d)>0)) return null;
+var m=mean(d), se=sd(d)/Math.sqrt(d.length);
+var tc=(typeof tCrit==="function")? tCrit(d.length-1): 1.96;
+return { diff:m, lo:m-tc*se, hi:m+tc*se, dz:m/sd(d) };
+}
+function groupEffectText(x, y, g0, g1, skewed){
+if (skewed){ var ms=mwStats(x,y); return ms? "中央値の差（"+g0+"−"+g1+"）は"+fmt(ms.diff,2)+"、効果量（順位双列相関）は"+fmt(ms.rbc,3)+"であった。": ""; }
+var ws=welchStats(x,y); return ws? "平均差（"+g0+"−"+g1+"）は"+fmt(ws.diff,2)+"（95%信頼区間 "+fmt(ws.lo,2)+"〜"+fmt(ws.hi,2)+"）、効果量Cohen's dは"+fmt(ws.d,3)+"であった。": "";
+}
 var sents = [], methodsUsed = [];
 /* 縦持ちデータ（ID・時点・値）の検出 */
 var timeIdx = catIdx.filter(function(i){
@@ -9370,10 +9807,32 @@ if (av.length) demoParts.push("年齢は平均"+meanSd(av)+"歳");
 if (sexIdx!=null){
 var slv = levelsOf(sexIdx);
 if (slv.length && slv.length<=4) demoParts.push("性別は"+slv.map(function(g){
-return g+" "+demoRows.filter(function(r){ return r[sexIdx]===g; }).length+"名";
+var gl = g==="女"? "女性": (g==="男"? "男性": g);
+return gl+" "+demoRows.filter(function(r){ return r[sexIdx]===g; }).length+"名";
 }).join("、"));
 }
 sents.push(demoParts.join("、")+"であった。");
+/* 群別の基本属性（Table 1の要点）：群間比較の解釈に必要なため結果冒頭に置く */
+if (groups.length===2 && grpIdx>=0 && grpIdx!==timeIdx){
+var baseParts=[];
+if (ageIdx!=null){
+var ageByG=groups.map(function(g){
+var av2=demoRows.filter(function(r){ return r[grpIdx]===g; }).map(function(r){ return num(r[ageIdx]); }).filter(function(v){ return v!==null; });
+return av2.length? g+" "+meanSd(av2)+"歳": "";
+}).filter(Boolean);
+if (ageByG.length===2) baseParts.push("年齢は"+ageByG.join("、"));
+}
+if (sexIdx!=null){
+var sexByG=groups.map(function(g){
+var rowsG=demoRows.filter(function(r){ return r[grpIdx]===g; });
+var fN=rowsG.filter(function(r){ return r[sexIdx]==="女"; }).length;
+var mN=rowsG.filter(function(r){ return r[sexIdx]==="男"; }).length;
+return (fN+mN)? g+" 女性"+fN+"名・男性"+mN+"名": "";
+}).filter(Boolean);
+if (sexByG.length===2) baseParts.push("性別は"+sexByG.join("、"));
+}
+if (baseParts.length) sents.push("群別の基本属性は、"+baseParts.join("、")+"であった。");
+}
 function finish(){
 var mu = methodsUsed.slice();
 if (mu.length === 2){
@@ -9416,10 +9875,18 @@ var mx2 = mean(X), my2 = mean(Y), sxy=0, sxx=0, syy=0;
 X.forEach(function(v,i){ sxy+=(v-mx2)*(Y[i]-my2); sxx+=(v-mx2)*(v-mx2); syy+=(Y[i]-my2)*(Y[i]-my2); });
 var rr = (sxx>0 && syy>0) ? sxy/Math.sqrt(sxx*syy) : NaN;
 var pr = (isFinite(rr) && Math.abs(rr)<1) ? tPval(rr*Math.sqrt((xs.length-2)/(1-rr*rr)), xs.length-2) : (Math.abs(rr)>=1 ? 0 : NaN);
+var ciTxtC = "";
+if (isFinite(rr) && Math.abs(rr)<1 && xs.length>3){
+var zc=0.5*Math.log((1+rr)/(1-rr)), sec=1/Math.sqrt(xs.length-3);
+var loC=(Math.exp(2*(zc-1.96*sec))-1)/(Math.exp(2*(zc-1.96*sec))+1);
+var hiC=(Math.exp(2*(zc+1.96*sec))-1)/(Math.exp(2*(zc+1.96*sec))+1);
+ciTxtC="、95%信頼区間 "+fmt(loC,3)+"〜"+fmt(hiC,3);
+}
 sents.push(H[cA]+"と"+H[cB]+"の間には"+(pr<0.05 ? "有意な相関を認めた" : "有意な相関は認めなかった")+
-"（"+(spear ? "Spearman順位相関、ρ=" : "Pearson相関、r=")+fmt(rr,3)+"、"+fmtPeq(pr)+"、n="+xs.length+"）。");
+"（"+(spear ? "Spearman順位相関、ρ=" : "Pearson相関、r=")+fmt(rr,3)+ciTxtC+"、"+fmtPeq(pr)+"、n="+xs.length+"）。"+
+(!spear && isFinite(rr)? H[cB]+"のばらつきのうち"+H[cA]+"との直線的関連で説明できる割合（決定係数R²）は"+fmt(rr*rr,3)+"であった。": ""));
 methodsUsed.push(spear ? "相関にはSpearman順位相関を用いた" : "相関にはPearson相関を用いた");
-tableSummaryInfo = { kind:"corr", main:H[cA], main2:H[cB], r:rr, p:pr, sig:pr<0.05, n:xs.length,
+tableSummaryInfo = { kind:"corr", main:H[cA], main2:H[cB], r:rr, p:pr, sig:pr<0.05, n:xs.length, effect:rr, effectLabel:spear? "ρ": "r",
 heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 return finish();
 }
@@ -9449,19 +9916,22 @@ var dxL = grpDiffsL[gKeysL[0]], dyL = grpDiffsL[gKeysL[1]];
 var skewedL = Math.abs(skewOf(diffsL))>1.5;
 var pL = skewedL ? mwP(dxL, dyL) : welchP(dxL, dyL);
 sents.push(H[mainIdx]+"の変化量（後−前）は"+gKeysL[0]+" "+(skewedL?medIqr(dxL):meanSd(dxL))+"、"+gKeysL[1]+" "+(skewedL?medIqr(dyL):meanSd(dyL))+
-"であり、群間に"+sigText(pL)+"（"+(skewedL?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(pL)+"）。");
+"であり、群間に"+sigText(pL)+"（"+(skewedL?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(pL)+"）。"+groupEffectText(dxL,dyL,gKeysL[0],gKeysL[1],skewedL));
 methodsUsed.push("変化量の群間比較には"+(skewedL?"Mann-Whitney U検定":"Welchのt検定")+"を用いた");
+var wsL=skewedL? null: welchStats(dxL,dyL), msL=skewedL? mwStats(dxL,dyL): null;
 tableSummaryInfo = { kind:"group", main:H[mainIdx]+"の変化量", groups:gKeysL.slice(),
-means:[mean(dxL), mean(dyL)], p:pL, sig:pL<0.05, n:subjectN,
+means:[mean(dxL), mean(dyL)], p:pL, sig:pL<0.05, n:subjectN, effect:wsL? wsL.d: (msL? msL.rbc: null), effectLabel:skewedL? "順位双列相関": "d",
 heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 } else {
 var skewedP = Math.abs(skewOf(diffsL))>1.5;
 var pP = skewedP ? wilcoxonP(diffsL) : (sd(diffsL)>0 ? tPval(mean(diffsL)/(sd(diffsL)/Math.sqrt(diffsL.length)), diffsL.length-1) : NaN);
+var psL=pairedStats(diffsL);
 sents.push(H[mainIdx]+"は介入前 "+meanSd(preVals)+"、介入後 "+meanSd(postVals)+"であり、変化量は"+meanSd(diffsL)+
-"であった（n="+diffsL.length+"、"+(skewedP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"、"+fmtPeq(pP)+"）。");
+"であった（n="+diffsL.length+"、"+(skewedP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"、"+fmtPeq(pP)+"）。"+
+(psL? "変化量の平均は"+fmt(psL.diff,2)+"（95%信頼区間 "+fmt(psL.lo,2)+"〜"+fmt(psL.hi,2)+"）、効果量dzは"+fmt(psL.dz,3)+"であった。": ""));
 methodsUsed.push("前後の比較には"+(skewedP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"を用いた");
 tableSummaryInfo = { kind:"prepost", main:H[mainIdx], preMean:mean(preVals), postMean:mean(postVals),
-p:pP, sig:pP<0.05, n:diffsL.length, heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
+p:pP, sig:pP<0.05, n:diffsL.length, effect:psL? psL.dz: null, effectLabel:"dz", heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 }
 return finish();
 }
@@ -9479,9 +9949,15 @@ var tableB = [[cx, bx.length-cx],[cy, by.length-cy]];
 var chiB = chi2Test(tableB);
 var useFisher = chiB.minE < 5;
 var pB = useFisher ? fisherP(cx, bx.length-cx, cy, by.length-cy) : chiB.p;
+var r0=bx.length?cx/bx.length:NaN, r1=by.length?cy/by.length:NaN;
+var rdTxt="";
+if (isFinite(r0) && isFinite(r1) && bx.length && by.length){
+var seRd=Math.sqrt(r0*(1-r0)/bx.length+r1*(1-r1)/by.length);
+rdTxt="割合の差（"+groups[0]+"−"+groups[1]+"）は"+fmt((r0-r1)*100,1)+"ポイント（95%信頼区間 "+fmt(((r0-r1)-1.96*seRd)*100,1)+"〜"+fmt(((r0-r1)+1.96*seRd)*100,1)+"ポイント）であった。";
+}
 sents.push(label.replace(/(率|割合)$/,"")+"の割合は"+groups[0]+" "+cx+"/"+bx.length+"（"+fmt(bx.length?100*cx/bx.length:NaN,1)+"%）、"+
 groups[1]+" "+cy+"/"+by.length+"（"+fmt(by.length?100*cy/by.length:NaN,1)+"%）であり、群間に"+sigText(pB)+
-"（"+(useFisher?"Fisherの正確検定":"カイ二乗検定")+"、"+fmtPeq(pB)+"）。");
+"（"+(useFisher?"Fisherの正確検定":"カイ二乗検定")+"、"+fmtPeq(pB)+"）。"+rdTxt);
 methodsUsed.push("割合の群間比較には"+(useFisher?"Fisherの正確検定":"カイ二乗検定")+"を用いた");
 tableSummaryInfo = { kind:"binary", main:label.replace(/(率|割合)$/,""), groups:groups.slice(),
 rates:[bx.length?cx/bx.length:NaN, by.length?cy/by.length:NaN], p:pB, sig:pB<0.05, n:subjectN,
@@ -9492,10 +9968,11 @@ var skewed = Math.abs(skewOf(allVals))>1.5;
 if (x.length>=2 && y.length>=2){
 var p2 = skewed ? mwP(x,y) : welchP(x,y);
 sents.push(label+"は"+groups[0]+" "+(skewed?medIqr(x):meanSd(x))+"、"+groups[1]+" "+(skewed?medIqr(y):meanSd(y))+
-"であり、群間に"+sigText(p2)+"（"+(skewed?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(p2)+"）。");
+"であり、群間に"+sigText(p2)+"（"+(skewed?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(p2)+"）。"+groupEffectText(x,y,groups[0],groups[1],skewed));
 methodsUsed.push("群間比較には"+(skewed?"Mann-Whitney U検定":"Welchのt検定")+"を用いた");
+var ws2=skewed? null: welchStats(x,y), ms2=skewed? mwStats(x,y): null;
 tableSummaryInfo = { kind:"group", main:label, groups:groups.slice(), means:[mean(x), mean(y)],
-p:p2, sig:p2<0.05, n:subjectN, heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
+p:p2, sig:p2<0.05, n:subjectN, effect:ws2? ws2.d: (ms2? ms2.rbc: null), effectLabel:skewed? "順位双列相関": "d", heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 } else {
 sents.push(label+"は"+groups[0]+" "+meanSd(x)+"（n="+x.length+"）、"+groups[1]+" "+meanSd(y)+"（n="+y.length+"）であった。");
 }
@@ -9503,9 +9980,19 @@ sents.push(label+"は"+groups[0]+" "+meanSd(x)+"（n="+x.length+"）、"+groups[
 var gs = groups.map(function(g){ return vals(mainIdx, g); });
 var skewed3 = Math.abs(skewOf(allVals))>1.5;
 var p3 = skewed3 ? kruskalP(gs) : anovaP(gs);
+var etaTxt3="";
+(function(){
+var all3=[]; gs.forEach(function(g){ all3=all3.concat(g); });
+if (all3.length>gs.length){
+var gm3=mean(all3), ssb3=0, sst3=0;
+gs.forEach(function(g){ ssb3+=g.length*(mean(g)-gm3)*(mean(g)-gm3); });
+all3.forEach(function(v){ sst3+=(v-gm3)*(v-gm3); });
+if (sst3>0) etaTxt3="効果量η²は"+fmt(ssb3/sst3,3)+"であった。";
+}
+})();
 sents.push(label+"は"+groups.map(function(g,i){
 return g+" "+(skewed3?medIqr(gs[i]):meanSd(gs[i]));
-}).join("、")+"であり、群間に"+sigText(p3)+"（"+(skewed3?"Kruskal-Wallis検定":"一元配置分散分析")+"、"+fmtPeq(p3)+"）。");
+}).join("、")+"であり、群間に"+sigText(p3)+"（"+(skewed3?"Kruskal-Wallis検定":"一元配置分散分析")+"、"+fmtPeq(p3)+"）。"+etaTxt3);
 methodsUsed.push("群間比較には"+(skewed3?"Kruskal-Wallis検定":"一元配置分散分析")+"を用いた");
 tableSummaryInfo = { kind:"group3", main:label, groups:groups.slice(), means:gs.map(function(g){return mean(g);}),
 p:p3, sig:p3<0.05, n:subjectN, heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
@@ -9518,11 +10005,13 @@ if (a!==null && b!==null){ preV.push(a); postV.push(b); diffsP.push(b-a); }
 if (diffsP.length>=2){
 var skewedPP = Math.abs(skewOf(diffsP))>1.5;
 var pPP = skewedPP ? wilcoxonP(diffsP) : (sd(diffsP)>0 ? tPval(mean(diffsP)/(sd(diffsP)/Math.sqrt(diffsP.length)), diffsP.length-1) : NaN);
+var psP=pairedStats(diffsP);
 sents.push(H[preIdx]+"は"+meanSd(preV)+"、"+H[postIdx]+"は"+meanSd(postV)+"であり、変化量（"+H[postIdx]+"−"+H[preIdx]+"）は"+meanSd(diffsP)+
-"であった（n="+diffsP.length+"、"+(skewedPP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"、"+fmtPeq(pPP)+"）。");
+"であった（n="+diffsP.length+"、"+(skewedPP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"、"+fmtPeq(pPP)+"）。"+
+(psP? "変化量の平均は"+fmt(psP.diff,2)+"（95%信頼区間 "+fmt(psP.lo,2)+"〜"+fmt(psP.hi,2)+"）、効果量dzは"+fmt(psP.dz,3)+"であった。": ""));
 methodsUsed.push("前後の比較には"+(skewedPP?"Wilcoxon符号付順位検定":"対応のあるt検定")+"を用いた");
 tableSummaryInfo = { kind:"prepost", main:H[postIdx], preLabel:H[preIdx], preMean:mean(preV), postMean:mean(postV),
-p:pPP, sig:pPP<0.05, n:diffsP.length, heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
+p:pPP, sig:pPP<0.05, n:diffsP.length, effect:psP? psP.dz: null, effectLabel:"dz", heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 } else if (allVals.length && mainIdx!==ageIdx){
 sents.push(label+"は平均"+meanSd(allVals)+"であった。");
 }
@@ -9551,8 +10040,50 @@ if (dx.length>=2 && dy.length>=2){
 var skewedD = Math.abs(skewOf(dx.concat(dy)))>1.5;
 var pd = skewedD ? mwP(dx,dy) : welchP(dx,dy);
 sents.push("変化量（"+H[postIdx]+"−"+H[preIdx]+"）は"+groups[0]+" "+(skewedD?medIqr(dx):meanSd(dx))+"、"+groups[1]+" "+(skewedD?medIqr(dy):meanSd(dy))+
-"であり、群間に"+sigText(pd)+"（"+(skewedD?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(pd)+"）。");
+"であり、群間に"+sigText(pd)+"（"+(skewedD?"Mann-Whitney U検定":"Welchのt検定")+"、"+fmtPeq(pd)+"）。"+groupEffectText(dx,dy,groups[0],groups[1],skewedD));
 if (methodsUsed.join("").indexOf("変化量")<0) methodsUsed.push("変化量の群間比較には"+(skewedD?"Mann-Whitney U検定":"Welchのt検定")+"を用いた");
+}
+}
+/* 副次評価項目：主要項目以外の数値列も群間比較し、結果を省略しない。
+   多重比較の調整はしていないため、探索的である旨を明記する。 */
+if (groups.length===2){
+var secIdx=numIdx.filter(function(i){
+return i!==mainIdx && i!==ageIdx && i!==preIdx && i!==postIdx && !isDemo(i) &&
+!/除外|脱落|対象外|備考|メモ|フラグ|解析対象/.test(H[i]);
+}).sort(function(a,b){ return namedScore(b)-namedScore(a); }).slice(0,3);
+var secSents=[];
+secIdx.forEach(function(i){
+var sx=vals(i,groups[0]), sy=vals(i,groups[1]);
+if (sx.length<2 || sy.length<2) return;
+var skS=Math.abs(skewOf(sx.concat(sy)))>1.5;
+var pS=skS? mwP(sx,sy): welchP(sx,sy);
+secSents.push(H[i]+"は"+groups[0]+" "+(skS?medIqr(sx):meanSd(sx))+"、"+groups[1]+" "+(skS?medIqr(sy):meanSd(sy))+"で、群間に"+sigText(pS)+"（"+fmtPeq(pS)+"）");
+});
+/* カテゴリの副次評価項目（自立度・改善度など）も分布と検定で示す */
+var secCatIdx = catIdx.filter(function(i){
+var lv = levelsOf(i).length;
+return i!==grpIdx && i!==sexIdx && !isDemo(i) && lv>=2 && lv<=6 &&
+!/除外|脱落|対象外|備考|メモ|フラグ|解析対象|施設|担当|病棟/.test(H[i]);
+}).sort(function(a,b){ return namedScore(b)-namedScore(a); }).slice(0,2);
+secCatIdx.forEach(function(i){
+var lvC = levelsOf(i);
+var tblC = lvC.map(function(lv){
+return groups.map(function(g){
+return rows.filter(function(r){ return r[i]===lv && r[grpIdx]===g; }).length;
+});
+});
+var chiC = chi2Test(tblC);
+var exactC = chiC.minE<5 ? fisherExactTable(tblC) : null;
+var useFC = exactC!=null;
+var pC = useFC ? exactC : chiC.p;
+secSents.push(H[i]+"の分布は"+groups.map(function(g,gi){
+var totC = tblC.reduce(function(sum,r){ return sum+r[gi]; },0);
+return g+"（"+lvC.map(function(lv,li){ return lv+" "+tblC[li][gi]+"名"+(totC? "（"+(100*tblC[li][gi]/totC).toFixed(1)+"%）": ""); }).join("、")+"）";
+}).join("、")+"で、群間に"+sigText(pC)+"（"+(useFC?"Fisherの正確検定":"カイ二乗検定")+"、"+fmtPeq(pC)+"）");
+});
+if (secSents.length){
+sents.push("副次評価項目では、"+secSents.join("。")+"。副次評価項目の比較では多重比較の調整を行っていないため、これらの結果は探索的に解釈する必要がある。");
+methodsUsed.push("副次評価項目の群間比較には、連続変数では分布の偏りに応じてWelchのt検定またはMann-Whitney U検定を、カテゴリ変数ではカイ二乗検定またはFisherの正確検定を用いた");
 }
 }
 } else {
@@ -9569,8 +10100,9 @@ return rows.filter(function(r){ return r[outCat]===lv && r[grpIdx]===g; }).lengt
 });
 });
 var chiO = chi2Test(tableO);
-var useFO = lvO.length===2 && groups.length===2 && chiO.minE<5;
-var pO = useFO ? fisherP(tableO[0][0], tableO[0][1], tableO[1][0], tableO[1][1]) : chiO.p;
+var exactO = chiO.minE<5 ? fisherExactTable(tableO) : null;
+var useFO = exactO!=null;
+var pO = useFO ? exactO : chiO.p;
 sents.push(H[outCat]+"の分布は"+groups.map(function(g,gi){
 var tot = tableO.reduce(function(sum,r){ return sum+r[gi]; },0);
 return g+"（"+lvO.map(function(lv,li){ return lv+" "+tableO[li][gi]+"名"; }).join("、")+"／計"+tot+"名）";
@@ -9593,8 +10125,8 @@ if (!info) return "";
 var main = info.main || "主要評価項目";
 if (info.kind === "group" && info.groups && info.groups.length === 2 && info.means){
 var hi = info.means[0] >= info.means[1] ? 0 : 1, lo = 1 - hi;
-if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。本研究の対象において、"+main+"には群による違いがあることが示された。";
-if (info.sig === false) return main+"に群間の有意な差は認められなかった。本研究の対象では、"+main+"の群による違いは明らかではなかった。";
+if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。この結果は、本研究の対象において"+main+"に群による違いがあることを支持するものであるが、背景因子や交絡の影響を調整した検証により、結果の確からしさをさらに高める必要がある。";
+if (info.sig === false) return main+"に群間の有意な差は認められなかった。したがって、本研究の対象では"+main+"に対する有効性を支持する根拠は得られなかった。ただし、これは差が存在しないことの証明ではなく、対象者数や測定のばらつきを踏まえた解釈が必要である。";
 if (info.means[0] === info.means[1]) return main+"に群間の差は認められなかった。";
 return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高い値を示した。";
 }
@@ -9636,20 +10168,28 @@ function discussionFromInfo(info, core){
 if (!info) return "";
 var parts = [];
 var concl = conclusionFromInfo(info, core);
-if (concl) parts.push("本研究では、"+(core? core+"について検討した結果、": "")+concl);
+if (concl){
+var firstSent = concl.split("。")[0]+"。";
+parts.push("本研究では、"+firstSent+"この知見は、研究目的に対して得られた中心的な答えであり、以下ではその臨床的意味、効果の大きさ、解釈上の注意点と限界を順に検討する。");
+}
+var meaningD = (typeof outcomeMeaning==="function")? outcomeMeaning(info.main||""): "";
+if (meaningD && info.sig) parts.push(info.main+"は"+meaningD+"を反映する指標であるため、本研究で認められた群間差は、単なる統計学的な有意性にとどまらず、対象者の生活や社会参加に関わる変化として解釈できる可能性がある。ただし、その差が臨床的に意味のある大きさかどうかは、最小臨床重要差や対象者の主観的変化とあわせて判断する必要がある。");
+else if (meaningD && info.sig === false) parts.push(info.main+"は"+meaningD+"を反映する指標であるが、本研究では群間差を支持する結果は得られなかった。介入や要因の効果を否定する結論ではなく、対象集団、実施方法、評価時期、対象者数の観点から、効果が検出されなかった理由を検討する必要がある。");
 if (info.effect != null && isFinite(info.effect)){
 var ae = Math.abs(info.effect);
 var mag = ae >= 0.8 ? "大きい" : (ae >= 0.5 ? "中程度の" : (ae >= 0.2 ? "小さい" : "ごく小さい"));
-parts.push("効果量は"+(info.effectLabel || "d")+"="+fmt(info.effect,3)+"であり、"+mag+"効果に相当する。統計学的な有意性だけでなく、この大きさが臨床的に意味のある差かどうかをあわせて判断する必要がある。");
+parts.push("効果量は"+(info.effectLabel || "d")+"="+fmt(info.effect,3)+"であり、"+mag+"効果に相当する。p値が示すのは偶然によるばらつきとの関係であり、効果の臨床的な重要性そのものではない。したがって、平均差と95%信頼区間の幅、対象者の負担や実施可能性、代替手段との比較をあわせて、臨床導入の是非を判断する必要がある。");
 }
 if (info.sig === false) parts.push("有意差が認められなかったことは、差や関連が存在しないことの証明ではない。対象者数や測定のばらつきの影響も考えられるため、効果量と信頼区間の観点からも結果を解釈する必要がある。");
 if (info.kind === "corr") parts.push("相関は因果関係を示すものではないため、両者の関連の背景にある要因については、交絡を調整した解析によるさらなる検討が必要である。");
 if (info.kind === "group" || info.kind === "binary" || info.kind === "group3" || info.kind === "categorical")
 parts.push("群間の背景因子の差や交絡の影響は本解析では調整されていないため、結果を介入や要因の効果として解釈する際には慎重さが求められる。");
 if (info.kind === "prepost") parts.push("対照群のない前後比較であるため、自然回復や時間経過の影響と介入の効果を分けて考えることはできない。");
-if (info.n && info.n < 30) parts.push("対象者数が"+info.n+"名と限られており、結果の一般化には注意が必要である。今後は対象を広げ、背景因子を調整したうえでの検証が望まれる。");
-else parts.push("今後は、対象を広げるとともに背景因子を調整した検証により、本研究の結果を裏付ける必要がある。");
-return parts.join("");
+parts.push("本研究にはいくつかの限界がある。");
+if (info.n && info.n < 30) parts.push("第一に、対象者数が"+info.n+"名と限られており、推定値の精度と結果の一般化可能性には注意が必要である。第二に、背景因子や交絡の影響を十分に調整できていないため、群間差のすべてを介入や要因そのものの効果とみなすことはできない。第三に、評価時期や追跡期間が限られる場合、効果の持続性については判断できない。");
+else parts.push("第一に、背景因子や交絡の影響を十分に調整できていないため、群間差のすべてを介入や要因そのものの効果とみなすことはできない。第二に、対象集団や実施環境が異なる場合には結果が変わる可能性があるため、一般化には注意が必要である。第三に、評価時期や追跡期間が限られる場合、効果の持続性については判断できない。");
+parts.push("今後は、対象者数を確保したうえで、事前に定めた主要評価項目と解析計画に基づき、背景因子を調整した多施設での検証を行うことが望まれる。あわせて、効果の持続性、対象者の主観的評価、実施に伴う負担や有害事象を含めて評価することで、臨床への適用可能性をより確かに判断できる。");
+return parts.join("\n\n");
 }
 /* 保存済み解析（統計解析画面の結果HTML）を、抄録・論文の文章に変換する。
    表をそのまま転記すると読めないため、群・n・平均±SD・検定結果を
@@ -10145,8 +10685,8 @@ return summarizeTable(tableTexts.length ? tableTexts[0] : dataText, brief);
 };
 }
 var psec = pasteText? splitSections(pasteText): {};
-/* 混合研究法のパート別入力（抄録のみ）。型の選択だけでも混合として組み立てる */
-var mx = isAbs? mixedCollect(): null;
+/* 混合研究法のパート別入力（抄録・論文共通）。型の選択だけでも混合として組み立てる */
+var mx = mixedCollect();
 var mxHas = !!(mx && (mx.type || mx.quantM.trim() || mx.quantR.trim() || mx.qualM.trim() || mx.qualR.trim() || mx.integText.trim()));
 /* 「自分で書く・編集する」の欄に既に書いた内容も材料として使う
 （書いたのに「まだ何も入っていません」とならないように） */
@@ -10180,7 +10720,7 @@ if (pd) dsn = { key: pd.key, label: pd.label, points: pd.points, guide: pd.guide
 }
 /* 混合研究法かどうか：混合パネルの型指定／デザインの混合選択／「作ってほしい内容」や資料からの混合判定、のいずれかで決める */
 var isMixed = false;
-if (isAbs){
+{
 var srcMixed = detectDesign([brief||"", pasteText||"", dataText||"", mx? [mx.quantM, mx.quantR, mx.qualM, mx.qualR, mx.integText].join("\n"): ""].join("\n"));
 var mxKey = "";
 if (mx && mx.type) mxKey = mx.type;
@@ -10243,7 +10783,7 @@ core: briefCore || (anP? anP.core: ""),
 question: [brief||"", an? (an.question||""): ""].join(" "),
 outcome: (anP && anP.outcome) || (earlyInfo && earlyInfo.main) || "",
 groups: (anP && anP.info && anP.info.groups) || (earlyInfo && earlyInfo.groups) || [],
-kind: (anP && anP.info && anP.info.kind) || (earlyInfo && earlyInfo.kind) || "",
+kind: (anP && anP.info && anP.info.kind) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
 diseaseText: pasteText || "" });
 }
 if (!intro) intro = pick(briefPurpose, anPurpose, sec.intro);
@@ -10256,7 +10796,7 @@ var coreI = briefCore || (anP? anP.core: "");
 intro = backgroundFromContext({ core:coreI, question:brief||"",
 outcome:(earlyInfo && earlyInfo.main) || (anP && anP.outcome) || "",
 groups:(earlyInfo && earlyInfo.groups) || [],
-kind:(earlyInfo && earlyInfo.kind) || "" });
+kind:(earlyInfo && earlyInfo.kind) || "", paper:isPaper });
 }
 /* 症例報告・質的研究・見出しなし文章では、材料にある語から目的文を作る */
 if (!intro && pasteText){
@@ -10269,7 +10809,7 @@ else if (mTher2 && mOut2)
 intro = "本研究では、"+mTher2[1]+"が"+mOut2[1]+"に及ぼす影響を明らかにすることを目的とした。";
 else if (briefCore)
 intro = backgroundFromContext({ core:briefCore, question:brief||" "+pasteText,
-outcome:(mOut2? mOut2[1]: ""), diseaseText:pasteText });
+outcome:(mOut2? mOut2[1]: ""), diseaseText:pasteText, paper:isPaper });
 }
 if (intro && !/(先行|知見|報告され|示され)/.test(intro))
 guideNotes.push("背景：やりたいことに沿って背景と目的を自動で組み立てました。先行研究の具体的な知見（著者・年・結果）は、実在する文献を確認して書き足してください。AI連携時は「AIで組み立てる」を押すと、実在する先行研究をWeb検索して背景・考察に引用します。");
@@ -10293,14 +10833,16 @@ if (!methods && dataText){
 var dm = [];
 var subjM = earlySummary.match(/対象は(\d+)名/);
 var nM = (earlyInfo && earlyInfo.n) || (subjM? subjM[1]: tableHeads(dataText).rows);
-dm.push("対象は"+nM+"名であった。");
+dm.push("解析対象は"+nM+"名であった。");
+if (earlyInfo && earlyInfo.groups && earlyInfo.groups.length>=2) dm.push("対象者を"+earlyInfo.groups.join("と")+"に分け、群間比較を行った。");
 if (earlyInfo && earlyInfo.main && earlyInfo.kind !== "descriptive")
 dm.push((earlyInfo.kind === "corr"? "評価項目は": "主要評価項目は")+earlyInfo.main+(earlyInfo.kind === "corr" && earlyInfo.main2? "と"+earlyInfo.main2: "")+"とした。");
 else if (earlyInfo && earlyInfo.heads && earlyInfo.heads.length){
 var evalHeads = earlyInfo.heads.filter(function(h){ return !/^(群|グループ|性別|年齢)$/.test(h); });
 if (evalHeads.length) dm.push("評価項目は"+evalHeads.join("、")+"とした。");
 }
-dm.push(earlyMethodNote? earlyMethodNote+"有意水準は5%未満とした。" : "統計解析を行い、有意水準は5%未満とした。");
+dm.push("連続変数は分布の偏りを確認したうえで、平均値±標準偏差または中央値［四分位範囲］で示した。欠測のある項目は項目ごとに除外して解析し、有効データ数を結果に示した。");
+dm.push(earlyMethodNote? earlyMethodNote+"効果の大きさは平均差または中央値の差、95%信頼区間、効果量で示し、有意水準は両側5%未満とした。" : "統計解析を行い、有意水準は両側5%未満とした。");
 methods = dm.join("");
 }
 if (!methods) methods = pick(sec.methods);
@@ -10335,7 +10877,7 @@ var miM = missing.indexOf("方法"); if (miM>=0 && (qM || lM || baseMethod)) mis
 /* 方法に不足する要素は本文にプレースホルダを入れず、案内欄で書き足しを促す */
 var mNowEl = $("#"+cfg.tab+"-methods");
 var mNow = mNowEl? mNowEl.value: "";
-if (mNow && /群間比較を行った/.test(mNow)) guideNotes.push("統計手法：集計済み表には検定名が書かれていないため、「方法」の「群間比較を行った」を実際の検定名（Welchのt検定・Mann-Whitney U検定など）に書き換えてください。");
+if (mNow && /群間比較を行った/.test(mNow) && !/(Welch|Mann-Whitney|t検定|U検定|カイ二乗|Fisher|Kruskal|分散分析|回帰)/.test(mNow)) guideNotes.push("統計手法：材料には検定名が書かれていないため、「方法」の「群間比較を行った」を実際の検定名（Welchのt検定・Mann-Whitney U検定など）に書き換えてください。");
 if (mNow && mNow!=="未記載"){
 if (!/(倫理|承認|同意|オプトアウト|ヘルシンキ)/.test(mNow)) guideNotes.push("倫理：倫理審査委員会の承認（承認番号）と、対象者からの同意の取得方法を「方法」に書き足してください。");
 if (/(検定|統計解析|有意)/.test(mNow) && !/(有意水準|5%未満|0\.05未満)/.test(mNow)) guideNotes.push("有意水準：「有意水準は両側5%未満とした」の1文を「方法」に書き足してください。");
@@ -10381,14 +10923,16 @@ var infoForConcl = (anP && anP.info && anP.info.kind !== "descriptive")? anP.inf
 var coreForConcl = briefCore || (anP? anP.core: "");
 if (isPaper){
 var disc = pick(psec.discussion);
+if (!disc && isMixed && mx && mx.integText.trim()) disc = "量的結果と質的結果を統合すると、"+mx.integText.trim().replace(/。+$/,"")+"。両パートの知見を合わせて解釈することで、数値で示された傾向の背景にある対象者の体験や文脈を理解できる。一方で、両パートの対象や測定時期の違いが統合結果の解釈に影響する可能性があり、統合の方法とその限界を明示する必要がある。";
 if (!disc && anP && anP.discussion) disc = anP.discussion;
 if (!disc && earlyInfo) disc = discussionFromInfo(earlyInfo, coreForConcl);
 if (!disc) disc = pick(sec.discussion);
 if (disc){
 guideNotes.push("考察：先行研究との比較（一致・不一致とその理由）と、この結果が臨床・実践にどう活かせるかを書き足してください。引用する文献は引用文献スロットで選んだものだけを使ってください。");
+guideNotes.push("利益相反・資金提供：結論の後に、開示すべき利益相反と研究資金の有無を実際の状況どおりに書き足してください（材料にないため本文には入れていません）。謝辞がある場合もあわせて記載してください。");
 $("#"+cfg.tab+"-discussion").value = disc; used.push("考察");
 } else missing.push("考察");
-var conclP = pick(psec.conclusion, anConcl, conclusionFromInfo(infoForConcl, coreForConcl), sec.conclusion);
+var conclP = isMixed? pick(psec.conclusion, mx.integText.trim(), anConcl, conclusionFromInfo(infoForConcl, coreForConcl), sec.conclusion) : pick(psec.conclusion, anConcl, conclusionFromInfo(infoForConcl, coreForConcl), sec.conclusion);
 if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
 else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
 } else {
@@ -10421,12 +10965,56 @@ cfg.sections.forEach(function(s){
 var ta = $("#"+cfg.tab+"-"+s.key);
 if (ta && !ta.value.trim()) ta.value = "未記載";
 });
-/* 抄録：「作ってほしい内容」に「○○字」とあれば、全体の目標文字数として反映する */
+/* 「作ってほしい内容」に「○○字」とあれば、全体の目標文字数として反映する（抄録・論文共通） */
 var briefNote = "";
-if (isAbs && brief){
+if (brief){
 var bm = brief.match(/(\d{2,4})\s*字/);
 if (bm && cfg.targets){ $("#"+cfg.tab+"TgtTotal").value = bm[1]; briefNote = "指定内容にあった全体の目標文字数（"+bm[1]+"字）を目標欄に反映しました。"; }
 }
+/* 目標文字数を超えた場合は、数値・目的・主要結果を落とさずに、
+   背景の中ほど・方法の補足・群別基本属性など優先度の低い文から
+   文単位で圧縮する（文の途中では切らない）。 */
+(function condenseToTarget(){
+var tgtEl = $("#"+cfg.tab+"TgtTotal");
+var tgt = tgtEl? parseInt(tgtEl.value,10): 0;
+if (!tgt || tgt<200) return;
+function totalChars(){
+return cfg.sections.reduce(function(sum,sec){
+var ta = $("#"+cfg.tab+"-"+sec.key);
+return sum + (ta? ta.value.replace(/\s/g,"").length: 0);
+},0);
+}
+if (totalChars()<=tgt) return;
+function sentsOf(v){ return (String(v||"").match(/[^。]+。|[^。]+$/g)||[]).map(function(x){ return x.trim(); }).filter(Boolean); }
+var dropRules = [
+{ key:"intro", test:function(sent,i,all){ return i>0 && i<all.length-1; } },
+{ key:"methods", test:function(sent){ return /分布の偏りを確認|欠測のある項目|効果の大きさは平均差/.test(sent); } },
+{ key:"results", test:function(sent){ return /^群別の基本属性は/.test(sent); } },
+{ key:"discussion", test:function(sent){ return /p値が示すのは|群間の背景因子の差や交絡の影響は本解析では調整されていない/.test(sent); } },
+{ key:"intro", test:function(sent,i,all){ return i===0 && all.length>1; } },
+{ key:"conclusion", test:function(sent,i){ return i>0; } },
+{ key:"methods", test:function(sent){ return /連続変数は|欠測|効果の大きさは/.test(sent); } }
+];
+var removed = 0;
+dropRules.forEach(function(rule){
+if (totalChars()<=tgt) return;
+var ta = $("#"+cfg.tab+"-"+rule.key);
+if (!ta || ta.value==="未記載") return;
+var all = sentsOf(ta.value);
+var kept = [];
+all.forEach(function(sent,i){
+if (!rule.test(sent,i,all)){ kept.push(sent); return; }
+if (/有意水準は両側5%未満とした/.test(sent) && !all.some(function(x){ return x!==sent && /有意水準/.test(x); }))
+kept.push("有意水準は両側5%未満とした。");
+});
+if (kept.length && kept.length<all.length){
+removed += all.length-kept.length;
+ta.value = kept.join("");
+}
+});
+if (removed) briefNote += "目標文字数に収めるため、数値と主要な結論を残して優先度の低い文を"+removed+"文圧縮しました（現在"+totalChars()+"字）。";
+if (totalChars()>tgt) briefNote += "それでも目標を"+(totalChars()-tgt)+"字超えています。数値を落とさないため自動ではこれ以上削っていません。背景・方法の文を手で短くしてください。";
+})();
 counts();
 var refHtml = "";
 if (isPaper){
@@ -10434,7 +11022,7 @@ refHtml = '<h3>参考文献（引用文献スロットで選択）</h3>' + (auto
 }
 /* 集計要約文の数値は表データから端末内で計算したものなので、数値チェックの
    照合元にも含める（資料にない数値を創作したわけではないため） */
-var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)+"\n"+(an.summaryText||"")+"\n"+(an.facts? JSON.stringify(an.facts): "")): "", Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"), brief||"", pasteText||"", dataText||"", tableSummary||"", (isAbs && mx)? [mx.quantM, mx.quantR, mx.qualM, mx.qualR, mx.integText].join("\n"): "", (isMixed && typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.join("\n"): ""].join("\n");
+var srcAllText = [plan? Object.keys(pv).map(function(k){ return pv[k]; }).join("\n"): "", an? ((an.question||"")+"\n"+stripHtml(an.html)+"\n"+(an.summaryText||"")+"\n"+(an.facts? JSON.stringify(an.facts): "")): "", Object.keys(sec).map(function(k){ return sec[k]; }).join("\n"), brief||"", pasteText||"", dataText||"", tableSummary||"", mx? [mx.quantM, mx.quantR, mx.qualM, mx.qualR, mx.integText].join("\n"): "", (isMixed && typeof qualDocs!=="undefined" && Array.isArray(qualDocs))? qualDocs.join("\n"): ""].join("\n");
 var filledAllText = cfg.sections.map(function(s){ var ta2 = $("#"+cfg.tab+"-"+s.key); return ta2? ta2.value: ""; }).join("\n");
 var verifyHtml = verifyNumbersHtml(srcAllText, filledAllText, "組み立てた文章");
 var designHtml = dsn? '<div class="card"><h3 style="margin-top:0">研究デザイン：'+esc(dsn.label)+'</h3><p class="small">'+(dsn.how==="auto"? "資料・入力内容から自動判定しました"+(dsn.reason? "（根拠："+esc(dsn.reason)+"）": "")+"。違う場合は、上の「研究デザイン」で「手動で選ぶ」に切り替えて選び直し、もう一度組み立ててください。": dsn.how==="plan"? "研究計画書の「研究デザイン」の記載に合わせました。": dsn.how==="mixed-field"? "「混合研究法で作成する場合」の欄で選んだ型に合わせました。": "上の「研究デザイン」で手動で選んだデザインです。")+'<br>このデザインで書くときの確認ポイント（教科書より）：'+esc(dsn.points)+(dsn.guide? '<br>報告ガイドラインの候補：'+esc(dsn.guide): '')+'</p></div>'
@@ -10444,7 +11032,7 @@ var mixedHtml = isMixed? '<div class="card"><h3 style="margin-top:0">混合研�
 var acDraft = { title: $("#"+cfg.tab+"Title").value, sections: {}, isPaper: isPaper,
 designKey: dsn? dsn.key: "", designLabel: dsn? dsn.label: "", guide: dsn? (dsn.guide||""): "",
 refsCount: isPaper? autoRefs.length: undefined,
-totalTarget: isAbs? (parseInt(($("#"+cfg.tab+"TgtTotal")||{}).value, 10) || 0): 0 };
+totalTarget: (parseInt(($("#"+cfg.tab+"TgtTotal")||{}).value, 10) || 0) };
 cfg.sections.forEach(function(s){ var taA = $("#"+cfg.tab+"-"+s.key); acDraft.sections[s.key] = taA? taA.value: ""; });
 var acHtml = "";
 try { acHtml = acceptanceHtml(acDraft, true); } catch(eAc) { acHtml = ""; }
@@ -10479,7 +11067,7 @@ refreshSel();
 if (list().length) load(list()[0].id); else load(null);
 }
 function renderPaper(){
-draftEditor({ tab:"paper", storeKey:"drafts", heading:"論文作成", targets:false, autoKind:"paper",
+draftEditor({ tab:"paper", storeKey:"drafts", heading:"論文作成", targets:true, autoKind:"paper",
 sections:[ {key:"intro",label:"背景・目的"}, {key:"methods",label:"方法"}, {key:"results",label:"結果"}, {key:"discussion",label:"考察"}, {key:"conclusion",label:"結論"}]});
 }
 function renderAbstract(){
@@ -10847,6 +11435,10 @@ function detectPlus(text){
   var callKinds = [];
   [["患者"],["対象者"],["被験者"],["症例"]].forEach(function(k){ var c = text.split(k[0]).length-1; if (c>0) callKinds.push(k[0]+" "+c+"回"); });
   if (callKinds.length>=2) addIssue("内容", "対象の呼び方の混在", -1, callKinds.join("／"), "研究対象の呼び方が混在しています（"+callKinds.join("、")+"）。同じ対象を違う言葉で呼ぶと、別の集団と誤解されます。", "最も多い呼び方に統一し、初出で「対象者（以下、患者）」のように定義してから使います。", "");
+  /* 内容：証明・確実などの言い過ぎ（デザインを問わず査読で指摘される） */
+  scanAll(text, /(証明された|証明できた|確実に有効|必ず改善|明らかに有効)/g, function(m){
+    addIssue("内容", "結論の言い過ぎ", m.index, m[0], "「"+m[0]+"」は、単一の研究結果に対する表現として強すぎます。標本のばらつきと限界があるため、学術誌では結果の範囲内での慎重な表現が求められます。", "「〜であることが示唆された」「本研究の対象では〜と関連していた」のように、対象と条件を限定した表現に言い換えます。", "例：「改善させることが証明された」→「本研究の対象では、改善と関連していた」");
+  });
   /* 内容：観察研究での因果表現 */
   if (/(横断研究|観察研究|相関研究|症例対照研究|ケースシリーズ)/.test(text)){
     var causalDone = false;
@@ -13333,10 +13925,10 @@ function ovPlanning(body){
   });
 }
 
-/* ---- サンプルサイズ計算（2群の平均値比較・正規近似） ---- */
+/* ---- サンプルサイズ計算（2群の平均値比較・t分布反復） ---- */
 function ovSampleSize(body){
   body.innerHTML =
-  '<p class="small">2群の平均値比較（両側検定・正規近似）で、1群あたりの必要症例数を計算します。「統計（量的）」画面のサンプルサイズ計算と同じ計算です。</p>' +
+  '<p class="small">2群の平均値比較（両側検定・t分布で反復計算）で、1群あたりの必要症例数を計算します。「統計（量的）」画面のサンプルサイズ計算と同じ計算です。</p>' +
   '<div class="row"><div><label for="ovDiff">想定する群間差</label><input type="number" id="ovDiff" step="any" value="5"></div>' +
   '<div><label for="ovSd">共通の標準偏差</label><input type="number" id="ovSd" step="any" value="10"></div>' +
   '<div><label for="ovAlpha">有意水準 α</label><input type="number" id="ovAlpha" step="any" value="0.05"></div>' +
@@ -13347,10 +13939,9 @@ function ovSampleSize(body){
     var alpha = parseFloat($("#ovAlpha").value), power = parseFloat($("#ovPower").value);
     var out = $("#ovSsOut");
     if (!(diff>0) || !(sd>0) || !(alpha>0&&alpha<1) || !(power>0&&power<1)){ out.innerHTML = '<div class="notice warnbox">入力値を確認してください。</div>'; return; }
-    var za = normInv(1-alpha/2), zb = normInv(power);
-    var n = Math.ceil(2 * Math.pow((za+zb)*sd/diff, 2));
+    var n = sampleSizeN(diff, sd, alpha, power);
     out.innerHTML = '<div class="card"><p>効果量 d = '+fmt(diff/sd,3)+' のとき、<b>1群あたり '+n+' 例</b>（合計 '+(n*2)+' 例）が必要です。</p>' +
-      '<p class="small">脱落を見込む場合は、必要症例数 ÷（1 − 脱落率）で割り増してください。正規近似による概算です。</p></div>';
+      '<p class="small">脱落を見込む場合は、必要症例数 ÷（1 − 脱落率）で割り増してください。t分布の分位点で反復計算した値です（等分散・両側検定を前提）。</p></div>';
   });
 }
 
@@ -13497,7 +14088,7 @@ function ovOutcomes(body){
   '<div id="ocOut"></div><div id="ocAiSlot"></div>';
   var lastResult = null;
   function sentencesOf(text){
-    return String(text || "").replace(/\s+/g, " ").split(/(?<=。)/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220; });
+    return (String(text || "").replace(/\s+/g, " ").match(/[^。]+。|[^。]+$/g)||[]).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220; });
   }
   function extractInfo(matches, terms){
     var info = { meaning: [], range: [], interp: [], mcid: [] };
@@ -14396,14 +14987,19 @@ function ovRecords(body){
     var f = this.files[0]; if (!f) return;
     var r = new FileReader();
     r.onload = function(){
+      var beforeData = store.data;
       try {
         var j = JSON.parse(String(r.result));
-        if (!j.data || !j.data.drafts) throw new Error("bad");
+        if (!j || typeof j!=="object" || !j.data || typeof j.data!=="object" || !Array.isArray(j.data.drafts)) throw new Error("bad");
         store.data = j.data;
         ensureData();
         store.save(); applySettings();
         $("#bkMsg").innerHTML = '<div class="notice">バックアップを復元しました。各画面を開き直すと内容が反映されます。</div>';
-      } catch(e){ $("#bkMsg").innerHTML = '<div class="notice warnbox">復元できませんでした。バックアップJSONファイルか確認してください。</div>'; }
+      } catch(e){
+        store.data = beforeData;
+        try { ensureData(); } catch(e2){}
+        $("#bkMsg").innerHTML = '<div class="notice warnbox">復元できませんでした。バックアップJSONファイルか確認してください。現在のデータは変更していません。</div>';
+      }
     };
     r.readAsText(f);
   });
@@ -14508,7 +15104,7 @@ function(j){ var ch = j.choices && j.choices[0]; return ch && ch.message? (ch.me
 if (c.provider==="anthropic"){
 return aiFetchJson("https://api.anthropic.com/v1/messages", { method: "POST",
 headers: { "Content-Type": "application/json", "x-api-key": c.key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"},
-body: JSON.stringify({ model: model, max_tokens: 3000, temperature: 0.2, system: system, messages: [{ role: "user", content: user}]})},
+body: JSON.stringify({ model: model, max_tokens: 8000, temperature: 0.2, system: system, messages: [{ role: "user", content: user}]})},
 function(j){ if (!j.content) return ""; return j.content.filter(function(b){ return b.type==="text";}).map(function(b){ return b.text || "";}).join("");});
 }
 return aiFetchJson("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", { method: "POST",
@@ -14768,9 +15364,9 @@ if (sumAi && sumAi.text) aiTableSummary += (aiTableSummary? "\n": "") + sumAi.te
 }
 });
 }
-/* 混合研究法のパート別入力（抄録のみ）もAIの材料に含める */
+/* 混合研究法のパート別入力（抄録・論文共通）もAIの材料に含める */
 var mxAiText = "";
-if (!isPaper){
+{
 var mxAiParts = [];
 [["MixedQuantM","量的パートの方法"],["MixedQuantR","量的パートの結果"],["MixedQualM","質的パートの方法"],["MixedQualR","質的パートの結果"],["MixedIntegText","統合結果"]].forEach(function(pr){
 var e = document.getElementById(tab + pr[0]);
@@ -14812,7 +15408,7 @@ var source = parts.join("\n\n");
    「作れなかった」とならないようにするため。 */
 if (briefPre && briefPre.value.trim()) source += "\n" + briefPre.value.trim();
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。まず最初の行に「タイトル：」に続けて、資料と指定内容から考えたタイトルを1行で書いてください（タイトルにも、資料にない数値・事実は入れないでください）。その後に、各項目を見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、本文を続けてください。資料にない項目は「未記載」や〔 〕のプレースホルダを本文に入れず、書ける範囲で文章にしてください。表データについては、資料中の【端末内で集計した結果】の数値（対象者数・平均±標準偏差・p値など）をそのまま使い、自分で平均やp値を計算しないでください。結論は、集計結果の方向と有意性に基づいて目的に答える文章にしてください。数値は資料の表記のまま使ってください。\n" +
-"作成の水準（学術誌・学会で採択される原稿の基準に合わせること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「やりたいこと」に沿って、対象集団の課題・評価項目の位置づけ・まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。\n\n" + source.slice(0, 12000);
+"作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「やりたいこと」に沿って、対象集団の課題・評価項目の位置づけ・まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→先行知見と未解決点→本研究の必要性→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示し、副次評価項目と有意でなかった結果も省略しない。結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序・臨床的意義→限界（対象・交絡・測定・一般化）→今後の課題」の順にし、結果の単なる繰り返しにしない。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では、指定された文字数がある場合はその範囲に収め、背景を圧縮しても方法・結果の数値・結論の答えは削らない。") + "\n\n" + source.slice(0, 16000);
 {
 var briefEl = document.getElementById(tab + "Brief");
 var briefTx = briefEl? briefEl.value.trim(): "";
@@ -14822,8 +15418,7 @@ var dsnAi = (typeof designResolve==="function")? designResolve(tab): null;
 if (dsnAi) user = "研究デザイン：「" + dsnAi.label + "」（" + (dsnAi.how==="auto"? "自動判定": "手動選択") + "）。このデザインの分類と用語に沿って作成してください。\n\n" + user;
 if (dsnAi && dsnAi.key && dsnAi.key.indexOf("mixed")===0) user = "この研究は混合研究法です。「方法」には【量的パート】【質的パート】【統合の方法】を分けて書き、「結果」には【量的結果】【質的結果】【統合結果】の小見出しで分けて書いてください。「結論」には、両パートを統合して初めて言えること（メタ推論）を書いてください。片方のパートの資料しかない項目は、そのパートだけ「未記載」としてください。\n\n" + user;
 var priorText = "", priorNote = "";
-function runCompose(){
-aiRunInto(out, { system: AI_SYS, user: user, source: source, guardRetry: true, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
+function finalizeCompose(txt, revisedNote){
 /* 引用の検証：DOI・URL・引用年が、検索で確認した先行研究リストに
 ないものは創作の可能性があるため確定せず、ルール処理へ切り替える */
 var foreignCite = [];
@@ -14872,7 +15467,7 @@ var p = splitSections(txt);
 var filled = [];
 [["intro", "背景・目的"], ["methods", "方法"], ["results", "結果"], ["discussion", "考察"], ["conclusion", "結論"]].forEach(function(pr){
 var ta = document.getElementById(tab + "-" + pr[0]);
-if (ta && p[pr[0]]){ ta.value = p[pr[0]]; filled.push(pr[1]);}
+if (ta){ ta.value = p[pr[0]] || "未記載"; if (p[pr[0]]) filled.push(pr[1]);}
 });
 if (!filled.length){ out.innerHTML = '<div class="notice warnbox">AIの応答を見出しごとに振り分けられませんでした。全文をそのまま表示します。</div><label>AIの生成文</label><textarea rows="10">' + esc(txt) + '</textarea>'; return;}
 var acAi = "";
@@ -14892,18 +15487,36 @@ var link = (l.match(/https?:\/\/[^\s）)、。]+/) || [])[0] ||
 return '<li>' + esc(l) + (link? ' <a href="' + esc(link) + '" target="_blank" rel="noopener">原文を開く</a>': "") + '</li>';
 }).join("") + '</ul><p class="small">提出前に、リンク先で書誌情報と内容が一致するか必ず確認してください。</p></div>';
 }
-if (isPaper && p.refs){
+if (p.refs){
 var conclEl = document.getElementById(tab + "-conclusion");
-if (conclEl && conclEl.value.indexOf("") < 0)
+if (conclEl && conclEl.value.indexOf(p.refs.slice(0, 40)) < 0)
 conclEl.value = conclEl.value + "\n\n\n" + p.refs;
 }
 out.innerHTML = '<div class="notice">AIで組み立て、各欄に反映しました（' + filled.map(esc).join("、") + '）。' + titleNote +
-'数値チェック済み：生成文の数値はすべて資料・先行研究リストに存在する数値です。' + esc(priorNote) +
+'数値チェック済み：生成文の数値はすべて資料・先行研究リストに存在する数値です。' + esc(revisedNote || "") + esc(priorNote) +
 'タイトルと本文の画面へ移動します。</div>' + refsHtml + acAi;
 if (typeof DRAFT_REFRESH!=="undefined" && DRAFT_REFRESH[tab]) DRAFT_REFRESH[tab]();
 if (typeof flowGo === "function") flowGo(tab, "manual", "✓ AIで組み立てました。下のプレビューで全文を確認できます。内容を確認・編集して「保存する」を押してください。");
 var pvEl = document.getElementById(tab + "Preview");
 if (pvEl && typeof showResult==="function") showResult(pvEl);
+}
+function runCompose(){
+aiRunInto(out, { system: AI_SYS, user: user, source: source, guardRetry: true, fallback: function(){ var b = document.getElementById(tab + "AutoRun"); if (b) b.click(); }, onPass: function(txt){
+/* 第2段階：初稿を査読者の観点で自己点検し、推敲した最終稿を確定する。
+推敲稿が数値ガードや見出し振り分けを通らなければ初稿をそのまま使う。 */
+out.innerHTML = '<p class="small">初稿ができました。査読の観点で自己点検し、文章を推敲しています…</p>';
+var reviseUser = "次は" + (isPaper? "論文": "学会抄録") + "の初稿です。学術誌の査読に耐える完成度まで推敲し、推敲後の全文だけを同じ形式（最初の行に「タイトル：」、続けて見出し「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」" + (priorText? "「参考文献」": "") + "だけの行）で出力してください。\n"
++ "推敲の観点：(1)背景は臨床的課題→先行知見と未解決点→必要性→目的の順に論理が積み上がっているか。(2)方法は再現できる順序で、デザイン・対象・評価項目・統計・有意水準・倫理（材料にある範囲）が漏れていないか。(3)結果は主要評価項目から実測値・平均差・95%信頼区間・効果量・p値の順に示され、解釈が混ざっていないか。有意でなかった結果を省いていないか。(4)" + (isPaper? "考察は主要知見→先行研究との比較→臨床的意義→限界→今後の課題の順で、結果の繰り返しになっていないか。": "結論は目的への答えになっているか。") + "(5)一文一義、主語と述語の対応、文体の統一、推量表現の多用や同じ文末の連続、冗長さがないか。(6)略語の初出定義、小数桁・単位・群名の表記が統一されているか。(7)観察研究で因果を断定していないか、結論が結果の範囲を超えていないか。\n"
++ "厳守事項：数値・統計量・固有名詞・引用は初稿と資料にある表記のまま一字も変えず、新しい数値・事実・文献を足さない。材料にない倫理承認・期間・施設・ソフト名・利益相反を作らない。不足要素は作らず、書ける範囲を具体化する。\n\n\n" + txt + "\n\n\n" + source.slice(0, 12000);
+aiCall(AI_SYS, reviseUser).then(function(txt2){
+var ok2 = txt2 &&!foreignNumbers(source, txt2).length;
+if (ok2){
+var p2 = splitSections(txt2.replace(/^\s*タイトル[:：].*$/m, ""));
+ok2 =!!(p2.intro && p2.methods && p2.results && p2.conclusion && (!isPaper || p2.discussion));
+}
+if (ok2) finalizeCompose(txt2, "初稿を査読観点で自己点検し、推敲した最終稿を反映しました。");
+else finalizeCompose(txt, "推敲稿が数値・構成のチェックを通らなかったため、初稿を反映しました。");
+}).catch(function(){ finalizeCompose(txt, "推敲に失敗したため、初稿を反映しました。");});
 }});
 }
 /* 第1段階：実在する先行研究をWeb検索する。DOIまたはURLで確認できた
@@ -15096,7 +15709,7 @@ var out = $("#ocAiOut");
 var r = getResult();
 if (!r || !r.matches.length){ out.innerHTML = '<div class="notice warnbox">先に「ライブラリで引く」で指標を検索してください。</div>'; return;}
 var source = r.matches.slice(0, 8).map(function(m){
-var ss = String(m.text || "").replace(/\s+/g, " ").split(/(?<=。)/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220 && ((r.terms || []).some(function(t){ return s.toLowerCase().indexOf(String(t).toLowerCase()) >= 0; }) || /MCID|MDC|最小臨床重要差|カットオフ/.test(s)); });
+var ss = (String(m.text || "").replace(/\s+/g, " ").match(/[^。]+。|[^。]+$/g)||[]).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220 && ((r.terms || []).some(function(t){ return s.toLowerCase().indexOf(String(t).toLowerCase()) >= 0; }) || /MCID|MDC|最小臨床重要差|カットオフ/.test(s)); });
 return ss.slice(0, 6).join("");
 }).join("\n\n");
 var user = "以下は「" + r.q + "」で検索して集めた抜粋です。この評価指標について、(1)意味・何を測るか、(2)スコア範囲・構成、(3)解釈、(4)MCID・変化の解釈 を、テキストに書かれている範囲でのみ抽出してください。テキストに記載がない項目は「記載なし」と書いてください。テキストにない数値を創作してはいけません。\n\n" + source.slice(0, 14000);
