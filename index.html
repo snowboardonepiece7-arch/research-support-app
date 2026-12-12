@@ -1925,8 +1925,10 @@ function isMissingCell(c){
   if (/^#.*!$/.test(t) || /^err[:：]/.test(t)) return true; /* Excelのエラー値 */
   if (/^(na|n\/a|n\.a\.?|nan|null|none|-|--|---|—|–|―|\.+|…|‥|\/|\?|\*|※)$/.test(t)) return true;
   /* 「欠測（中止）」「対象外（死亡）」のような理由付きの欠測も含める。
-     「なし」「無」「×」は有無の正規の水準なので欠測にはしない。 */
-  if (/^(欠測|欠損|欠測値|欠損値|未測定|未実施|未入力|未記入|未登録|記録なし|記載なし|データなし|測定なし|評価なし|空欄|ブランク|不明|不明瞭|判定不能|測定不能|評価不能|実施不能|中止|脱落|対象外|該当なし|適応外|エラー|除外|不参加|辞退)([（(].*[）)])?$/.test(t)) return true;
+     「なし」「無」「×」「未実施」「不参加」は有無・実施の正規の水準
+     （実施有無の群分け）なので欠測にはしない。数値列では数値化できないため
+     そのまま欠測として扱われる。 */
+  if (/^(欠測|欠損|欠測値|欠損値|未測定|未入力|未記入|未登録|記録なし|記載なし|データなし|測定なし|評価なし|空欄|ブランク|不明|不明瞭|判定不能|測定不能|評価不能|中止|脱落|対象外|該当なし|適応外|エラー|除外|辞退)([（(].*[）)])?$/.test(t)) return true;
   if (/^(欠測|未測定|中止|脱落|対象外|不明)のため/.test(t)) return true;
   return false;
 }
@@ -4905,6 +4907,82 @@ function pairDiffSkew(aIdx, bIdx){
   var t = 0; d.forEach(function(x){ t += Math.pow((x-m)/s, 3); });
   return t * d.length / ((d.length-1)*(d.length-2));
 }
+/* ===== 変数の役割判定（指定が曖昧でも、やってほしい解析を当てるための土台） =====
+   列名・水準・値の形から「群（介入・曝露）」「主要評価項目」「ベースライン」
+   「基本属性」「下位項目」を判定する。合計点は下位項目より、後時点は前時点より、
+   実施有無・介入群などの群らしい列は疾患・性別より優先する。
+   教科書の考え方（主要評価項目を事前に定める、Table 1で背景を示す、
+   交絡を調整する）に沿い、指定がない場合の既定を決めるために使う。 */
+function qIsBinaryCol(i){
+  if (!qdata || qdata.types[i]!=="num") return false;
+  var has0=false, has1=false;
+  for (var ri=0; ri<qdata.rows.length; ri++){
+    var v=qdata.toNum(qdata.rows[ri][i]);
+    if (v===null) continue;
+    if (v===0) has0=true; else if (v===1) has1=true; else return false;
+  }
+  return has0 && has1;
+}
+function qIsItemCol(h){
+  return /(項目\s*\d+|下位項目|サブスケール|item\s*\d+|_item|Q\d+$)/i.test(String(h||""));
+}
+function qOutcomeScore(h, i){
+  var t=String(h||""), sc=0;
+  if (/(合計|総得点|総点|total)/i.test(t)) sc+=60;
+  if (/(介入後|治療後|終了時|退院時|事後|post)/i.test(t)) sc+=35;
+  if (/(FIM|Barthel|バーセル|歩行速度|歩行自立|自宅退院|退院先|在院日数|入院日数|BBS|Berg|MMSE|HDS|MoCA|握力|QOL|VAS|NRS|FOIS|ADL|IADL|FMA|Brunnstrom|BRS|復職|社会参加|嚥下|栄養|疼痛|関節可動域|ROM|筋力|バランス|認知機能|抑うつ|転倒)/i.test(t)) sc+=30;
+  if (/(自宅退院|歩行自立)/.test(t)) sc+=20;
+  if (/転倒/.test(t)) sc-=10; /* 有害事象は、指定がなければ主要評価項目より後 */
+  if (qIsItemCol(t)) sc-=70;
+  if (/(年齢|age|身長|height|体重|weight|bmi)/i.test(t)) sc-=90;
+  if (/(介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(t)) sc-=45;
+  if (/(変化量|改善量|差分)/.test(t)) sc-=15;
+  if (/(除外|脱落|対象外|備考|メモ|フラグ|解析対象|施設|担当|病棟)/.test(t)) sc-=90;
+  if (i!=null && qIsBinaryCol(i) && /(自宅退院|歩行自立|転倒|復職|自立|達成|有無)/.test(t)) sc+=15;
+  return sc;
+}
+function qGroupScore(h, i){
+  var t=String(h||""), sc=0;
+  var lv=(qdata && i!=null)? colLevelsCounts(qdata.rows,i).levels : [];
+  if (lv.length<2 || lv.length>8) return -999;
+  if (/(群|グループ|割付|割り付け|介入|対照|治療|実施|訓練|プログラム|曝露|有無|方法|条件)/.test(t)) sc+=55;
+  var lvText=lv.join(" ");
+  if (/(介入群|対照群|通常群|比較群|実施|未実施|あり|なし|有|無|通常訓練|新規|従来)/.test(lvText)) sc+=30;
+  if (lv.length===2) sc+=12; else if (lv.length===3) sc+=6;
+  if (/(性別|sex|gender|疾患|診断|病名|障害名|施設|病棟|担当|時点|時期|測定時点)/i.test(t)) sc-=90;
+  if (/(改善度|自立度|重症度|満足度|結果|転帰|退院先)/.test(t)) sc-=60; /* 結果変数を群と取り違えない */
+  return sc;
+}
+function qBestOutcomeIdx(numIdx, question){
+  if (!numIdx.length) return 0;
+  var q=question||"";
+  return numIdx.slice().sort(function(a,b){
+    var sa=qOutcomeScore(qdata.headers[a],a)+(q && q.indexOf(qdata.headers[a])>=0? 120:0);
+    var sb=qOutcomeScore(qdata.headers[b],b)+(q && q.indexOf(qdata.headers[b])>=0? 120:0);
+    return sb-sa || a-b;
+  })[0];
+}
+function qBestGroupIdx(catIdx){
+  var cand=catIdx.filter(function(i){
+    var lv=colLevelsCounts(qdata.rows,i).levels.length;
+    return lv>=2 && lv<=8;
+  });
+  if (!cand.length) return catIdx.length? catIdx[0]: 0;
+  return cand.slice().sort(function(a,b){
+    return qGroupScore(qdata.headers[b],b)-qGroupScore(qdata.headers[a],a) || a-b;
+  })[0];
+}
+/* 前／後の列が同じ評価項目のペアかどうか（入院時FIMと退院時FIMなど） */
+function qPairBase(h){
+  return String(h||"").replace(/^(介入前|介入後|治療前|治療後|入院時|退院時|開始時|終了時|ベースライン|事前|事後|pre|post)[_\s]*/i,"")
+    .replace(/(合計|総得点|総点)$/,"").trim();
+}
+function qIsPrePostPair(preH, postH){
+  var a=qPairBase(preH), b=qPairBase(postH);
+  if (!a || !b) return false;
+  return a===b || a.indexOf(b)>=0 || b.indexOf(a)>=0 ||
+    (/FIM/i.test(a) && /FIM/i.test(b)) || (/Barthel|バーセル/i.test(a) && /Barthel|バーセル/i.test(b));
+}
 function autoSelect(question){
   var q = question || "";
   /* 「記述統計から正規性の確認、群間比較、重回帰分析まで全部やってほしい」
@@ -4934,17 +5012,9 @@ function autoSelect(question){
   /* 群変数の候補：群らしい見出しを最優先し、次に水準数が少ないカテゴリ列。
      性別や時点を群と取り違えない。 */
   function groupPick(){
-    var named = catIdx.filter(function(i){ return headerHit(H[i]) && isGroupHeader(H[i]); });
-    if (named.length) return named[0];
-    var byHeader = catIdx.filter(function(i){ return isGroupHeader(H[i]) && levelsOfCol(i).length>=2; });
-    if (byHeader.length) return byHeader[0];
-    var cand = catIdx.filter(function(i){
-      var lv = levelsOfCol(i).length;
-      return lv>=2 && lv<=6 && !/(性別|sex|gender|時点|時期)/i.test(H[i]);
-    });
-    if (cand.length) return cand[0];
-    var any = catIdx.filter(function(i){ var lv = levelsOfCol(i).length; return lv>=2 && lv<=6; });
-    return any.length ? any[0] : (catIdx[0]!=null ? catIdx[0] : 0);
+    var named = catIdx.filter(function(i){ return headerHit(H[i]) && qGroupScore(H[i],i)>0; });
+    if (named.length) return named.sort(function(a,b){ return qGroupScore(H[b],b)-qGroupScore(H[a],a); })[0];
+    return qBestGroupIdx(catIdx);
   }
   /* 主要な数値列の既定：質問で指定された列、なければ介入後・退院時などの
      後時点の列、それもなければ年齢・身長などの基本属性を除いた最後の列。
@@ -4954,13 +5024,7 @@ function autoSelect(question){
   function isPostHeader(h){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(String(h||"")); }
   function defaultOutcome(){
     if (!numIdx.length) return 0;
-    var post = numIdx.filter(function(i){ return isPostHeader(H[i]); });
-    if (post.length) return post[post.length-1];
-    var nonDemo = numIdx.filter(function(i){ return !isDemoHeader(H[i]) && !isPreHeader(H[i]); });
-    if (nonDemo.length) return nonDemo[nonDemo.length-1];
-    var nonDemo2 = numIdx.filter(function(i){ return !isDemoHeader(H[i]); });
-    if (nonDemo2.length) return nonDemo2[nonDemo2.length-1];
-    return numIdx[numIdx.length-1];
+    return qBestOutcomeIdx(numIdx, q);
   }
   var why = [];
   var qLow = q.toLowerCase();
@@ -5063,11 +5127,17 @@ function autoSelect(question){
   /* 変化量の群間比較（横持ち：介入前・介入後の列がある場合） */
   var preC = numIdx.filter(function(i){ return isPreHeader(H[i]); });
   var postC = numIdx.filter(function(i){ return isPostHeader(H[i]); });
-  if (/変化量|改善量|変化の大きさ|前後の変化/.test(q) && groupIntent && preC.length && postC.length){
+  var vagueQ = !q.trim() || /全部|一括|すべて|全て|群間比較|差の検定|効果|有効/.test(q);
+  var explicitPost = postC.some(function(i){ return q.indexOf(H[i])>=0; }) && /差|比較/.test(q) && !/変化|効果|有効|改善/.test(q);
+  if (preC.length && postC.length && qIsPrePostPair(H[preC[0]], H[postC[0]]) &&
+      (/変化量|改善量|変化の大きさ|前後の変化/.test(q) || (vagueQ && !explicitPost)) &&
+      (groupIntent || /変化量|改善量/.test(q) || vagueQ)){
     var Gc = groupPick();
     if (levelsOfCol(Gc).length===2){
       var dskC = pairDiffSkew(preC[0], postC[0]);
-      why.push("質問に「変化量の群間比較」の意図が読み取れるため、「"+H[postC[0]]+"−"+H[preC[0]]+"」を対象者ごとに求めて群間で比較する");
+      why.push(/変化量|改善量|変化の大きさ|前後の変化/.test(q)
+        ? "質問に「変化量の群間比較」の意図が読み取れるため、「"+H[postC[0]]+"−"+H[preC[0]]+"」を対象者ごとに求めて群間で比較する"
+        : "自動判定：「"+H[preC[0]]+"」と「"+H[postC[0]]+"」の前後ペアと群分けがそろっているため、後時点の値だけではなく変化量（"+H[postC[0]]+"−"+H[preC[0]]+"）の群間比較を主結果にした（開始時点の偏りの影響を受けにくいため）。退院時の値そのものの差を見たい場合は、「"+H[postC[0]]+"に差があるか」と指定してください");
       if (/中央値|ノンパラ|順位/.test(q) || Math.abs(dskC) > 1.5){
         why.push("変化量の分布の歪みが大きい（歪度 "+fmt(dskC,2)+"）か、ノンパラメトリックな指定があるため、Mann-Whitney U検定を選んだ");
         return { method:"changeMw", A:preC[0], B:postC[0], G:Gc, why:why, kw:["Mann-Whitney","検定の選び方"] };
@@ -5180,10 +5250,58 @@ function autoSelect(question){
       return { method:"chi2", A:Ao, B:numIdx[0]||0, G:Go, why:why, kw:["カイ二乗","検定の選び方"] };
     }
   }
+  /* カテゴリの結果変数（改善度・自立度など）：質問で指定された場合、または
+     数値列が基本属性しかない場合は、年齢などを結果と取り違えず分布を比べる */
+  var namedOutcomeCat = namedCat.filter(function(i){
+    return /(改善度|自立度|重症度|満足度|転帰|退院先|結果)/.test(H[i]) || q.indexOf(H[i])>=0;
+  }).filter(function(i){ return i!==groupPick(); });
+  var onlyDemoNum = numIdx.length && numIdx.every(function(i){ return isDemoHeader(H[i]) || isPreHeader(H[i]); });
+  if (catIdx.length>=2 && (namedOutcomeCat.length || onlyDemoNum)){
+    var Gc2 = groupPick();
+    var Ao2 = namedOutcomeCat.length? namedOutcomeCat[0]
+      : catIdx.filter(function(i){ var lv=levelsOfCol(i).length; return i!==Gc2 && lv>=2 && lv<=6 && !/(性別|疾患|診断|時点|時期)/i.test(H[i]); })[0];
+    if (Ao2!=null && Ao2!==Gc2 && levelsOfCol(Gc2).length>=2){
+      why.push("結果「"+H[Ao2]+"」はカテゴリ変数のため、群「"+H[Gc2]+"」との分布の比較（分割表）を主結果にした");
+      var lvAo2=levelsOfCol(Ao2), lvGo2=levelsOfCol(Gc2);
+      if (lvAo2.length===2 && lvGo2.length===2){
+        var cntO2={}, NNo2=0;
+        qdata.rows.forEach(function(r){ if(!isMissingCell(r[Ao2])&&!isMissingCell(r[Gc2])){ var k3=r[Ao2]+"\u0001"+r[Gc2]; cntO2[k3]=(cntO2[k3]||0)+1; NNo2++; } });
+        var minEO2=Infinity;
+        lvAo2.forEach(function(a){ var rs2=lvGo2.reduce(function(sum,b){return sum+(cntO2[a+"\u0001"+b]||0);},0);
+          lvGo2.forEach(function(b){ var cs2=lvAo2.reduce(function(sum,a2){return sum+(cntO2[a2+"\u0001"+b]||0);},0);
+            if(NNo2) minEO2=Math.min(minEO2, rs2*cs2/NNo2); }); });
+        if (minEO2<5){ why.push("期待度数の最小値が "+fmt(minEO2,1)+" と5未満のため、Fisherの正確検定を選んだ");
+          return { method:"fisher", A:Ao2, B:numIdx[0]||0, G:Gc2, why:why, kw:["カイ二乗","検定の選び方"] }; }
+      }
+      return { method:"chi2", A:Ao2, B:numIdx[0]||0, G:Gc2, why:why, kw:["カイ二乗","検定の選び方"] };
+    }
+  }
+  /* 二値の結果（自宅退院・転倒など）は平均の比較ではなく割合の比較を主結果にする */
   if (catIdx.length>=1 && numIdx.length>=1){
-    var G = (namedCat.length && (isGroupHeader(H[namedCat[0]]) || q.indexOf(H[namedCat[0]])>=0))
+    var Gb = groupPick();
+    var Ab = namedNum.length? namedNum[0]: defaultOutcome();
+    if (qIsBinaryCol(Ab) && levelsOfCol(Gb).length===2 && !/平均|中央値/.test(q)){
+      why.push("主要評価項目「"+H[Ab]+"」は0/1の二値変数のため、平均ではなく割合（人数と%）の群間比較を主結果にした");
+      why.push("群変数は「"+H[Gb]+"」と判定した");
+      var lvGb=levelsOfCol(Gb);
+      var cntB={}; qdata.rows.forEach(function(r){ var v=qdata.toNum(r[Ab]);
+        if(v!==null && !isMissingCell(r[Gb])){ var kk=v+"\u0001"+r[Gb]; cntB[kk]=(cntB[kk]||0)+1; } });
+      var totB=Object.keys(cntB).reduce(function(s2,k){return s2+cntB[k];},0);
+      var minEB=Infinity;
+      [0,1].forEach(function(v){ var rs3=lvGb.reduce(function(sum,b){return sum+(cntB[v+"\u0001"+b]||0);},0);
+        lvGb.forEach(function(b){ var cs3=[0,1].reduce(function(sum,v2){return sum+(cntB[v2+"\u0001"+b]||0);},0);
+          if(totB) minEB=Math.min(minEB, rs3*cs3/totB); }); });
+      if (minEB<5){ why.push("期待度数の最小値が "+fmt(minEB,1)+" と5未満のため、Fisherの正確検定を選んだ");
+        return { method:"fisher", A:Ab, B:numIdx.filter(function(i){return i!==Ab;})[0]||0, G:Gb, why:why, kw:["カイ二乗","検定の選び方"], binaryOutcome:true }; }
+      return { method:"chi2", A:Ab, B:numIdx.filter(function(i){return i!==Ab;})[0]||0, G:Gb, why:why, kw:["カイ二乗","検定の選び方"], binaryOutcome:true };
+    }
+  }
+  if (catIdx.length>=1 && numIdx.length>=1){
+    var G = (namedCat.length && qGroupScore(H[namedCat[0]],namedCat[0])>0)
       ? namedCat[0] : groupPick();
     var A = namedNum.length ? namedNum[0] : defaultOutcome();
+    if (!namedNum.length) why.push("主要評価項目は「"+H[A]+"」と判定した（合計点・後時点の評価を下位項目や基本属性より優先）");
+    why.push("群変数は「"+H[G]+"」と判定した（疾患・性別などの属性より、介入・実施の有無を表す列を優先）");
     var levels = levelsOfCol(G);
     if (levels.length===2){
       if (/中央値|ノンパラ|順位/.test(q)){
@@ -5216,8 +5334,15 @@ function autoSelect(question){
       return { method:"anova", A:A, B:numIdx[1]||0, G:G, why:why, kw:["分散分析","検定の選び方"] };
     }
   }
+  if (numIdx.length>=2 && (!q.trim() || /全部|一括|すべて|全て/.test(q))){
+    var rOut = defaultOutcome();
+    if (qOutcomeScore(H[rOut],rOut)>=25 && qdata.rows.length>=20 && numIdx.length>=3){
+      why.push("群変数がないため、主要評価項目「"+H[rOut]+"」に関連する要因を、ベースライン値・年齢などの背景因子で調整して検討する重回帰分析を主結果にした");
+      return { method:"reg", A:rOut, B:numIdx.filter(function(i){return i!==rOut;})[0]||0, G:groupPick(), why:why, kw:["回帰","検定の選び方"] };
+    }
+  }
   if (numIdx.length>=2){
-    var fA = namedNum.length ? namedNum[0] : numIdx[0];
+    var fA = namedNum.length ? namedNum[0] : defaultOutcome();
     var fB = namedNum.length>=2 ? namedNum[1] : (numIdx[0]===fA ? numIdx[1] : numIdx[0]);
     var skF = Math.max(Math.abs(colSkew(fA)), Math.abs(colSkew(fB)));
     if (skF > 1.5){
@@ -5377,6 +5502,25 @@ function executeAnalysisOnce(m, A, B, G, out, T){
           '</td><td class="num">'+fmt(sd(v),2)+'</td><td class="num">'+fmt(median(v),2)+'［'+fmt(quantile(v,0.25),2)+'–'+fmt(quantile(v,0.75),2)+'］</td></tr>';
       }).join("")+'</table>';
   }
+
+  function orStats(tb, eventRow){
+    /* 2x2表（行=結果の水準、列=群）のオッズ比・割合の差と95%信頼区間。
+       eventRow行目の水準（例：自宅退院=1）が起きた割合について、
+       1列目の群を2列目の群（基準）と比較する。0セルは0.5補正。 */
+    if (!tb || tb.length!==2 || tb[0].length!==2) return null;
+    var e=(eventRow===0||eventRow===1)? eventRow: 1;
+    var a=tb[e][0], b=tb[1-e][0], c=tb[e][1], d=tb[1-e][1];
+    var n1=a+b, n2=c+d;
+    if (!n1 || !n2) return null;
+    var aa=a, bb=b, cc=c, dd=d;
+    if (!a || !b || !c || !d){ aa+=0.5; bb+=0.5; cc+=0.5; dd+=0.5; }
+    var or=(aa*dd)/(bb*cc);
+    var se=Math.sqrt(1/aa+1/bb+1/cc+1/dd);
+    var p1=a/n1, p2=c/n2, rd=p1-p2;
+    var seRd=Math.sqrt(p1*(1-p1)/n1 + p2*(1-p2)/n2);
+    return { or:or, lo:Math.exp(Math.log(or)-1.96*se), hi:Math.exp(Math.log(or)+1.96*se),
+      rd:rd*100, rdLo:(rd-1.96*seRd)*100, rdHi:(rd+1.96*seRd)*100 };
+  }
   function welchCard(x, y, keys, title, factExtra){
     if (x.length<2 || y.length<2) throw new Error("各群2名以上の有効データが必要です（現在 "+keys[0]+" "+x.length+"名、"+keys[1]+" "+y.length+"名）。欠測の多い列や群の分け方を確認してください。");
     var mx=mean(x), my=mean(y), vx=sd(x)*sd(x), vy=sd(y)*sd(y);
@@ -5398,6 +5542,21 @@ function executeAnalysisOnce(m, A, B, G, out, T){
       '<p>平均差 ' + fmt(mx-my,2) + '（95%信頼区間 ' + fmt((mx-my)-tCrit(df)*se,2) + ' 〜 ' + fmt((mx-my)+tCrit(df)*se,2) + '）、t = ' + fmt(t,3) + '、df = ' + fmt(df,1) + '、<b>' + fmtPeq(p) + '</b>、効果量 Cohen\'s d = ' + fmt((mx-my)/pooled,3) + '</p>' +
       '<p class="small">' + sigSentence(p) + '</p></div>';
   }
+
+  function hlStats(x, y){
+    /* Hodges-Lehmann推定量（群間差の中央値）と、その95%信頼区間。
+       Mann-Whitney検定でも「どれだけ違うか」を数値で示すため。 */
+    if (!x.length || !y.length || x.length*y.length>400000) return null;
+    var diffs=[];
+    x.forEach(function(a){ y.forEach(function(b){ diffs.push(a-b); }); });
+    diffs.sort(function(a,b){ return a-b; });
+    var m=diffs.length, est=median(diffs);
+    var mu=x.length*y.length/2;
+    var sdU=Math.sqrt(x.length*y.length*(x.length+y.length+1)/12);
+    var k=Math.max(0, Math.floor(mu-1.96*sdU));
+    var lo=diffs[Math.min(m-1,k)], hi=diffs[Math.max(0,m-1-k)];
+    return { diff:est, lo:lo, hi:hi };
+  }
   function mwCard(x, y, keys, title, factExtra){
     if (!x.length || !y.length) throw new Error("各群に有効データが必要です（現在 "+keys[0]+" "+x.length+"名、"+keys[1]+" "+y.length+"名）。");
     var all = x.map(function(v){return {v:v,g:0};}).concat(y.map(function(v){return {v:v,g:1};}));
@@ -5410,15 +5569,19 @@ function executeAnalysisOnce(m, A, B, G, out, T){
     var N = x.length+y.length;
     var varU = x.length*y.length/12 * ((N+1) - tieSum/(N*(N-1)));
     var z = varU>0 ? Math.max(0, Math.abs(U-mu)-0.5)/Math.sqrt(varU) : 0, p = 2*(1-normCdf(z));
+    var hlM = hlStats(x,y);
     var mf = { kind:"group", medianBased:true, groups:[grpFact(keys[0],x), grpFact(keys[1],y)], n:N,
       p:qRound(p), pText:fmtPeq(p), effect:qRound(Math.abs(z)/Math.sqrt(N)), effectLabel:"r",
+      rankBiserial:qRound(2*U1/(x.length*y.length)-1),
+      medianDiff:hlM? qRound(hlM.diff):null, medianDiffLo:hlM? qRound(hlM.lo):null, medianDiffHi:hlM? qRound(hlM.hi):null,
       statText:"U = "+fmt(U,1)+"、z = "+fmt(z,3) };
     if (factExtra) Object.keys(factExtra).forEach(function(k){ mf[k]=factExtra[k]; });
     setFacts(mf);
     return '<div class="card"><h3 style="margin-top:0">'+esc(title)+'</h3>' +
       statTableHtml(groupHead(factExtra && factExtra.groupVar),
         [{ label:keys[0], vals:x }, { label:keys[1], vals:y }]) +
-      '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似・タイ補正あり）、<b>'+fmtPeq(p)+'</b>、効果量 r = '+fmt(Math.abs(z)/Math.sqrt(N),3)+'</p>' +
+      '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似・タイ補正あり）、<b>'+fmtPeq(p)+'</b>、効果量 r = '+fmt(Math.abs(z)/Math.sqrt(N),3)+
+      (hlM? '、群間差の中央値（Hodges-Lehmann推定量）'+fmt(hlM.diff,2)+'（95%信頼区間 '+fmt(hlM.lo,2)+' 〜 '+fmt(hlM.hi,2)+'）':'')+'</p>' +
       '<p class="small">' + sigSentence(p) + '</p></div>';
   }
   try {
@@ -5586,13 +5749,17 @@ function executeAnalysisOnce(m, A, B, G, out, T){
         var NM = x.length+y.length;
         var varUM = x.length*y.length/12 * ((NM+1) - tieSumM/(NM*(NM-1)));
         var z = varUM>0 ? Math.max(0, Math.abs(U-mu)-0.5)/Math.sqrt(varUM) : 0, p = 2*(1-normCdf(z));
+        var hl2 = hlStats(x,y);
         setFacts({ kind:"group", medianBased:true, outcome:H[A], groupVar:H[G],
           groups:[grpFact(keys[0],x), grpFact(keys[1],y)], n:NM,
           p:qRound(p), pText:fmtPeq(p), effect:qRound(Math.abs(z)/Math.sqrt(NM)), effectLabel:"r",
+          rankBiserial:qRound(2*U1/(x.length*y.length)-1),
+          medianDiff:hl2? qRound(hl2.diff):null, medianDiffLo:hl2? qRound(hl2.lo):null, medianDiffHi:hl2? qRound(hl2.hi):null,
           statText:"U = "+fmt(U,1)+"、z = "+fmt(z,3) });
         out.innerHTML = '<div class="card"><h3 style="margin-top:0">Mann-Whitney U検定（'+esc(H[A])+'）</h3>' +
           statTableHtml(groupHead(H[G]), [{ label:keys[0], vals:x }, { label:keys[1], vals:y }]) +
-          '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似・タイ補正あり）、<b>' + fmtPeq(p)+'</b>、効果量 r = '+fmt(Math.abs(z)/Math.sqrt(x.length+y.length),3)+'</p>' +
+          '<p>U = '+fmt(U,1)+'、z = '+fmt(z,3)+'（正規近似・タイ補正あり）、<b>' + fmtPeq(p)+'</b>、効果量 r = '+fmt(Math.abs(z)/Math.sqrt(x.length+y.length),3)+
+          (hl2? '、群間差の中央値（Hodges-Lehmann推定量）'+fmt(hl2.diff,2)+'（95%信頼区間 '+fmt(hl2.lo,2)+' 〜 '+fmt(hl2.hi,2)+'）':'')+'</p>' +
           '<p class="small">' + sigSentence(p) + '</p></div>';
       }
     }
@@ -5651,8 +5818,12 @@ function executeAnalysisOnce(m, A, B, G, out, T){
         chiWarn = '注意：期待度数が5未満のセルが '+lowE+'／'+cellN+' セルあります。教科書では、この割合が20%以上ある場合はFisherの正確確率検定を用いるとされています' +
           (rk2.length===2 && ck.length===2 ? '（手法を「Fisherの正確検定」に変えて実行してください）。' : '。手法を「Fisherの正確検定」に変えて実行し、この結果の解釈には注意してください。');
       }
+      var evC = rk2.findIndex(function(x){ return /^(1|あり|有|yes|true|陽性|自立|可)$/i.test(String(x).trim()); });
+      var orC = orStats(table, evC>=0? evC: 1);
       setFacts({ kind:"categorical", outcome:H[A], groupVar:H[G], n:N,
         rowLevels:rk2, colLevels:ck, counts:table,
+        oddsRatio:orC? qRound(orC.or):null, orLo:orC? qRound(orC.lo):null, orHi:orC? qRound(orC.hi):null,
+        riskDiff:orC? qRound(orC.rd):null, riskDiffLo:orC? qRound(orC.rdLo):null, riskDiffHi:orC? qRound(orC.rdHi):null,
         p:qRound(pc), pText:fmtPeq(pc),
         effect:qRound(Math.sqrt(chi/(N*Math.min(rk2.length-1,ck.length-1)))), effectLabel:"Cramér's V",
         statText:"χ² = "+fmt(chi,3)+"、df = "+dfc });
@@ -5764,13 +5935,14 @@ function executeAnalysisOnce(m, A, B, G, out, T){
       var NF = tb.reduce(function(sum,row){ return sum+row.reduce(function(s2,v){return s2+v;},0); },0);
       var pF = (typeof fisherExactTable==="function") ? fisherExactTable(tb) : null;
       if (pF==null) throw new Error("表が大きすぎて正確検定を列挙できませんでした。カイ二乗検定を使ってください。");
-      var OR = NaN;
-      if (rKeys.length===2 && cKeys.length===2){
-        var a1=tb[0][0], b1=tb[0][1], c1=tb[1][0], d1v=tb[1][1];
-        OR = (b1===0||c1===0||d1v===0) ? NaN : (a1*d1v)/(b1*c1);
-      }
+      var evF = rKeys.findIndex(function(x){ return /^(1|あり|有|yes|true|陽性|自立|可)$/i.test(String(x).trim()); });
+      var orF = orStats(tb, evF>=0? evF: 1);
+      var OR = orF? orF.or: NaN;
       setFacts({ kind:"categorical", outcome:H[A], groupVar:H[G], n:NF,
-        rowLevels:rKeys, colLevels:cKeys, counts:tb, oddsRatio:isNaN(OR)? null:qRound(OR),
+        rowLevels:rKeys, colLevels:cKeys, counts:tb,
+        oddsRatio:orF? qRound(orF.or):(isNaN(OR)? null:qRound(OR)),
+        orLo:orF? qRound(orF.lo):null, orHi:orF? qRound(orF.hi):null,
+        riskDiff:orF? qRound(orF.rd):null, riskDiffLo:orF? qRound(orF.rdLo):null, riskDiffHi:orF? qRound(orF.rdHi):null,
         p:qRound(pF), pText:fmtPeq(pF), statText:"Fisherの正確検定（両側）" });
       var rowSumF = tb.map(function(row){ return row.reduce(function(s3,v){return s3+v;},0); });
       var colSumF = cKeys.map(function(_,j){ return tb.reduce(function(s3,row){ return s3+row[j]; },0); });
@@ -5927,21 +6099,13 @@ function qCatCols(){
 }
 function qDefaultOutcome(){
   var numIdx=qNumCols(); if(!numIdx.length) return 0;
-  var post=numIdx.filter(function(i){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(qdata.headers[i]); });
-  if(post.length) return post[post.length-1];
-  var nonDemo=numIdx.filter(function(i){ return !/(年齢|age|身長|height|体重|weight|bmi|介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(qdata.headers[i]); });
-  if(nonDemo.length) return nonDemo[nonDemo.length-1];
-  return numIdx[numIdx.length-1];
+  return qBestOutcomeIdx(numIdx, "");
 }
 function qBestGroup(){
-  var catIdx=qCatCols(), lvCache={};
-  function lvN(i){ if(lvCache[i]==null) lvCache[i]=qLevels(i).length; return lvCache[i]; }
-  var named=catIdx.filter(function(i){ return isGroupHeader(qdata.headers[i]) && lvN(i)>=2 && lvN(i)<=8; });
-  if(named.length) return named[0];
-  var cand=catIdx.filter(function(i){ var lv=lvN(i); return lv>=2&&lv<=6&&!/(性別|sex|gender|時点|時期)/i.test(qdata.headers[i]); });
-  if(cand.length) return cand[0];
-  var any=catIdx.filter(function(i){ var lv=lvN(i); return lv>=2&&lv<=8; });
-  return any.length? any[0] : -1;
+  var catIdx=qCatCols();
+  if(!catIdx.length) return -1;
+  var g=qBestGroupIdx(catIdx);
+  return (g!=null && qLevels(g).length>=2)? g : -1;
 }
 function parseMeanSd(cell){
   var t=normCellText(cell);
@@ -6264,11 +6428,21 @@ function fitRegression(A, question){
   /* 説明変数の上限は対象者数に応じて広げる（目安：説明変数1つに10名以上。
      対象者が多い大きなデータでは最大30列まで自動選択する） */
   var nY=yAll.filter(function(v){ return v!==null; }).length;
-  var maxK = nY>=200 ? Math.min(30, Math.floor(nY/10)) : 10;
+  /* 説明変数は対象者10名に1つまでを目安にする（入れ過ぎると推定が不安定になり、
+     査読で過適合を指摘される）。 */
+  var maxK = nY>=200 ? Math.min(30, Math.floor(nY/10)) : Math.max(2, Math.min(10, Math.floor(nY/10)));
   var candidates=[], dropped=[];
   H.forEach(function(h,i){
     if(i===A || isIdHeader(h) || isDateHeader(h)) return;
     if(qdata.types[i]==="num"){
+      /* 結果側の変数（介入後の評価・在院日数・自宅退院・下位項目）を説明変数に
+         入れると、効果の経路そのものを調整してしまう。質問で名指しされた場合
+         以外は、ベースライン値と背景因子だけを候補にする。 */
+      var namedInQ = q && q.indexOf(h)>=0;
+      if(!namedInQ && (qIsItemCol(h) || /(介入後|治療後|終了時|退院時|事後|post)/i.test(h) ||
+          /(在院日数|入院日数|自宅退院|退院先|転倒|復職)/.test(h))){
+        dropped.push(h+"（結果側の変数のため、調整因子にはしない）"); return;
+      }
       var vals=qdata.rows.map(function(r){ return qdata.toNum(r[i]); });
       var pairs=[]; vals.forEach(function(v,ri){ if(v!==null&&yAll[ri]!==null) pairs.push([v,yAll[ri]]); });
       if(pairs.length<3){ dropped.push(h+"（有効データが"+pairs.length+"件のみ）"); return; }
@@ -6289,8 +6463,11 @@ function fitRegression(A, question){
       if(lv.length-1>maxK){ dropped.push(h+"（水準が"+lv.length+"種類あり、ダミー変数が説明変数の上限"+maxK+"列を超えるため）"); return; }
       var counts=lv.map(function(l){ return lcR.counts[l]; });
       if(counts.some(function(c){ return c<1; })) return;
+      if(!(q && q.indexOf(h)>=0) && /(改善度|自立度|転帰|退院先|満足度|結果)/.test(h)){
+        dropped.push(h+"（結果側の変数のため、調整因子にはしない）"); return;
+      }
       var pri2=0;
-      if(isGroupHeader(h)) pri2+=80;
+      if(isGroupHeader(h) || qGroupScore(h,i)>40) pri2+=80;
       if(/(性別|sex|gender)/i.test(h)) pri2+=40;
       if(/(時点|時期)/i.test(h)) pri2+=20;
       if(q && q.indexOf(h)>=0) pri2+=50;
@@ -6767,19 +6944,67 @@ function qGroupTestMethod(A,G){
   }
   return null;
 }
+/* 構造化事実から結果のまとめ文を作る（抄録画面を開く前でも、
+   表の文字列ではなく読める文章で結果を示すため） */
+function factSummaryText(f, totalRows){
+  if (!f) return "";
+  function f2(v){ return v==null? "—": fmt(v,2); }
+  function f3(v){ return v==null? "—": fmt(v,3); }
+  var out=f.outcome||"主要評価項目", parts=[];
+  if (totalRows!=null) parts.push("対象は"+totalRows+"名であった。");
+  if ((f.kind==="group"||f.kind==="group3"||f.kind==="change") && f.groups){
+    var label=f.kind==="change"? out+"の変化量": out;
+    parts.push(label+"は"+f.groups.map(function(g){
+      return g.name+" "+(f.medianBased? "中央値"+f2(g.median)+"［"+f2(g.q1)+"–"+f2(g.q3)+"］": f2(g.mean)+"±"+f2(g.sd))+"（n="+g.n+"）";
+    }).join("、")+"であった。");
+    if (f.diff!=null) parts.push("平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）":"")+"であった。");
+    if (f.medianDiff!=null) parts.push("群間差の中央値は"+f2(f.medianDiff)+"（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）であった。");
+    if (f.pText) parts.push("群間差は"+(f.p!=null&&f.p<0.05? "有意であった": "有意ではなかった")+"（"+f.pText+(f.effect!=null? "、効果量"+(f.effectLabel||"")+"="+f3(f.effect):"")+"）。");
+  } else if (f.kind==="prepost" && f.pre && f.post){
+    parts.push(out+"は"+(f.preName||"介入前")+" "+f2(f.pre.mean)+"±"+f2(f.pre.sd)+"、"+(f.postName||"介入後")+" "+f2(f.post.mean)+"±"+f2(f.post.sd)+"であり、変化量は平均"+f2(f.changeMean)+"±"+f2(f.changeSd)+"であった（n="+f.n+"、"+(f.pText||"")+"）。");
+  } else if (f.kind==="corr"){
+    parts.push(out+"と"+(f.outcome2||"")+"の相関係数は"+(f.spearman?"ρ":"r")+"="+f3(f.r)+
+      (f.rLo!=null? "（95%信頼区間 "+f3(f.rLo)+"〜"+f3(f.rHi)+"）":"")+"であった（n="+f.n+"、"+(f.pText||"")+"）。");
+  } else if (f.kind==="categorical" && f.colLevels){
+    parts.push(out+"の分布は"+f.colLevels.map(function(cn,j){
+      var tot=0; (f.counts||[]).forEach(function(row){ tot+=row[j]||0; });
+      return cn+"（"+(f.rowLevels||[]).map(function(rn,i){
+        var c=(f.counts[i]||[])[j]||0;
+        return rn+" "+c+"名（"+fmt(tot?100*c/tot:0,1)+"%）";
+      }).join("、")+"）";
+    }).join("、")+"であった（"+(f.pText||"")+(f.oddsRatio!=null? "、オッズ比="+f3(f.oddsRatio):"")+"）。");
+  } else if (f.kind==="reg"){
+    var sigV=(f.vars||[]).filter(function(v){ return v.p!=null&&v.p<0.05; });
+    parts.push(out+"を目的変数とした重回帰分析（n="+f.n+"、調整済みR²="+f3(f.adjR2)+"）では、"+
+      (sigV.length? sigV.map(function(v){ return v.name+"（偏回帰係数"+f3(v.coef)+"、"+v.pText+"）"; }).join("、")+"が有意な説明変数であった。"
+        : "有意な説明変数は認められなかった。"));
+  } else if (f.kind==="descriptive" && f.desc){
+    parts.push(f.desc.slice(0,5).map(function(d){
+      return d.name+"は平均"+f2(d.mean)+"±"+f2(d.sd)+"（n="+d.n+"）であった。";
+    }).join(""));
+  }
+  return parts.join("");
+}
 function fullPipeline(sel, question){
   var sum=detectSummary();
   if(sum) return summaryPipeline(sum, sel.method, question);
   var H=qdata.headers;
   var numCols=qNumCols(), catCols=qCatCols();
-  var A=(sel.A!=null && qdata.types[sel.A]==="num")? sel.A : (numCols.length? qDefaultOutcome() : sel.A);
+  /* 変化量・前後比較では sel.A は前時点の列。主要評価項目（後時点）を
+     記述統計・相関・調整済み解析の目的変数にする。 */
+  var outcomeIdx=(sel.method==="change"||sel.method==="changeMw"||sel.method==="paired"||sel.method==="wilcoxon")
+    ? sel.B : sel.A;
+  var A=(outcomeIdx!=null && qdata.types[outcomeIdx]==="num")? outcomeIdx : (numCols.length? qDefaultOutcome() : sel.A);
   var G=(sel.G!=null && qdata.types[sel.G]==="cat" && qLevels(sel.G).length>=2)? sel.G : qBestGroup();
   var B=sel.B;
   var outcomeName=(A!=null&&H[A])? qDisplayName(H[A]) : "主要評価項目";
   var groupKeys=(G>=0&&A!=null&&qdata.types[A]==="num")? Object.keys(grouped(A,G)) : [];
   var preIdx=numCols.filter(function(i){ return /(介入前|治療前|開始時|入院時|ベースライン|事前|pre)/i.test(H[i]); })[0];
   var postIdx=numCols.filter(function(i){ return /(介入後|治療後|終了時|退院時|事後|post)/i.test(H[i]); })[0];
-  var regFit=(A!=null&&qdata.types[A]==="num")? fitRegression(A, question) : null;
+  if ((sel.method==="change"||sel.method==="changeMw"||sel.method==="paired"||sel.method==="wilcoxon") &&
+      sel.A!=null && sel.B!=null){ preIdx=sel.A; postIdx=sel.B; }
+  var regFit=(A!=null&&qdata.types[A]==="num" && !qIsBinaryCol(A))? fitRegression(A, question)
+    : (A!=null && qIsBinaryCol(A)? { ok:false, reason:"主要評価項目が二値変数のため、線形の重回帰ではなく割合の比較・オッズ比・割合の差で示しています。背景因子で調整する場合はロジスティック回帰が必要です（Rコードで実行できます）" } : null);
   /* 主な検定（質問への回答） */
   var primaryTemp={ innerHTML:"" };
   executeAnalysis(sel.method, sel.A, sel.B, sel.G, primaryTemp, sel.T);
@@ -7007,7 +7232,7 @@ function fullPipeline(sel, question){
       if(prose) summaryText=[prose.methods,prose.results,prose.conclusion].filter(Boolean).join("");
     }catch(e){ summaryText=""; }
   }
-  if(!summaryText) summaryText=stripHtmlText(primaryHtml);
+  if(!summaryText) summaryText=factSummaryText(primaryTemp.__facts, qdata.rows.length) || stripHtmlText(primaryHtml);
   sections.push({ title:"⑦ 結果のまとめ文（抄録・論文にそのまま使える形）",
     body:'<p>'+esc(summaryText)+'</p><p class="small">「この結果で抄録を作成」を押すと、背景・目的／方法／結果／結論まで文章で組み立てられます。</p>' });
   var rawRows=[H.slice()];
@@ -7074,10 +7299,21 @@ function fullPipeline(sel, question){
   if (G>=0 && groupKeys.length===2 && !/(性別|sex|gender)/i.test(H[G])){
     numCols.filter(function(i){
       return i!==A && i!==preIdx && H[i]!==(facts.preName||"") && H[i]!==(facts.postName||"") &&
-        !/(年齢|age|身長|体重|bmi)/i.test(H[i]);
-    }).slice(0,3).forEach(function(i){
-      var gm2=qGroupTestMethod(i,G); if(!gm2) return;
+        !/(年齢|age|身長|体重|bmi)/i.test(H[i]) && !qIsItemCol(H[i]) &&
+        !/(除外|脱落|対象外|備考|メモ|フラグ|解析対象)/.test(H[i]);
+    }).sort(function(a,b){ return qOutcomeScore(H[b],b)-qOutcomeScore(H[a],a); })
+    .slice(0,4).forEach(function(i){
       var t2={ innerHTML:"" };
+      if (qIsBinaryCol(i)){
+        /* 二値の副次項目は平均ではなく割合・オッズ比で示す */
+        try { executeAnalysisOnce("fisher",i,B,G,t2); } catch(e2){ return; }
+        if (t2.__facts && !t2.__error){
+          var sfb=t2.__facts; sfb.outcome=H[i]; sfb.method="fisher"; sfb.binary=true;
+          facts.secondary.push(sfb);
+        }
+        return;
+      }
+      var gm2=qGroupTestMethod(i,G); if(!gm2) return;
       try { executeAnalysisOnce(gm2,i,B,G,t2); } catch(e2){ return; }
       if (t2.__facts && !t2.__error){
         var sf=t2.__facts; sf.outcome=H[i]; sf.method=gm2;
@@ -7105,7 +7341,88 @@ function fullPipeline(sel, question){
       adjR2:qRound(regFit.adjR2), p:qRound(regFit.p), pText:fmtPeq(regFit.p),
       vars:regFit.coefRows.map(function(c){ return { name:c.name, coef:qRound(c.beta),
         lo:qRound(c.lo), hi:qRound(c.hi), p:qRound(c.p), pText:fmtPeq(c.p),
-        betaStd:qRound(c.betaStd) }; }) };
+        betaStd:qRound(c.betaStd), vif:c.vif==null? null:qRound(c.vif) }; }) };
+    var gCoef=(regFit.coefRows||[]).filter(function(c){ return G>=0 && c.col===G; })[0];
+    if (gCoef) facts.regression.groupCoef={ name:gCoef.name, coef:qRound(gCoef.beta),
+      lo:qRound(gCoef.lo), hi:qRound(gCoef.hi), p:qRound(gCoef.p), pText:fmtPeq(gCoef.p) };
+    facts.regression.predNames=regFit.predNames||[];
+  }
+  /* 群別の背景（Table 1の要点）と標準化平均差（SMD）。
+     背景の偏りはp値ではなくSMDで示す（0.1以上で偏りありの目安）。 */
+  facts.baselineByGroup=[];
+  if (G>=0 && groupKeys.length===2){
+    var baseVars=[];
+    numCols.forEach(function(i){
+      if (/(年齢|age)/i.test(H[i])) baseVars.push({ i:i, kind:"num" });
+      else if (i===preIdx) baseVars.push({ i:i, kind:"num" });
+      else if (/(bmi)/i.test(H[i])) baseVars.push({ i:i, kind:"num" });
+    });
+    catCols.forEach(function(i){
+      if (/(性別|sex|gender)/i.test(H[i])) baseVars.push({ i:i, kind:"cat" });
+      else if (/(疾患|診断|病名)/i.test(H[i])) baseVars.push({ i:i, kind:"cat" });
+    });
+    baseVars.slice(0,5).forEach(function(bv){
+      if (bv.kind==="num"){
+        var mapBg=grouped(bv.i,G);
+        var g0v=mapBg[groupKeys[0]]||[], g1v=mapBg[groupKeys[1]]||[];
+        if (!g0v.length || !g1v.length) return;
+        var pooledBg=Math.sqrt((Math.pow(sd(g0v)||0,2)+Math.pow(sd(g1v)||0,2))/2);
+        facts.baselineByGroup.push({ name:H[bv.i], kind:"num",
+          groups:groupKeys.map(function(k){ var v=mapBg[k]||[];
+            return { name:k, n:v.length, mean:qRound(mean(v)), sd:qRound(sd(v)), median:qRound(median(v)) }; }),
+          smd:pooledBg>0? qRound((mean(g0v)-mean(g1v))/pooledBg):null });
+      } else {
+        var lcBg=colLevelsCounts(qdata.rows,bv.i);
+        if (lcBg.levels.length<2 || lcBg.levels.length>6) return;
+        var distBg=groupKeys.map(function(k){
+          var rowsG=qdata.rows.filter(function(r){ return r[G]===k && !isMissingCell(r[bv.i]); });
+          return { name:k, n:rowsG.length, levels:lcBg.levels.map(function(l){
+            var c=rowsG.filter(function(r){ return r[bv.i]===l; }).length;
+            return { name:l, n:c, pct:qRound(rowsG.length?100*c/rowsG.length:0) }; }) };
+        });
+        var smdBg=null;
+        if (lcBg.levels.length===2){
+          var p0=distBg[0].levels[0].pct/100, p1=distBg[1].levels[0].pct/100;
+          var pb=(p0+p1)/2;
+          if (pb>0 && pb<1) smdBg=qRound((p0-p1)/Math.sqrt(pb*(1-pb)));
+        }
+        facts.baselineByGroup.push({ name:H[bv.i], kind:"cat", groups:distBg, smd:smdBg });
+      }
+    });
+  }
+  /* 主要評価項目の欠測（群別）：解析対象の流れを示すため */
+  if (A!=null && qdata.types[A]==="num"){
+    var missAll=qdata.rows.filter(function(r){ return qdata.toNum(r[A])===null; }).length;
+    facts.missingPrimary={ outcome:outcomeName, total:qdata.rows.length, miss:missAll,
+      byGroup:(G>=0 && groupKeys.length>=2)? groupKeys.map(function(k){
+        var rowsG2=qdata.rows.filter(function(r){ return r[G]===k; });
+        var missG=rowsG2.filter(function(r){ return qdata.toNum(r[A])===null; }).length;
+        return { name:k, n:rowsG2.length, miss:missG };
+      }):[] };
+  }
+  /* 3群以上の多重比較（Holm法で調整したp値つき） */
+  if (facts.kind==="group3" && G>=0 && groupKeys.length>=3 && qdata.types[A]==="num"){
+    var pairs=[];
+    for (var pi2=0; pi2<groupKeys.length; pi2++) for (var pj2=pi2+1; pj2<groupKeys.length; pj2++){
+      var subRows=qdata.rows.filter(function(r){ return r[G]===groupKeys[pi2] || r[G]===groupKeys[pj2]; });
+      var savedRows=qdata.rows; qdata.rows=subRows;
+      var tP2={ innerHTML:"" };
+      try { executeAnalysisOnce(facts.medianBased? "mw":"welch", A, B, G, tP2); } catch(eP2){}
+      qdata.rows=savedRows;
+      if (tP2.__facts && !tP2.__error) pairs.push({ a:groupKeys[pi2], b:groupKeys[pj2],
+        diff:tP2.__facts.diff!=null? tP2.__facts.diff: tP2.__facts.medianDiff,
+        lo:tP2.__facts.diffLo!=null? tP2.__facts.diffLo: tP2.__facts.medianDiffLo,
+        hi:tP2.__facts.diffHi!=null? tP2.__facts.diffHi: tP2.__facts.medianDiffHi,
+        p:tP2.__facts.p, pText:tP2.__facts.pText });
+    }
+    var order=pairs.map(function(x,idx){ return idx; }).sort(function(a,b){ return pairs[a].p-pairs[b].p; });
+    var mP=pairs.length, prevAdj=0;
+    order.forEach(function(idx,rank){
+      var adj=Math.min(1, Math.max(prevAdj, pairs[idx].p*(mP-rank)));
+      prevAdj=adj;
+      pairs[idx].pAdj=qRound(adj); pairs[idx].pAdjText=fmtPeq(adj);
+    });
+    facts.posthoc=pairs;
   }
   facts.normality={ anyNonNormal:!!anyNonNormal,
     leveneP:lev? qRound(lev.p):null, levenePText:lev? fmtPeq(lev.p):"" };
@@ -9848,7 +10165,19 @@ var table = [
  [/ADL|日常生活動作/i, "日常生活動作（ADL）の自立度"],
  [/復職|社会参加|参加/i, "社会参加の状況"],
  [/栄養|BMI|体重|アルブミン/i, "栄養状態"],
- [/歩数|活動量|身体活動/i, "身体活動量"]
+ [/歩数|活動量|身体活動/i, "身体活動量"],
+ [/FMA|Fugl|運動機能|麻痺/i, "運動機能の回復程度"],
+ [/歩行自立|自立歩行/i, "歩行の自立度"],
+ [/IADL|手段的日常生活/i, "手段的日常生活動作（IADL）の自立度"],
+ [/COPM|作業遂行/i, "作業遂行の程度と満足度"],
+ [/MAL|上肢使用/i, "麻痺側上肢の使用状況"],
+ [/半側空間無視|USN|注意障害/i, "注意機能の障害程度"],
+ [/失語|言語機能/i, "言語機能"],
+ [/高次脳機能/i, "高次脳機能"],
+ [/痙縮|筋緊張/i, "痙縮の程度"],
+ [/浮腫|腫脹/i, "浮腫の程度"],
+ [/再入院/i, "再入院の発生"],
+ [/死亡|生命予後/i, "生命予後"]
 ];
 for (var i=0;i<table.length;i++){ if (table[i][0].test(t)) return table[i][1]; }
 return "";
@@ -9879,51 +10208,88 @@ return "";
    先行研究の具体的な結果は作らず、対象・介入／要因・評価項目の
    位置づけと、検討が必要な理由から背景を組み立て、目的文で締める。
    AI連携時は、実在する先行研究を検索してこの背景を置き換える。 */
+/* 評価項目の解釈方向（高いほど良い／低いほど良い）。背景と考察で
+   結果の方向を取り違えないために使う。 */
+function outcomeDirection(name){
+var t=String(name||"");
+if (/(VAS|NRS|疼痛|痛み|在院日数|入院日数|入院期間|TUG|Timed Up|抑うつ|うつ|GDS|転倒|再入院|死亡|痙縮|浮腫)/i.test(t))
+return "値が小さいほど良好な状態を示す";
+if (/(FIM|Barthel|バーセル|BBS|Berg|MMSE|HDS|MoCA|握力|筋力|歩行速度|QOL|FOIS|ADL|IADL|FMA|関節可動域|ROM|栄養|アルブミン|歩数|活動量|社会参加|復職|自宅退院|歩行自立)/i.test(t))
+return "値が大きいほど良好な状態を示す";
+return "";
+}
 function backgroundFromContext(ctx){
 ctx = ctx || {};
-var core = ctx.core || "";
+var core = String(ctx.core || "");
+/* 依頼・作成指示の言い回しは背景の材料にしない（依頼内容の貼り付け防止） */
+core = core.replace(/(全部|一括|すべて|全て)(やってほしい|行ってほしい|実施してほしい|してほしい)?/g,"")
+  .replace(/(抄録|論文)を?(作ってほしい|作成してほしい|作ってください|作成してください)/g,"")
+  .replace(/(群間比較|差の検定|重回帰分析|多変量解析|統計解析|相関分析)(を|してほしい|してください)?/g,"")
+  .replace(/\s+/g," ").trim();
 var outcome = ctx.outcome || "";
 var text = [ctx.question||"", ctx.brief||"", outcome, (ctx.groups||[]).join(" "),
-  ctx.diseaseText||""].join(" ");
+  ctx.groupVar||"", ctx.diseaseText||""].join(" ");
 if (!outcome){
-var om2 = text.match(/(入院時FIM|退院時FIM|FIM|Barthel Index|歩行速度|自宅退院|在院日数|握力|筋力|BBS|MMSE|HDS-R|MoCA|QOL|VAS|NRS|FOIS|嚥下|転倒|ADL|社会参加)/i);
+var om2 = text.match(/(入院時FIM|退院時FIM|FIM|Barthel Index|歩行速度|歩行自立|自宅退院|在院日数|握力|筋力|BBS|MMSE|HDS-R|MoCA|QOL|VAS|NRS|FOIS|嚥下|転倒|ADL|社会参加)/i);
 if (om2) outcome = om2[1];
 }
 var pop = populationLabel(text);
 var meaning = outcomeMeaning(outcome);
+var direction = outcomeDirection(outcome);
+var groups = (ctx.groups||[]).filter(Boolean);
+var hasGroups = groups.length >= 2;
+var interv = "";
+var im = text.match(/(早期離床プログラム|離床プログラム|[一-龯ァ-ヶー]{2,14}プログラム|[一-龯ァ-ヶー]{2,12}訓練|作業療法|理学療法|言語聴覚療法|栄養管理|服薬指導|退院支援|自主練習|運動療法|促通反復療法|CI療法|電気刺激|ロボット療法|装具療法)/);
+if (im) interv = im[1];
+/* 群の対比を言葉にする（実施／未実施、介入群／対照群など）。
+   介入の具体名が材料にない場合は、群名の対比だけを述べ、作らない。 */
+var contrast = "";
+if (interv && hasGroups) contrast = interv+"を実施した群と実施しなかった群";
+else if (hasGroups) contrast = groups.join("と");
+else if (interv) contrast = interv;
 var parts = [];
-if (pop && meaning){
-parts.push(pop+"において、"+meaning+"の回復・維持は、退院後の生活や社会参加に直結する重要な課題である。");
-} else if (meaning){
-parts.push(meaning+"は、対象者の生活や社会参加に直結する重要な評価項目である。");
+/* ① 臨床的課題と評価項目の位置づけ */
+if (pop && meaning && outcome){
+parts.push(pop+"において、"+meaning+"は退院後の生活や社会参加に直結する課題であり、"+outcome+"はその程度を定量的に捉える指標である"+(direction? "（"+direction+"）": "")+"。");
+} else if (meaning && outcome){
+parts.push(meaning+"は対象者の生活や社会参加に直結する課題であり、"+outcome+"はその程度を定量的に捉える指標である"+(direction? "（"+direction+"）": "")+"。");
 } else if (pop){
 parts.push(pop+"の機能回復と生活の再建は、リハビリテーションにおける重要な課題である。");
 } else if (outcome){
-parts.push(outcome+"は、対象者の状態や介入の効果を把握するうえで重要な評価項目である。");
+parts.push(outcome+"は、対象者の状態や介入の効果を把握するうえで重要な評価項目である"+(direction? "（"+direction+"）": "")+"。");
 }
-var interv = "";
-var im = text.match(/(早期離床プログラム|離床プログラム|[一-龯ァ-ヶー]{2,14}プログラム|[一-龯ァ-ヶー]{2,12}訓練|作業療法|理学療法|言語聴覚療法|リハビリテーション|栄養管理|服薬指導|退院支援|自主練習|運動療法)/);
-if (im) interv = im[1];
-var hasGroups = (ctx.groups||[]).length >= 2;
-if (interv && outcome){
-parts.push(interv+"は、"+meaning+"の改善を目的として臨床で用いられることがあるが、その効果の程度は対象集団の特性、実施時期や実施方法、併用される治療・支援によって変わりうる。したがって、実際の臨床対象において、"+outcome+"を主要評価項目として効果の大きさを定量的に示すことが、介入の位置づけを判断するうえで重要である。");
-} else if (ctx.kind==="change" && outcome){
-parts.push("一方で、"+outcome+"の変化量の群間差は対象集団の特性や背景因子の影響を受けるため、実際の対象における検討が必要である。");
+/* ② 介入・要因の位置づけ */
+if (interv && meaning){
+parts.push(interv+"は"+meaning+"の改善を目的として臨床で用いられるが、その効果の大きさは対象の重症度、開始時期や実施量、併用される治療・支援によって変わりうる。");
+}
+/* ③ まだ分かっていないこと（研究の必要性）：デザインごとに具体化する */
+var popPhrase = pop? pop+"において": "本研究の対象において";
+if (ctx.kind==="change" && outcome){
+parts.push("しかし、"+popPhrase+(contrast? contrast+"で": "")+outcome+"の変化量にどの程度の差があるかは、開始時点の重症度や年齢などの背景因子の偏りによって見かけの差が変わるため、実測値と平均差・信頼区間、背景因子を調整した結果をあわせて示す必要がある。");
 } else if (hasGroups && outcome){
-parts.push("一方で、"+outcome+"の群間差は対象集団の特性や背景因子の影響を受けるため、実際の対象における検討が必要である。");
-} else if (ctx.kind==="corr" && outcome){
-parts.push("一方で、"+outcome+"に関連する要因は複数考えられ、どの要因がどの程度関連するかは対象集団によって異なる可能性がある。");
+parts.push("しかし、"+popPhrase+(contrast? contrast+"の間で": "")+outcome+"にどの程度の差があるかは、開始時点の重症度や年齢などの背景因子の偏りによって見かけの差が変わるため、実測値と効果の大きさ（平均差・信頼区間など）、背景因子を調整した結果をあわせて示す必要がある。");
+} else if (ctx.kind==="corr" || ctx.kind==="reg"){
+if (outcome) parts.push("しかし、"+outcome+"に関連する要因は複数考えられ、単独の関連だけでは交絡の影響を分けて考えられないため、背景因子を調整したうえで、関連の大きさと信頼区間を示す必要がある。");
 } else if (ctx.kind==="prepost" && outcome){
-parts.push("一方で、介入前後の変化には自然回復や時間経過の影響も含まれるため、変化の程度を実測値で示すことが重要である。");
+parts.push("しかし、介入前後の変化には自然回復や時間経過、併用療法の影響も含まれるため、変化の程度を実測値・平均差・信頼区間で示し、対照群のない前後比較であることを踏まえて解釈する必要がある。");
 } else if (outcome){
-parts.push("一方で、"+outcome+"の実態や関連要因は対象集団の特性によって異なる可能性があり、実際の対象における検討が求められる。");
+parts.push("しかし、"+popPhrase+outcome+"の実態や関連要因は対象集団の特性によって異なる可能性があり、実際の対象における検討が求められる。");
 }
-var purpose = purposeSentence(core);
+/* ④ 目的：依頼文の言い換えではなく、対象・対比・評価項目で言い切る。
+   実質的な主題（介入名・要因名など）を含む指定はその主題を活かす。 */
+var coreIsRestatement = !core || (outcome && core.indexOf(outcome.replace(/(合計|総得点)$/,""))>=0 &&
+  /(群間差|差|効果|有効性|関連|影響)/.test(core) && !interv) ||
+  /^(介入|治療|訓練|プログラム|リハビリテーション)?の?(効果|有効性|影響|群間差|差)$/.test(core) ||
+  (core.length<=10 && !interv && !pop && outcome && core.indexOf(outcome)<0);
+var purpose = "";
+if (core && !coreIsRestatement) purpose = purposeSentence(core);
 if (!purpose && outcome){
-if (hasGroups) purpose = "本研究では、"+outcome+"の群間差を明らかにすることを目的とした。";
-else if (ctx.kind==="corr") purpose = "本研究では、"+outcome+"に関連する要因を明らかにすることを目的とした。";
-else if (ctx.kind==="prepost" || ctx.kind==="change") purpose = "本研究では、"+outcome+"の介入前後の変化を明らかにすることを目的とした。";
-else purpose = "本研究では、"+outcome+"の実態を明らかにすることを目的とした。";
+var targetPhrase = pop? pop+"を対象に、": "";
+if (ctx.kind==="change") purpose = "本研究では、"+targetPhrase+(contrast? contrast+"における": "")+outcome+"の変化量の差を明らかにすることを目的とした。";
+else if (hasGroups) purpose = "本研究では、"+targetPhrase+(contrast? contrast+"における": "")+outcome+"の差を明らかにすることを目的とした。";
+else if (ctx.kind==="corr" || ctx.kind==="reg") purpose = "本研究では、"+targetPhrase+outcome+"に関連する要因を明らかにすることを目的とした。";
+else if (ctx.kind==="prepost") purpose = "本研究では、"+targetPhrase+outcome+"の介入前後の変化を明らかにすることを目的とした。";
+else purpose = "本研究では、"+targetPhrase+outcome+"の実態を明らかにすることを目的とした。";
 }
 if (purpose) parts.push(purpose);
 return parts.join(ctx.paper? "\n\n": "");
@@ -10066,6 +10432,12 @@ var cands = [];
 function add(t){ t = String(t||"").replace(/\s+/g," ").trim(); if (t && t.length<=60 && !/[。！？]/.test(t) && !/^(背景・目的|背景|目的|方法|結果|考察|結論)$/.test(t) && cands.indexOf(t)<0) cands.push(t); }
 (ctx.proseTitles||[]).forEach(add);
 var qCoreNoun = (ctx.qCore && !/(する|ある|いる|なる|できる|れる|せる|である)$/.test(ctx.qCore))? ctx.qCore: "";
+if (/^(介入|治療|訓練|プログラム)?の?(効果|有効性|影響|群間差|差)$/.test(qCoreNoun) && ctx.outcome){
+if (ctx.anKind==="change") add(ctx.outcome+"の変化量における群間比較");
+else if (ctx.anKind==="group" || ctx.anKind==="group3" || ctx.anKind==="categorical") add(ctx.outcome+"の群間比較");
+else if (ctx.anKind==="prepost") add(ctx.outcome+"の介入前後の変化");
+qCoreNoun = "";
+}
 if (qCoreNoun && ctx.designShort) add(qCoreNoun+"："+ctx.designShort);
 if (qCoreNoun && ctx.designShort) add(qCoreNoun+"に関する"+ctx.designShort);
 if (qCoreNoun) add(qCoreNoun+"に関する検討");
@@ -10301,11 +10673,19 @@ var lv = [];
 rows.forEach(function(r){ if (!isMissingCell(r[i]) && lv.indexOf(r[i])<0) lv.push(r[i]); });
 return lv;
 }
-var grpIdx = -1;
-catIdx.forEach(function(i){ if (grpIdx<0 && isGroupHeader(H[i]) && levelsOf(i).length>=2 && levelsOf(i).length<=6) grpIdx = i; });
-if (grpIdx<0) catIdx.forEach(function(i){
-if (grpIdx<0 && levelsOf(i).length===2 && !/(性別|sex|gender|時点|時期)/i.test(H[i])) grpIdx = i;
-});
+/* 群変数の判定：実施有無・介入群などを疾患・性別より優先する */
+function grpScoreT(i){
+var t=String(H[i]||""), lv=levelsOf(i), sc=0;
+if (lv.length<2 || lv.length>8) return -999;
+if (/(群|グループ|割付|割り付け|介入|対照|治療|実施|訓練|プログラム|曝露|有無|方法|条件)/.test(t)) sc+=55;
+if (/(介入群|対照群|通常群|比較群|実施|未実施|あり|なし|通常訓練)/.test(lv.join(" "))) sc+=30;
+if (lv.length===2) sc+=12; else if (lv.length===3) sc+=6;
+if (/(性別|sex|gender|疾患|診断|病名|施設|病棟|担当|時点|時期)/i.test(t)) sc-=90;
+if (/(改善度|自立度|重症度|満足度|結果|転帰|退院先)/.test(t)) sc-=60;
+return sc;
+}
+var grpIdx = catIdx.length? catIdx.slice().sort(function(a,b){ return grpScoreT(b)-grpScoreT(a) || a-b; })[0]: -1;
+if (grpIdx>=0 && levelsOf(grpIdx).length<2) grpIdx=-1;
 var groups = grpIdx>=0 ? levelsOf(grpIdx) : [];
 /* 集計済みの表（群ごとに n・平均・標準偏差などが1行にまとまった表）を
    生データと取り違えない。行を対象者として数えると人数も平均も崩れるため、
@@ -10416,17 +10796,34 @@ return sc;
 }
 var namedNum = numIdx.filter(function(i){ return namedScore(i) > 0; })
 .sort(function(a,b){ return namedScore(b)-namedScore(a); });
-var mainIdx = -1;
-if (namedNum.length) mainIdx = namedNum[0];
-else {
-var postCols = numIdx.filter(isPost);
-var nonDemo = numIdx.filter(function(i){ return !isDemo(i) && !isPre(i); });
-if (postCols.length) mainIdx = postCols[postCols.length-1];
-else if (nonDemo.length) mainIdx = nonDemo[nonDemo.length-1];
-else if (numIdx.length) mainIdx = numIdx[numIdx.length-1];
+/* 主要評価項目の判定：合計点・後時点を下位項目・基本属性より優先する */
+function outcomeScoreT(i){
+var t=String(H[i]||""), sc=0;
+if (/(合計|総得点|総点|total)/i.test(t)) sc+=60;
+if (isPost(i)) sc+=35;
+if (/(FIM|Barthel|バーセル|歩行速度|歩行自立|自宅退院|退院先|在院日数|入院日数|BBS|Berg|MMSE|HDS|MoCA|握力|QOL|VAS|NRS|FOIS|ADL|IADL|FMA|復職|社会参加|嚥下|疼痛|筋力|バランス|認知機能|転倒)/i.test(t)) sc+=30;
+if (/(自宅退院|歩行自立)/.test(t)) sc+=20;
+if (/転倒/.test(t)) sc-=10;
+if (/(項目\s*\d+|下位項目|サブスケール|item\s*\d+)/i.test(t)) sc-=70;
+if (isDemo(i)) sc-=90;
+if (isPre(i)) sc-=45;
+if (/(変化量|改善量|除外|脱落|対象外|備考|メモ|フラグ|解析対象)/.test(t)) sc-=60;
+return sc;
 }
+var mainIdx = -1;
+if (namedNum.length && briefStr.indexOf(H[namedNum[0]])>=0) mainIdx = namedNum[0];
+else if (numIdx.length) mainIdx = numIdx.slice().sort(function(a,b){
+var sa=outcomeScoreT(a)+(namedNum.indexOf(a)>=0? 20:0);
+var sb=outcomeScoreT(b)+(namedNum.indexOf(b)>=0? 20:0);
+return sb-sa || a-b;
+})[0];
 var preIdx = numIdx.filter(isPre)[0];
 var postIdx = numIdx.filter(isPost)[0];
+if (mainIdx>=0 && isPost(mainIdx)) postIdx = mainIdx;
+if (preIdx!=null && postIdx!=null && typeof qIsPrePostPair==="function" && !qIsPrePostPair(H[preIdx], H[postIdx])){
+var pairPre = numIdx.filter(function(i){ return isPre(i) && qIsPrePostPair(H[i], H[postIdx]); })[0];
+preIdx = pairPre!=null? pairPre: undefined;
+}
 function vals(i, g){
 var out = [];
 rows.forEach(function(r){
@@ -10836,12 +11233,23 @@ if (methodsUsed.join("").indexOf("変化量")<0) methodsUsed.push("変化量の�
 if (groups.length===2){
 var secIdx=numIdx.filter(function(i){
 return i!==mainIdx && i!==ageIdx && i!==preIdx && i!==postIdx && !isDemo(i) &&
+!/(項目\s*\d+|下位項目|サブスケール)/i.test(H[i]) &&
 !/除外|脱落|対象外|備考|メモ|フラグ|解析対象/.test(H[i]);
-}).sort(function(a,b){ return namedScore(b)-namedScore(a); }).slice(0,3);
+}).sort(function(a,b){ return outcomeScoreT(b)-outcomeScoreT(a); }).slice(0,4);
 var secSents=[];
 secIdx.forEach(function(i){
 var sx=vals(i,groups[0]), sy=vals(i,groups[1]);
 if (sx.length<2 || sy.length<2) return;
+var allS=sx.concat(sy);
+var isBinS=allS.every(function(v){ return v===0||v===1; }) && allS.some(function(v){return v===1;});
+if (isBinS){
+var cxS=sx.filter(function(v){return v===1;}).length, cyS=sy.filter(function(v){return v===1;}).length;
+var chiS=chi2Test([[cxS,sx.length-cxS],[cyS,sy.length-cyS]]);
+var pBS=chiS.minE<5? fisherP(cxS,sx.length-cxS,cyS,sy.length-cyS): chiS.p;
+secSents.push(H[i]+"の割合は"+groups[0]+" "+cxS+"/"+sx.length+"名（"+fmt(100*cxS/sx.length,1)+"%）、"+
+groups[1]+" "+cyS+"/"+sy.length+"名（"+fmt(100*cyS/sy.length,1)+"%）で、群間に"+sigText(pBS)+"（"+fmtPeq(pBS)+"）");
+return;
+}
 var skS=Math.abs(skewOf(sx.concat(sy)))>1.5;
 var pS=skS? mwP(sx,sy): welchP(sx,sy);
 secSents.push(H[i]+"は"+groups[0]+" "+(skS?medIqr(sx):meanSd(sx))+"、"+groups[1]+" "+(skS?medIqr(sy):meanSd(sy))+"で、群間に"+sigText(pS)+"（"+fmtPeq(pS)+"）");
@@ -10912,15 +11320,31 @@ if (!info) return "";
 var main = info.main || "主要評価項目";
 if (info.kind === "group" && info.groups && info.groups.length === 2 && info.means){
 var hi = info.means[0] >= info.means[1] ? 0 : 1, lo = 1 - hi;
-if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。この結果は、本研究の対象において"+main+"に群による違いがあることを支持するものであるが、背景因子や交絡の影響を調整した検証により、結果の確からしさをさらに高める必要がある。";
-if (info.sig === false) return main+"に群間の有意な差は認められなかった。したがって、本研究の対象では"+main+"に対する有効性を支持する根拠は得られなかった。ただし、これは差が存在しないことの証明ではなく、対象者数や測定のばらつきを踏まえた解釈が必要である。";
+var magTxt = "";
+if (info.diff!=null) magTxt = "平均差は"+fmt(Math.abs(info.diff),2)+
+(info.diffLo!=null? "（95%信頼区間 "+fmt(info.diffLo,2)+"〜"+fmt(info.diffHi,2)+"）": "")+"であった。";
+else if (info.medianDiff!=null) magTxt = "群間差の中央値は"+fmt(Math.abs(info.medianDiff),2)+
+(info.medianDiffLo!=null? "（95%信頼区間 "+fmt(info.medianDiffLo,2)+"〜"+fmt(info.medianDiffHi,2)+"）": "")+"であった。";
+var adjTxt = "";
+if (info.regression && info.regression.groupCoef){
+var gc3=info.regression.groupCoef;
+adjTxt = "背景因子を調整した解析でも群の係数（"+gc3.name+"）は"+fmt(gc3.coef,3)+"（95%信頼区間 "+fmt(gc3.lo,3)+"〜"+fmt(gc3.hi,3)+"、"+gc3.pText+"）であり、"+
+(gc3.p!=null && gc3.p<0.05? "調整後も群間差が認められた。": "調整後は有意な群間差とは言えなかった。");
+}
+if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。"+magTxt+adjTxt+
+(adjTxt? "": "ただし、背景因子や交絡の影響を調整した検証により、結果の確からしさをさらに高める必要がある。");
+if (info.sig === false) return main+"に群間の有意な差は認められなかった。"+magTxt+adjTxt+
+"したがって、本研究の対象では"+main+"の群間差を支持する根拠は得られなかった。ただし、これは差が存在しないことの証明ではなく、信頼区間に含まれる差の範囲と対象者数を踏まえた解釈が必要である。";
 if (info.means[0] === info.means[1]) return main+"に群間の差は認められなかった。";
 return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高い値を示した。";
 }
 if (info.kind === "binary" && info.groups && info.rates){
 var hiB = info.rates[0] >= info.rates[1] ? 0 : 1, loB = 1 - hiB;
-if (info.sig) return main+"の割合は"+info.groups[hiB]+"が"+info.groups[loB]+"より高く、群間に有意な差が認められた。";
-if (info.sig === false) return main+"の割合に群間の有意な差は認められなかった。";
+var orTxt = info.oddsRatio!=null? "オッズ比は"+fmt(info.oddsRatio,3)+
+(info.orLo!=null? "（95%信頼区間 "+fmt(info.orLo,3)+"〜"+fmt(info.orHi,3)+"）": "")+"であった。": "";
+if (info.sig) return main+"の割合は"+info.groups[hiB]+"が"+info.groups[loB]+"より高く、群間に有意な差が認められた。"+orTxt;
+if (info.sig === false) return main+"の割合に群間の有意な差は認められなかった。"+orTxt+
+"これは差が存在しないことの証明ではなく、信頼区間に含まれる差の範囲を踏まえた解釈が必要である。";
 return main+"の割合は"+info.groups[hiB]+"で高い値を示した。";
 }
 if (info.kind === "group3"){
@@ -10969,7 +11393,15 @@ parts.push("効果量は"+(info.effectLabel || "d")+"="+fmt(info.effect,3)+"で�
 }
 if (info.sig === false) parts.push("有意差が認められなかったことは、差や関連が存在しないことの証明ではない。対象者数や測定のばらつきの影響も考えられるため、効果量と信頼区間の観点からも結果を解釈する必要がある。");
 if (info.kind === "corr") parts.push("相関は因果関係を示すものではないため、両者の関連の背景にある要因については、交絡を調整した解析によるさらなる検討が必要である。");
-if (info.kind === "group" || info.kind === "binary" || info.kind === "group3" || info.kind === "categorical")
+var imbalD=(info.baselineByGroup||[]).filter(function(bv){ return bv.smd!=null && Math.abs(bv.smd)>=0.1; });
+if (imbalD.length) parts.push("群別の背景では"+imbalD.map(function(bv){ return bv.name+"（標準化平均差"+fmt(bv.smd,3)+"）"; }).join("、")+
+"に偏りが見られたため、未調整の群間差には背景因子の影響が含まれている可能性がある。");
+if (info.regression && info.regression.groupCoef){
+var gc4=info.regression.groupCoef;
+parts.push("背景因子を調整した重回帰分析では、群の係数（"+gc4.name+"）は"+fmt(gc4.coef,3)+"（95%信頼区間 "+fmt(gc4.lo,3)+"〜"+fmt(gc4.hi,3)+"、"+gc4.pText+"）であり、"+
+(gc4.p!=null && gc4.p<0.05? "調整後も群間差の方向は保たれた。": "調整後は有意な群間差とは言えず、未調整の差は背景因子の偏りで説明できる可能性がある。")+
+"ただし、測定されていない交絡因子の影響は残るため、因果関係の断定には慎重さが求められる。");
+} else if (info.kind === "group" || info.kind === "binary" || info.kind === "group3" || info.kind === "categorical")
 parts.push("群間の背景因子の差や交絡の影響は本解析では調整されていないため、結果を介入や要因の効果として解釈する際には慎重さが求められる。");
 if (info.kind === "prepost") parts.push("対照群のない前後比較であるため、自然回復や時間経過の影響と介入の効果を分けて考えることはできない。");
 parts.push("本研究にはいくつかの限界がある。");
@@ -11028,7 +11460,7 @@ var groupNames = (f.groups||[]).map(function(g){ return g.name; });
 if (!groupNames.length && f.colLevels) groupNames = f.colLevels.slice();
 var diseaseText = subj.disease? subj.disease.map(function(d){ return d.name; }).join(" "): "";
 var intro = backgroundFromContext({ core:core, question:an.question||"", outcome:outcome,
-groups:groupNames, kind:f.kind, diseaseText:diseaseText });
+groups:groupNames, groupVar:f.groupVar||"", kind:f.kind, diseaseText:diseaseText });
 /* 対象特性の文（結果の冒頭） */
 function subjectsSentence(){
 if (totalN==null) return "";
@@ -11042,22 +11474,47 @@ gc = f.colLevels.map(function(cn,j){
 var tot=0; f.counts.forEach(function(row){ tot += row[j]||0; });
 return cn+" "+tot+"名"; }).join("、");
 }
+if (analysisN!=null && totalN!=null && analysisN!==totalN){
+s0 += "で、このうち主要評価項目の解析対象は"+analysisN+"名"+(gc? "（"+gc+"）": "")+"であった（欠測のある対象者を除外した）。";
+} else {
 if (gc) s0 += "（"+gc+"）";
 s0 += "であった。";
-if (analysisN!=null && totalN!=null && analysisN!==totalN)
-s0 += "このうち解析対象は"+analysisN+"名であった（欠測のある対象者を除外した）。";
+}
 var demo = [];
 if (subj.ageMean!=null) demo.push("年齢は平均"+f2(subj.ageMean)+"±"+f2(subj.ageSd)+"歳");
 if (subj.sex && subj.sex.length) demo.push("性別は"+subj.sex.map(function(x){ return x.name+" "+x.n+"名（"+fmt(x.pct,1)+"%）"; }).join("、"));
 if (subj.disease && subj.disease.length) demo.push("疾患は"+subj.disease.map(function(x){ return x.name+" "+x.n+"名（"+fmt(x.pct,1)+"%）"; }).join("、"));
 if (demo.length) s0 += demo.join("、")+"であった。";
-if (subj.baseline && f.kind!=="prepost" && f.kind!=="change")
+if (subj.baseline && f.kind!=="prepost" && f.kind!=="change" && !(f.baselineByGroup||[]).length)
 s0 += subj.baseline.name+"は平均"+f2(subj.baseline.mean)+"±"+f2(subj.baseline.sd)+"であった。";
+/* 群別の背景（Table 1の要点）：偏りは標準化平均差（SMD）で示す */
+if ((f.baselineByGroup||[]).length){
+var bgParts = f.baselineByGroup.map(function(bv){
+if (bv.kind==="num") return bv.name+"は"+bv.groups.map(function(g){ return g.name+" "+f2(g.mean)+"±"+f2(g.sd); }).join("、")+
+(bv.smd!=null? "（標準化平均差"+f3(bv.smd)+"）": "");
+return bv.name+"は"+bv.groups.map(function(g){
+return g.name+"（"+g.levels.map(function(l){ return l.name+" "+l.n+"名（"+fmt(l.pct,1)+"%）"; }).join("、")+"）";
+}).join("、")+(bv.smd!=null? "（標準化平均差"+f3(bv.smd)+"）": "");
+});
+s0 += "群別の背景は、"+bgParts.join("、")+"であった。";
+var imbal = f.baselineByGroup.filter(function(bv){ return bv.smd!=null && Math.abs(bv.smd)>=0.1; });
+if (imbal.length) s0 += imbal.map(function(bv){ return bv.name; }).join("、")+
+"は群間で偏りが見られた（標準化平均差の絶対値0.1以上）ため、調整した解析もあわせて示す。";
+}
+/* 主要評価項目の欠測と解析対象 */
+if (f.missingPrimary && f.missingPrimary.miss>0){
+s0 += f.missingPrimary.outcome+"の欠測は"+f.missingPrimary.miss+"名"+
+((f.missingPrimary.byGroup||[]).length? "（"+f.missingPrimary.byGroup.map(function(g){ return g.name+" "+g.miss+"/"+g.n+"名"; }).join("、")+"）": "")+
+"であり、欠測のある対象者を除外して解析した。";
+}
 return s0;
 }
 var results = subjectsSentence();
-var info = { kind:f.kind, main:outcome, p:f.p, sig:sig, effect:f.effect,
-effectLabel:f.effectLabel, n:totalN||0 };
+var info = { kind:f.kind, factsKind:f.kind, main:outcome, p:f.p, sig:sig, effect:f.effect,
+effectLabel:f.effectLabel, n:totalN||0, diff:f.diff, diffLo:f.diffLo, diffHi:f.diffHi,
+medianDiff:f.medianDiff, medianDiffLo:f.medianDiffLo, medianDiffHi:f.medianDiffHi,
+oddsRatio:f.oddsRatio, orLo:f.orLo, orHi:f.orHi, riskDiff:f.riskDiff,
+regression:f.regression||null, baselineByGroup:f.baselineByGroup||[] };
 if (f.kind==="group" || f.kind==="group3"){
 info.groups = groupNames;
 info.means = (f.groups||[]).map(function(g){ return f.medianBased? g.median: g.mean; });
@@ -11080,6 +11537,14 @@ results += outcome+"は"+groupVals(f.groups, f.medianBased)+"であった。";
 results += outcome+"は"+groupVals(f.groups, f.medianBased)+"であり、群間に"+sigWord+testParen()+"。";
 if (f.diff!=null && f.groups.length===2)
 results += "平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）": "")+"であった。";
+if (f.medianDiff!=null)
+results += "群間差の中央値（Hodges-Lehmann推定量）は"+f2(f.medianDiff)+
+(f.medianDiffLo!=null? "（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）": "")+"であった。";
+if ((f.posthoc||[]).length)
+results += "多重比較（Holm法で調整）では、"+f.posthoc.map(function(ph){
+return ph.a+"と"+ph.b+"の差は"+f2(ph.diff)+(ph.lo!=null? "（95%信頼区間 "+f2(ph.lo)+"〜"+f2(ph.hi)+"）": "")+
+"、調整後"+ph.pAdjText;
+}).join("、")+"であった。";
 }
 } else if (f.kind==="change"){
 info.kind = "group"; info.groups = groupNames;
@@ -11094,6 +11559,9 @@ return pp.name+"では"+(f.preName||"介入前")+" "+f2(pp.preMean)+"±"+f2(pp.p
 results += outcome+"の変化量は"+groupVals(f.groups, f.medianBased)+"であり、変化量に群間で"+sigWord+testParen()+"。";
 if (f.diff!=null)
 results += "変化量の平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）": "")+"であった。";
+if (f.medianDiff!=null)
+results += "変化量の群間差の中央値（Hodges-Lehmann推定量）は"+f2(f.medianDiff)+
+(f.medianDiffLo!=null? "（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）": "")+"であった。";
 } else if (f.kind==="prepost"){
 info.preMean = f.pre? f.pre.mean: 0; info.postMean = f.post? f.post.mean: 0;
 var preLabel = f.preName || (f.pre? f.pre.name: "介入前");
@@ -11120,6 +11588,21 @@ results += outcome+"と"+info.main2+"の間には"+
 (f.pText? "、"+f.pText: "")+(f.r2!=null? "、R²="+f3(f.r2): "")+"）。";
 } else if (f.kind==="categorical"){
 info.main = outcome || "カテゴリ変数"; info.groups = f.colLevels || [];
+var isBinCat = (f.rowLevels||[]).length===2 && f.rowLevels.every(function(x){ return x==="0"||x==="1"||x===0||x===1; });
+if (isBinCat){
+var oneIdx = f.rowLevels.findIndex(function(x){ return x==="1"||x===1; });
+var rateParts = (f.colLevels||[]).map(function(cn,j){
+var tot2=0; (f.counts||[]).forEach(function(row){ tot2 += row[j]||0; });
+var c1=(f.counts[oneIdx]||[])[j]||0;
+return cn+" "+c1+"/"+tot2+"名（"+fmt(tot2?100*c1/tot2:0,1)+"%）";
+});
+info.kind="binary"; info.rates=(f.colLevels||[]).map(function(cn,j){
+var tot3=0; (f.counts||[]).forEach(function(row){ tot3+=row[j]||0; });
+return tot3? ((f.counts[oneIdx]||[])[j]||0)/tot3: 0; });
+results += outcome+"の割合は"+rateParts.join("、")+"であり、群間に"+sigWord+testParen()+"。";
+if (f.riskDiff!=null) results += "割合の差は"+f2(f.riskDiff)+"ポイント（95%信頼区間 "+f2(f.riskDiffLo)+"〜"+f2(f.riskDiffHi)+"ポイント）であった。";
+if (f.oddsRatio!=null) results += "オッズ比は"+f3(f.oddsRatio)+(f.orLo!=null? "（95%信頼区間 "+f3(f.orLo)+"〜"+f3(f.orHi)+"）": "")+((f.colLevels||[]).length===2? "（"+f.colLevels[1]+"を基準とした"+f.colLevels[0]+"のオッズ比）": "")+"であった。";
+} else {
 var dist = (f.colLevels||[]).map(function(cn,j){
 var tot=0; (f.counts||[]).forEach(function(row){ tot += row[j]||0; });
 var cells = (f.rowLevels||[]).map(function(rn,i){
@@ -11128,8 +11611,10 @@ return rn+" "+c+"名（"+fmt(tot?100*c/tot:0,1)+"%）";
 }).join("、");
 return cn+"では"+cells;
 }).join("、");
-results += (outcome? outcome+"の分布は": "分布は")+dist+"であり、群間に"+sigWord+
-testParen(f.oddsRatio!=null? "オッズ比="+f3(f.oddsRatio): "")+"。";
+results += (outcome? outcome+"の分布は": "分布は")+dist+"であり、群間に"+sigWord+testParen()+"。";
+if (f.oddsRatio!=null) results += "オッズ比は"+f3(f.oddsRatio)+(f.orLo!=null? "（95%信頼区間 "+f3(f.orLo)+"〜"+f3(f.orHi)+"）": "")+"であった。";
+if (f.riskDiff!=null) results += "割合の差は"+f2(f.riskDiff)+"ポイント（95%信頼区間 "+f2(f.riskDiffLo)+"〜"+f2(f.riskDiffHi)+"ポイント）であった。";
+}
 } else if (f.kind==="reg"){
 var sigVars = (f.vars||[]).filter(function(v){ return v.p!=null && v.p<0.05; });
 var nonVars = (f.vars||[]).filter(function(v){ return !(v.p!=null && v.p<0.05); });
@@ -11138,11 +11623,15 @@ results += outcome+"を目的変数とした"+methodLabel+"では、モデル全
 (f.adjR2!=null? "（調整済みR²="+f3(f.adjR2)+"）": "")+"であった"+testParen()+"。";
 if (sigVars.length)
 results += "有意な説明変数は"+sigVars.map(function(v){
-return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+
+(v.betaStd!=null? "、標準化β="+f3(v.betaStd): "")+"、"+v.pText+"）";
 }).join("、")+"であった。";
 else results += "有意な説明変数は認められなかった。";
 if (nonVars.length)
-results += nonVars.map(function(v){ return v.name; }).join("、")+"は有意ではなかった。";
+results += nonVars.map(function(v){ return v.name+"（"+v.pText+"）"; }).join("、")+"は有意ではなかった。";
+var vifBad=(f.vars||[]).filter(function(v){ return v.vif!=null && v.vif>10; });
+if (vifBad.length) results += vifBad.map(function(v){ return v.name; }).join("、")+
+"はVIFが10を超えており、多重共線性の影響で推定が不安定な可能性がある。";
 } else if (f.kind==="descriptive"){
 info.kind = "descriptive";
 var descItems = (f.desc||[]).filter(function(d){
@@ -11157,47 +11646,99 @@ results += c.name+"は"+c.levels.map(function(l){ return l.name+" "+l.n+"名（"
 });
 if (!descItems.length && !(f.cats||[]).length && an.summaryText) results += an.summaryText;
 }
-/* 副次評価項目・相関・調整後解析も、解析画面の数値どおりに続ける */
-(f.kind==="group"||f.kind==="change"||f.kind==="categorical"? (f.secondary||[]): []).forEach(function(sf){
+/* 副次評価項目・相関・調整後解析も、指定がなくても結果に含める。
+   「細かく指定しないと必要な解析が抄録に入らない」状態を避けるため。 */
+var secList = (f.secondary||[]);
+secList.forEach(function(sf){
 var sSig = sf.p!=null? sf.p<0.05: null;
-if (sf.kind==="group" && sf.groups){
+if (sf.kind==="categorical" && sf.binary){
+var oneI = (sf.rowLevels||[]).findIndex(function(x){ return x==="1"||x===1; });
+var rp = (sf.colLevels||[]).map(function(cn,j){
+var tot4=0; (sf.counts||[]).forEach(function(row){ tot4+=row[j]||0; });
+var c2=oneI>=0? ((sf.counts[oneI]||[])[j]||0): 0;
+return cn+" "+c2+"/"+tot4+"名（"+fmt(tot4?100*c2/tot4:0,1)+"%）";
+});
+results += "副次評価項目である"+sf.outcome+"の割合は"+rp.join("、")+"であり、群間に"+
+(sSig? "有意な差を認めた": "有意な差は認めなかった")+"（"+sf.pText+
+(sf.oddsRatio!=null? "、オッズ比"+f3(sf.oddsRatio)+(sf.orLo!=null? "［95%信頼区間 "+f3(sf.orLo)+"〜"+f3(sf.orHi)+"］": "")+((sf.colLevels||[]).length===2? "（"+sf.colLevels[1]+"を基準）": ""): "")+"）。";
+} else if (sf.kind==="group" && sf.groups){
 results += "副次評価項目である"+sf.outcome+"は"+groupVals(sf.groups, sf.medianBased)+"であり、群間に"+
-(sSig? "有意な差を認めた": "有意な差は認めなかった")+"（"+sf.pText+"）。";
+(sSig? "有意な差を認めた": "有意な差は認めなかった")+"（"+sf.pText+
+(sf.effect!=null? "、効果量"+(sf.effectLabel||"")+"="+f3(sf.effect): "")+"）。";
+if (sf.diff!=null) results += sf.outcome+"の平均差は"+f2(sf.diff)+
+(sf.diffLo!=null? "（95%信頼区間 "+f2(sf.diffLo)+"〜"+f2(sf.diffHi)+"）": "")+"であった。";
+if (sf.medianDiff!=null) results += sf.outcome+"の群間差の中央値は"+f2(sf.medianDiff)+
+(sf.medianDiffLo!=null? "（95%信頼区間 "+f2(sf.medianDiffLo)+"〜"+f2(sf.medianDiffHi)+"）": "")+"であった。";
 } else if (sf.kind==="prepost"){
 results += (sf.postName||sf.outcome)+"は"+(sf.preName||"介入前")+" "+meanSd(sf.pre||{})+"から"+
 meanSd(sf.post||{})+"へ変化し、"+(sSig? "有意な変化を認めた": "有意な変化は認めなかった")+"（"+sf.pText+"）。";
 }
 });
-if (f.topCorr && f.kind!=="reg" && /(相関|関連|関係)/.test(an.question||"")){
+if (secList.length>=2)
+results += "副次評価項目の比較では多重比較の調整を行っていないため、これらの結果は探索的に解釈する必要がある。";
+if (f.topCorr && f.kind!=="reg" && f.kind!=="corr" && Math.abs(f.topCorr.r)>=0.3){
 results += outcome+"と"+f.topCorr.name+"の間には相関係数r="+f3(f.topCorr.r)+
-"（95%信頼区間 "+f3(f.topCorr.rLo)+"〜"+f3(f.topCorr.rHi)+"、"+f.topCorr.pText+"）の関連が見られた。";
+"（95%信頼区間 "+f3(f.topCorr.rLo)+"〜"+f3(f.topCorr.rHi)+"、"+f.topCorr.pText+"、n="+f.topCorr.n+"）の関連が見られた。";
 }
-if (f.regression && /(要因|調整|重回帰|予測|因子)/.test(an.question||"")){
+if (f.regression){
 var rSigVars = (f.regression.vars||[]).filter(function(v){ return v.p!=null && v.p<0.05; });
-results += "背景因子を調整した重回帰分析（n="+f.regression.n+"、調整済みR²="+f3(f.regression.adjR2)+"）では、"+
-(rSigVars.length? rSigVars.map(function(v){
+var predText = (f.regression.predNames||[]).length? "（調整因子："+f.regression.predNames.join("、")+"）": "";
+results += "背景因子を調整した重回帰分析"+predText+"（n="+f.regression.n+"、調整済みR²="+f3(f.regression.adjR2)+"）では、";
+if (f.regression.groupCoef){
+var gc2=f.regression.groupCoef;
+results += "調整後の群の係数（"+gc2.name+"）は"+f3(gc2.coef)+"（95%信頼区間 "+f3(gc2.lo)+"〜"+f3(gc2.hi)+"、"+gc2.pText+"）であった。";
+var otherSig=rSigVars.filter(function(v){ return v.name!==gc2.name; });
+if (otherSig.length) results += "あわせて、"+otherSig.map(function(v){
+return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+}).join("、")+"が有意な説明変数であった。";
+} else {
+results += (rSigVars.length? rSigVars.map(function(v){
 return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
 }).join("、")+"が有意な説明変数であった。"
 : "有意な説明変数は認められなかった。");
+}
 info.regression = f.regression;
 }
 /* 方法 */
 var methods = "";
-if (totalN!=null) methods += "対象は"+totalN+"名"+(groupNames.length>=2 && f.groups?
-"（"+f.groups.map(function(g){ return g.name+" "+g.n+"名"; }).join("、")+"）": "")+"であった。";
-if (f.kind==="group" || f.kind==="group3") methods += outcome+"について群間で比較した。";
-else if (f.kind==="change") methods += outcome+"の変化量（"+(f.postName||"介入後")+"−"+(f.preName||"介入前")+"）について群間で比較した。";
-else if (f.kind==="prepost") methods += (f.preName||"介入前")+"から"+(f.postName||"介入後")+"への変化を検討した。";
-else if (f.kind==="corr") methods += outcome+"と"+(f.outcome2||"")+"の関連を検討した。";
-else if (f.kind==="categorical") methods += (outcome? outcome+"の分布": "カテゴリ変数の分布")+"について群間で比較した。";
-else if (f.kind==="reg") methods += outcome+"に関連する要因を検討した。";
-else if (f.kind==="descriptive") methods += "各項目の記述統計（平均±標準偏差、中央値、人数と割合）を算出した。";
+if (totalN!=null){
+var grpSumM = (f.groups||[]).reduce(function(sm,g){ return sm+(g.n||0); },0);
+var grpTxtM = (groupNames.length>=2 && f.groups)?
+"（"+f.groups.map(function(g){ return g.name+" "+g.n+"名"; }).join("、")+"）": "";
+methods += (grpSumM && grpSumM!==totalN)
+? "対象は"+totalN+"名で、主要評価項目の解析対象は"+grpSumM+"名"+grpTxtM+"であった。"
+: "対象は"+totalN+"名"+grpTxtM+"であった。";
+}
+if (subj.disease && subj.disease.length)
+methods += "疾患の内訳は"+subj.disease.map(function(x){ return x.name+" "+x.n+"名"; }).join("、")+"であった。";
+if (f.kind==="group" || f.kind==="group3")
+methods += "主要評価項目は"+outcome+"とし、"+(f.groupVar? f.groupVar+"による群分けで": "")+"群間で比較した。";
+else if (f.kind==="change")
+methods += "主要評価項目は"+outcome+"の変化量（"+(f.postName||"介入後")+"−"+(f.preName||"介入前")+"）とし、群間で比較した。あわせて、"+(f.preName||"介入前")+"の値を含む背景因子で調整した解析も行った。";
+else if (f.kind==="prepost")
+methods += "主要評価項目は"+outcome+"とし、"+(f.preName||"介入前")+"から"+(f.postName||"介入後")+"への変化を検討した。";
+else if (f.kind==="corr")
+methods += "主要評価項目は"+outcome+"とし、"+(f.outcome2||"")+"との関連を検討した。";
+else if (f.kind==="categorical")
+methods += "主要評価項目は"+outcome+"とし、その分布（割合）を群間で比較した。";
+else if (f.kind==="reg")
+methods += "主要評価項目は"+outcome+"とし、関連する要因を検討した。";
+else if (f.kind==="descriptive")
+methods += "各項目の記述統計（平均±標準偏差、中央値［四分位範囲］、人数と割合）を算出した。";
+if ((f.secondary||[]).length)
+methods += "副次評価項目は"+f.secondary.map(function(sf){ return sf.outcome; }).filter(Boolean).join("、")+"とした。";
 if (f.kind!=="descriptive" && !f.noTest){
+methods += "連続変数は分布の偏りを確認したうえで平均±標準偏差または中央値［四分位範囲］で示し、カテゴリ変数は人数と割合で示した。";
 if (f.normality && !f.aggregate && f.kind!=="categorical")
-methods += "分布の正規性はAnderson-Darling検定と歪度で確認したうえで、";
-methods += "統計解析には"+methodLabel+"を用い、有意水準は5%未満とした。";
-if (f.regression && /(要因|調整|重回帰|予測|因子)/.test(an.question||""))
-methods += "あわせて、背景因子を調整した重回帰分析を行った。";
+methods += "分布の正規性はAnderson-Darling検定と歪度で確認した。";
+methods += "群間比較には"+methodLabel+"を用い、効果の大きさは平均差または中央値の差・割合の差と95%信頼区間、効果量で示した。";
+if (f.regression)
+methods += "背景因子の影響を検討するため、"+((f.regression.predNames||[]).join("、")||"背景因子")+"を調整因子とした重回帰分析も行った。";
+if ((f.posthoc||[]).length)
+methods += "3群以上の比較で有意差を認めた場合は、Holm法で調整した多重比較を行った。";
+if ((f.secondary||[]).length>=2)
+methods += "副次評価項目の比較では多重比較の調整を行っていない。";
+methods += "欠測のある項目は項目ごとに除外して解析し、有効データ数を結果に示した。有意水準は両側5%未満とした。";
 }
 var conclusion = conclusionFromInfo(info, core);
 if (!conclusion && f.kind==="descriptive"){
@@ -11586,7 +12127,7 @@ core: purposeCore,
 question: [purpose||"", an && !isOperationalOnly(an.question)? an.question: ""].join(" "),
 outcome: (anP && anP.outcome) || (earlyInfo && earlyInfo.main) || "",
 groups: (anP && anP.info && anP.info.groups) || (earlyInfo && earlyInfo.groups) || [],
-kind: (anP && anP.info && anP.info.kind) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
+kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
 diseaseText: pasteText || "" });
 }
 if (!intro) intro = pick(pv["背景・目的"]);
@@ -11596,7 +12137,7 @@ core: briefCore || (anP? anP.core: ""),
 question: [purpose||"", an && !isOperationalOnly(an.question)? an.question: ""].join(" "),
 outcome: (anP && anP.outcome) || (earlyInfo && earlyInfo.main) || "",
 groups: (anP && anP.info && anP.info.groups) || (earlyInfo && earlyInfo.groups) || [],
-kind: (anP && anP.info && anP.info.kind) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
+kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
 diseaseText: pasteText || "" });
 }
 if (!intro) intro = pick(briefPurpose, anPurpose, sec.intro);
@@ -11811,7 +12352,9 @@ function sentsOf(v){ return (String(v||"").match(/[^。]+。|[^。]+$/g)||[]).ma
 var dropRules = [
 { key:"intro", test:function(sent,i,all){ return i>0 && i<all.length-1; } },
 { key:"methods", test:function(sent){ return /分布の偏りを確認|欠測のある項目|効果の大きさは平均差/.test(sent); } },
-{ key:"results", test:function(sent){ return /^群別の基本属性は/.test(sent); } },
+{ key:"results", test:function(sent){ return /^群別の基本属性は|^群別の背景は/.test(sent); } },
+{ key:"results", test:function(sent){ return /^副次評価項目/.test(sent); } },
+{ key:"results", test:function(sent){ return /相関係数r=/.test(sent); } },
 { key:"discussion", test:function(sent){ return /p値が示すのは|群間の背景因子の差や交絡の影響は本解析では調整されていない/.test(sent); } },
 { key:"intro", test:function(sent,i,all){ return i===0 && all.length>1; } },
 { key:"conclusion", test:function(sent,i){ return i>0; } },
@@ -16250,6 +16793,7 @@ var source = parts.join("\n\n");
 if (purposeTx) source += "\n" + purposeTx;
 if (briefTx0) source += "\n" + briefTx0;
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。まず最初の行に「タイトル：」に続けて、資料と指定内容から考えたタイトルを1行で書いてください（タイトルにも、資料にない数値・事実は入れないでください）。その後に、各項目を見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、本文を続けてください。資料にない項目は「未記載」や〔 〕のプレースホルダを本文に入れず、書ける範囲で文章にしてください。表データについては、資料中の【端末内で集計した結果】の数値（対象者数・平均±標準偏差・p値など）をそのまま使い、自分で平均やp値を計算しないでください。結論は、集計結果の方向と有意性に基づいて目的に答える文章にしてください。数値は資料の表記のまま使ってください。\n" +
+"必須要素（資料にあるものは漏らさないこと）：背景は依頼文・指定文の言い換えにせず、対象集団の臨床的課題→評価項目の位置づけと解釈方向→まだ分かっていないこと（背景因子の偏りや交絡で見かけの差が変わる点など）→目的の順に書く。結果の冒頭には対象者数と群別人数、解析対象者数と欠測・除外の内訳、群別の背景（年齢・性別・ベースライン値など）と偏りの程度を置く。主要評価項目は実測値・平均差または中央値の差・割合の差・95%信頼区間・効果量・正確なp値の順に示し、背景因子を調整した解析（調整因子と調整後の群の係数）が資料にあれば必ず含める。副次評価項目は有意でなかったものも含め、多重比較の調整を行っていない場合は探索的である旨を明記する。3群以上の比較では多重比較の調整後p値を示す。結論は有意／非有意だけでなく、差の大きさと信頼区間、調整後も方向が保たれたかに答える。\n" +
 "作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「研究の目的・伝えたい内容」に沿って、対象集団の課題・評価項目の位置づけ・まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→先行知見と未解決点→本研究の必要性→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示し、副次評価項目と有意でなかった結果も省略しない。結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序・臨床的意義→限界（対象・交絡・測定・一般化）→今後の課題」の順にし、結果の単なる繰り返しにしない。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では、指定された文字数がある場合はその範囲に収め、背景を圧縮しても方法・結果の数値・結論の答えは削らない。") + "\n\n" + source.slice(0, 16000);
 {
 var specHead = "指定内容は次の2つに分かれています。混同しないでください。\n";
