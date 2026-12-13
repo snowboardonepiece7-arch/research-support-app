@@ -779,7 +779,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
 <li><b>画面の移動（端からのスワイプ）</b>：画面の<b>左端から右へ</b>スワイプすると前の画面に<b>戻り</b>、<b>右端から左へ</b>スワイプすると次の画面へ<b>進み</b>ます（ブラウザの「戻る／進む」と同じ動きです。「その他」の中の機能画面どうしの移動も対象です）。スワイプの途中では端に矢印が出て、十分に引くと色が変わります。その状態で指を離すと移動します。ホームへ戻るときは、フローティングボタン（家のマーク）や各画面の「ホームに戻る」ボタンも使えます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。</li>
-<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一度に表示し、<b>「Excelで書き出す」ボタンで全表・図・元データをシートごとの.xlsxファイルに書き出せます</b>。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
+<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一括で計算します。画面では主な結果とまとめ文だけを表示し（詳しい表は折りたたみ）、<b>「Excelで書き出す」ボタンで主結果・対象特性と群別背景・記述統計・副次評価項目・多重比較・調整済み解析・全表・図・元データをシートごとの.xlsxファイルに書き出し、全てExcelで確認できます</b>。手動の単独解析と保存済み解析からもExcelに書き出せます。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「研究の目的・伝えたい内容」と「作り方の希望」（学会・文字数・強調したい点など）を分けて指定して作成すると、<b>タイトルと本文（背景・目的・方法・結果・結論）を自動で組み立て</b>ます。タイトルは、研究の目的・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。目的は「研究の目的・伝えたい内容」から、方法は解析結果・データの項目名と行数から組み立て、結論は目的への答えとして組み立てます（材料がない項目は「未記載」と示します）。構造化抄録（背景・目的・方法・結果・結論）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現、統計ソフト名・有意水準の記載、「有意傾向」の曖昧な表現、結果と考察の混在、考察での新規数値、対象者数と解析対象者数の食い違い、研究の限界、利益相反の開示、先行研究への引用）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
@@ -5400,7 +5400,7 @@ function runAutoAnalysis(){
     '<ul class="check">' + sel.why.map(function(w){ return '<li>'+esc(w)+'</li>'; }).join("") + '</ul>' +
     '<p class="small">対象データ：'+esc(qdata.name)+' ／ データの扱い：'+esc(modeLabel(qdata.mode))+' ／ 統計処理でやってほしいこと：'+esc(question || "（未入力：データの性質のみで選択）")+'</p>' +
     '<div id="qAutoResult"></div><div id="qAutoRefs"></div></div>';
-  out.innerHTML = '<div class="okline">✓ 一括解析ができました。記述統計から重回帰分析まで、結果は下に順番に表示しています（主な手法：'+esc(METHOD_LABELS[sel.method])+'）。Excelへの書き出しもできます。</div>' + rationaleHtml;
+  out.innerHTML = '<div class="okline">✓ 一括解析ができました。下には主な結果とまとめ文を表示しています（主な手法：'+esc(METHOD_LABELS[sel.method])+'）。記述統計など詳しい結果は全てExcelに入っています（「Excelで書き出す」）。画面でも折りたたみを開くと見られます。</div>' + rationaleHtml;
   var fullResult = fullPipeline(sel, question);
   $("#qAutoResult").innerHTML = fullResult.html;
   var qPrimaryHtml = fullResult.primaryHtml;
@@ -5408,8 +5408,12 @@ function runAutoAnalysis(){
   var numCols = qdata.headers.map(function(h,i){ return i; }).filter(function(i){ return qdata.types[i]==="num"; });
   if (numCols.length > 1 && ["welch","mw","anova","kruskal"].indexOf(sel.method) >= 0){
     var chipBox = document.createElement("div");
-    chipBox.innerHTML = '<p class="small" style="margin:.6rem 0 .2rem">別の項目で解析する場合は、項目名を押してください：</p><div class="qchips">' +
+    var chipsHtml = '<div class="qchips">' +
       numCols.map(function(i){ return '<button type="button" data-qcol="'+i+'"'+(i===sel.A?' aria-pressed="true" style="background:var(--accent);color:#fff"':'')+'>'+esc(qdata.headers[i])+'</button>'; }).join("") + '</div>';
+    /* 項目が多いとチップだけで画面が長くなるため折りたたむ */
+    chipBox.innerHTML = numCols.length > 12
+      ? '<details class="more"><summary>別の項目で解析する（全'+numCols.length+'項目）</summary>' + chipsHtml + '</details>'
+      : '<p class="small" style="margin:.6rem 0 .2rem">別の項目で解析する場合は、項目名を押してください：</p>' + chipsHtml;
     out.appendChild(chipBox);
     $$("[data-qcol]", chipBox).forEach(function(b){ b.addEventListener("click", function(){
       var qq = $("#qQuestion");
@@ -5454,6 +5458,7 @@ function renderSavedAnalyses(){
     return '<div class="listitem"><span class="grow"><b>'+esc(METHOD_LABELS[a.method]||a.method)+'</b>（'+esc(a.at)+'）<br>' +
       '<span class="small">データ：'+esc(a.datasetName)+' ／ 扱い：'+esc(modeLabel(a.mode))+'<br>統計処理でやってほしいこと：'+esc(a.question || "（未入力）")+'</span></span>' +
       '<button type="button" class="btn sub sm" data-an="view" data-id="'+a.id+'">結果を見る</button>' +
+      '<button type="button" class="btn sub sm" data-an="excel" data-id="'+a.id+'">Excelで書き出す</button>' +
       '<button type="button" class="btn sub sm" data-an="abs" data-id="'+a.id+'">抄録を作成</button>' +
       '<button type="button" class="btn sub sm" data-an="paper" data-id="'+a.id+'">論文を作成</button>' +
       '<button type="button" class="btn ghost sm" data-an="del" data-id="'+a.id+'">削除</button></div>' +
@@ -5463,6 +5468,20 @@ function renderSavedAnalyses(){
     var id = b.dataset.id;
     if (b.dataset.an==="del"){
       store.data.analyses = store.data.analyses.filter(function(x){ return x.id!==id; }); store.save(); renderSavedAnalyses(); return;
+    }
+    if (b.dataset.an==="excel"){
+      var aEx = store.data.analyses.filter(function(x){ return x.id===id; })[0]; if (!aEx) return;
+      var sheetsEx = [{ name:"結果まとめ", rows:[["統計解析結果"],
+        ["手法", METHOD_LABELS[aEx.method]||aEx.method], ["作成日", aEx.at||""],
+        ["対象データ", aEx.datasetName||""],
+        ["統計処理でやってほしいこと", aEx.question||""],
+        ["結果のまとめ文", aEx.summaryText||""]] }]
+        .concat(qFactsSheets(aEx.facts, { includeDesc:true }));
+      sheetsEx[0].rows.push(["Excelのシート", sheetsEx.map(function(sh){ return sh.name; }).join("／")],
+        ["注意", "保存済み解析のため、元データと図は含まれません。全データが必要な場合は解析を再実行して書き出してください。"]);
+      qLastExport = { title:"統計解析結果", sheets:sheetsEx, svg:null, summaryText:aEx.summaryText||"" };
+      downloadQuantExcel(b);
+      return;
     }
     if (b.dataset.an==="abs"){ gotoDraftWithAnalysis("abstract", id); return; }
     if (b.dataset.an==="paper"){ gotoDraftWithAnalysis("paper", id); return; }
@@ -5478,7 +5497,33 @@ function runQuant(){
   var out = $("#qResult");
   if (!ensureQuantData()){ needInput($("#qInput"), out, quantNeedMsg()); return; }
   showResult(out);
-  executeAnalysis($("#qMethod").value, parseInt($("#qColA").value,10), parseInt($("#qColB").value,10), parseInt($("#qColG").value,10), out);
+  var methodQ = $("#qMethod").value;
+  var gQ = parseInt($("#qColG").value,10);
+  executeAnalysis(methodQ, parseInt($("#qColA").value,10), parseInt($("#qColB").value,10), gQ, out);
+  /* 手動の単独解析でも、記述統計を含む全結果をExcelで見られるようにする
+     （一括解析は fullPipeline 側で書き出し済みのため除く） */
+  if (methodQ!=="full" && out.innerHTML.indexOf("data-qexcel")<0 && qdata){
+    try {
+      var fQ = out.__facts || null;
+      var summaryQ = fQ? factSummaryText(fQ, qdata.rows.length): stripHtmlText(out.innerHTML);
+      var sheetsQ = [{ name:"結果まとめ", rows:[["統計解析結果"],
+        ["手法", METHOD_LABELS[methodQ]||methodQ],
+        ["対象データ", qdata.name+"（"+qdata.rows.length+"行 × "+qdata.headers.length+"列）"],
+        ["結果のまとめ文", summaryQ]] }];
+      sheetsQ = sheetsQ.concat(qFactsSheets(fQ, { includeDesc:true }));
+      if (!(fQ && (fQ.desc||[]).length))
+        sheetsQ.push({ name:"記述統計", rows:qAllDescRows(gQ) });
+      sheetsQ.push({ name:"元データ", rows:[qdata.headers.slice()].concat(qdata.rows.map(function(r){
+        return qdata.headers.map(function(h, i){
+          if (qdata.types[i]==="num"){ var v=qdata.toNum(r[i]); return v===null? null: v; }
+          return isMissingCell(r[i])? null: r[i];
+        });
+      })) });
+      sheetsQ[0].rows.push(["Excelのシート", sheetsQ.map(function(sh){ return sh.name; }).join("／")]);
+      qLastExport = { title:"統計解析結果", sheets:sheetsQ, svg:null, summaryText:summaryQ };
+      out.innerHTML = qExcelButtonHtml() + out.innerHTML;
+    } catch(eQ) {}
+  }
 }
 function executeAnalysisOnce(m, A, B, G, out, T){
   var H = qdata.headers;
@@ -6892,10 +6937,238 @@ function summaryPrimary(sum, question){
   }
   return { html:html, sheetRows:sheetRows, svg:svg, sentence:sentence, facts:facts };
 }
+/* 構造化事実（facts）から、Excelで全ての数値を確認できるシートを作る。
+   画面では主な結果だけを表示し、記述統計・群別背景・副次項目・多重比較・
+   調整済み解析の全数値はここでシートごとに書き出す（スクロールを減らすため）。
+   保存済み解析からも同じシートを作れるよう、qdataには依存しない。 */
+function qFactsSheets(f, opts){
+  if (!f) return [];
+  opts = opts || {};
+  var sheets = [];
+  function numOrNull(v){ return (typeof v==="number" && isFinite(v))? v: null; }
+  /* 主結果 */
+  var mainRows = [["主結果"]];
+  if (f.outcome) mainRows.push(["主要評価項目", f.outcome]);
+  if (f.method) mainRows.push(["手法", METHOD_LABELS[f.method] || f.method]);
+  if (f.subjects && f.subjects.total!=null) mainRows.push(["対象者数", f.subjects.total]);
+  if (f.n!=null) mainRows.push(["解析対象者数", f.n]);
+  if (f.missingPrimary) mainRows.push(["主要評価項目の欠測", f.missingPrimary.miss],
+    ["欠測の内訳（群別）", (f.missingPrimary.byGroup||[]).map(function(g){ return g.name+" "+g.miss+"/"+g.n+"名"; }).join("、")]);
+  if (f.diff!=null) mainRows.push(["平均差", numOrNull(f.diff), "95%信頼区間 下限", numOrNull(f.diffLo), "95%信頼区間 上限", numOrNull(f.diffHi)]);
+  if (f.medianDiff!=null) mainRows.push(["群間差の中央値", numOrNull(f.medianDiff), "95%信頼区間 下限", numOrNull(f.medianDiffLo), "95%信頼区間 上限", numOrNull(f.medianDiffHi)]);
+  if (f.riskDiff!=null) mainRows.push(["割合の差（ポイント）", numOrNull(f.riskDiff), "95%信頼区間 下限", numOrNull(f.riskDiffLo), "95%信頼区間 上限", numOrNull(f.riskDiffHi)]);
+  if (f.oddsRatio!=null) mainRows.push(["オッズ比", numOrNull(f.oddsRatio), "95%信頼区間 下限", numOrNull(f.orLo), "95%信頼区間 上限", numOrNull(f.orHi)]);
+  if (f.r!=null && f.kind==="corr") mainRows.push(["相関係数", numOrNull(f.r), "95%信頼区間 下限", numOrNull(f.rLo), "95%信頼区間 上限", numOrNull(f.rHi), "決定係数R²", numOrNull(f.r2)]);
+  if (f.changeMean!=null) mainRows.push(["変化量の平均", numOrNull(f.changeMean), "変化量のSD", numOrNull(f.changeSd),
+    "95%信頼区間 下限", numOrNull(f.diffLo), "95%信頼区間 上限", numOrNull(f.diffHi)]);
+  if (f.effect!=null) mainRows.push(["効果量（"+(f.effectLabel||"")+"）", numOrNull(f.effect)]);
+  if (f.statText) mainRows.push(["検定統計量", f.statText]);
+  if (f.p!=null) mainRows.push(["p値", numOrNull(f.p), "p値表記", f.pText||""]);
+  if (f.groups && f.groups.length){
+    mainRows.push([], ["群別の実測値"], ["群", "n", "平均", "SD", "中央値", "第1四分位", "第3四分位"]);
+    f.groups.forEach(function(g){
+      mainRows.push([g.name, numOrNull(g.n), numOrNull(g.mean), numOrNull(g.sd),
+        numOrNull(g.median), numOrNull(g.q1), numOrNull(g.q3)]);
+    });
+  }
+  if (f.prePost && f.prePost.length){
+    mainRows.push([], ["群別の前後値"], ["群", "n", (f.preName||"介入前")+" 平均", (f.preName||"介入前")+" SD",
+      (f.postName||"介入後")+" 平均", (f.postName||"介入後")+" SD"]);
+    f.prePost.forEach(function(pp){
+      mainRows.push([pp.name, numOrNull(pp.n), numOrNull(pp.preMean), numOrNull(pp.preSd),
+        numOrNull(pp.postMean), numOrNull(pp.postSd)]);
+    });
+  }
+  if ((f.kind==="prepost") && (f.pre || f.post)){
+    mainRows.push([], ["前後の実測値"], ["時点", "n", "平均", "SD", "中央値", "第1四分位", "第3四分位"]);
+    [[f.preName||"介入前", f.pre], [f.postName||"介入後", f.post]].forEach(function(pr){
+      if (!pr[1]) return;
+      mainRows.push([pr[0], numOrNull(pr[1].n), numOrNull(pr[1].mean), numOrNull(pr[1].sd),
+        numOrNull(pr[1].median), numOrNull(pr[1].q1), numOrNull(pr[1].q3)]);
+    });
+  }
+  if (f.counts && f.rowLevels && f.colLevels){
+    mainRows.push([], ["分割表（人数）"], ["区分 ＼ 群"].concat(f.colLevels));
+    f.rowLevels.forEach(function(rn, i){
+      mainRows.push([rn].concat(f.colLevels.map(function(_, j){ return numOrNull((f.counts[i]||[])[j]); })));
+    });
+    mainRows.push(["合計"].concat(f.colLevels.map(function(_, j){
+      var tot = 0; f.counts.forEach(function(row){ tot += row[j]||0; }); return tot;
+    })));
+  }
+  if (f.table1 && f.items && f.items.length){
+    mainRows.push([], ["項目×群の集計値"],
+      ["項目"].concat((f.groupNames||[]).map(function(g, i){ return g+((f.groupNs||[])[i]!=null? "（n="+f.groupNs[i]+"）": ""); }))
+        .concat(["平均差", "95%信頼区間 下限", "95%信頼区間 上限", "p値", "効果量"]));
+    f.items.forEach(function(it){
+      mainRows.push([it.name].concat((it.cells||[]).map(function(c){
+        return c.mean==null? (c.raw||""): (c.sd!=null? c.mean+"±"+c.sd: c.mean);
+      })).concat([numOrNull(it.diff), numOrNull(it.diffLo), numOrNull(it.diffHi), numOrNull(it.p), numOrNull(it.effect)]));
+    });
+  }
+  if (f.kind==="reg" && f.vars && f.vars.length){
+    mainRows.push([], ["重回帰分析（目的変数："+(f.outcome||"")+"）"],
+      ["説明変数", "偏回帰係数", "95%信頼区間 下限", "95%信頼区間 上限", "標準化β", "p値", "VIF"]);
+    f.vars.forEach(function(v){
+      mainRows.push([v.name, numOrNull(v.coef), numOrNull(v.lo), numOrNull(v.hi),
+        numOrNull(v.betaStd), numOrNull(v.p), numOrNull(v.vif)]);
+    });
+    mainRows.push(["決定係数R²", numOrNull(f.r2), "調整済みR²", numOrNull(f.adjR2), "n", numOrNull(f.n)]);
+  }
+  sheets.push({ name:"主結果", rows:mainRows });
+  /* 対象特性・群別背景 */
+  var subj = f.subjects || {};
+  var bgRows = [["対象特性・群別背景"]];
+  if (subj.total!=null) bgRows.push(["対象者数", subj.total]);
+  if (subj.ageMean!=null) bgRows.push(["年齢 平均", numOrNull(subj.ageMean), "SD", numOrNull(subj.ageSd),
+    "中央値", numOrNull(subj.ageMedian), "有効n", numOrNull(subj.ageN)]);
+  [["性別", subj.sex], ["疾患", subj.disease], ["群別人数", subj.groupCounts]].forEach(function(pr){
+    if (!pr[1] || !pr[1].length) return;
+    bgRows.push([], [pr[0]], ["区分", "人数", "割合(%)"]);
+    pr[1].forEach(function(x){ bgRows.push([x.name, numOrNull(x.n), numOrNull(x.pct)]); });
+  });
+  if (subj.baseline) bgRows.push([], ["ベースライン"], ["項目", "有効n", "平均", "SD", "中央値"],
+    [subj.baseline.name, numOrNull(subj.baseline.n), numOrNull(subj.baseline.mean),
+     numOrNull(subj.baseline.sd), numOrNull(subj.baseline.median)]);
+  if ((f.baselineByGroup||[]).length){
+    bgRows.push([], ["群別の背景（標準化平均差つき）"],
+      ["項目", "群", "n", "平均／水準", "SD／人数", "中央値／割合(%)", "標準化平均差"]);
+    f.baselineByGroup.forEach(function(bv){
+      if (bv.kind==="num"){
+        (bv.groups||[]).forEach(function(g, gi){
+          bgRows.push([gi===0? bv.name: "", g.name, numOrNull(g.n), numOrNull(g.mean),
+            numOrNull(g.sd), numOrNull(g.median), gi===0? numOrNull(bv.smd): null]);
+        });
+      } else {
+        (bv.groups||[]).forEach(function(g, gi){
+          (g.levels||[]).forEach(function(l, li){
+            bgRows.push([gi===0 && li===0? bv.name: "", li===0? g.name: "", li===0? numOrNull(g.n): null,
+              l.name, numOrNull(l.n), numOrNull(l.pct), gi===0 && li===0? numOrNull(bv.smd): null]);
+          });
+        });
+      }
+    });
+    bgRows.push([], ["標準化平均差は絶対値0.1以上で群間の偏りの目安です。"]);
+  }
+  if (bgRows.length > 1) sheets.push({ name:"対象特性・群別背景", rows:bgRows });
+  /* 副次評価項目 */
+  if ((f.secondary||[]).length){
+    var secRows = [["副次評価項目（多重比較の調整は行っていません。探索的に解釈してください）"],
+      ["評価項目", "群", "n", "平均／割合(%)", "SD", "中央値", "平均差／割合の差", "95%信頼区間 下限", "95%信頼区間 上限",
+       "群間差の中央値", "オッズ比", "p値", "効果量"]];
+    f.secondary.forEach(function(sf){
+      var groups = sf.groups || [];
+      if (sf.kind==="categorical" && sf.binary && sf.colLevels){
+        var oneI = (sf.rowLevels||[]).findIndex(function(x){ return x==="1" || x===1; });
+        sf.colLevels.forEach(function(cn, j){
+          var tot = 0; (sf.counts||[]).forEach(function(row){ tot += row[j]||0; });
+          var c1 = oneI>=0? ((sf.counts[oneI]||[])[j]||0): 0;
+          secRows.push([j===0? sf.outcome: "", cn, tot, tot? Math.round(1000*c1/tot)/10: null, null, null,
+            j===0? numOrNull(sf.riskDiff): null, j===0? numOrNull(sf.riskDiffLo): null,
+            j===0? numOrNull(sf.riskDiffHi): null, null, j===0? numOrNull(sf.oddsRatio): null,
+            j===0? numOrNull(sf.p): null, j===0? numOrNull(sf.effect): null]);
+        });
+        return;
+      }
+      if (!groups.length){
+        secRows.push([sf.outcome||"", "", numOrNull(sf.n), null, null, null,
+          numOrNull(sf.diff), numOrNull(sf.diffLo), numOrNull(sf.diffHi),
+          numOrNull(sf.medianDiff), numOrNull(sf.oddsRatio), numOrNull(sf.p), numOrNull(sf.effect)]);
+        return;
+      }
+      groups.forEach(function(g, gi){
+        secRows.push([gi===0? sf.outcome: "", g.name, numOrNull(g.n), numOrNull(g.mean),
+          numOrNull(g.sd), numOrNull(g.median),
+          gi===0? numOrNull(sf.diff): null, gi===0? numOrNull(sf.diffLo): null,
+          gi===0? numOrNull(sf.diffHi): null, gi===0? numOrNull(sf.medianDiff): null,
+          gi===0? numOrNull(sf.oddsRatio): null, gi===0? numOrNull(sf.p): null,
+          gi===0? numOrNull(sf.effect): null]);
+      });
+    });
+    sheets.push({ name:"副次評価項目", rows:secRows });
+  }
+  /* 多重比較 */
+  if ((f.posthoc||[]).length){
+    var phRows = [["多重比較（Holm法で調整）"],
+      ["群A", "群B", "差", "95%信頼区間 下限", "95%信頼区間 上限", "p値（未調整）", "p値（Holm調整後）"]];
+    f.posthoc.forEach(function(ph){
+      phRows.push([ph.a, ph.b, numOrNull(ph.diff), numOrNull(ph.lo), numOrNull(ph.hi),
+        numOrNull(ph.p), numOrNull(ph.pAdj)]);
+    });
+    sheets.push({ name:"多重比較", rows:phRows });
+  }
+  /* 調整済み解析 */
+  if (f.regression && (f.regression.vars||[]).length){
+    var regRows = [["背景因子を調整した重回帰分析（目的変数："+(f.regression.outcome || f.outcome || "")+"）"],
+      ["n", numOrNull(f.regression.n), "調整済みR²", numOrNull(f.regression.adjR2),
+       "調整因子", (f.regression.predNames||[]).join("、")],
+      ["説明変数", "偏回帰係数", "95%信頼区間 下限", "95%信頼区間 上限", "標準化β", "p値", "VIF"]];
+    f.regression.vars.forEach(function(v){
+      regRows.push([v.name, numOrNull(v.coef), numOrNull(v.lo), numOrNull(v.hi),
+        numOrNull(v.betaStd), numOrNull(v.p), numOrNull(v.vif)]);
+    });
+    sheets.push({ name:"調整済み解析", rows:regRows });
+  }
+  /* 記述統計（保存済み解析・手動解析用。一括解析では別シートがあるため任意） */
+  if (opts.includeDesc && (f.desc||[]).length){
+    var descRows = [["記述統計（全体）"],
+      ["変数", "有効n", "欠測", "平均", "SD", "中央値", "第1四分位", "第3四分位", "最小", "最大"]];
+    f.desc.forEach(function(d){
+      descRows.push([d.name, numOrNull(d.n), numOrNull(d.miss), numOrNull(d.mean), numOrNull(d.sd),
+        numOrNull(d.median), numOrNull(d.q1), numOrNull(d.q3), numOrNull(d.min), numOrNull(d.max)]);
+    });
+    sheets.push({ name:"記述統計", rows:descRows });
+  }
+  return sheets;
+}
+/* 現在のデータ（qdata）の記述統計シート行（手動解析のExcel書き出し用） */
+function qAllDescRows(G){
+  var H = qdata.headers, rows = [["データ確認・記述統計"],
+    ["変数", "型", "有効n", "欠測", "平均", "SD", "中央値", "第1四分位", "第3四分位", "最小", "最大"]];
+  H.forEach(function(h, i){
+    if (qdata.types[i]==="num"){
+      var v = colNums(i);
+      rows.push([qDisplayName(h), "数値", v.length, qdata.rows.length-v.length,
+        v.length? qRound(mean(v)): null, v.length? qRound(sd(v)): null,
+        v.length? qRound(median(v)): null, v.length? qRound(quantile(v,0.25)): null,
+        v.length? qRound(quantile(v,0.75)): null, v.length? qRound(arrMin(v)): null,
+        v.length? qRound(arrMax(v)): null]);
+    } else {
+      var miss = qdata.rows.filter(function(r){ return isMissingCell(r[i]); }).length;
+      rows.push([qDisplayName(h), "カテゴリ", qdata.rows.length-miss, miss,
+        null, null, null, null, null, null, null]);
+    }
+  });
+  var catCols = qCatCols();
+  if (catCols.length){
+    rows.push([], ["カテゴリ変数の度数"], ["変数", "水準", "人数", "割合(%)"]);
+    catCols.forEach(function(i){
+      var lc = colLevelsCounts(qdata.rows, i);
+      lc.levels.forEach(function(l){
+        rows.push([qDisplayName(H[i]), l, lc.counts[l],
+          qRound(lc.total? 100*lc.counts[l]/lc.total: 0)]);
+      });
+    });
+  }
+  if (G!=null && G>=0 && qdata.types[G]==="cat" && qLevels(G).length>=2){
+    rows.push([], ["群別記述統計（"+qDisplayName(H[G])+"）"],
+      ["変数", "群", "n", "平均", "SD", "中央値", "第1四分位", "第3四分位"]);
+    qNumCols().forEach(function(i){
+      var map = grouped(i, G);
+      Object.keys(map).forEach(function(k){
+        var v = map[k];
+        rows.push([qDisplayName(H[i]), k, v.length, v.length? qRound(mean(v)): null,
+          v.length? qRound(sd(v)): null, v.length? qRound(median(v)): null,
+          v.length? qRound(quantile(v,0.25)): null, v.length? qRound(quantile(v,0.75)): null]);
+      });
+    });
+  }
+  return rows;
+}
 function qExcelButtonHtml(){
   return '<p><button type="button" class="btn" data-qexcel="1">'+iconSvg("download")+'Excelで書き出す（.xlsx）</button> '+
     '<button type="button" class="btn sub" data-qcopy="1">'+iconSvg("copy")+'結果のまとめ文をコピー</button></p>'+
-    '<p class="small">Excelには、結果まとめ・記述統計・正規性などの前提確認・検定結果・箱ひげ図（図とデータ）・相関・重回帰・元データをシートごとに書き出します。</p>';
+    '<p class="small">Excelには、この解析で計算した全ての結果がシートごとに入ります（入っているシート名は、Excelの「結果まとめ」シートにも一覧で書かれています）。画面では主な結果だけを表示しているため、記述統計など詳しい数値はExcelで確認してください。</p>';
 }
 function summaryPipeline(sum, requested, question){
   var prim=summaryPrimary(sum, question);
@@ -6912,15 +7185,19 @@ function summaryPipeline(sum, requested, question){
     { name:"図データ", rows:[["図は「図」シートに画像として入っています。集計値は「検定結果」シートを確認してください。"]] },
     { name:"元データ", rows:[qdata.headers].concat(qdata.rows) }
   ];
+  /* 主結果・項目×群の全集計値もシートに入れ、Excelで全て見られるようにする */
+  var extraSheetsS=qFactsSheets(prim.facts, { includeDesc:true });
+  sheets.splice.apply(sheets, [sheets.length-1, 0].concat(extraSheetsS));
+  sheets[0].rows.push(["Excelのシート", sheets.map(function(sh){ return sh.name; }).join("／")]);
   qLastExport={ title:"統計解析結果", sheets:sheets, svg:prim.svg, summaryText:prim.sentence };
   var html=qExcelButtonHtml()+note+
-    '<div class="card"><h3 style="margin-top:0">① 記述統計・群間比較（集計値から）</h3><p class="small">書かれた人数・平均・標準偏差をそのまま使い、行を対象者として数えていません。</p></div>'+
-    prim.html+
-    (prim.svg? '<div class="card"><h3 style="margin-top:0">② 図（平均±SD）</h3>'+prim.svg+'</div>' : "")+
-    '<div class="card"><h3 style="margin-top:0">③ 正規性の確認・相関・重回帰について</h3>'+
-    '<p>正規性の確認（分布の形の点検）と、相関・重回帰分析は、対象者ごとの値（1行＝1人分の生データ）がないと計算できません。集計値だけから数値を作ることはしないため、この表では実施していません。</p>'+
-    '<p class="small">生データ（例：1行目「群　年齢　介入前　介入後」、2行目以降に対象者ごとの値）を貼り付けると、記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施し、Excelにも書き出せます。</p></div>'+
+    '<div class="card"><h3 style="margin-top:0">主な結果（① 記述統計・群間比較、集計値から）</h3><p class="small">書かれた人数・平均・標準偏差をそのまま使い、行を対象者として数えていません。全ての集計値はExcelのシートで確認できます。</p>'+unwrapCard(prim.html)+'</div>'+
     '<div class="card"><h3 style="margin-top:0">④ 結果のまとめ文（抄録・論文にそのまま使える形）</h3><p>'+esc(prim.sentence)+'</p></div>'+
+    '<div class="card"><h3 style="margin-top:0">詳しい結果</h3><p class="small">図と説明は下の見出しを押すと開きます。全ての数値はExcelに入っています。</p>'+
+    (prim.svg? '<details class="more"><summary>② 図（平均±SD）</summary>'+prim.svg+'</details>' : "")+
+    '<details class="more"><summary>③ 正規性の確認・相関・重回帰について</summary>'+
+    '<p>正規性の確認（分布の形の点検）と、相関・重回帰分析は、対象者ごとの値（1行＝1人分の生データ）がないと計算できません。集計値だけから数値を作ることはしないため、この表では実施していません。</p>'+
+    '<p class="small">生データ（例：1行目「群　年齢　介入前　介入後」、2行目以降に対象者ごとの値）を貼り付けると、記述統計→正規性の確認→差の検定・群間比較→箱ひげ図→相関→重回帰分析までを一括で実施し、Excelにも書き出せます。</p></details></div>'+
     qExcelButtonHtml();
   return { html:html, primaryHtml:prim.html, sheets:sheets, facts:prim.facts, summaryText:prim.sentence };
 }
@@ -7234,7 +7511,7 @@ function fullPipeline(sel, question){
   }
   if(!summaryText) summaryText=factSummaryText(primaryTemp.__facts, qdata.rows.length) || stripHtmlText(primaryHtml);
   sections.push({ title:"⑦ 結果のまとめ文（抄録・論文にそのまま使える形）",
-    body:'<p>'+esc(summaryText)+'</p><p class="small">「この結果で抄録を作成」を押すと、背景・目的／方法／結果／結論まで文章で組み立てられます。</p>' });
+    body:'<p>'+esc(summaryText)+'</p><p class="small">「この結果で抄録を作成」を押すと、背景・目的／方法／結果／結論の体裁で組み立てられます（抄録では主要結果を中心にまとめ、全数値はExcelにあります）。</p>' });
   var rawRows=[H.slice()];
   qdata.rows.forEach(function(r){
     rawRows.push(H.map(function(h,i){
@@ -7252,13 +7529,23 @@ function fullPipeline(sel, question){
   var genericH=qGenericHeaders(H);
   var tableGuide='<div class="notice"><b>表の見方</b>：各表の左端は項目（変数）名です。主要評価項目は「'+esc(outcomeName)+'」'+
     (G>=0 && groupKeys.length>=2 ? '、群分けは「'+esc(qDisplayName(H[G]))+'」（'+esc(groupKeys.join("／"))+'）です。' : 'です。')+
-    '①データ確認・記述統計は全項目、③差の検定・群間比較は群ごと、⑤相関は「'+esc(outcomeName)+'」と比較する変数ごと、⑥重回帰分析は説明変数ごとに、行が分かれています。</div>'+
+    '画面では主な結果とまとめ文だけを表示し、記述統計など詳しい表はExcel（全シート）と、下の折りたたみで確認できます。</div>'+
     (genericH.length ? '<div class="notice warnbox"><b>項目名が分からない列があります</b>：見出しが読み取れなかった列（'+esc(genericH.join("、"))+
       '）は、表の左端に「'+esc(genericH[0])+'（見出しなし）」のように表示されます。何の項目かはデータからは分からないため、①で見出し行（項目名の行）を含めて取り込み直すか、取り込み直後の「項目名を付ける」欄で名前を付けてから、もう一度解析してください。</div>' : "");
+  /* 画面のスクロールを減らすため、主な結果（③）とまとめ文（⑦）だけを開いて表示し、
+     記述統計・正規性・図・相関・重回帰（①②④⑤⑥）は折りたたむ。
+     全ての表と数値はExcel書き出しにシートごとに全て入る。 */
+  var mainSec=sections.filter(function(sec){ return sec.title.indexOf("③")===0; })[0];
+  var sumSec=sections.filter(function(sec){ return sec.title.indexOf("⑦")===0; })[0];
+  var detailSecs=sections.filter(function(sec){ return sec!==mainSec && sec!==sumSec; });
   var html=qExcelButtonHtml()+tableGuide+
-    sections.map(function(sec){
-      return '<div class="card"><h3 style="margin-top:0">'+esc(sec.title)+'</h3>'+sec.body+'</div>';
-    }).join("")+qExcelButtonHtml();
+    (mainSec? '<div class="card"><h3 style="margin-top:0">主な結果（'+esc(mainSec.title)+'）</h3>'+mainSec.body+'</div>' : "")+
+    (sumSec? '<div class="card"><h3 style="margin-top:0">'+esc(sumSec.title)+'</h3>'+sumSec.body+'</div>' : "")+
+    '<div class="card"><h3 style="margin-top:0">詳しい結果（記述統計・正規性・図・相関・重回帰）</h3>'+
+    '<p class="small">全ての表と数値は、上の「Excelで書き出す」でシートごとに確認できます。画面で見る場合は、下の見出しを押すと開きます。</p>'+
+    detailSecs.map(function(sec){
+      return '<details class="more"><summary>'+esc(sec.title)+'</summary>'+sec.body+'</details>';
+    }).join("")+'</div>'+qExcelButtonHtml();
   /* 抄録・論文へ渡す構造化事実：主結果＋対象特性＋副次結果＋回帰・相関。
      解析画面で見えた数値が抄録で欠けたり意味を取り違えたりしないよう、
      計算した値をそのまま記録に残す。 */
@@ -7427,6 +7714,16 @@ function fullPipeline(sel, question){
   facts.normality={ anyNonNormal:!!anyNonNormal,
     leveneP:lev? qRound(lev.p):null, levenePText:lev? fmtPeq(lev.p):"" };
   facts.summaryText=summaryText;
+  /* 主結果・対象特性と群別背景・副次評価項目・多重比較・調整済み解析も
+     Excelシートに入れ、画面で折りたたんだ分も含めて全てExcelで見られるようにする */
+  var extraSheets=qFactsSheets(facts);
+  var rawSheetIdx=-1;
+  sheets.forEach(function(sh, i){ if (sh.name==="元データ") rawSheetIdx=i; });
+  if (rawSheetIdx>=0) sheets.splice.apply(sheets, [rawSheetIdx, 0].concat(extraSheets));
+  else sheets=sheets.concat(extraSheets);
+  if (sheets[0] && sheets[0].name==="結果まとめ")
+    sheets[0].rows.push(["Excelのシート", sheets.map(function(sh){ return sh.name; }).join("／")]);
+  qLastExport.sheets=sheets;
   return { html:html, primaryHtml:primaryHtml, sheets:sheets, facts:facts, summaryText:summaryText };
 }
 /* ================= Excel（.xlsx）書き出し =================
@@ -10220,6 +10517,9 @@ return "";
 }
 function backgroundFromContext(ctx){
 ctx = ctx || {};
+/* 抄録では背景を「課題→目的」の2〜3文に絞る。論文では従来どおり展開する。
+   記述統計や副次項目の羅列と同様、背景の説明を重ねると抄録の体裁をなさないため。 */
+var absBg = !!ctx.abstract;
 var core = String(ctx.core || "");
 /* 依頼・作成指示の言い回しは背景の材料にしない（依頼内容の貼り付け防止） */
 core = core.replace(/(全部|一括|すべて|全て)(やってほしい|行ってほしい|実施してほしい|してほしい)?/g,"")
@@ -10256,15 +10556,20 @@ parts.push(meaning+"は対象者の生活や社会参加に直結する課題で
 } else if (pop){
 parts.push(pop+"の機能回復と生活の再建は、リハビリテーションにおける重要な課題である。");
 } else if (outcome){
-parts.push(outcome+"は、対象者の状態や介入の効果を把握するうえで重要な評価項目である"+(direction? "（"+direction+"）": "")+"。");
+parts.push(outcome+"による評価は、対象者の状態や介入の効果を把握するうえで重要な課題である"+(direction? "（"+direction+"）": "")+"。");
 }
-/* ② 介入・要因の位置づけ */
-if (interv && meaning){
+/* ② 介入・要因の位置づけ（抄録では省き、課題と目的に絞る） */
+if (!absBg && interv && meaning){
 parts.push(interv+"は"+meaning+"の改善を目的として臨床で用いられるが、その効果の大きさは対象の重症度、開始時期や実施量、併用される治療・支援によって変わりうる。");
 }
 /* ③ まだ分かっていないこと（研究の必要性）：デザインごとに具体化する */
 var popPhrase = pop? pop+"において": "本研究の対象において";
-if (ctx.kind==="change" && outcome){
+if (absBg && outcome){
+if (ctx.kind==="corr" || ctx.kind==="reg") parts.push("しかし、"+outcome+"に関連する要因は十分に明らかでない。");
+else if (ctx.kind==="prepost") parts.push("しかし、"+popPhrase+outcome+"の介入前後の変化の程度は十分に明らかでない。");
+else if (hasGroups) parts.push("しかし、"+popPhrase+(contrast? contrast+"における": "")+outcome+"の差の大きさは十分に明らかでない。");
+else parts.push("しかし、"+popPhrase+outcome+"の実態は十分に明らかでない。");
+} else if (ctx.kind==="change" && outcome){
 parts.push("しかし、"+popPhrase+(contrast? contrast+"で": "")+outcome+"の変化量にどの程度の差があるかは、開始時点の重症度や年齢などの背景因子の偏りによって見かけの差が変わるため、実測値と平均差・信頼区間、背景因子を調整した結果をあわせて示す必要がある。");
 } else if (hasGroups && outcome){
 parts.push("しかし、"+popPhrase+(contrast? contrast+"の間で": "")+outcome+"にどの程度の差があるかは、開始時点の重症度や年齢などの背景因子の偏りによって見かけの差が変わるため、実測値と効果の大きさ（平均差・信頼区間など）、背景因子を調整した結果をあわせて示す必要がある。");
@@ -10542,7 +10847,7 @@ if (!isPaper){
 /* 抄録：データはExcel／Wordファイルで入れ、「作ってほしい内容」を指定して作成する流れ */
 box.innerHTML =
 '<h3 style="margin-top:0">抄録を自動で組み立てる</h3>' +
-'<p class="small"><b>使い方は3つだけです。</b>①材料を入れる：統計解析の結果を選ぶか、Excel（.xlsx）／Word（.docx）のファイルを下の資料欄に追加（またはドラッグ）します。②2つの欄を分けて書く：「研究の目的・伝えたい内容」（タイトル・背景・目的・結論の中心）と「抄録の作り方の希望」（学会・文字数・構成・強調）です。③大きなボタンを押すと、<b>タイトルと本文（背景・目的／方法／結果／結論）を自動で組み立て</b>ます。統計処理でやってほしいこと（群間比較・重回帰などの計算の指示）は統計解析画面で指定するもので、ここには書きません。数値は解析結果・データどおりに入れ、材料にない項目（倫理承認・研究期間など）は本文に入れず、プレビュー下の案内で書き足しを促します。<b>混合研究法の抄録</b>は、下の「混合研究法で作成する場合」で型を選び、量的パート・質的パート・統合結果を分けて入れてください。</p>' +
+'<p class="small"><b>使い方は3つだけです。</b>①材料を入れる：統計解析の結果を選ぶか、Excel（.xlsx）／Word（.docx）のファイルを下の資料欄に追加（またはドラッグ）します。②2つの欄を分けて書く：「研究の目的・伝えたい内容」（タイトル・背景・目的・結論の中心）と「抄録の作り方の希望」（学会・文字数・構成・強調）です。③大きなボタンを押すと、<b>タイトルと本文（背景・目的／方法／結果／結論）を自動で組み立て</b>ます。結果は対象の要約と主要評価項目を中心にまとめ、記述統計・群別背景・副次項目の全数値は本文に羅列しません（全数値は統計解析画面のExcel書き出しで確認できます）。統計処理でやってほしいこと（群間比較・重回帰などの計算の指示）は統計解析画面で指定するもので、ここには書きません。数値は解析結果・データどおりに入れ、材料にない項目（倫理承認・研究期間など）は本文に入れず、プレビュー下の案内で書き足しを促します。<b>混合研究法の抄録</b>は、下の「混合研究法で作成する場合」で型を選び、量的パート・質的パート・統合結果を分けて入れてください。</p>' +
 ipPanelHtml(cfg.tab+"Ip", { label:"データ・資料（Excel／Wordファイル、または貼り付け）", placeholder:"データの文章や表を貼り付けても使えます。見出し（背景・目的／方法／結果／結論）ごとに分けて貼ると、そのまま各欄に振り分けます。Excelの表データは「ファイルを追加」から入れるほうが確実です。", guide:"<b>データの入れ方</b>：Excel（.xlsx）かWord（.docx）のファイルを「ファイルを追加」から選ぶか、この枠にドラッグしてください。表はそのまま読み取り、数値はそのまま転記します。文章を直接貼り付けても大丈夫です。左下の丸い「＋」ボタンからも追加方法を選べます。計画書のWordファイル（.docx／.doc）を追加すると、研究計画書として保存され、下の「研究計画書」の欄で選べるようになります（追加した時点で自動で選ばれます）。", pasteName:"貼り付けたデータ・資料" }) +
 '<label for="'+cfg.tab+'Purpose">研究の目的・伝えたい内容（抄録の中心）</label><textarea id="'+cfg.tab+'Purpose" rows="3" placeholder="例：脳卒中患者に対する早期離床プログラムが、通常訓練と比べて退院時FIMを改善するか明らかにしたい。あわせて自宅退院への影響も伝えたい。"></textarea>' +
 '<p class="small">ここが<b>タイトル・背景・目的・結論の中心</b>になります。対象・介入や要因・主要評価項目を書くと、その内容に沿って背景と目的を組み立て、結論もこの目的への答えとして書きます。統計の計算指示（群間比較・重回帰分析など）はここではなく統計解析画面で指定します。空欄の場合は解析結果・資料から目的を組み立てます。</p>' +
@@ -10644,7 +10949,11 @@ if (typeof aiMountAssembly==="function") aiMountAssembly(cfg.tab, isPaper);
 var tableMethodNote = "";
 var tableSummaryInfo = null;   /* 結論・方法を文章で作るための集計の要点 */
 var tableSummaryNote = "";     /* 読み取り処理などの案内（本文には入れず、画面の案内欄に出す） */
-function summarizeTable(dataText, brief){
+function summarizeTable(dataText, brief, opts){
+/* 抄録（opts.abstract）では主要評価項目を中心に絞る。群別背景・副次項目・
+   全項目の記述統計を並べると抄録の体裁をなさないため、それらは論文用と
+   Excel書き出しに回し、抄録本文には入れない。 */
+var absT = !!(opts && opts.abstract);
 tableMethodNote = ""; tableSummaryInfo = null; tableSummaryNote = "";
 var ex = extractTable(dataText);
 if (!ex || ex.error || !ex.rows.length) return "";
@@ -10741,7 +11050,7 @@ if (grpCols.length>=2 && /項目|評価|指標|変数/.test(H[0])){
 var itemRows = rows.filter(function(r){ return String(r[0]||"").trim() && grpCols.some(function(c){ return /±|\d/.test(String(r[c]||"")); }); });
 if (itemRows.length){
 var nRow = itemRows.filter(function(r){ return /^(n|人数|対象者数|例数)$/i.test(String(r[0]).trim()); })[0];
-var sentsT = [];
+var sentsT = [], itemSentsT = [];
 var totT = 0, mainT = null;
 if (nRow){
 var nsT = grpCols.map(function(c){ return num(nRow[c]); });
@@ -10765,8 +11074,18 @@ mainT = { kind:"group", main:labelT.replace(/(平均値|平均|中央値)$/,""),
 means:meansT, p:pvT, sig:pvT<0.05, n:totT, aggregate:true, heads:[labelT] };
 }
 }
-sentsT.push(labelT+"は"+grpCols.map(function(c,i){ return H[c]+" "+valsT[i]; }).join("、")+"であった"+pTxt+"。");
+itemSentsT.push({ label:labelT, sent:labelT+"は"+grpCols.map(function(c,i){ return H[c]+" "+valsT[i]; }).join("、")+"であった"+pTxt+"。" });
 });
+if (absT){
+/* 抄録では主要項目（p値のある最初の項目）だけを示す。他の項目の集計値は
+   羅列になるため本文に入れず、表そのもの（Excel）で確認する形にする。 */
+var mainSentT = null;
+if (mainT) mainSentT = itemSentsT.filter(function(x){ return x.label.replace(/(平均値|平均|中央値)$/,"")===mainT.main; })[0];
+if (!mainSentT) mainSentT = itemSentsT.filter(function(x){ return !/(年齢|性別|身長|体重|BMI)/i.test(x.label); })[0] || itemSentsT[0];
+if (mainSentT) sentsT.push(mainSentT.sent);
+} else {
+itemSentsT.forEach(function(x){ sentsT.push(x.sent); });
+}
 if (sentsT.length){
 tableSummaryInfo = mainT || { kind:"aggregate", main:"", groups:grpCols.map(function(c){return H[c];}), n:totT, aggregate:true, heads:itemRows.map(function(r){return String(r[0]).trim();}) };
 tableSummaryNote = "項目×群の集計表として読み取り、書かれた集計値をそのまま使いました。" + cleanNoteText;
@@ -10996,8 +11315,9 @@ return gl+" "+demoRows.filter(function(r){ return r[sexIdx]===g; }).length+"名"
 }).join("、"));
 }
 sents.push(demoParts.join("、")+"であった。");
-/* 群別の基本属性（Table 1の要点）：群間比較の解釈に必要なため結果冒頭に置く */
-if (groups.length===2 && grpIdx>=0 && grpIdx!==timeIdx){
+/* 群別の基本属性（Table 1の要点）：論文では結果冒頭に置く。
+   抄録では対象の要約（人数・年齢・性別）で足りるため入れない。 */
+if (!absT && groups.length===2 && grpIdx>=0 && grpIdx!==timeIdx){
 var baseParts=[];
 if (ageIdx!=null){
 var ageByG=groups.map(function(g){
@@ -11235,7 +11555,7 @@ var secIdx=numIdx.filter(function(i){
 return i!==mainIdx && i!==ageIdx && i!==preIdx && i!==postIdx && !isDemo(i) &&
 !/(項目\s*\d+|下位項目|サブスケール)/i.test(H[i]) &&
 !/除外|脱落|対象外|備考|メモ|フラグ|解析対象/.test(H[i]);
-}).sort(function(a,b){ return outcomeScoreT(b)-outcomeScoreT(a); }).slice(0,4);
+}).sort(function(a,b){ return outcomeScoreT(b)-outcomeScoreT(a); }).slice(0, absT? 1: 4);
 var secSents=[];
 secIdx.forEach(function(i){
 var sx=vals(i,groups[0]), sy=vals(i,groups[1]);
@@ -11259,7 +11579,7 @@ var secCatIdx = catIdx.filter(function(i){
 var lv = levelsOf(i).length;
 return i!==grpIdx && i!==sexIdx && !isDemo(i) && lv>=2 && lv<=6 &&
 !/除外|脱落|対象外|備考|メモ|フラグ|解析対象|施設|担当|病棟/.test(H[i]);
-}).sort(function(a,b){ return namedScore(b)-namedScore(a); }).slice(0,2);
+}).sort(function(a,b){ return namedScore(b)-namedScore(a); }).slice(0, absT? 0: 2);
 secCatIdx.forEach(function(i){
 var lvC = levelsOf(i);
 var tblC = lvC.map(function(lv){
@@ -11277,8 +11597,12 @@ return g+"（"+lvC.map(function(lv,li){ return lv+" "+tblC[li][gi]+"名"+(totC? 
 }).join("、")+"で、群間に"+sigText(pC)+"（"+(useFC?"Fisherの正確検定":"カイ二乗検定")+"、"+fmtPeq(pC)+"）");
 });
 if (secSents.length){
-sents.push("副次評価項目では、"+secSents.join("。")+"。副次評価項目の比較では多重比較の調整を行っていないため、これらの結果は探索的に解釈する必要がある。");
-methodsUsed.push("副次評価項目の群間比較には、連続変数では分布の偏りに応じてWelchのt検定またはMann-Whitney U検定を、カテゴリ変数ではカイ二乗検定またはFisherの正確検定を用いた");
+sents.push(absT
+? "副次評価項目である"+secSents.join("。")+"。"
+: "副次評価項目では、"+secSents.join("。")+"。副次評価項目の比較では多重比較の調整を行っていないため、これらの結果は探索的に解釈する必要がある。");
+methodsUsed.push(absT
+? "副次評価項目の群間比較も行った"
+: "副次評価項目の群間比較には、連続変数では分布の偏りに応じてWelchのt検定またはMann-Whitney U検定を、カテゴリ変数ではカイ二乗検定またはFisherの正確検定を用いた");
 }
 }
 } else {
@@ -11309,13 +11633,13 @@ heads:H.filter(function(h){ return !isIdHeader(h) && !isDateHeader(h); }) };
 }
 return finish();
 }
-window.__summarizeTableForAi = function(text, brief){
-var out = summarizeTable(text, brief);
+window.__summarizeTableForAi = function(text, brief, opts){
+var out = summarizeTable(text, brief, opts);
 return { text: out, methodNote: tableMethodNote, info: tableSummaryInfo, note: tableSummaryNote };
 };
 /* 集計の要点（tableSummaryInfo / 解析結果）から、結論の文章を作る。
    方向と有意性は計算結果どおりに述べ、因果は断定しない。 */
-function conclusionFromInfo(info, core){
+function conclusionFromInfo(info, core, abs){
 if (!info) return "";
 var main = info.main || "主要評価項目";
 if (info.kind === "group" && info.groups && info.groups.length === 2 && info.means){
@@ -11331,6 +11655,17 @@ var gc3=info.regression.groupCoef;
 adjTxt = "背景因子を調整した解析でも群の係数（"+gc3.name+"）は"+fmt(gc3.coef,3)+"（95%信頼区間 "+fmt(gc3.lo,3)+"〜"+fmt(gc3.hi,3)+"、"+gc3.pText+"）であり、"+
 (gc3.p!=null && gc3.p<0.05? "調整後も群間差が認められた。": "調整後は有意な群間差とは言えなかった。");
 }
+if (abs){
+/* 抄録の結論は目的への答え1文＋解釈の注意1文まで。結果で示した差・信頼区間・
+   調整後の数値を結論で繰り返すと、結果の羅列に見えるため繰り返さない。 */
+var adjAbs = "";
+if (info.regression && info.regression.groupCoef)
+adjAbs = (info.regression.groupCoef.p!=null && info.regression.groupCoef.p<0.05)
+? "この差は背景因子を調整しても認められた。"
+: "ただし、背景因子を調整すると有意とは言えず、解釈には注意が必要である。";
+if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。"+adjAbs;
+if (info.sig === false) return main+"に群間の有意な差は認められなかった。差が存在しないことの証明ではなく、信頼区間の範囲を踏まえた解釈が必要である。";
+}
 if (info.sig) return main+"は"+info.groups[hi]+"が"+info.groups[lo]+"より高く、群間に有意な差が認められた。"+magTxt+adjTxt+
 (adjTxt? "": "ただし、背景因子や交絡の影響を調整した検証により、結果の確からしさをさらに高める必要がある。");
 if (info.sig === false) return main+"に群間の有意な差は認められなかった。"+magTxt+adjTxt+
@@ -11342,8 +11677,8 @@ if (info.kind === "binary" && info.groups && info.rates){
 var hiB = info.rates[0] >= info.rates[1] ? 0 : 1, loB = 1 - hiB;
 var orTxt = info.oddsRatio!=null? "オッズ比は"+fmt(info.oddsRatio,3)+
 (info.orLo!=null? "（95%信頼区間 "+fmt(info.orLo,3)+"〜"+fmt(info.orHi,3)+"）": "")+"であった。": "";
-if (info.sig) return main+"の割合は"+info.groups[hiB]+"が"+info.groups[loB]+"より高く、群間に有意な差が認められた。"+orTxt;
-if (info.sig === false) return main+"の割合に群間の有意な差は認められなかった。"+orTxt+
+if (info.sig) return main+"の割合は"+info.groups[hiB]+"が"+info.groups[loB]+"より高く、群間に有意な差が認められた。"+(abs? "": orTxt);
+if (info.sig === false) return main+"の割合に群間の有意な差は認められなかった。"+(abs? "": orTxt)+
 "これは差が存在しないことの証明ではなく、信頼区間に含まれる差の範囲を踏まえた解釈が必要である。";
 return main+"の割合は"+info.groups[hiB]+"で高い値を示した。";
 }
@@ -11413,13 +11748,18 @@ return parts.join("\n\n");
 /* 保存済み解析（統計解析画面の結果HTML）を、抄録・論文の文章に変換する。
    表をそのまま転記すると読めないため、群・n・平均±SD・検定結果を
    文章として組み直す。数値は解析結果の表記どおりに使う。 */
-window.__analysisProseForAi = function(an){ return analysisProse(an); };
+window.__analysisProseForAi = function(an, opts){ return analysisProse(an, opts); };
 
 /* 構造化事実（解析時に保存した計算値）から抄録・論文の文章を組み立てる。
    数値はすべて事実の値をそのまま整形するだけであり、HTMLの読み直しや
    再計算はしない。背景は「やりたいこと」に沿って自動で考え、結論は
    結果の方向・有意性・効果量・限界に基づいて書く。 */
-function proseFromFacts(an){
+function proseFromFacts(an, opts){
+/* 抄録（opts.abstract）では、対象の要約→主要評価項目の結果→調整後／副次1項目
+   までに絞る。群別背景の全項目・副次項目の全件・相関・回帰の全係数を並べると
+   結果と記述統計の羅列になり抄録の体裁をなさないため、それらは論文用本文と
+   Excel書き出しに回す。数値そのものはどちらも同じ計算結果を使う。 */
+var abs = !!(opts && opts.abstract);
 var f = an.facts;
 if (!f) return null;
 var METHOD_PROSE = { full:"一括解析", summary:"Welchのt検定", welch:"Welchのt検定", paired:"対応のあるt検定", mw:"Mann-Whitney U検定",
@@ -11447,7 +11787,7 @@ return groups.map(function(g){ return g.name+" "+(medianBased? medIqr(g): meanSd
 }
 function testParen(extra){
 var bits = [methodLabel];
-if (f.statText) bits.push(f.statText);
+if (f.statText && !abs) bits.push(f.statText);
 if (f.pText) bits.push(f.pText);
 if (f.effect!=null) bits.push((f.effectLabel||"効果量")+"="+f3(f.effect));
 if (extra) bits.push(extra);
@@ -11460,9 +11800,36 @@ var groupNames = (f.groups||[]).map(function(g){ return g.name; });
 if (!groupNames.length && f.colLevels) groupNames = f.colLevels.slice();
 var diseaseText = subj.disease? subj.disease.map(function(d){ return d.name; }).join(" "): "";
 var intro = backgroundFromContext({ core:core, question:an.question||"", outcome:outcome,
-groups:groupNames, groupVar:f.groupVar||"", kind:f.kind, diseaseText:diseaseText });
+groups:groupNames, groupVar:f.groupVar||"", kind:f.kind, diseaseText:diseaseText, abstract:abs });
 /* 対象特性の文（結果の冒頭） */
 function subjectsSentence(){
+if (abs){
+/* 抄録の結果冒頭は対象の要約だけ（人数は方法にも書くため繰り返さない）。
+   群別背景の全項目と標準化平均差の列挙は入れない。 */
+var gcA = null;
+if (f.groups && f.groups.length>=2 && f.groups.every(function(g){ return g.n!=null; }))
+gcA = f.groups.map(function(g){ return g.name+" "+g.n+"名"; }).join("、");
+else if (subj.groupCounts) gcA = subj.groupCounts.map(function(g){ return g.name+" "+g.n+"名"; }).join("、");
+var partsA = [];
+if (analysisN!=null && totalN!=null && analysisN!==totalN)
+partsA.push("解析対象は"+analysisN+"名"+(gcA? "（"+gcA+"）": ""));
+else if (totalN!=null) partsA.push("対象は"+totalN+"名"+(gcA? "（"+gcA+"）": ""));
+if (subj.ageMean!=null) partsA.push("年齢は平均"+f2(subj.ageMean)+"±"+f2(subj.ageSd)+"歳");
+if (subj.sex && subj.sex.length){
+var femA = subj.sex.filter(function(x){ return /^(女性|女)$/.test(x.name); })[0];
+if (femA && subj.sex.length===2) partsA.push("女性は"+femA.n+"名（"+fmt(femA.pct,1)+"%）");
+else partsA.push("性別は"+subj.sex.map(function(x){ return x.name+" "+x.n+"名"; }).join("、"));
+}
+if (subj.disease && subj.disease.length===1)
+partsA.push("疾患は"+subj.disease[0].name+" "+subj.disease[0].n+"名");
+var sA = partsA.length? partsA.join("、")+"であった。": "";
+var imbalA = (f.baselineByGroup||[]).filter(function(bv){ return bv.smd!=null && Math.abs(bv.smd)>=0.1; });
+if (imbalA.length && !f.regression)
+sA += imbalA.map(function(bv){ return bv.name; }).join("、")+"には群間で偏りが見られたため、結果の解釈には注意が必要である。";
+if (f.missingPrimary && f.missingPrimary.miss>0)
+sA += f.missingPrimary.outcome+"の欠測は"+f.missingPrimary.miss+"名であり、欠測のある対象者を除外して解析した。";
+return sA;
+}
 if (totalN==null) return "";
 var s0 = "対象は"+totalN+"名";
 var gc = null;
@@ -11519,8 +11886,9 @@ if (f.kind==="group" || f.kind==="group3"){
 info.groups = groupNames;
 info.means = (f.groups||[]).map(function(g){ return f.medianBased? g.median: g.mean; });
 if (f.kind==="group3") info.kind = "group3";
-if (f.table1 && f.items && f.items.length>1){
-/* Table 1形式：主要項目だけでなく、他の項目も数値どおりに示す */
+if (!abs && f.table1 && f.items && f.items.length>1){
+/* Table 1形式（論文用）：主要項目だけでなく、他の項目も数値どおりに示す。
+   抄録では主要項目だけを示し、他の項目は表（Excel）で確認する形にする。 */
 var others = f.items.filter(function(it){ return it.name!==outcome; });
 if (others.length){
 results += others.map(function(it){
@@ -11533,6 +11901,22 @@ return it.name+"は"+vals+(it.pText? "（"+it.pText+"）": "")+"であった。"
 }
 if (f.noTest){
 results += outcome+"は"+groupVals(f.groups, f.medianBased)+"であった。";
+} else if (abs){
+var effBitsA = [];
+if (f.diff!=null && f.groups.length===2)
+effBitsA.push("平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）": ""));
+if (f.medianDiff!=null)
+effBitsA.push("群間差の中央値は"+f2(f.medianDiff)+(f.medianDiffLo!=null? "（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）": ""));
+results += outcome+"は"+groupVals(f.groups, f.medianBased)+"であり、"+
+(effBitsA.length? effBitsA.join("、")+"で、": "")+"群間に"+sigWord+testParen()+"。";
+if ((f.posthoc||[]).length){
+var sigPairsA = f.posthoc.filter(function(ph){ return ph.pAdj!=null && ph.pAdj<0.05; });
+results += sigPairsA.length
+? "多重比較（Holm法）では、"+sigPairsA.map(function(ph){
+return ph.a+"と"+ph.b+"の間に有意な差を認めた（差"+f2(ph.diff)+"、調整後"+ph.pAdjText+"）";
+}).join("、")+"。"
+: "多重比較（Holm法）では、いずれの群間にも有意な差は認めなかった。";
+}
 } else {
 results += outcome+"は"+groupVals(f.groups, f.medianBased)+"であり、群間に"+sigWord+testParen()+"。";
 if (f.diff!=null && f.groups.length===2)
@@ -11554,14 +11938,22 @@ if (f.prePost && f.prePost.length){
 results += f.prePost.map(function(pp){
 return pp.name+"では"+(f.preName||"介入前")+" "+f2(pp.preMean)+"±"+f2(pp.preSd)+"から"+
 (f.postName||"介入後")+" "+f2(pp.postMean)+"±"+f2(pp.postSd)+"へ変化した";
-}).join("。")+"。";
+}).join("、")+"。";
 }
+if (abs){
+var effBitsC = [];
+if (f.diff!=null) effBitsC.push("変化量の平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）": ""));
+if (f.medianDiff!=null) effBitsC.push("変化量の群間差の中央値は"+f2(f.medianDiff)+(f.medianDiffLo!=null? "（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）": ""));
+results += outcome+"の変化量は"+groupVals(f.groups, f.medianBased)+"であり、"+
+(effBitsC.length? effBitsC.join("、")+"で、": "")+"変化量に群間で"+sigWord+testParen()+"。";
+} else {
 results += outcome+"の変化量は"+groupVals(f.groups, f.medianBased)+"であり、変化量に群間で"+sigWord+testParen()+"。";
 if (f.diff!=null)
 results += "変化量の平均差は"+f2(f.diff)+(f.diffLo!=null? "（95%信頼区間 "+f2(f.diffLo)+"〜"+f2(f.diffHi)+"）": "")+"であった。";
 if (f.medianDiff!=null)
 results += "変化量の群間差の中央値（Hodges-Lehmann推定量）は"+f2(f.medianDiff)+
 (f.medianDiffLo!=null? "（95%信頼区間 "+f2(f.medianDiffLo)+"〜"+f2(f.medianDiffHi)+"）": "")+"であった。";
+}
 } else if (f.kind==="prepost"){
 info.preMean = f.pre? f.pre.mean: 0; info.postMean = f.post? f.post.mean: 0;
 var preLabel = f.preName || (f.pre? f.pre.name: "介入前");
@@ -11579,13 +11971,13 @@ results += (sig? "前後に有意な変化を認めた": (sig===false? "前後�
 } else if (f.kind==="corr"){
 info.main = outcome; info.main2 = f.outcome2 || "もう一方の変数"; info.r = f.r;
 var rLabel = f.spearman? "ρ": "r";
-results += outcome+"は平均"+f2(f.mean1)+"±"+f2(f.sd1)+"、"+info.main2+"は平均"+f2(f.mean2)+"±"+f2(f.sd2)+"であった。";
+if (!abs) results += outcome+"は平均"+f2(f.mean1)+"±"+f2(f.sd1)+"、"+info.main2+"は平均"+f2(f.mean2)+"±"+f2(f.sd2)+"であった。";
 results += outcome+"と"+info.main2+"の間には"+
 (sig? "有意な"+(f.r>0? "正": "負")+"の相関を認めた":
 (sig===false? "有意な相関は認めなかった": (f.r>0? "正": "負")+"の相関が見られた"))+
 "（"+methodLabel+"、"+rLabel+"="+f3(f.r)+
 (f.rLo!=null? "、95%信頼区間 "+f3(f.rLo)+"〜"+f3(f.rHi): "")+
-(f.pText? "、"+f.pText: "")+(f.r2!=null? "、R²="+f3(f.r2): "")+"）。";
+(f.pText? "、"+f.pText: "")+(!abs && f.r2!=null? "、R²="+f3(f.r2): "")+"）。";
 } else if (f.kind==="categorical"){
 info.main = outcome || "カテゴリ変数"; info.groups = f.colLevels || [];
 var isBinCat = (f.rowLevels||[]).length===2 && f.rowLevels.every(function(x){ return x==="0"||x==="1"||x===0||x===1; });
@@ -11599,9 +11991,17 @@ return cn+" "+c1+"/"+tot2+"名（"+fmt(tot2?100*c1/tot2:0,1)+"%）";
 info.kind="binary"; info.rates=(f.colLevels||[]).map(function(cn,j){
 var tot3=0; (f.counts||[]).forEach(function(row){ tot3+=row[j]||0; });
 return tot3? ((f.counts[oneIdx]||[])[j]||0)/tot3: 0; });
+if (abs){
+var effBitsB = [];
+if (f.riskDiff!=null) effBitsB.push("割合の差は"+f2(f.riskDiff)+"ポイント（95%信頼区間 "+f2(f.riskDiffLo)+"〜"+f2(f.riskDiffHi)+"ポイント）");
+if (f.oddsRatio!=null) effBitsB.push("オッズ比は"+f3(f.oddsRatio)+(f.orLo!=null? "（95%信頼区間 "+f3(f.orLo)+"〜"+f3(f.orHi)+"）": ""));
+results += outcome+"の割合は"+rateParts.join("、")+"であり、"+
+(effBitsB.length? effBitsB.join("、")+"で、": "")+"群間に"+sigWord+testParen()+"。";
+} else {
 results += outcome+"の割合は"+rateParts.join("、")+"であり、群間に"+sigWord+testParen()+"。";
 if (f.riskDiff!=null) results += "割合の差は"+f2(f.riskDiff)+"ポイント（95%信頼区間 "+f2(f.riskDiffLo)+"〜"+f2(f.riskDiffHi)+"ポイント）であった。";
 if (f.oddsRatio!=null) results += "オッズ比は"+f3(f.oddsRatio)+(f.orLo!=null? "（95%信頼区間 "+f3(f.orLo)+"〜"+f3(f.orHi)+"）": "")+((f.colLevels||[]).length===2? "（"+f.colLevels[1]+"を基準とした"+f.colLevels[0]+"のオッズ比）": "")+"であった。";
+}
 } else {
 var dist = (f.colLevels||[]).map(function(cn,j){
 var tot=0; (f.counts||[]).forEach(function(row){ tot += row[j]||0; });
@@ -11622,13 +12022,14 @@ info.sigVars = sigVars.map(function(v){ return v.name; });
 results += outcome+"を目的変数とした"+methodLabel+"では、モデル全体の決定係数はR²="+f3(f.r2)+
 (f.adjR2!=null? "（調整済みR²="+f3(f.adjR2)+"）": "")+"であった"+testParen()+"。";
 if (sigVars.length)
-results += "有意な説明変数は"+sigVars.map(function(v){
+results += "有意な説明変数は"+(abs? sigVars.slice(0,3): sigVars).map(function(v){
 return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+
 (v.betaStd!=null? "、標準化β="+f3(v.betaStd): "")+"、"+v.pText+"）";
 }).join("、")+"であった。";
 else results += "有意な説明変数は認められなかった。";
 if (nonVars.length)
-results += nonVars.map(function(v){ return v.name+"（"+v.pText+"）"; }).join("、")+"は有意ではなかった。";
+results += abs? "その他の説明変数は有意ではなかった。"
+: nonVars.map(function(v){ return v.name+"（"+v.pText+"）"; }).join("、")+"は有意ではなかった。";
 var vifBad=(f.vars||[]).filter(function(v){ return v.vif!=null && v.vif>10; });
 if (vifBad.length) results += vifBad.map(function(v){ return v.name; }).join("、")+
 "はVIFが10を超えており、多重共線性の影響で推定が不安定な可能性がある。";
@@ -11636,19 +12037,21 @@ if (vifBad.length) results += vifBad.map(function(v){ return v.name; }).join("�
 info.kind = "descriptive";
 var descItems = (f.desc||[]).filter(function(d){
 return !/(年齢|age)/i.test(d.name) && !(subj.baseline && d.name===subj.baseline.name); });
-results += descItems.slice(0,8).map(function(d){
+results += descItems.slice(0, abs? 3: 8).map(function(d){
 return d.name+"は平均"+f2(d.mean)+"±"+f2(d.sd)+"（中央値"+f2(d.median)+"、有効n="+d.n+
 (d.miss>0? "、欠測"+d.miss+"名": "")+"）であった。";
 }).join("");
 (f.cats||[]).forEach(function(c){
+if (abs) return;
 if (/(性別|疾患|診断)/.test(c.name)) return;
 results += c.name+"は"+c.levels.map(function(l){ return l.name+" "+l.n+"名（"+fmt(l.pct,1)+"%）"; }).join("、")+"であった。";
 });
 if (!descItems.length && !(f.cats||[]).length && an.summaryText) results += an.summaryText;
 }
-/* 副次評価項目・相関・調整後解析も、指定がなくても結果に含める。
-   「細かく指定しないと必要な解析が抄録に入らない」状態を避けるため。 */
-var secList = (f.secondary||[]);
+/* 副次評価項目・相関・調整後解析：論文では指定がなくても結果に含める。
+   抄録では副次項目は最も重要な1項目だけに絞り、相関の追加や回帰の全係数は
+   入れない（羅列になり抄録の体裁をなさないため。全数値はExcelにある）。 */
+var secList = abs? (f.secondary||[]).slice(0,1): (f.secondary||[]);
 secList.forEach(function(sf){
 var sSig = sf.p!=null? sf.p<0.05: null;
 if (sf.kind==="categorical" && sf.binary){
@@ -11662,6 +12065,13 @@ results += "副次評価項目である"+sf.outcome+"の割合は"+rp.join("、"
 (sSig? "有意な差を認めた": "有意な差は認めなかった")+"（"+sf.pText+
 (sf.oddsRatio!=null? "、オッズ比"+f3(sf.oddsRatio)+(sf.orLo!=null? "［95%信頼区間 "+f3(sf.orLo)+"〜"+f3(sf.orHi)+"］": "")+((sf.colLevels||[]).length===2? "（"+sf.colLevels[1]+"を基準）": ""): "")+"）。";
 } else if (sf.kind==="group" && sf.groups){
+if (abs){
+var secDiffA = sf.diff!=null? "平均差"+f2(sf.diff)+(sf.diffLo!=null? "（95%信頼区間 "+f2(sf.diffLo)+"〜"+f2(sf.diffHi)+"）": "")
+: (sf.medianDiff!=null? "群間差の中央値"+f2(sf.medianDiff)+(sf.medianDiffLo!=null? "（95%信頼区間 "+f2(sf.medianDiffLo)+"〜"+f2(sf.medianDiffHi)+"）": ""): "");
+results += "副次評価項目である"+sf.outcome+"は"+groupVals(sf.groups, sf.medianBased)+"であり、"+
+(secDiffA? secDiffA+"で、": "")+"群間に"+(sSig? "有意な差を認めた": "有意な差は認めなかった")+
+"（"+sf.pText+(sf.effect!=null? "、効果量"+(sf.effectLabel||"")+"="+f3(sf.effect): "")+"）。";
+} else {
 results += "副次評価項目である"+sf.outcome+"は"+groupVals(sf.groups, sf.medianBased)+"であり、群間に"+
 (sSig? "有意な差を認めた": "有意な差は認めなかった")+"（"+sf.pText+
 (sf.effect!=null? "、効果量"+(sf.effectLabel||"")+"="+f3(sf.effect): "")+"）。";
@@ -11669,6 +12079,7 @@ if (sf.diff!=null) results += sf.outcome+"の平均差は"+f2(sf.diff)+
 (sf.diffLo!=null? "（95%信頼区間 "+f2(sf.diffLo)+"〜"+f2(sf.diffHi)+"）": "")+"であった。";
 if (sf.medianDiff!=null) results += sf.outcome+"の群間差の中央値は"+f2(sf.medianDiff)+
 (sf.medianDiffLo!=null? "（95%信頼区間 "+f2(sf.medianDiffLo)+"〜"+f2(sf.medianDiffHi)+"）": "")+"であった。";
+}
 } else if (sf.kind==="prepost"){
 results += (sf.postName||sf.outcome)+"は"+(sf.preName||"介入前")+" "+meanSd(sf.pre||{})+"から"+
 meanSd(sf.post||{})+"へ変化し、"+(sSig? "有意な変化を認めた": "有意な変化は認めなかった")+"（"+sf.pText+"）。";
@@ -11676,11 +12087,24 @@ meanSd(sf.post||{})+"へ変化し、"+(sSig? "有意な変化を認めた": "有
 });
 if (secList.length>=2)
 results += "副次評価項目の比較では多重比較の調整を行っていないため、これらの結果は探索的に解釈する必要がある。";
-if (f.topCorr && f.kind!=="reg" && f.kind!=="corr" && Math.abs(f.topCorr.r)>=0.3){
+if (!abs && f.topCorr && f.kind!=="reg" && f.kind!=="corr" && Math.abs(f.topCorr.r)>=0.3){
 results += outcome+"と"+f.topCorr.name+"の間には相関係数r="+f3(f.topCorr.r)+
 "（95%信頼区間 "+f3(f.topCorr.rLo)+"〜"+f3(f.topCorr.rHi)+"、"+f.topCorr.pText+"、n="+f.topCorr.n+"）の関連が見られた。";
 }
-if (f.regression){
+if (f.regression && abs){
+if (f.regression.groupCoef){
+var gcA2 = f.regression.groupCoef;
+results += "背景因子を調整した解析でも、群の係数（"+gcA2.name+"）は"+f3(gcA2.coef)+
+"（95%信頼区間 "+f3(gcA2.lo)+"〜"+f3(gcA2.hi)+"、"+gcA2.pText+"）であり、"+
+(gcA2.p!=null && gcA2.p<0.05? "調整後も群間差が認められた。": "調整後は有意な群間差とは言えなかった。");
+} else if (f.kind==="corr"){
+var rSigA = (f.regression.vars||[]).filter(function(v){ return v.p!=null && v.p<0.05; }).slice(0,2);
+if (rSigA.length) results += "背景因子を調整した解析では、"+rSigA.map(function(v){
+return v.name+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+}).join("、")+"が有意な説明変数であった。";
+}
+info.regression = f.regression;
+} else if (f.regression){
 var rSigVars = (f.regression.vars||[]).filter(function(v){ return v.p!=null && v.p<0.05; });
 var predText = (f.regression.predNames||[]).length? "（調整因子："+f.regression.predNames.join("、")+"）": "";
 results += "背景因子を調整した重回帰分析"+predText+"（n="+f.regression.n+"、調整済みR²="+f3(f.regression.adjR2)+"）では、";
@@ -11709,12 +12133,12 @@ methods += (grpSumM && grpSumM!==totalN)
 ? "対象は"+totalN+"名で、主要評価項目の解析対象は"+grpSumM+"名"+grpTxtM+"であった。"
 : "対象は"+totalN+"名"+grpTxtM+"であった。";
 }
-if (subj.disease && subj.disease.length)
+if (!abs && subj.disease && subj.disease.length)
 methods += "疾患の内訳は"+subj.disease.map(function(x){ return x.name+" "+x.n+"名"; }).join("、")+"であった。";
 if (f.kind==="group" || f.kind==="group3")
 methods += "主要評価項目は"+outcome+"とし、"+(f.groupVar? f.groupVar+"による群分けで": "")+"群間で比較した。";
 else if (f.kind==="change")
-methods += "主要評価項目は"+outcome+"の変化量（"+(f.postName||"介入後")+"−"+(f.preName||"介入前")+"）とし、群間で比較した。あわせて、"+(f.preName||"介入前")+"の値を含む背景因子で調整した解析も行った。";
+methods += "主要評価項目は"+outcome+"の変化量（"+(f.postName||"介入後")+"−"+(f.preName||"介入前")+"）とし、群間で比較した。"+(f.regression? "あわせて、"+(f.preName||"介入前")+"の値を含む背景因子で調整した解析も行った。": "");
 else if (f.kind==="prepost")
 methods += "主要評価項目は"+outcome+"とし、"+(f.preName||"介入前")+"から"+(f.postName||"介入後")+"への変化を検討した。";
 else if (f.kind==="corr")
@@ -11726,13 +12150,25 @@ methods += "主要評価項目は"+outcome+"とし、関連する要因を検討
 else if (f.kind==="descriptive")
 methods += "各項目の記述統計（平均±標準偏差、中央値［四分位範囲］、人数と割合）を算出した。";
 if ((f.secondary||[]).length)
-methods += "副次評価項目は"+f.secondary.map(function(sf){ return sf.outcome; }).filter(Boolean).join("、")+"とした。";
+methods += abs? (f.kind!=="descriptive" && !f.noTest? "副次評価項目も検討し、": "副次評価項目も検討した。")
+: "副次評価項目は"+f.secondary.map(function(sf){ return sf.outcome; }).filter(Boolean).join("、")+"とした。";
 if (f.kind!=="descriptive" && !f.noTest){
+if (abs){
+methods += (f.kind==="corr"? "関連の検討には": f.kind==="reg"? "関連要因の検討には":
+f.kind==="prepost"? "前後比較には": "群間比較には")+methodLabel+"を用いた。";
+if (f.regression && f.regression.groupCoef && f.kind!=="change")
+methods += "あわせて、背景因子を調整した重回帰分析も行った。";
+if ((f.posthoc||[]).length)
+methods += "多重比較にはHolm法を用いた。";
+if (f.missingPrimary && f.missingPrimary.miss>0)
+methods += "欠測のある対象者は除外して解析した。";
+methods += "有意水準は両側5%未満とした。";
+} else {
 methods += "連続変数は分布の偏りを確認したうえで平均±標準偏差または中央値［四分位範囲］で示し、カテゴリ変数は人数と割合で示した。";
 if (f.normality && !f.aggregate && f.kind!=="categorical")
 methods += "分布の正規性はAnderson-Darling検定と歪度で確認した。";
 methods += "群間比較には"+methodLabel+"を用い、効果の大きさは平均差または中央値の差・割合の差と95%信頼区間、効果量で示した。";
-if (f.regression)
+if (f.regression && f.kind!=="change")
 methods += "背景因子の影響を検討するため、"+((f.regression.predNames||[]).join("、")||"背景因子")+"を調整因子とした重回帰分析も行った。";
 if ((f.posthoc||[]).length)
 methods += "3群以上の比較で有意差を認めた場合は、Holm法で調整した多重比較を行った。";
@@ -11740,7 +12176,8 @@ if ((f.secondary||[]).length>=2)
 methods += "副次評価項目の比較では多重比較の調整を行っていない。";
 methods += "欠測のある項目は項目ごとに除外して解析し、有効データ数を結果に示した。有意水準は両側5%未満とした。";
 }
-var conclusion = conclusionFromInfo(info, core);
+}
+var conclusion = conclusionFromInfo(info, core, abs);
 if (!conclusion && f.kind==="descriptive"){
 conclusion = "本研究の対象における"+outcome+"等の実態を示した。今後は、対象を広げた検討や、関連要因の検証が望まれる。";
 }
@@ -11753,10 +12190,11 @@ return { intro:intro, methods:methods, results:results, conclusion:conclusion,
 discussion:discussion, info:info, core:core, outcome:outcome, facts:f };
 }
 
-function analysisProse(an){
+function analysisProse(an, opts){
+var abs = !!(opts && opts.abstract);
 if (!an) return null;
 if (an.facts){
-var pf = proseFromFacts(an);
+var pf = proseFromFacts(an, opts);
 if (pf && pf.results) return pf;
 }
 var div = document.createElement("div"); div.innerHTML = an.html || "";
@@ -11926,7 +12364,15 @@ info.kind = "group"; info.groups = grpT.map(function(g){ return g.replace(/（n=
 var nSum = 0;
 headT.forEach(function(h){ var mN = h.match(/n=(\d+)/); if (mN) nSum += parseInt(mN[1],10); });
 info.n = nSum;
-results = (nSum? "対象は"+nSum+"名であった。": "")+rowsT1.map(function(r){
+var rowsT1Use = rowsT1;
+if (abs){
+/* 抄録では主要項目（p値のある最初の非・基本属性項目）だけを示す */
+var mainRowT1 = rowsT1.filter(function(r){
+return !/(年齢|性別|身長|体重|BMI)/i.test(r[0]) && /^\d/.test(String(r[r.length-1]||""));
+})[0] || rowsT1[0];
+rowsT1Use = mainRowT1? [mainRowT1]: [];
+}
+results = (nSum? "対象は"+nSum+"名であった。": "")+rowsT1Use.map(function(r){
 var vals = grpT.map(function(g,i){ return g.replace(/（n=\d+）/,"")+" "+(r[i+1]||"—"); }).join("、");
 var pCell = r[r.length-1];
 return r[0]+"は"+vals+(pCell && pCell!=="—" && /^\d/.test(pCell)? "（p="+fmt(parseFloat(pCell),3)+"）": "")+"であった。";
@@ -11943,12 +12389,12 @@ catRowsD = catRowsD.concat(tb.slice(1));
 });
 if (rowsD.length || catRowsD.length){
 info.n = rowsD.length? (parseInt(rowsD[0][1],10) || 0): 0;
-results = rowsD.map(function(r){
+results = (abs? rowsD.slice(0,3): rowsD).map(function(r){
 return r[0]+"は平均"+r[3]+"±"+r[4]+"（中央値"+r[5]+"、有効n="+r[1]+(parseInt(r[2],10)>0? "、欠測"+r[2]+"名": "")+"）であった。";
 }).join("");
 var catByVar = {};
 catRowsD.forEach(function(r){ if (!catByVar[r[0]]) catByVar[r[0]] = []; catByVar[r[0]].push(r); });
-Object.keys(catByVar).forEach(function(vn){
+if (!abs) Object.keys(catByVar).forEach(function(vn){
 results += vn+"は"+catByVar[vn].map(function(r){ return r[1]+" "+r[2]+"名（"+r[3]+"）"; }).join("、")+"であった。";
 });
 methods = "対象データについて、各項目の記述統計（平均±標準偏差、中央値、人数と割合）を算出した。";
@@ -11961,9 +12407,9 @@ results = clean;
 methods = "統計解析には"+methodLabel+"を用い、有意水準は5%未満とした。";
 }
 var intro = backgroundFromContext({ core:core, question:an.question||"",
-outcome:outcomeBase || outcome, groups:info.groups||[],
+outcome:outcomeBase || outcome, groups:info.groups||[], abstract:abs,
 kind:info.kind==="group"? (isChange? "change": "group"): info.kind });
-var conclFb = conclusionFromInfo(info, core);
+var conclFb = conclusionFromInfo(info, core, abs);
 if (!conclFb && info.kind==="descriptive")
 conclFb = "本研究の対象における"+(outcomeBase || "各項目")+"等の実態を示した。今後は、対象を広げた検討や、関連要因の検証が望まれる。";
 return { intro:intro, methods:methods, results:results,
@@ -12015,10 +12461,10 @@ if (docParts.length || dataText) pasteText = docParts.join("\n\n");
    読み取り時の処理（集計行の除去など）も結果に残す。 */
 summarizeData = function(){
 if (tableTexts.length > 1){
-var parts = tableTexts.map(function(t){ return summarizeTable(t, specText); }).filter(Boolean);
+var parts = tableTexts.map(function(t){ return summarizeTable(t, specText, { abstract:isAbs }); }).filter(Boolean);
 return parts.join("\n");
 }
-return summarizeTable(tableTexts.length ? tableTexts[0] : dataText, specText);
+return summarizeTable(tableTexts.length ? tableTexts[0] : dataText, specText, { abstract:isAbs });
 };
 }
 var psec = pasteText? splitSections(pasteText): {};
@@ -12072,6 +12518,7 @@ if (md2) dsn = { key: md2.key, label: md2.label, points: md2.points, guide: md2.
 var used = [], missing = [];
 var guideNotes = [];  /* 本文には入れず、プレビュー下の案内欄に表示する書き足し項目 */
 if (an) guideNotes.push("使用した解析結果："+(METHOD_LABELS[an.method]||an.method)+"（"+(an.at||"")+"）。本文の数値はこの解析結果のものです。");
+if (isAbs && (an || dataText)) guideNotes.push("抄録の構成：背景・目的／方法／結果／結論の体裁にし、結果は対象の要約と主要評価項目を中心にまとめました。記述統計・群別背景・副次項目の全数値は本文に羅列せず、統計解析画面の「Excelで書き出す」でシートごとに確認できます。副次項目を増やしたい場合は、結果の文を手で書き足してください。");
 if (an && an.question) guideNotes.push("統計処理でやってほしいこと：「"+an.question+"」は手法の選択と計算に反映済みです。この指示文は目的文には使っていません。");
 if (purpose) guideNotes.push("研究の目的・伝えたい内容：「"+purpose+"」をタイトル・背景・目的・結論の中心にしました。");
 if (brief) guideNotes.push((isPaper? "論文": "抄録")+"の作り方の希望：「"+brief+"」は学会・文字数・構成・強調の指定としてだけ使い、本文の事実・目的には入れていません。");
@@ -12080,7 +12527,7 @@ if (src) guideNotes.push("使用した取り込み元：「"+(src.title||"無題
 function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
 /* 解析結果は、表の転記ではなく文章に変換して使う（analysisProse）。
    背景・方法・結果・考察・結論のすべてを、解析の数値から組み立てる。 */
-var anP = an? analysisProse(an): null;
+var anP = an? analysisProse(an, { abstract:isAbs }): null;
 var anPurpose = anP? anP.intro: "", anConcl = anP? anP.conclusion: "";
 /* 表データは先に集計しておき、背景・方法・結論の文章と数値を一致させる */
 var earlySummary = "", earlyInfo = null, earlyMethodNote = "", earlyNote = "";
@@ -12127,7 +12574,7 @@ core: purposeCore,
 question: [purpose||"", an && !isOperationalOnly(an.question)? an.question: ""].join(" "),
 outcome: (anP && anP.outcome) || (earlyInfo && earlyInfo.main) || "",
 groups: (anP && anP.info && anP.info.groups) || (earlyInfo && earlyInfo.groups) || [],
-kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
+kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper, abstract:isAbs,
 diseaseText: pasteText || "" });
 }
 if (!intro) intro = pick(pv["背景・目的"]);
@@ -12137,7 +12584,7 @@ core: briefCore || (anP? anP.core: ""),
 question: [purpose||"", an && !isOperationalOnly(an.question)? an.question: ""].join(" "),
 outcome: (anP && anP.outcome) || (earlyInfo && earlyInfo.main) || "",
 groups: (anP && anP.info && anP.info.groups) || (earlyInfo && earlyInfo.groups) || [],
-kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper,
+kind: (anP && anP.info && (anP.info.factsKind || anP.info.kind)) || (earlyInfo && earlyInfo.kind) || "", paper:isPaper, abstract:isAbs,
 diseaseText: pasteText || "" });
 }
 if (!intro) intro = pick(briefPurpose, anPurpose, sec.intro);
@@ -12150,7 +12597,7 @@ var coreI = briefCore || (anP? anP.core: "");
 intro = backgroundFromContext({ core:coreI, question:purpose||"",
 outcome:(earlyInfo && earlyInfo.main) || (anP && anP.outcome) || "",
 groups:(earlyInfo && earlyInfo.groups) || [],
-kind:(earlyInfo && earlyInfo.kind) || "", paper:isPaper });
+kind:(earlyInfo && earlyInfo.kind) || "", paper:isPaper, abstract:isAbs });
 }
 /* 症例報告・質的研究・見出しなし文章では、材料にある語から目的文を作る */
 if (!intro && pasteText){
@@ -12163,7 +12610,7 @@ else if (mTher2 && mOut2)
 intro = "本研究では、"+mTher2[1]+"が"+mOut2[1]+"に及ぼす影響を明らかにすることを目的とした。";
 else if (briefCore)
 intro = backgroundFromContext({ core:briefCore, question:(purpose||"")+" "+pasteText,
-outcome:(mOut2? mOut2[1]: ""), diseaseText:pasteText, paper:isPaper });
+outcome:(mOut2? mOut2[1]: ""), diseaseText:pasteText, paper:isPaper, abstract:isAbs });
 }
 if (intro && !/(先行|知見|報告され|示され)/.test(intro))
 guideNotes.push("背景：「研究の目的・伝えたい内容」に沿って背景と目的を自動で組み立てました。先行研究の具体的な知見（著者・年・結果）は、実在する文献を確認して書き足してください。AI連携時は「AIで組み立てる」を押すと、実在する先行研究をWeb検索して背景・考察に引用します。");
@@ -12193,10 +12640,12 @@ if (earlyInfo && earlyInfo.main && earlyInfo.kind !== "descriptive")
 dm.push((earlyInfo.kind === "corr"? "評価項目は": "主要評価項目は")+earlyInfo.main+(earlyInfo.kind === "corr" && earlyInfo.main2? "と"+earlyInfo.main2: "")+"とした。");
 else if (earlyInfo && earlyInfo.heads && earlyInfo.heads.length){
 var evalHeads = earlyInfo.heads.filter(function(h){ return !/^(群|グループ|性別|年齢)$/.test(h); });
-if (evalHeads.length) dm.push("評価項目は"+evalHeads.join("、")+"とした。");
+if (evalHeads.length) dm.push(isAbs && evalHeads.length>3
+? "評価項目は"+evalHeads.slice(0,3).join("、")+"などとした。"
+: "評価項目は"+evalHeads.join("、")+"とした。");
 }
-dm.push("連続変数は分布の偏りを確認したうえで、平均値±標準偏差または中央値［四分位範囲］で示した。欠測のある項目は項目ごとに除外して解析し、有効データ数を結果に示した。");
-dm.push(earlyMethodNote? earlyMethodNote+"効果の大きさは平均差または中央値の差、95%信頼区間、効果量で示し、有意水準は両側5%未満とした。" : "統計解析を行い、有意水準は両側5%未満とした。");
+if (!isAbs) dm.push("連続変数は分布の偏りを確認したうえで、平均値±標準偏差または中央値［四分位範囲］で示した。欠測のある項目は項目ごとに除外して解析し、有効データ数を結果に示した。");
+dm.push(earlyMethodNote? earlyMethodNote+(isAbs? "有意水準は両側5%未満とした。" : "効果の大きさは平均差または中央値の差、95%信頼区間、効果量で示し、有意水準は両側5%未満とした。") : "統計解析を行い、有意水準は両側5%未満とした。");
 methods = dm.join("");
 }
 if (!methods) methods = pick(sec.methods);
@@ -12291,8 +12740,8 @@ if (conclP){ $("#"+cfg.tab+"-conclusion").value = conclP; used.push("結論"); }
 else { $("#"+cfg.tab+"-conclusion").value = "未記載"; missing.push("結論"); }
 } else {
 /* 混合研究法では、統合結果（メタ推論）も結論の材料にする */
-var concl = isMixed? pick(psec.conclusion, mx.integText.trim(), anConcl, conclusionFromInfo(infoForConcl, coreForConcl), sec.conclusion)
-: pick(psec.conclusion, anConcl, conclusionFromInfo(infoForConcl, coreForConcl), sec.conclusion);
+var concl = isMixed? pick(psec.conclusion, mx.integText.trim(), anConcl, conclusionFromInfo(infoForConcl, coreForConcl, true), sec.conclusion)
+: pick(psec.conclusion, anConcl, conclusionFromInfo(infoForConcl, coreForConcl, true), sec.conclusion);
 if (concl){ $("#"+cfg.tab+"-conclusion").value = concl; used.push("結論"); }
 else missing.push("結論");
 }
@@ -16730,7 +17179,7 @@ var specForAi = [purposeForAi? purposeForAi.value: "", briefForAi? briefForAi.va
 ipItems(tab + "Ip").forEach(function(it){
 if (isTableText(it.text)){
 try {
-var sumAi = window.__summarizeTableForAi(it.text, specForAi);
+var sumAi = window.__summarizeTableForAi(it.text, specForAi, { abstract:!isPaper });
 if (sumAi && sumAi.text) aiTableSummary += (aiTableSummary? "\n": "") + sumAi.text + (sumAi.methodNote? "（統計手法："+sumAi.methodNote+"）": "");
 } catch(eAiSum) {}
 }
@@ -16766,7 +17215,7 @@ if (plan) parts.push("\n" + Object.keys(plan.values || {}).map(function(k){ retu
 if (an){
 var anAiText = "";
 try {
-var anP2 = (typeof window.__analysisProseForAi === "function")? window.__analysisProseForAi(an): null;
+var anP2 = (typeof window.__analysisProseForAi === "function")? window.__analysisProseForAi(an, { abstract:!isPaper }): null;
 if (anP2) anAiText = [
 /* 目的が指定されている場合は、解析指示から作った背景・結論を材料にしない
    （指定した目的と食い違う文章が混ざるため）。方法・結果の数値だけ渡す。 */
@@ -16793,8 +17242,10 @@ var source = parts.join("\n\n");
 if (purposeTx) source += "\n" + purposeTx;
 if (briefTx0) source += "\n" + briefTx0;
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。まず最初の行に「タイトル：」に続けて、資料と指定内容から考えたタイトルを1行で書いてください（タイトルにも、資料にない数値・事実は入れないでください）。その後に、各項目を見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」）だけの行で始め、本文を続けてください。資料にない項目は「未記載」や〔 〕のプレースホルダを本文に入れず、書ける範囲で文章にしてください。表データについては、資料中の【端末内で集計した結果】の数値（対象者数・平均±標準偏差・p値など）をそのまま使い、自分で平均やp値を計算しないでください。結論は、集計結果の方向と有意性に基づいて目的に答える文章にしてください。数値は資料の表記のまま使ってください。\n" +
-"必須要素（資料にあるものは漏らさないこと）：背景は依頼文・指定文の言い換えにせず、対象集団の臨床的課題→評価項目の位置づけと解釈方向→まだ分かっていないこと（背景因子の偏りや交絡で見かけの差が変わる点など）→目的の順に書く。結果の冒頭には対象者数と群別人数、解析対象者数と欠測・除外の内訳、群別の背景（年齢・性別・ベースライン値など）と偏りの程度を置く。主要評価項目は実測値・平均差または中央値の差・割合の差・95%信頼区間・効果量・正確なp値の順に示し、背景因子を調整した解析（調整因子と調整後の群の係数）が資料にあれば必ず含める。副次評価項目は有意でなかったものも含め、多重比較の調整を行っていない場合は探索的である旨を明記する。3群以上の比較では多重比較の調整後p値を示す。結論は有意／非有意だけでなく、差の大きさと信頼区間、調整後も方向が保たれたかに答える。\n" +
-"作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「研究の目的・伝えたい内容」に沿って、対象集団の課題・評価項目の位置づけ・まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→先行知見と未解決点→本研究の必要性→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示し、副次評価項目と有意でなかった結果も省略しない。結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序・臨床的意義→限界（対象・交絡・測定・一般化）→今後の課題」の順にし、結果の単なる繰り返しにしない。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では、指定された文字数がある場合はその範囲に収め、背景を圧縮しても方法・結果の数値・結論の答えは削らない。") + "\n\n" + source.slice(0, 16000);
+(isPaper
+? "必須要素（資料にあるものは漏らさないこと）：背景は依頼文・指定文の言い換えにせず、対象集団の臨床的課題→評価項目の位置づけと解釈方向→まだ分かっていないこと（背景因子の偏りや交絡で見かけの差が変わる点など）→目的の順に書く。結果の冒頭には対象者数と群別人数、解析対象者数と欠測・除外の内訳、群別の背景（年齢・性別・ベースライン値など）と偏りの程度を置く。主要評価項目は実測値・平均差または中央値の差・割合の差・95%信頼区間・効果量・正確なp値の順に示し、背景因子を調整した解析（調整因子と調整後の群の係数）が資料にあれば必ず含める。副次評価項目は有意でなかったものも含め、多重比較の調整を行っていない場合は探索的である旨を明記する。3群以上の比較では多重比較の調整後p値を示す。結論は有意／非有意だけでなく、差の大きさと信頼区間、調整後も方向が保たれたかに答える。\n"
+: "抄録の構成（厳守）：背景・目的は2〜3文（臨床的課題→目的1文）、方法は2〜3文（デザイン・対象と人数・主要評価項目・統計手法・有意水準、資料にある範囲で倫理承認）、結果は3〜4文、結論は1〜2文にする。結果は、対象の要約（人数・群別人数・年齢・性別など1文）→主要評価項目の実測値・平均差または中央値の差・95%信頼区間・効果量・正確なp値（1〜2文に統合）→背景因子を調整した解析の要点または最も重要な副次評価項目1つ（1文）までに絞る。記述統計の全項目、群別背景の全項目と標準化平均差、副次評価項目の全件、相関・重回帰の全係数を並べる羅列は絶対にしない（資料中の数値一覧やJSONは参照用であり、全てを本文に入れるものではない）。有意でなかった主要結果は省かないが、副次項目は有意・非有意を問わず最も重要な1つだけを示す。結論では結果の数値を繰り返さず、目的への答えと解釈の注意だけを書く。\n") +
+"作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「研究の目的・伝えたい内容」に沿って、対象集団の課題・評価項目の位置づけ・まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった主要結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を1文で置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→先行知見と未解決点→本研究の必要性→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示す。" + (isPaper? "副次評価項目と有意でなかった結果も省略しない。": "抄録では副次評価項目は最も重要な1つだけに絞り、記述統計・群別背景・副次項目の羅列にしない。") + "結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序・臨床的意義→限界（対象・交絡・測定・一般化）→今後の課題」の順にし、結果の単なる繰り返しにしない。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では全体を学会抄録の体裁（背景・目的2〜3文、方法2〜3文、結果3〜4文、結論1〜2文）にし、指定された文字数がある場合はその範囲に収める。削る場合は副次項目・背景因子の列挙から削り、主要評価項目の数値と結論の答えは削らない。") + "\n\n" + source.slice(0, 16000);
 {
 var specHead = "指定内容は次の2つに分かれています。混同しないでください。\n";
 if (purposeTx) specHead += "【研究の目的・伝えたい内容】「" + purposeTx + "」\nタイトル・背景・目的・結論はこの目的を中心にし、結論はこの目的への答えとして書いてください。解析結果にない評価項目の結果は書かないでください。\n";
@@ -16896,7 +17347,7 @@ aiRunInto(out, { system: AI_SYS, user: user, source: source, guardRetry: true, f
 推敲稿が数値ガードや見出し振り分けを通らなければ初稿をそのまま使う。 */
 out.innerHTML = '<p class="small">初稿ができました。査読の観点で自己点検し、文章を推敲しています…</p>';
 var reviseUser = "次は" + (isPaper? "論文": "学会抄録") + "の初稿です。学術誌の査読に耐える完成度まで推敲し、推敲後の全文だけを同じ形式（最初の行に「タイトル：」、続けて見出し「背景・目的」「方法」「結果」" + (isPaper? "「考察」": "") + "「結論」" + (priorText? "「参考文献」": "") + "だけの行）で出力してください。\n"
-+ "推敲の観点：(1)背景は臨床的課題→先行知見と未解決点→必要性→目的の順に論理が積み上がっているか。(2)方法は再現できる順序で、デザイン・対象・評価項目・統計・有意水準・倫理（材料にある範囲）が漏れていないか。(3)結果は主要評価項目から実測値・平均差・95%信頼区間・効果量・p値の順に示され、解釈が混ざっていないか。有意でなかった結果を省いていないか。(4)" + (isPaper? "考察は主要知見→先行研究との比較→臨床的意義→限界→今後の課題の順で、結果の繰り返しになっていないか。": "結論は目的への答えになっているか。") + "(5)一文一義、主語と述語の対応、文体の統一、推量表現の多用や同じ文末の連続、冗長さがないか。(6)略語の初出定義、小数桁・単位・群名の表記が統一されているか。(7)観察研究で因果を断定していないか、結論が結果の範囲を超えていないか。\n"
++ "推敲の観点：(1)背景は臨床的課題→先行知見と未解決点→必要性→目的の順に論理が積み上がっているか。(2)方法は再現できる順序で、デザイン・対象・評価項目・統計・有意水準・倫理（材料にある範囲）が漏れていないか。(3)結果は主要評価項目から実測値・平均差・95%信頼区間・効果量・p値の順に示され、解釈が混ざっていないか。有意でなかった主要結果を省いていないか。" + (isPaper? "": "抄録では、記述統計・群別背景・副次項目の羅列になっていないか（なっていれば、対象の要約1文＋主要結果1〜2文＋調整後または副次1項目1文までに削る。数値は変えず、削るだけにする）。") + "(4)" + (isPaper? "考察は主要知見→先行研究との比較→臨床的意義→限界→今後の課題の順で、結果の繰り返しになっていないか。": "結論は目的への答えになっているか。") + "(5)一文一義、主語と述語の対応、文体の統一、推量表現の多用や同じ文末の連続、冗長さがないか。(6)略語の初出定義、小数桁・単位・群名の表記が統一されているか。(7)観察研究で因果を断定していないか、結論が結果の範囲を超えていないか。\n"
 + "厳守事項：数値・統計量・固有名詞・引用は初稿と資料にある表記のまま一字も変えず、新しい数値・事実・文献を足さない。材料にない倫理承認・期間・施設・ソフト名・利益相反を作らない。不足要素は作らず、書ける範囲を具体化する。\n\n\n" + txt + "\n\n\n" + source.slice(0, 12000);
 aiCall(AI_SYS, reviseUser).then(function(txt2){
 var ok2 = txt2 &&!foreignNumbers(source, txt2).length;
