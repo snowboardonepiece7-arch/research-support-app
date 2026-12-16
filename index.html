@@ -890,7 +890,14 @@ function sanitizeHtml(html){
   var doc = new DOMParser().parseFromString(String(html||""), "text/html");
   function walk(node){
     Array.prototype.slice.call(node.childNodes).forEach(function(ch){
-      if (ch.nodeType === 3) return;
+      if (ch.nodeType === 3){
+        /* 保存済み解析のまとめ文などに旧版の病名羅列が残っていても、
+           画面へ出す前に大分類へ要約する（表のセルは短いため対象外） */
+        if (ch.nodeValue && ch.nodeValue.length >= 90 &&
+            typeof collapseEnumerations === "function")
+          ch.nodeValue = collapseEnumerations(ch.nodeValue);
+        return;
+      }
       if (ch.nodeType !== 1){ ch.remove(); return; }
       var tag = ch.tagName.toLowerCase();
       if (!ALLOWED[tag]){ ch.remove(); return; }
@@ -1848,8 +1855,19 @@ function splitSections(text){
     var t = l.trim().replace(/^【/,"").replace(/】$/,"").replace(/[：:]$/,"").replace(/[\s　]*[（(]文章[）)]$/,"");
     var hit = null;
     if (t.length<=14 && t){ defs.forEach(function(d){ if (d.names.indexOf(t)>=0) hit = d.key; }); }
-    if (hit){ flush(); cur = hit; sawHeading = true; }
-    else if (cur) buf.push(l);
+    if (hit){ flush(); cur = hit; sawHeading = true; return; }
+    /* 「【方法】解析対象は…」のように見出しと本文が同じ行にある形も振り分ける
+       （見出しが本文に残って二重表示になったり、考察・結論が脱落したりしない） */
+    var inline = l.trim().match(/^【([^】]{1,14})】\s*(.*)$/) ||
+      l.trim().match(/^(背景・目的|背景と目的|対象と方法|研究方法|対象・方法|方法と対象|結果と考察|考察と限界|考察・結論|背景|目的|緒言|はじめに|序論|方法|結果|成績|考察|検討|限界|結論|まとめ|おわりに|参考文献|引用文献|文献)[：:]\s*(.+)$/);
+    if (inline){
+      var ikey = null;
+      defs.forEach(function(d){ if (d.names.indexOf(inline[1].trim())>=0) ikey = d.key; });
+      if (ikey){ flush(); cur = ikey; sawHeading = true;
+        if (inline[2] && inline[2].trim()) buf.push(inline[2].trim());
+        return; }
+    }
+    if (cur) buf.push(l);
     else pre.push(l);
   });
   flush();
@@ -2917,7 +2935,168 @@ function cleanRawTable(headersIn, rowsIn){
   };
 }
 /* 生成文の最終整形：依頼表現・生の列名・病名などの長い羅列を残さない。
-   ルール生成・AI生成・貼り付け材料のどの経路でも最後に通す。 */
+   ルール生成・AI生成・貼り付け材料・保存済み下書き／解析の再表示など、
+   どの経路でも最後に通す。羅列の要約に使う大分類判定はこのファイルの
+   前半（保存データの読み込み時点）でも使えるよう自己完結にしておく。
+   以前は後半スクリプトの summarizeLevels に依存していたため、読み込み
+   時点や保存済み表示の経路では要約が効かず、旧版で保存された羅列文が
+   そのまま表示されていた。 */
+var Q_LEVEL_CATS_LITE = [
+  [/人工.*関節.*周囲骨折/, "人工関節周囲骨折"],
+  [/人工.*関節.*(置換|再置換)/, "人工関節置換術後"],
+  [/脊柱管狭窄|すべり症|椎間板ヘルニア|脊椎炎|化膿性脊椎/, "脊椎疾患（脊柱管狭窄症など）"],
+  [/大腿骨(頸部|転子|近位)/, "大腿骨近位部骨折"],
+  [/大腿骨/, "大腿骨骨折"],
+  [/(腰椎|胸椎|頸椎|椎体|圧迫骨折|破裂骨折|脊椎|軸椎|環椎)/, "脊椎骨折"],
+  [/(骨盤|恥骨|坐骨|仙骨|寛骨|腸骨)/, "骨盤骨折"],
+  [/(膝蓋骨|脛骨高原|膝関節|半月板|前十字靱帯|後十字靱帯|側副靱帯)/, "膝関節周囲の骨折・損傷"],
+  [/(橈骨|上腕骨|尺骨|鎖骨|肘関節|肩関節|腱板|手指|手関節)/, "上肢の骨折・損傷"],
+  [/(脛骨|腓骨|足関節|踵骨|中足骨|趾骨)/, "下肢の骨折"],
+  [/変形性(膝|股|関節)/, "変形性関節症"],
+  [/(脳梗塞|脳出血|くも膜下|脳卒中|脳血管)/, "脳血管疾患"],
+  [/脊髄損傷|頸髄損傷|胸髄損傷|腰髄損傷/, "脊髄損傷"],
+  [/パーキンソン|筋萎縮性側索|多発性硬化|神経難病/, "神経難病"],
+  [/認知症|アルツハイマー/, "認知症"],
+  [/心不全|心筋梗塞|狭心症/, "心疾患"],
+  [/肺炎|慢性閉塞性|COPD|呼吸器/, "呼吸器疾患"],
+  [/廃用/, "廃用症候群"],
+  [/骨折/, "その他の骨折"]
+];
+function qLevelCategoryLite(name){
+  var t = String(name||"").replace(/^(左|右|両側|両)/, "");
+  for (var i=0;i<Q_LEVEL_CATS_LITE.length;i++)
+    if (Q_LEVEL_CATS_LITE[i][0].test(t)) return Q_LEVEL_CATS_LITE[i][1];
+  return "";
+}
+function summarizeLevelNamesLite(levels, counts, maxCats){
+  var lv = (levels||[]).map(function(x){ return String(x==null?"":x).trim(); }).filter(Boolean);
+  var total = 0;
+  if (counts) lv.forEach(function(l){ total += counts[l]||0; });
+  if (!lv.length) return { text:"", cats:[], total:0, kinds:0 };
+  if (lv.length<=3) return { text: lv.join("、"),
+    cats: lv.map(function(l){ return {name:l, n:counts?counts[l]||0:0}; }),
+    total:total, kinds:lv.length };
+  var catMap = {}, order = [];
+  lv.forEach(function(l){
+    var c = qLevelCategoryLite(l) || "その他";
+    if (!catMap[c]){ catMap[c] = { name:c, n:0, kinds:0 }; order.push(catMap[c]); }
+    catMap[c].n += counts? (counts[l]||0) : 1;
+    catMap[c].kinds++;
+  });
+  var cats = order.slice().sort(function(a,b){ return b.n-a.n; });
+  cats.sort(function(a,b){ return (a.name==="その他"?1:0)-(b.name==="その他"?1:0); });
+  var show = cats.filter(function(c){ return c.name!=="その他"; }).slice(0, maxCats||3);
+  if (!show.length){
+    var byN = lv.slice().sort(function(a,b){
+      return ((counts&&counts[b])||0)-((counts&&counts[a])||0); });
+    return { text: byN.slice(0,3).join("、")+"など（全"+lv.length+"種類）",
+      cats:cats, total:total, kinds:lv.length };
+  }
+  return { text: show.map(function(c){ return c.name; }).join("、")+"など",
+    cats:cats, total:total, kinds:lv.length };
+}
+/* 長い羅列（読点／中黒8個以上・90字以上の文）を大分類に要約する。
+   数値の新規追加を避けるため、要約は分類名だけにし、元の人数
+   （「616名に限定した」等）はそのまま残す。統計量を含む結果文は
+   項目らしくない句で区切られるため対象にならない。 */
+function collapseEnumerationSentence(sent){
+  var s = String(sent||"");
+  if (s.length < 90) return s;
+  /* 説明変数の候補・調整変数の列挙は方法の正当な記載であり、要約しない */
+  if (/^(説明変数の候補|候補変数|調整変数|共変量)/.test(s.trim())) return s;
+  var delim = (s.match(/、/g)||[]).length >= 8 ? "、"
+    : ((s.match(/・/g)||[]).length >= 8 ? "・" : "");
+  if (!delim) return s;
+  function plainSummary(names){
+    return summarizeLevelNamesLite(names, null, 3).text
+      .replace(/（全\d+種類）$/, "");
+  }
+  var m = s.match(/^(.*?)(が|は)([^。]{90,}?)である(\d+\s*(?:名|例))([^。]*。?)$/);
+  if (m){
+    var parts0 = m[3].split(delim).map(function(x){ return x.trim(); });
+    var prefix0 = m[1] + m[2];
+    while (parts0.length > 8){
+      var first0 = parts0[0];
+      if (!first0){ parts0.shift(); continue; }
+      if (/のうち$/.test(first0)){ prefix0 += delim + first0; parts0.shift(); continue; }
+      var hm0 = first0.match(/^(.{1,20}?)(が|は)(.+)$/);
+      if (hm0 && /(病名|疾患|診断|対象)/.test(hm0[1])){
+        prefix0 += delim + hm0[1] + hm0[2];
+        parts0[0] = hm0[3].trim();
+      }
+      break;
+    }
+    parts0 = parts0.filter(Boolean);
+    if (parts0.length >= 8)
+      return prefix0 + plainSummary(parts0) + "に該当する" + m[4] + m[5];
+  }
+  var segs = s.split(delim);
+  function itemLike(x){
+    var t = x.trim()
+      .replace(/(であった|である|とした|に限定した|であった。|である。|とした。)$/, "")
+      .replace(/の\d+\s*(?:名|例)(であった|である|とした)?。?$/, "");
+    return t.length >= 1 && t.length <= 36 &&
+      !/(であった|である|とした|認めた|示した|行った|用いた|検討した|目的とした|有意|p[<=>]|95%|信頼区間|平均|中央値|標準偏差)/.test(t);
+  }
+  var best = null, runStart = -1;
+  for (var i=0;i<=segs.length;i++){
+    if (i<segs.length && itemLike(segs[i])){ if (runStart<0) runStart=i; }
+    else {
+      if (runStart>=0 && i-runStart>=8){
+        var chars = segs.slice(runStart,i).join(delim).length;
+        if (!best || chars>best.chars) best = { start:runStart, end:i, chars:chars };
+      }
+      runStart = -1;
+    }
+  }
+  if (!best) return s;
+  var items = segs.slice(best.start, best.end).map(function(x){ return x.trim(); });
+  var prefix = segs.slice(0, best.start).join(delim);
+  if (prefix) prefix += delim;
+  var suffix = segs.slice(best.end).join(delim);
+  if (suffix) suffix = delim + suffix;
+  for (var hi=0; hi<2 && items.length>8; hi++){
+    var headM = items[0].match(/^(.{1,20}?)(が|は|：|:)(.*)$/);
+    if (!headM || !/(背景|内訳|病名|疾患|対象|診断|項目)/.test(headM[1])) break;
+    if (prefix && !/[、・：:]$/.test(prefix)) prefix += delim;
+    prefix += headM[1] + headM[2];
+    if (headM[3].trim()){ items[0] = headM[3].trim(); break; }
+    items.shift();
+  }
+  var last = items[items.length-1];
+  var sufM = last.match(/^(.*?)である(\d+\s*(?:名|例))(に限定した|であった|とした)?(。?)$/)
+    || last.match(/^(.*?)の(\d+\s*(?:名|例))(であった|である|とした|に限定した)?(。?)$/);
+  if (sufM && sufM[1].trim().length>=2){
+    items[items.length-1] = sufM[1].trim();
+    suffix = (/である\d/.test(last) ? "に該当する"+sufM[2] : "の"+sufM[2]) +
+      (sufM[3]||"") + (sufM[4]||"") + suffix;
+  } else {
+    var predM = last.match(/^(.*?)(であった|である|とした|に限定した)(。?)$/);
+    if (predM && predM[1].trim().length>=2){
+      items[items.length-1] = predM[1].trim();
+      suffix = predM[2] + (predM[3]||"") + suffix;
+    }
+  }
+  var names = items.map(function(it){
+    var cm = it.match(/^(.+?)\s*\d+名(?:（[\d.]+%）)?$/);
+    return cm ? cm[1].trim() : it;
+  });
+  var out = prefix + plainSummary(names) + suffix;
+  return out.length < s.length*0.6 ? out : s;
+}
+function collapseEnumerations(text){
+  var t = String(text||"");
+  t = t.replace(/[^。\n]{90,}。/g, function(sent){
+    return collapseEnumerationSentence(sent); });
+  t = t.split("\n").map(function(line){
+    return (line.length>=90 && !/。$/.test(line.trim()))
+      ? collapseEnumerationSentence(line) : line;
+  }).join("\n");
+  return t;
+}
+function hasEnumeration(text){
+  return collapseEnumerations(text) !== String(text||"");
+}
 function sanitizeProseText(text){
   var t = String(text||"");
   if (typeof cleanProseNames === "function") t = cleanProseNames(t);
@@ -2929,25 +3108,19 @@ function sanitizeProseText(text){
   t = t.replace(/か明らか(に)?を明らかにする/g, "かどうかを明らかにする");
   t = t.replace(/か明らか(に)?について/g, "かどうかについて");
   t = t.replace(/か明らかにに関する検討/g, "に関する検討");
+  t = t.replace(/を明らかに(する|したい)?に関する検討/g, "に関する検討");
+  t = t.replace(/を明らかを明らかにする/g, "を明らかにする");
+  t = t.replace(/明らかにを明らかにする/g, "を明らかにする");
   t = t.replace(/性別（女／基準：男）が高いほど/g, "男性と比べて女性で");
   t = t.replace(/性別（男／基準：女）が高いほど/g, "女性と比べて男性で");
-  /* 病名などの長い羅列（読点12個以上・350字超の文）は大分類に要約する */
-  t = t.replace(/[^。\n]{350,}。/g, function(sent){
-    if ((sent.match(/、/g)||[]).length < 12) return sent;
-    var m = sent.match(/^(.*?)(が|は)([^。]{200,}?)である(\d+\s*名|\d+\s*例)([^。]*。)$/);
-    if (!m) return sent;
-    var parts = m[3].split("、").map(function(x){ return x.trim(); }).filter(Boolean);
-    if (parts.length < 12 || typeof summarizeLevels !== "function") return sent;
-    var sum = summarizeLevels(parts, null, 3);
-    return m[1] + m[2] + sum.text + "に該当する" + m[4] + m[5];
-  });
+  t = collapseEnumerations(t);
   return t;
 }
 function factsTextNoLevels(facts){
   try {
     var fC = JSON.parse(JSON.stringify(facts));
     if (fC.domainFilter && fC.domainFilter.levels && fC.domainFilter.levels.length>6){
-      fC.domainFilter.levelSummary = summarizeLevels(fC.domainFilter.levels, fC.domainFilter.levelCounts||null, 4).text;
+      fC.domainFilter.levelSummary = summarizeLevelNamesLite(fC.domainFilter.levels, fC.domainFilter.levelCounts||null, 4).text;
       delete fC.domainFilter.levels; delete fC.domainFilter.levelCounts;
     }
     return JSON.stringify(fC);
@@ -3022,8 +3195,11 @@ function ensureData(){
   if (!d.qualCodes || !Array.isArray(d.qualCodes.selected)) d.qualCodes = null;
   if (!d.planSeq || typeof d.planSeq!=="object" || Array.isArray(d.planSeq)) d.planSeq = {};
   /* 旧バージョンで保存された下書き等に項目が欠けていても、画面が
-     エラーで開けなくならないよう、読み込み時に形を整える
-     （内容そのものは消さない・書き換えない）。 */
+     エラーで開けなくならないよう、読み込み時に形を整える。
+     あわせて、旧版が生成して保存した病名などの長い羅列文は、表示・
+     再利用のどの経路でも再び出ないよう、読み込み時点で大分類へ
+     要約して置き換える（人数・主要な数値は残す）。羅列でない本文は
+     一切書き換えない。 */
   function obj(v){ return (v && typeof v==="object" && !Array.isArray(v))? v: {}; }
   ["drafts","abstracts"].forEach(function(k){
     d[k] = d[k].filter(function(x){ return x && typeof x==="object"; });
@@ -3068,8 +3244,41 @@ function ensureData(){
     if (!Array.isArray(x.rows)) x.rows = [];
     if (typeof x.name!=="string") x.name = "データセット";
   });
+  var proseChanged = false;
+  function fixProse(holder, key){
+    if (!holder || typeof holder[key] !== "string") return;
+    var fixed = collapseEnumerations(holder[key]);
+    if (fixed !== holder[key]){ holder[key] = fixed; proseChanged = true; }
+  }
+  ["drafts","abstracts"].forEach(function(k){
+    d[k].forEach(function(x){
+      fixProse(x, "title");
+      Object.keys(x.sections||{}).forEach(function(sk){ fixProse(x.sections, sk); });
+    });
+  });
+  d.analyses.forEach(function(x){ fixProse(x, "summaryText"); });
+  d.presentations.forEach(function(x){
+    if (Array.isArray(x.sections)) x.sections.forEach(function(sec){
+      if (Array.isArray(sec) && typeof sec[1] === "string"){
+        var f1 = collapseEnumerations(sec[1]);
+        if (f1 !== sec[1]){ sec[1] = f1; proseChanged = true; }
+      }
+    });
+    if (Array.isArray(x.notes)) x.notes = x.notes.map(function(n){
+      if (typeof n !== "string") return n;
+      var f2 = collapseEnumerations(n);
+      if (f2 !== n) proseChanged = true;
+      return f2;
+    });
+  });
+  d.researchPlans.forEach(function(x){
+    Object.keys(x.values||{}).forEach(function(vk){
+      if (typeof x.values[vk] === "string") fixProse(x.values, vk);
+    });
+  });
+  return proseChanged;
 }
-ensureData();
+if (ensureData()) store.save();
 /* Measure the real header heights (top bar incl. safe-area padding,
    plus the tab bar which wraps to two rows in portrait) and publish
    them as CSS variables, so every sticky element below sticks exactly
@@ -5582,6 +5791,17 @@ function qPredictorBlockReason(outH, h, question, domain){
     return (domain? domain.label+"の研究で使う評価ではないため（"+(scD?scD.name:"疾患特異的評価")+"）" : "研究領域で使う評価ではないため");
   }
   var oScale=qScaleOf(outH), hScale=qScaleOf(h), oTime=qTimeOf(outH), hTime=qTimeOf(h);
+  /* 目的変数が変化量（退院時−入院時など）のとき、到達時点（退院時）以降に
+     測られた変数は変化量の構成要素そのもの・併存する結果であり、影響因子に
+     しない。同じ尺度の合計点（入院時・退院時とも）も変化量の構成要素のため
+     外す。入院時の下位項目（例：入院時FIM社会交流）は開始時点の状態として
+     候補に残す。 */
+  if (oTime==="change"){
+    if (hTime==="post" || hTime==="follow")
+      return "目的変数「"+outH+"」の到達時点以降に測定された変数のため（変化量の構成要素・併存する結果であり、影響因子にならない）";
+    if (oScale && hScale && oScale.name===hScale.name && qPartOf(h)==="total")
+      return "目的変数「"+outH+"」と同じ尺度の合計点で、変化量の構成要素のため（入れると当たり前の結果になる）";
+  }
   if (oScale && hScale && oScale.name===hScale.name){
     if (!oTime || !hTime || oTime===hTime)
       return "目的変数「"+outH+"」と同じ尺度・同じ時点の構成要素のため（入れると当たり前の結果になる）";
@@ -8274,28 +8494,7 @@ function qLevelCategory(name){
   return "";
 }
 function summarizeLevels(levels, counts, maxCats){
-  var lv = (levels||[]).map(function(x){ return String(x==null?"":x).trim(); }).filter(Boolean);
-  var total = 0;
-  if (counts) lv.forEach(function(l){ total += counts[l]||0; });
-  if (!lv.length) return { text:"", cats:[], total:0, kinds:0 };
-  if (lv.length<=3) return { text: lv.join("、"), cats: lv.map(function(l){ return {name:l, n:counts?counts[l]||0:0}; }), total:total, kinds:lv.length };
-  var catMap = {}, order = [];
-  lv.forEach(function(l){
-    var c = qLevelCategory(l) || "その他";
-    if (!catMap[c]){ catMap[c] = { name:c, n:0, kinds:0 }; order.push(catMap[c]); }
-    catMap[c].n += counts? (counts[l]||0) : 1;
-    catMap[c].kinds++;
-  });
-  var cats = order.slice().sort(function(a,b){ return b.n-a.n; });
-  /* 「その他」は末尾に回し、具体的な分類を先に示す */
-  cats.sort(function(a,b){ return (a.name==="その他"?1:0)-(b.name==="その他"?1:0); });
-  var show = cats.filter(function(c){ return c.name!=="その他"; }).slice(0, maxCats||3);
-  if (!show.length){
-    /* 分類できない水準ばかりの場合は人数の多い順に代表例だけ示す */
-    var byN = lv.slice().sort(function(a,b){ return ((counts&&counts[b])||0)-((counts&&counts[a])||0); });
-    return { text: byN.slice(0,3).join("、")+"など（全"+lv.length+"種類）", cats:cats, total:total, kinds:lv.length };
-  }
-  return { text: show.map(function(c){ return c.name; }).join("、")+"など", cats:cats, total:total, kinds:lv.length };
+  return summarizeLevelNamesLite(levels, counts, maxCats);
 }
 /* 疾患内訳（{name,n,pct} の配列）を大分類でまとめた文にする */
 function diseaseBreakdownText(disease, totalN, withPct){
@@ -9538,13 +9737,27 @@ function factSummaryText(f, totalRows){
     parts.push(out+"と"+qProseName(f.outcome2||"")+"の相関係数は"+(f.spearman?"ρ":"r")+"="+f3(f.r)+
       (f.rLo!=null? "（95%信頼区間 "+f3(f.rLo)+"〜"+f3(f.rHi)+"）":"")+"であった（n="+f.n+"、"+(f.pText||"")+"）。");
   } else if (f.kind==="categorical" && f.colLevels){
-    parts.push(out+"の分布は"+f.colLevels.map(function(cn,j){
+    var colEntries = f.colLevels.map(function(cn,j){
+      var t2=0; (f.counts||[]).forEach(function(row){ t2+=row[j]||0; });
+      return { cn:cn, j:j, tot:t2 };
+    });
+    var colOmitted = 0;
+    if (colEntries.length>6){
+      colEntries.sort(function(a,b){ return b.tot-a.tot; });
+      colOmitted = colEntries.length-5;
+      colEntries = colEntries.slice(0,5);
+    }
+    parts.push(out+"の分布は"+colEntries.map(function(ce){ var cn=ce.cn, j=ce.j;
       var tot=0; (f.counts||[]).forEach(function(row){ tot+=row[j]||0; });
-      return cn+"（"+(f.rowLevels||[]).map(function(rn,i){
+      var rl = f.rowLevels||[];
+      var rlTxt = rl.length<=6 ? rl.map(function(rn,i){
         var c=(f.counts[i]||[])[j]||0;
         return rn+" "+c+"名（"+fmt(tot?100*c/tot:0,1)+"%）";
-      }).join("、")+"）";
-    }).join("、")+"であった（"+(f.pText||"")+(f.oddsRatio!=null? "、オッズ比="+f3(f.oddsRatio):"")+"）。");
+      }).join("、")
+      : summarizeLevels(rl, rl.reduce(function(mp,rn,i){
+          mp[rn]=(mp[rn]||0)+(((f.counts[i]||[])[j])||0); return mp; }, {})).text;
+      return cn+"（"+rlTxt+"）";
+    }).join("、")+(colOmitted? "など（ほか"+colOmitted+"区分は表・Excelに表示）":"")+"であった（"+(f.pText||"")+(f.oddsRatio!=null? "、オッズ比="+f3(f.oddsRatio):"")+"）。");
   } else if (f.kind==="reg"){
     var sigV=(f.vars||[]).filter(function(v){ return v.p!=null&&v.p<0.05; });
     parts.push(out+"を目的変数とした重回帰分析（n="+f.n+"、調整済みR²="+f3(f.adjR2)+"）では、"+
@@ -12299,6 +12512,9 @@ function acceptanceCheck(d){
     var abT = title.match(/[A-Z]{2,6}/g);
     rec(!(abT && abT.filter(function(a){ return ["RCT","ADL","QOL"].indexOf(a)<0; }).length), "タイトルに未定義の略語がない", "タイトルでは略語は定義できないため、原則として正式名称で書きます。");
   }
+  must(!hasEnumeration(all) && !hasEnumeration(title),
+    "病名・項目名の長い羅列がない",
+    "対象疾患や項目の内訳は「脊椎骨折、大腿骨近位部骨折など」のように大分類に要約し、全病名を並べて文字数を稼がないようにします。詳細な内訳は表・Excel側に示します。");
   /* ---- 背景・目的 ---- */
   must(!!intro, "背景・目的が書かれている", "背景（対象集団の現状と課題→これまでの知見→まだ分かっていないこと）の順に書き、最後に目的を1文で明示します。");
   if (intro){
@@ -12499,7 +12715,7 @@ function abstractLogicHtml(title, sec, isPaper){
   var items = [];
   function add(ok, label, fix){ items.push({ ok: !!ok, label: label, fix: fix || "" }); }
   var outcomeM = (methods + results).match(/主要評価項目は([^、。]{1,30})/);
-  var outcome = outcomeM ? outcomeM[1].replace(/（[^）]*）/g, "").replace(/(とし|とした|である)$/, "").trim() : "";
+  var outcome = outcomeM ? outcomeM[1].split("（")[0].replace(/(とし|とした|である)$/, "").trim() : "";
   add(/課題|重要|直結|問題/.test(intro), "背景：臨床的課題から始まっている",
     "背景の冒頭で、対象集団にとって何が課題か（生活・社会参加への影響）を1文で示してください。");
   add(/明らかでない|十分でない|報告が少な|検討されていない|必要がある|求められる/.test(intro),
@@ -12611,21 +12827,21 @@ if (currentId) sel.value = currentId;
 /* 全文テキスト（タイトル＋【見出し】本文）。プレビュー・コピー・書き出しで共用し、
    どこで見ても学会抄録・論文としてそのまま読める形にする。 */
 function draftFullText(){
-var title = ($("#"+cfg.tab+"Title") || {}).value || "";
+var title = sanitizeProseText(($("#"+cfg.tab+"Title") || {}).value || "");
 var parts = [];
 if (title.trim()) parts.push(title.trim());
 cfg.sections.forEach(function(s){
-var v = (($("#"+cfg.tab+"-"+s.key) || {}).value || "").trim();
+var v = sanitizeProseText((($("#"+cfg.tab+"-"+s.key) || {}).value || "").trim());
 parts.push("【"+s.label+"】"+(v || "未記載"));
 });
 return parts.join("\n\n");
 }
 function renderPreview(){
 var box = $("#"+cfg.tab+"Preview"); if (!box) return;
-var title = (($("#"+cfg.tab+"Title") || {}).value || "").trim();
+var title = sanitizeProseText((($("#"+cfg.tab+"Title") || {}).value || "").trim());
 var total = 0, hasBody = false;
 var secsHtml = cfg.sections.map(function(s){
-var v = (($("#"+cfg.tab+"-"+s.key) || {}).value || "").trim();
+var v = sanitizeProseText((($("#"+cfg.tab+"-"+s.key) || {}).value || "").trim());
 total += v.replace(/\s/g, "").length;
 if (v && v !== "未記載") hasBody = true;
 return '<p class="pv-sec"><span class="pv-label">【'+esc(s.label)+'】</span>'+esc(v || "未記載")+'</p>';
@@ -12639,7 +12855,7 @@ box.innerHTML =
   ? '<p class="pv-title">'+esc(title || "（タイトル未入力）")+'</p>' + secsHtml +
     '<p class="small pv-meta">本文合計 '+total.toLocaleString()+'字（空白除く）。' +
     (isAbs && total>0 ? '構成比（目標2：3：4：1）：' + cfg.sections.map(function(s2){
-        var v2 = (($("#"+cfg.tab+"-"+s2.key) || {}).value || "").trim();
+        var v2 = sanitizeProseText((($("#"+cfg.tab+"-"+s2.key) || {}).value || "").trim());
         var n2 = v2==="未記載"? 0: v2.replace(/\s/g,"").length;
         return s2.label+n2+'字（'+Math.round(100*n2/total)+'%）';
       }).join('／') + '。' : '') +
@@ -12674,9 +12890,20 @@ function load(id){
 var d = list().filter(function(x){ return x.id===id;})[0];
 currentId = d? d.id: null;
 manualDirty = false; briefDirty = false; purposeDirty = false;
-$("#"+cfg.tab+"Title").value = d? (d.title||""): "";
+/* 保存済み下書きを開くときも最終整形を通す。旧版で保存された病名の
+   羅列が、そのままプレビューへ再表示されるのを防ぐためである。
+   あわせて、前回の組み立て結果の案内欄・結果欄が残ったまま新しい
+   下書きの案内に見える混同も防ぐ。 */
+var loadFixed = false;
+function loadText(v){
+var raw = v || "";
+var fixed = sanitizeProseText(raw);
+if (fixed !== raw) loadFixed = true;
+return fixed;
+}
+$("#"+cfg.tab+"Title").value = d? loadText(d.title): "";
 cfg.sections.forEach(function(s){
-$("#"+cfg.tab+"-"+s.key).value = d && d.sections? (d.sections[s.key]||""): "";
+$("#"+cfg.tab+"-"+s.key).value = d && d.sections? loadText(d.sections[s.key]): "";
 if (cfg.targets) $("#"+cfg.tab+"Tgt-"+s.key).value = d && d.targets? (d.targets[s.key]||""): "";
 });
 if (cfg.targets){
@@ -12695,6 +12922,10 @@ mixedLoad(d? (d.mixed||null): null);
 paintMaterialNote();
 }
 if (cfg.autoKind) designPickerSet(cfg.tab, d? (d.design||null): null);
+var guideElL = $("#"+cfg.tab+"Guide"); if (guideElL) guideElL.innerHTML = loadFixed
+? '<div class="notice"><b>本文の外の案内（本文には含まれません）</b><ul class="check" style="margin:.3rem 0 0"><li>保存済み下書きにあった病名などの長い羅列を、大分類に要約して表示しています。人数と主要な数値はそのまま残しています。「保存する」を押すと、要約した本文で保存されます。</li></ul></div>'
+: "";
+var autoOutL = $("#"+cfg.tab+"AutoOut"); if (autoOutL) autoOutL.innerHTML = "";
 if (d && d.design && d.design.key && String(d.design.key).indexOf("mixed")===0){ var mtL = $("#"+cfg.tab+"MixedType"); if (mtL && !mtL.value) mtL.value = String(d.design.key); mixedPanelPaint(); }
 counts();
 }
@@ -12728,9 +12959,15 @@ $("#"+cfg.tab+"New").addEventListener("click", function(){ currentId = null; $("
 $("#"+cfg.tab+"Sel").addEventListener("change", function(){ if (this.value) load(this.value);});
 $("#"+cfg.tab+"Save").addEventListener("click", function(){
 var sections = {}, targets = {};
-cfg.sections.forEach(function(s){ sections[s.key] = $("#"+cfg.tab+"-"+s.key).value; if (cfg.targets) targets[s.key] = parseInt($("#"+cfg.tab+"Tgt-"+s.key).value,10) || 0;});
+cfg.sections.forEach(function(s){
+var taSv = $("#"+cfg.tab+"-"+s.key);
+taSv.value = sanitizeProseText(taSv.value);
+sections[s.key] = taSv.value;
+if (cfg.targets) targets[s.key] = parseInt($("#"+cfg.tab+"Tgt-"+s.key).value,10) || 0;});
 if (cfg.targets){ targets.title = parseInt($("#"+cfg.tab+"TgtTitle").value,10) || 0; targets.total = parseInt($("#"+cfg.tab+"TgtTotal").value,10) || 0; }
+$("#"+cfg.tab+"Title").value = sanitizeProseText($("#"+cfg.tab+"Title").value);
 var title = $("#"+cfg.tab+"Title").value;
+counts();
 if (currentId){
 var d = list().filter(function(x){ return x.id===currentId;})[0];
 if (d){ d.title = title; d.sections = sections; d.targets = targets; if (cfg.autoKind==="paper") d.refs = autoRefs.slice(); if (cfg.autoKind){ var bSv = $("#"+cfg.tab+"Brief"); d.brief = bSv? bSv.value: ""; var pSv = $("#"+cfg.tab+"Purpose"); d.purpose = pSv? pSv.value: ""; } d.mixed = mixedCollect(); if (cfg.autoKind) d.design = designSaveObj(); d.updated = new Date().toISOString();}
@@ -12762,8 +12999,8 @@ store.data[cfg.storeKey] = list().filter(function(x){ return x.id!==currentId;})
 store.save(); currentId = null; refreshSel(); load(null); renderCounts();
 });
 function fullText(){
-var d = { title: $("#"+cfg.tab+"Title").value, sections: {}};
-cfg.sections.forEach(function(s){ d.sections[s.key] = $("#"+cfg.tab+"-"+s.key).value;});
+var d = { title: sanitizeProseText($("#"+cfg.tab+"Title").value), sections: {}};
+cfg.sections.forEach(function(s){ d.sections[s.key] = sanitizeProseText($("#"+cfg.tab+"-"+s.key).value);});
 return d;
 }
 $("#"+cfg.tab+"Rel").addEventListener("click", function(){
@@ -13072,7 +13309,7 @@ s = s.replace(/に違いがあるか(比較|検討|検証)$/, /群/.test(s)? "�
 s = s.replace(/(かどうか|か)$/,"");
 /* 述語の形をした「やりたいこと」を名詞句に直す（順序が重要） */
 s = s.replace(/^(.+?)が(.+?)を(改善|向上|増加|低下|減少|上昇)するか(明らかにしたい|明らかにする|明らかに|明らか|検討したい|確認したい)?$/, "$1による$2の$3");
-s = s.replace(/を明らかに(したい|する|したいと考えている)$/, "");
+s = s.replace(/を明らかに(したい|する|したいと考えている)?$/, "");
 s = s.replace(/か明らかに(したい|する)$/, "か");
 s = s.replace(/^(介入前後|治療前後|入院時と退院時)で(.+?)が(改善|向上|増加|減少|低下|上昇|変化)する(か(検討|確認|検証)?)?$/, "$1における$2の変化");
 s = s.replace(/^(.+?)が(改善|向上|増加|減少|低下|上昇|変化)するか(検討|確認|検証)$/, "$1の変化の$3");
@@ -13143,6 +13380,7 @@ c = c.replace(/(を|について)?(教えて|示して|説明して)(ほしい|�
 c = c.replace(/(を)?よろしく(お願いします|お願いいたします|お願い)?$/, "");
 c = c.replace(/を(検討|調査|比較|検証|確認|評価)$/, "の$1");
 c = c.replace(/(について|に関して)$/, "");
+c = c.replace(/を明らかに(したい|する)?$/, "");
 if (typeof cleanProseNames==="function") c = cleanProseNames(c);
 c = c.replace(/(を|について)?(検討|調査|解析|分析|評価|比較|検証)?(を)?(したい|行いたい|実施したい|してほしい|してください|お願いします|お願い|ほしい)$/,
   function(m, p1, p2){ return p2? (p1? "の"+p2: p2): ""; });
@@ -13593,6 +13831,7 @@ function add(t){ t = String(t||"").replace(/\s+/g," ").trim();
   if (/(教えて|どんな|どのような|は何|か検討|か確認|か比較)/.test(t)) return;
   if (/(まとめたい|求めたい|出したい|算出したい|作成したい|作りたい)/.test(t)) return;
   if (/(におけるよる|におけるおける|で違うに関する|をについて|のの|におけるにおける)/.test(t)) return;
+  t = t.replace(/を明らかに(する|したい)?に関する検討$/, "に関する検討");
   t = t.replace(/を(検討|調査|比較|検証|確認|評価)$/, "の$1").replace(/(について|に関して)$/, "");
   if (t && t.length<=60 && !/[。！？]/.test(t) && !/^(背景・目的|背景|目的|方法|結果|考察|結論)$/.test(t) && cands.indexOf(t)<0) cands.push(t); }
 (ctx.proseTitles||[]).forEach(add);
@@ -13600,6 +13839,7 @@ var qCoreNoun = (ctx.qCore && !/(する|ある|いる|なる|できる|れる|�
 qCoreNoun = qCoreNoun.replace(/(を)?(調べて|見て|確認して|検討して|比較して|評価して|解析して|分析して|検証して)(ほしい|ください)$/, "");
 qCoreNoun = qCoreNoun.replace(/(を|について)?(検討|調査|解析|分析|評価|比較|検証)?(を)?(したい|行いたい|実施したい|してほしい|してください|お願いします|お願い|ほしい)$/,
   function(m, p1, p2){ return p2? (p1? "の"+p2: p2): ""; });
+qCoreNoun = qCoreNoun.replace(/を明らかに(したい|する)?$/, "");
 if (typeof cleanProseNames==="function") qCoreNoun = cleanProseNames(qCoreNoun);
 /* 主題の名詞句そのものが題名になる場合は、それを先頭候補にする
    （「退院時FIMに影響する因子の検討」に「：関係性研究」等を付けない）。
@@ -15019,7 +15259,12 @@ var bgParts = f.baselineByGroup.map(function(bv){
 if (bv.kind==="num") return bv.name+"は"+bv.groups.map(function(g){ return g.name+" "+f2(g.mean)+"±"+f2(g.sd); }).join("、")+
 (bv.smd!=null? "（標準化平均差"+f3(bv.smd)+"）": "");
 return bv.name+"は"+bv.groups.map(function(g){
-return g.name+"（"+g.levels.map(function(l){ return l.name+" "+l.n+"名（"+fmt(l.pct,1)+"%）"; }).join("、")+"）";
+var lvB = g.levels.slice().sort(function(a,b){ return b.n-a.n; });
+var lvTxtB = lvB.length<=6
+? lvB.map(function(l){ return l.name+" "+l.n+"名（"+fmt(l.pct,1)+"%）"; }).join("、")
+: summarizeLevels(lvB.map(function(l){ return l.name; }),
+    lvB.reduce(function(mp,l){ mp[l.name]=(mp[l.name]||0)+l.n; return mp; }, {})).text;
+return g.name+"（"+lvTxtB+"）";
 }).join("、")+(bv.smd!=null? "（標準化平均差"+f3(bv.smd)+"）": "");
 });
 s0 += "群別の背景は、"+bgParts.join("、")+"であった。";
@@ -15277,7 +15522,7 @@ var catLv = c.levels.slice().sort(function(a,b){ return b.n-a.n; });
 results += qProseName(c.name)+"は"+catLv.slice(0,4).map(function(l){ return l.name+" "+l.n+"名（"+fmt(l.pct,1)+"%）"; }).join("、")+
   (catLv.length>4? "など（全"+catLv.length+"区分）": "")+"であった。";
 });
-if (!descItems.length && !(f.cats||[]).length && an.summaryText) results += an.summaryText;
+if (!descItems.length && !(f.cats||[]).length && an.summaryText) results += sanitizeProseText(an.summaryText);
 }
 if (f.sensitivity && f.sensitivity.methodLabel){
 results += "感度分析として"+f.sensitivity.methodLabel+"でも確認したところ、"+(f.sensitivity.pText || "")+"であり、"+
@@ -15571,8 +15816,9 @@ conclusion += "ただし対象者数が"+totalN+"名と限られており、結�
 else if (conclusion && (f.kind==="group" || f.kind==="change" || f.kind==="categorical") && !f.regression)
 conclusion += "群間の背景因子の差や交絡の影響は調整されていないため、解釈には慎重さが求められる。";
 var discussion = discussionFromInfo(info, core);
-return { intro:intro, methods:methods, results:results, conclusion:conclusion,
-discussion:discussion, info:info, core:core, outcome:outcome, facts:f,
+return { intro:sanitizeProseText(intro), methods:sanitizeProseText(methods),
+results:sanitizeProseText(results), conclusion:sanitizeProseText(conclusion),
+discussion:sanitizeProseText(discussion), info:info, core:core, outcome:outcome, facts:f,
 population:populationPf, candidates:candLabelsPf };
 }
 
@@ -15783,7 +16029,12 @@ return r[0]+"は平均"+r[3]+"±"+r[4]+"（中央値"+r[5]+"、有効n="+r[1]+(p
 var catByVar = {};
 catRowsD.forEach(function(r){ if (!catByVar[r[0]]) catByVar[r[0]] = []; catByVar[r[0]].push(r); });
 if (!abs) Object.keys(catByVar).forEach(function(vn){
-results += vn+"は"+catByVar[vn].map(function(r){ return r[1]+" "+r[2]+"名（"+r[3]+"）"; }).join("、")+"であった。";
+var rowsVn = catByVar[vn];
+results += vn+"は"+(rowsVn.length<=6
+? rowsVn.map(function(r){ return r[1]+" "+r[2]+"名（"+r[3]+"）"; }).join("、")
+: summarizeLevels(rowsVn.map(function(r){ return r[1]; }),
+    rowsVn.reduce(function(mp,r){ mp[r[1]]=(mp[r[1]]||0)+(parseInt(r[2],10)||0); return mp; }, {})).text)
++"であった。";
 });
 methods = "対象データについて、各項目の記述統計（平均±標準偏差、中央値、人数と割合）を算出した。";
 }
@@ -15806,8 +16057,9 @@ kind:info.kind==="group"? (isChange? "change": "group"): info.kind });
 var conclFb = conclusionFromInfo(info, core, abs);
 if (!conclFb && info.kind==="descriptive")
 conclFb = "本研究の対象における"+(outcomeBase || "各項目")+"等の実態を示した。今後は、対象を広げた検討や、関連要因の検証が望まれる。";
-return { intro:intro, methods:methods, results:results,
-conclusion: conclFb, discussion: discussionFromInfo(info, core),
+return { intro:sanitizeProseText(intro), methods:sanitizeProseText(methods),
+results:sanitizeProseText(results),
+conclusion: sanitizeProseText(conclFb), discussion: sanitizeProseText(discussionFromInfo(info, core)),
 info:info, core:core, outcome:outcomeBase || outcome };
 }
 function runAutoAssembly(){
@@ -15862,6 +16114,12 @@ return summarizeTable(tableTexts.length ? tableTexts[0] : dataText, specText, { 
 };
 }
 var psec = pasteText? splitSections(pasteText): {};
+/* 貼り付け材料に病名などの羅列が含まれていても、本文へ持ち込まない。
+   文字数・構成比の計算より前に要約しておくことが重要で、後段の
+   最終整形だけでは方法68%のような構成の崩れが残ってしまう。 */
+Object.keys(psec).forEach(function(pk){
+if (typeof psec[pk] === "string") psec[pk] = sanitizeProseText(psec[pk]);
+});
 /* 混合研究法のパート別入力（抄録・論文共通）。型の選択だけでも混合として組み立てる */
 var mx = mixedCollect();
 var mxHas = !!(mx && (mx.type || mx.quantM.trim() || mx.quantR.trim() || mx.qualM.trim() || mx.qualR.trim() || mx.integText.trim()));
@@ -15885,7 +16143,11 @@ return;
 }
 var briefOnly = (!plan && !an && !src && !pasteText && !dataText && !mxHas && !!(brief || purpose) && !manualHas);
 var pv = plan? (plan.values||{}): {};
-var sec = src? (src.sections||{}): manualSec;
+var sec = {};
+var secRaw = src? (src.sections||{}): manualSec;
+Object.keys(secRaw).forEach(function(sk2){
+sec[sk2] = typeof secRaw[sk2] === "string"? sanitizeProseText(secRaw[sk2]): secRaw[sk2];
+});
 /* 研究デザイン：ピッカーの選択（自動判定／手動）を優先し、計画書にデザイン名の記載があればそれに合わせる。
    自動判定の場合は、保存済み下書きの判定結果ではなく今回の材料から判定し直す。 */
 if (hasFresh && designState(cfg.tab).mode === "auto" && typeof designDetectNow === "function") designDetectNow(cfg.tab);
@@ -15925,12 +16187,15 @@ function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if 
 /* 解析結果は、表の転記ではなく文章に変換して使う（analysisProse）。
    背景・方法・結果・考察・結論のすべてを、解析の数値から組み立てる。 */
 var anP = an? analysisProse(an, { abstract:isAbs }): null;
+if (anP) ["intro","methods","results","discussion","conclusion"].forEach(function(ak){
+if (typeof anP[ak] === "string") anP[ak] = sanitizeProseText(anP[ak]);
+});
 var anPurpose = anP? anP.intro: "", anConcl = anP? anP.conclusion: "";
 /* 表データは先に集計しておき、背景・方法・結論の文章と数値を一致させる */
 var earlySummary = "", earlyInfo = null, earlyMethodNote = "", earlyNote = "";
 if (dataText){
 earlySummary = summarizeData();
-if (earlySummary && typeof cleanProseNames==="function") earlySummary = cleanProseNames(earlySummary);
+if (earlySummary) earlySummary = sanitizeProseText(earlySummary);
 earlyInfo = tableSummaryInfo; earlyMethodNote = tableMethodNote; earlyNote = tableSummaryNote;
 }
 var pasteTitle = "";
@@ -16189,6 +16454,13 @@ var miC = missing.indexOf("結論"); if (miC>=0) missing.splice(miC,1);
 cfg.sections.forEach(function(s){
 var ta = $("#"+cfg.tab+"-"+s.key);
 if (ta && !ta.value.trim()) ta.value = "未記載";
+});
+/* 目標文字数への拡張・圧縮・構成比調整の前に全節を最終整形する。
+   羅列が残ったまま計算すると、方法だけが膨らんで構成比が崩れ、
+   意味のある文の追加も止まってしまうためである。 */
+cfg.sections.forEach(function(s){
+var taF = $("#"+cfg.tab+"-"+s.key);
+if (taF && taF.value && taF.value !== "未記載") taF.value = sanitizeProseText(taF.value);
 });
 /* 目的に書かれた評価項目が結果に含まれていない場合は、結論と食い違う
    ため案内する（結果にない内容は結論に書けない） */
@@ -17955,9 +18227,9 @@ var kind = $("#prKind").value;
 var sizeRes = currentSize();
 if (!sizeRes.ok){ out.innerHTML = '<div class="notice warnbox">カスタムサイズの幅と高さ（mm）を両方入力してください。</div>'; return;}
 var sec = d.sections || {};
-function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var secText = { intro: sec.intro||"", methods: sec.methods||"", results: sec.results||"", discussion: sec.discussion||"", conclusion: sec.conclusion||"" };
-prAssemble(kind, sizeRes.size, d.title||"", S, secText, prPanelDatasets(), out, "構成案");
+function S(k){ return sec[k] && sec[k].trim()? sanitizeProseText(sec[k].trim()): "未記載";}
+var secText = { intro: sanitizeProseText(sec.intro||""), methods: sanitizeProseText(sec.methods||""), results: sanitizeProseText(sec.results||""), discussion: sanitizeProseText(sec.discussion||""), conclusion: sanitizeProseText(sec.conclusion||"") };
+prAssemble(kind, sizeRes.size, sanitizeProseText(d.title||""), S, secText, prPanelDatasets(), out, "構成案");
 });
 ipInit("prIp"); ipWire("prIp");
 $("#prGenPaste").addEventListener("click", function(){
@@ -17984,9 +18256,9 @@ if (pmT) ttl = pmT[1].replace(/に影響する因子$/, "に影響する因子�
 if (ttl && !/検討|比較|関連|影響|効果|変化/.test(ttl)) ttl += "の検討";
 }
 if (!ttl) ttl = dsList.length && dsList[0].name? dsList[0].name: "追加した資料";
-function S(k){ return sec[k] && sec[k].trim()? sec[k].trim(): "未記載";}
-var secText = { intro: sec.intro||"", methods: sec.methods||"", results: sec.results||"", discussion: sec.discussion||"", conclusion: sec.conclusion||"" };
-prAssemble(kind, sizeRes.size, ttl, S, secText, dsList, out, "構成案（追加した資料から作成）");
+function S(k){ return sec[k] && sec[k].trim()? sanitizeProseText(sec[k].trim()): "未記載";}
+var secText = { intro: sanitizeProseText(sec.intro||""), methods: sanitizeProseText(sec.methods||""), results: sanitizeProseText(sec.results||""), discussion: sanitizeProseText(sec.discussion||""), conclusion: sanitizeProseText(sec.conclusion||"") };
+prAssemble(kind, sizeRes.size, sanitizeProseText(ttl), S, secText, dsList, out, "構成案（追加した資料から作成）");
 });
 refreshSizes(); refreshSrc(); refreshList(); prRefreshFigSrc();
 var figSrcSel = $("#prFigSrc");
@@ -18377,6 +18649,9 @@ else if (/方法|デザイン/.test(it)) vals[it] = sec.methods||"";
 else if (/結果|評価項目/.test(it)) vals[it] = sec.results||"";
 else if (/考察/.test(it)) vals[it] = sec.discussion||"";
 else if (/結論/.test(it)) vals[it] = sec.conclusion||"";
+});
+Object.keys(vals).forEach(function(vk){
+if (typeof vals[vk] === "string") vals[vk] = sanitizeProseText(vals[vk]);
 });
 return vals;
 }
@@ -20240,7 +20515,7 @@ function qaPick(text, keys, max){
 }
 function qaBuildQA(s){
   var sec = s.sections || {};
-  var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
+  var allText = sanitizeProseText(s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n"));
   var nums = (String(sec.results || allText).match(/[0-9]+(?:\.[0-9]+)?\s*(?:%|名|例|歳|点|mm|cm|kg)?|p\s*[<=>]\s*[0-9.]+/g) || []).slice(0,10);
   var MISSING = "資料に記載がありません。当日までに確認して、自分の言葉で答えられるように準備してください。";
   var qs = [];
@@ -20880,12 +21155,12 @@ outEl.innerHTML = '<div class="notice warnbox"><b>数値ガードが作動しま
 (foreign.length? "生成文の中に、入力資料に存在しない数値（" + foreign.map(esc).join("、") + "）が含まれています。": "") +
 (strictMsg? esc(strictMsg): "") +
 'この生成文はそのまま確定できません。</div>' +
-'<label>AIの生成文（参考表示・確定できません）</label><textarea rows="8" readonly>' + esc(txt) + '</textarea>' +
+'<label>AIの生成文（参考表示・確定できません）</label><textarea rows="8" readonly>' + esc(sanitizeProseText(txt)) + '</textarea>' +
 (opts.fallback? '<div class="notice">数値ガードが作動したため、ルール処理で実行しました。結果は通常の出力欄に表示しています。</div>': '<p class="small">資料を確認するか、この機能のルール処理で実行してください。</p>');
 if (opts.fallback) opts.fallback();
 return false;
 }
-opts.onPass(txt);
+opts.onPass(sanitizeProseText(txt));
 return true;
 }).catch(function(e){
 var msg = (e && e.message) || String(e);
@@ -21121,15 +21396,15 @@ if (anP2) anAiText = [
 } catch(eAnAi) {}
 parts.push("【統計処理でやってほしいこと（計算の指示。実施済みであり、研究の目的文にはそのまま使わないこと）】" + (an.question || "（未入力）") +
 "\n【解析結果（手法：" + (METHOD_LABELS[an.method] || an.method) + "。数値はこの結果どおりに使うこと）】\n" +
-(anAiText || aiStripHtml(an.html)) +
+(anAiText || sanitizeProseText(aiStripHtml(an.html))) +
 (an.facts? "\n" + factsTextNoLevels(an.facts): ""));
 }
-if (src) parts.push("\n" + Object.keys(src.sections || {}).map(function(k){ return src.sections[k];}).join("\n"));
-if (pasteText) parts.push("\n" + pasteText);
+if (src) parts.push("\n" + sanitizeProseText(Object.keys(src.sections || {}).map(function(k){ return src.sections[k];}).join("\n")));
+if (pasteText) parts.push("\n" + sanitizeProseText(pasteText));
 if (aiTableSummary) parts.push("\n【端末内で集計した結果（数値はこの集計どおりに使うこと）】\n" + aiTableSummary);
 /* 手動欄の中身（開いたままの保存済み下書きを含む）は、他の材料がある場合は混ぜない */
-if (manualAiText && !src && !plan && !an && !pasteText && !mxAiText) parts.push("\n\n" + manualAiText);
-if (mxAiText) parts.push("\n【混合研究法のパート別入力】\n" + mxAiText);
+if (manualAiText && !src && !plan && !an && !pasteText && !mxAiText) parts.push("\n\n" + sanitizeProseText(manualAiText));
+if (mxAiText) parts.push("\n【混合研究法のパート別入力】\n" + sanitizeProseText(mxAiText));
 var source = parts.join("\n\n");
 /* 数値ガードの照合元には、ユーザーの指定内容（「第60回」「800字」など）も
    含める。指定内容にある数値をAIが使っただけでガードが作動し、
@@ -21666,7 +21941,7 @@ var list = (typeof qaSrcsLive!=="undefined" && qaSrcsLive && qaSrcsLive.length)?
 var s = list[parseInt($("#qaSrc").value, 10)];
 if (!s){ out.innerHTML = '<div class="notice warnbox">元の資料がありません。上の欄に抄録や論文のWordファイルを追加するか、先に論文・抄録・発表資料を保存してください。</div>'; return;}
 var sec = s.sections || {};
-var allText = s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n");
+var allText = sanitizeProseText(s.text || [sec.intro, sec.methods, sec.results, sec.discussion, sec.conclusion].filter(Boolean).join("\n"));
 if (!allText.trim()){ out.innerHTML = '<div class="notice warnbox">資料の文章が読み取れませんでした。</div>'; return;}
 var user = "次の発表資料について、学会発表で想定される質問を十四問作成してください。質問は統計手法の是非だけでなく、次の観点を必ず含めて深く踏み込んでください：結果の解釈（効果の大きさが臨床的に意味があるか、信頼区間の幅、誰に効いて誰に効きにくいか）、考察の妥当性（機序と代替説明、考察の主張が結果のどこから言えるか、先行研究との一致・不一致の理由）、測定の妥当性（評価項目・天井／床効果・評価時期）、欠測・脱落と多重比較、安全性・負担・実施可能性、結論の言い過ぎ（因果・一般化の範囲）と次の研究の具体案。各質問には観点の見出しと、さらに突っ込んだ追い質問を1つ付けてください。作成ルール：（一）資料の文章をそのまま写さないでください。内容を理解したうえで、発表者が口頭でそのまま答えられる話し言葉の文に言い換えて、回答例を作ってください。（二）資料から答えられる質問（方法・対象・結果の数値など）には、言い換えた回答例と、根拠（資料のどの記載に基づくか）を付けてください。（三）新規性・一般化・臨床への活かし方・限界の解釈など、発表者自身の判断や考えが必要な質問には、回答例に加えて「理想の答え方」として、答える順序（型）、〔 〕の穴埋めで示した記入例、考えるヒントの三点を付けてください。（四）資料に書かれていない数値・事実を作らないでください。資料に記載がない点は、回答例に「資料に記載なし」と明記し、理想の答え方で補ってください。各質問は「観点：」「質問：」「回答例：」「理想の答え方：」（必要な場合のみ）「追い質問：」「根拠：」の見出しで分けて書いてください。\n\n" + allText.slice(0, 10000);
 aiRunInto(out, { system: AI_SYS, user: user, source: allText, fallback: function(){ var b = document.getElementById("qaGen"); if (b) b.click(); }, onPass: function(txt){
@@ -21690,9 +21965,9 @@ var v = $("#prSrc").value;
 if (v){
 var parts = v.split(":"); var list = parts[0]==="paper"? store.data.drafts: store.data.abstracts;
 var d = list.filter(function(x){ return x.id===parts[1];})[0];
-if (d){ srcTitle = d.title || ""; srcText = Object.keys(d.sections || {}).map(function(k){ return d.sections[k];}).join("\n");}
+if (d){ srcTitle = d.title || ""; srcText = sanitizeProseText(Object.keys(d.sections || {}).map(function(k){ return d.sections[k];}).join("\n"));}
 }
-if (!srcText.trim() && pasteText) srcText = pasteText;
+if (!srcText.trim() && pasteText) srcText = sanitizeProseText(pasteText);
 if (!srcText.trim()){ out.innerHTML = '<div class="notice warnbox">元の下書きを選ぶか、資料を追加してください。</div>'; return;}
 /* 図表の材料に解析データが選ばれている場合は、その要約（項目ごとのn・平均±SD・人数）も渡す */
 var figSel = document.getElementById("prFigSrc");
@@ -21709,7 +21984,10 @@ var dsTypes = dsClean.types;
 var dlines = dsClean.headers.map(function(h, i){
 if (dsTypes[i]==="num"){ var vv = dsClean.rows.map(function(r){ return toN(r[i]); }).filter(function(x){ return x!==null; }); return vv.length? h+"：n="+vv.length+"、平均 "+fmt(mean(vv),2)+" ± SD "+fmt(sd(vv),2): h+"：数値なし"; }
 var cnt = {}; dsClean.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (g && !isMissingCell(g)) cnt[g]=(cnt[g]||0)+1; });
-return h+"："+Object.keys(cnt).map(function(k){ return k+" "+cnt[k]+"件"; }).join("、");
+var cntKeys = Object.keys(cnt);
+return h+"："+(cntKeys.length<=8
+? cntKeys.map(function(k){ return k+" "+cnt[k]+"件"; }).join("、")
+: summarizeLevels(cntKeys, cnt).text);
 });
 srcText += "\n\n【図表の材料（解析データ「"+dsRec.name+"」の要約）】\n" + dlines.join("\n");
 }
