@@ -787,7 +787,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
 <li><b>画面の移動（端からのスワイプ）</b>：画面の<b>左端から右へ</b>スワイプすると前の画面に<b>戻り</b>、<b>右端から左へ</b>スワイプすると次の画面へ<b>進み</b>ます（ブラウザの「戻る／進む」と同じ動きです。「その他」の中の機能画面どうしの移動も対象です）。スワイプの途中では端に矢印が出て、十分に引くと色が変わります。その状態で指を離すと移動します。ホームへ戻るときは、フローティングボタン（家のマーク）や各画面の「ホームに戻る」ボタンも使えます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。評価指標（ARAT・SCIMなど）、検査値（CRP・アルブミン・eGFRなど）、薬剤（多剤内服・抗コリンなど）、脳画像、脊髄損傷に関する語句でも検索できます。</li>
-<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一括で計算します。重回帰・ロジスティック回帰では、未調整（単変量）と調整後（多変量）の推定値を併記し、前提の診断（不均一分散・線形性・影響点・多重共線性、ロジスティック回帰では判別能AUCと較正）、HC3ロバスト標準誤差、ブートストラップ内部検証による補正済み性能、完全ケース解析で除外された対象者との偏りまで計算してExcelと抄録・論文の方法・結果に反映します。説明変数の選択は結果との相関や有意性を見て行わず、臨床的重要性と欠測の少なさだけで決めます。完全分離の場合はFirth罰則付きロジスティック回帰で推定します。画面では主な結果とまとめ文だけを表示し、詳しい結果は全てExcelでのみ表示します。<b>「Excelで書き出す」ボタンで、実施した処理と選択の根拠・主結果・対象特性と群別背景・記述統計・副次評価項目・多重比較・調整済み解析・全表・図・元データをシートごとの.xlsxファイルに書き出し、全てExcelで確認できます</b>。手動の単独解析と保存済み解析からもExcelに書き出せます。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。依頼文で疾患領域を指定し、データに他領域の症例も混ざっている場合は、その領域の症例だけに絞って解析し、元の人数と解析人数を表示します。説明変数は、脳血管疾患・運動器疾患ではそれぞれの疾患で使う評価・背景因子（年齢・性別・発症後／受傷後日数・病型・麻痺側／患側・疾患特異的な機能評価・ADL・認知機能・高次脳機能・歩行・バランス・筋力・関節可動域・疼痛・栄養・薬剤など）を全て候補にし、対象者数（ロジスティック回帰では出来事の少ない方の人数）に応じて、説明変数1つに10名以上を目安として、重要度の高いものから順に選択します。対象者数が十分ならその疾患で使う評価は全て入り、人数が少ない場合は重要度の高いものだけに絞られます（入らなかった変数と理由はExcelに表示します）。全体の合計点の列がなく下位項目ごとの合計だけがある場合は、下位合計を足して全体の合計を求めます。病型など水準が多い項目は、人数の多い水準を残して残りを「その他」にまとめて候補に残します。合計点とその構成要素（下位項目合計・項目別）のように数学的に重複する組、目的変数より後の時点の変数、結果側の変数は説明変数に入れませんが、異なる尺度・部位・関節の評価は同じ構成概念を測っていても全て候補に残します。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
+<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：2段・3段見出し（上段が入院時／退院時・分類など）の結合、単位行の項目名への付与、項目名の空の括弧（）・記号・空白の除去、欠測表記の統一、群名・性別・水準コードなどの表記ゆれの統一、単位付き数値の数値化、入力ミスの修正（桁・小数点・単位・取り違え・段階表記4+や得点の分数24/30・血圧120/80の分割・病名や群名の誤字など。直し方が一意に決まる場合だけ修正し、内容をその場で表示します）、他の列から一意に求まる値の補完（合計点・BMI・年齢・在院日数など）、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、修正できず欠測として残る項目と件数も表示し、項目名が読み取れていない列（「入院時」だけなど）は警告して説明変数・目的変数の自動選択には使わず、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一括で計算します。重回帰・ロジスティック回帰では、未調整（単変量）と調整後（多変量）の推定値を併記し、前提の診断（不均一分散・線形性・影響点・多重共線性、ロジスティック回帰では判別能AUCと較正）、HC3ロバスト標準誤差、ブートストラップ内部検証による補正済み性能、完全ケース解析で除外された対象者との偏りまで計算してExcelと抄録・論文の方法・結果に反映します。説明変数の選択は結果との相関や有意性を見て行わず、臨床的重要性と欠測の少なさだけで決めます。完全分離の場合はFirth罰則付きロジスティック回帰で推定します。画面では主な結果とまとめ文だけを表示し、詳しい結果は全てExcelでのみ表示します。<b>「Excelで書き出す」ボタンで、実施した処理と選択の根拠・主結果・対象特性と群別背景・記述統計・副次評価項目・多重比較・調整済み解析・全表・図・元データをシートごとの.xlsxファイルに書き出し、全てExcelで確認できます</b>。手動の単独解析と保存済み解析からもExcelに書き出せます。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。依頼文で疾患領域を指定し、データに他領域の症例も混ざっている場合は、その領域の症例だけに絞って解析し、元の人数と解析人数を表示します。説明変数は、脳血管疾患・運動器疾患ではそれぞれの疾患で使う評価・背景因子（年齢・性別・発症後／受傷後日数・病型・麻痺側／患側・疾患特異的な機能評価・ADL・認知機能・高次脳機能・歩行・バランス・筋力・関節可動域・疼痛・栄養・薬剤など）を全て候補にし、対象者数（ロジスティック回帰では出来事の少ない方の人数）に応じて、説明変数1つに10名以上を目安として、重要度の高いものから順に選択します。対象者数が十分ならその疾患で使う評価は全て入り、人数が少ない場合は重要度の高いものだけに絞られます（入らなかった変数と理由はExcelに表示します）。全体の合計点の列がなく下位項目ごとの合計だけがある場合は、下位合計を足して全体の合計を求めます。病型など水準が多い項目は、人数の多い水準を残して残りを「その他」にまとめて候補に残します。合計点とその構成要素（下位項目合計・項目別）のように数学的に重複する組、目的変数より後の時点の変数、結果側の変数は説明変数に入れませんが、異なる尺度・部位・関節の評価は同じ構成概念を測っていても全て候補に残します。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「研究の目的・伝えたい内容」と「作り方の希望」（学会・文字数・強調したい点など）を分けて指定して作成すると、<b>タイトルと本文（背景・目的／方法／結果／考察・結論を2：3：4：1の割合で）を自動で組み立て</b>ます。タイトルは、研究の目的・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。背景は、臨床的課題→なぜ改善・達成が難しいとされているか（機序・障壁）→現在考えられる要因→未解決点→目的の順に、テーマに即した臨床の言葉で組み立てます（統計手法などの方法論は背景に入れず方法に書きます。API連携なしでもこの形で書け、API連携時は実在する先行研究をWeb検索し、確認できた文献だけを背景・考察に引用します）。目的は「研究の目的・伝えたい内容」から、方法は解析結果・データの項目名と行数から組み立て、結論は目的への答えとして組み立てます（材料がない項目は「未記載」と示します）。構造化抄録（背景・目的／方法／結果／考察・結論、2：3：4：1）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。抄録・論文では、評価が測る水準（身体機能・活動・参加）や、検査値・薬剤・病巣・脊髄損傷の重症度に関する解釈上の注意も、材料の範囲で考察・結論に反映します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現、統計ソフト名・有意水準の記載、「有意傾向」の曖昧な表現、結果と考察の混在、考察での新規数値、対象者数と解析対象者数の食い違い、研究の限界、利益相反の開示、先行研究への引用）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
@@ -897,6 +897,11 @@ function sanitizeHtml(html){
         if (ch.nodeValue && ch.nodeValue.length >= 90 &&
             typeof collapseEnumerations === "function")
           ch.nodeValue = collapseEnumerations(ch.nodeValue);
+        /* 旧版の項目名表記（初回右上腕周径()・初回右握力など）も、
+           表のセル・まとめ文のどちらでも画面へ出す前に整える */
+        if (ch.nodeValue && typeof cleanProseNames === "function" &&
+            /(初回|終回|最終|[（(]\s*[）)])/.test(ch.nodeValue))
+          ch.nodeValue = cleanProseNames(ch.nodeValue);
         return;
       }
       if (ch.nodeType !== 1){ ch.remove(); return; }
@@ -1954,6 +1959,116 @@ function normCellText(c){
   }
   return t;
 }
+/* 項目名（見出し）のクリーニング。空の括弧「初回右上腕周径（）」・記号や
+   番号の前置き（※・①・(1)）・【入院時】のような囲み・[kg]のような単位の
+   囲み・改行や空白の混入・閉じ忘れの括弧などを、項目の意味を変えずに整える。
+   単位そのもの（（cm）など）や下位項目の注記（（ベッド・椅子・車椅子）など）は
+   情報なので消さない。内部表記は半角括弧にそろえ、表示・文章では全角にする
+   （qDisplayName / qProseName）。 */
+function cleanHeaderName(h){
+  var t = normCellText(h);
+  if (!t) return "";
+  t = t.replace(/[\r\n\t]+/g, " ").trim();
+  /* 先頭の囲みは中身を項目名の一部にする（【入院時】MMSE→入院時MMSE）。
+     それ以外の囲みは括弧にそろえる（体重[kg]→体重(kg)・身長【cm】→身長(cm)） */
+  t = t.replace(/^[【\[]([^】\]]+)[】\]]\s*/, "$1");
+  t = t.replace(/[【\[]([^】\]]*)[】\]]/g, "($1)")
+       .replace(/[{｛]([^{}｛｝]*)[}｝]/g, "($1)");
+  /* 前置きの記号・番号（※終回FIM合計・(1)性別・1.年齢・1)年齢）。
+     「1分間歩行距離」「6分間歩行」のような項目名の一部である数字は残す */
+  t = t.replace(/^[※＊*・\-–—_\/\\|]+/, "");
+  t = t.replace(/^\((\d{1,2})\)\s*(?=[^\d])/, "")
+       .replace(/^\d{1,2}[.、)]\s*(?=[ぁ-んァ-ヶ一-龯A-Za-z])/, "")
+       .replace(/^\d(?=(年齢|性別|群|病名|疾患名|診断名|身長|体重|BMI|FIM|MMSE|HDS|MoCA|BBS|ARAT|SCIM|自宅|施設|転院|死亡|軽度|中等度|重度))/i, "");
+  /* アンダースコア区切り（初回_右握力→初回右握力・Barthel_Index→Barthel Index） */
+  t = t.replace(/([A-Za-z])_([A-Za-z])/g, "$1 $2").replace(/_/g, "");
+  /* 空白の混入（右下腿周径 (cm)・入院時 FIM 合計） */
+  t = t.replace(/\s+\(/g, "(").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")")
+       .replace(/([ぁ-んァ-ヶ一-龯々ー])\s+(?=[ぁ-んァ-ヶ一-龯々ーA-Za-z0-9])/g, "$1")
+       .replace(/([A-Za-z0-9])\s+(?=[ぁ-んァ-ヶ一-龯々ー])/g, "$1")
+       .replace(/\s+/g, " ").trim();
+  /* 空の括弧（()・（　）・(・)・(-)など）は単位や注記が読み取れていない
+     残骸なので除く。入れ子になっていても繰り返し除く */
+  var prevH;
+  do { prevH = t;
+    t = t.replace(/\([\s・、,;：:\-\/]*\)/g, "");
+  } while (t !== prevH);
+  /* 同じ括弧の重なり（(cm)(cm)）は1つにする */
+  t = t.replace(/(\([^()]*\))\1+/g, "$1");
+  /* 対応しない括弧：閉じ忘れは閉じ、余った閉じ括弧は除く */
+  var openN = (t.match(/\(/g) || []).length, closeN = (t.match(/\)/g) || []).length;
+  if (openN > closeN) t += new Array(openN - closeN + 1).join(")");
+  else if (closeN > openN){
+    var depth = 0, outH = "";
+    for (var ci = 0; ci < t.length; ci++){
+      var chH = t.charAt(ci);
+      if (chH === "(") depth++;
+      else if (chH === ")"){ if (depth === 0) continue; depth--; }
+      outH += chH;
+    }
+    t = outH;
+  }
+  t = t.replace(/[※＊*]+$/, "").replace(/[・、,;：:\/\-]+$/, "")
+       .replace(/^[・、,;：:\/\-]+/, "").trim();
+  return t;
+}
+/* 項目名が読み取れていない列か（「入院時」だけ・「列3」・単位だけ・
+   数字だけ・未命名など）。2段見出しや結合セルの読み取り漏れで生じやすく、
+   そのまま説明変数・目的変数にすると抄録に「入院時」だけが並んでしまう。
+   データ自体は消さず、自動選択の候補から外して確認を促すために使う。 */
+function isBrokenHeaderName(h){
+  var t = cleanHeaderName(h);
+  if (!t) return true;
+  var base = t.replace(/\(\d+\)$/, "");
+  if (/^(入院時|退院時|初回|終回|最終|開始時|終了時|介入前|介入後|治療前|治療後|ベースライン|事前|事後|入院|退院|前|後)$/.test(base)) return true;
+  if (/^列\d+$/.test(base)) return true;
+  if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return true;
+  if (/^(未命名|無題|名称未設定|untitled|column\s*\d*|col\s*\d+|var\s*\d+|変数\s*\d+|x\d+)$/i.test(t)) return true;
+  if (/^[\s・、,;：:\-\/\\|()\[\]{}]+$/.test(t)) return true;
+  var unitOnly = t.replace(/^\((.*)\)$/, "$1");
+  if (typeof RAW_UNIT_RE !== "undefined" && RAW_UNIT_RE.test(unitOnly) &&
+      (t === unitOnly || /^\(.*\)$/.test(t))) return true;
+  return false;
+}
+/* 見出しの下の単位行（（歳）（cm）（点）や 歳・cm・点）かどうか。
+   空欄・欠測表記のセルが混ざっていても、残りがすべて単位なら単位行とする。
+   単位行は捨てず、項目名に付けて単位の情報を残す（mergeUnitRow）。 */
+function unitRowUnits(cells){
+  var units = [], unitN = 0, otherN = 0;
+  (cells || []).forEach(function(c){
+    var t = normCellText(c);
+    if (!t || isMissingCell(t)){ units.push(""); return; }
+    var u = t.replace(/^[【\[(（](.*)[】\])）]$/, "$1").trim();
+    if (typeof RAW_UNIT_RE !== "undefined" && RAW_UNIT_RE.test(u)){ units.push(u); unitN++; }
+    else { units.push(""); otherN++; }
+  });
+  return (unitN >= 2 && otherN === 0) ? units : null;
+}
+function mergeUnitRow(headers, units){
+  var changed = [];
+  var out = (headers || []).map(function(h, i){
+    var u = units[i];
+    var base = cleanHeaderName(h);
+    if (!u || !base || isBrokenHeaderName(base)) return h;
+    if (base.indexOf("(" + u + ")") >= 0) return base;
+    if (/\([^()]*\)$/.test(base)) return base; /* 既に括弧書きがある列は上書きしない */
+    changed.push(base + "（" + u + "）");
+    return base + "(" + u + ")";
+  });
+  return { headers: out, changed: changed };
+}
+/* 項目名リスト全体のクリーニング（空の括弧・記号の除去＋同名列の番号付け）。
+   クリーニング済みとして保存された旧データでも、項目名だけは同じ形に
+   そろえて読み込むために使う（値そのものは変えない） */
+function cleanHeaderList(headers){
+  var seen = {};
+  return (headers || []).map(function(h, i){
+    return cleanHeaderName(h) || ("列" + (i + 1));
+  }).map(function(h){
+    if (seen[h]){ seen[h]++; return h + "（" + seen[h] + "）"; }
+    seen[h] = 1; return h;
+  });
+}
 /* 欠測として扱う表記（生データでよくある形をすべて含める）。
    これを数値列の「数値でないセル」に数えると、欠測が多い列が
    カテゴリ列と誤判定されて解析対象から外れてしまう。 */
@@ -2022,19 +2137,105 @@ function isCodeCatHeader(h){
    （第3病棟・2型糖尿病）や範囲（10-20）・打ち切り（<5・5以上）・
    平均±SD・平均(SD)・人数(%)のような集計表記からは数字だけを拾わない。
    拾ってしまうと、対象者でない値が解析に入って結果が静かに崩れるため。 */
-var RAW_UNIT_RE = /^(歳|才|点|ポイント|kg|g|mg|μg|mcg|cm|mm|m|km|m2|%|‰|回\/日|回\/週|回|日間|日|週間|週|か月間|か月|ケ月|ヵ月|カ月|月齢|年間|年|時間|分|秒|人|名|件|例|円|度|℃|°C|mmHg|mg\/dL|g\/dL|mL\/分|mL|L|U\/L|IU\/L|単位|歩|kcal|METs|m\/秒|m\/s|km\/h|kg\/m2|回\/分|\/分|\/日)$/i;
+var RAW_UNIT_RE = /^(歳|才|点|ポイント|kg|g|mg|μg|mcg|cm|mm|m|km|m2|%|‰|回\/日|回\/週|回|日間|日|週間|週|か月間|か月|ケ月|ヵ月|カ月|月齢|年間|年|時間|分|秒|人|名|件|例|円|度|℃|°C|mmHg|mg\/dL|g\/dL|mg\/L|g\/L|mmol\/L|μmol\/L|umol\/L|mL\/分|mL|L|U\/L|IU\/L|IU|単位|歩|kcal|METs|m\/秒|m\/s|m\/分|m\/min|cm\/秒|cm\/s|km\/h|kg\/m2|回\/分|拍\/分|\/分|\/日|剤|錠|種類|本|段|階|割|倍|か所|カ所|箇所|部位|項目|問|題)$/i;
+
+/* 漢数字（十八・七十二・三点五）を読む。点数・年齢の手入力で混ざりやすく、
+   読めないとその列全体がカテゴリ列と誤判定されて解析から外れてしまう。 */
+function kanjiNumValue(t){
+  var dig = { "〇":0,"零":0,"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9 };
+  var dec = /^([一二三四五六七八九])点([一二三四五六七八九])$/.exec(t);
+  if (dec) return dig[dec[1]] + dig[dec[2]] / 10;
+  if (!/^[一二三四五六七八九十百千]+$/.test(t)) return null;
+  var total = 0, cur = 0, seen = false;
+  for (var i = 0; i < t.length; i++){
+    var ch = t.charAt(i);
+    if (dig[ch] != null){ cur = dig[ch]; seen = true; }
+    else {
+      var mult = ch === "十" ? 10 : ch === "百" ? 100 : 1000;
+      total += (cur || 1) * mult; cur = 0; seen = true;
+    }
+  }
+  return seen ? total + cur : null;
+}
+/* 測定できなかったことを表す表記。数値列では欠測だが、「未実施」は
+   実施有無の正規の水準でもあるため isMissingCell には入れず、列の型判定と
+   数値列のクリーニングでのみ欠測として扱う（カテゴリ列では水準のまま残る）。 */
+function isNonMeasureCell(c){
+  if (c == null) return false;
+  var t = normCellText(c);
+  if (!t) return false;
+  if (/\(\d+\.?\d*\s*点?\)$/.test(t)) return false; /* 実施困難（0点）は得点が明記されている */
+  if (/^(未実施|実施困難|実施不可|測定困難|評価困難|困難|不可|不能|拒否|中止|脱落|対象外|該当なし|適応外|未測定|未入力|未記入|未登録|記録なし|記載なし|データなし|測定なし|評価なし|判定不能|測定不能|評価不能|不明|不明瞭|エラー|除外|辞退|不参加|欠席|判定困難)([（(].*[）)])?$/.test(t)) return true;
+  if (/(疼痛|眠気|倦怠感|体調不良|拒否|発熱|血圧低下|状態悪化|転倒|骨折).*(中止|困難|不可|未実施|不能)$/.test(t)) return true;
+  if (/^(疼痛|状態|体調|拒否|眠気)のため/.test(t)) return true;
+  return false;
+}
+/* 型判定用：そのままでは数値化できなくても、数値列に属する表記か。
+   打ち切り（<0.1）・範囲（10-20）・段階（4+・1+）・得点の分数（24/30）・
+   時刻式の所要時間（1:30）・血圧（120/80）を含む列をカテゴリ列と
+   誤判定すると、列ごと解析対象から外れて欠測が大量に生じる。 */
+function isNumericLikeCell(c){
+  if (parseRawNum(c) !== null) return true;
+  var t = normCellText(c);
+  if (!t) return false;
+  if (/^[<>≦≧≤≥]\s*\d/.test(t) || /^\d+\.?\d*\s*(以上|以下|未満|超)$/.test(t)) return true;
+  if (/^-?\d+\.?\d*\s*[-~]\s*-?\d+\.?\d*\s*(点|歳|才|kg|cm|mm|m|%|回|日|分|秒)?$/.test(t)) return true;
+  if (/^\d+[+-]$/.test(t)) return true;                       /* GMT 4+・MAS 1+ */
+  if (/^\d+\.?\d*\/\d+\.?\d*$/.test(t)) return true;          /* 24/30点・120/80 */
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)) return true;        /* 1:30（所要時間） */
+  if (/^\d+(時間|分|秒)(\d+(分|秒))?$/.test(t)) return true;  /* 1分30秒 */
+  if (/^\d+年\d+(か月|ヶ月|カ月|ヵ月)$/.test(t)) return true; /* 1年6か月 */
+  return false;
+}
 function parseRawNum(s){
   if (s == null) return null;
   /* 素の数値はそのまま読む（大きな表での高速経路。結果は従来と同じ） */
   if (typeof s === "string" && /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) return parseFloat(s);
   var t = normCellText(s);
-  if (!t || isMissingCell(t) || isDateLikeCell(t)) return null;
+  if (!t || isMissingCell(t)) return null;
+  /* 囲み・末尾の句読点・「約」「程度」などの添え書きは値そのものではない */
+  t = t.replace(/^[「『"']+/, "").replace(/[」』"']+$/, "")
+       .replace(/[。、；;・]+$/, "")
+       .replace(/^(約|およそ|ほぼ|だいたい)\s*/, "")
+       .replace(/(程度|くらい|ぐらい|前後|ほど|位)$/, "");
+  /* 年齢の「72歳3か月」「72歳半」は歳の部分を読む（月数は年齢の精度を変えない） */
+  var ageM = /^(\d+)\s*(歳|才)\s*(\d+\s*(か月|ヶ月|カ月|ヵ月|月)|半)$/.exec(t);
+  if (ageM) return parseFloat(ageM[1]) + (/半$/.test(t) ? 0.5 : 0);
+  /* 「30点満点中18点」「18/30点」は得点の部分を読む */
+  var fullM = /^(\d+)\s*点満点中\s*(\d+\.?\d*)\s*点?$/.exec(t) ||
+              /^(\d+)\s*点中\s*(\d+\.?\d*)\s*点$/.exec(t);
+  if (fullM) return parseFloat(fullM[2]);
+  var fracM = /^(\d+\.?\d*)\s*\/\s*\d+\.?\d*\s*点(満点)?$/.exec(t) ||
+              /^(\d+\.?\d*)\s*点\s*\/\s*\d+\.?\d*\s*点$/.exec(t);
+  if (fracM) return parseFloat(fracM[1]);
+  /* 「実施困難（0点）」のように、測定できなかった理由と得点が併記されたセルは
+     明記された得点を読む（理由だけのセルは欠測のまま） */
+  var nmM = /^(実施困難|実施不可|測定困難|評価困難|不可|不能|困難|中止|拒否|未実施)\s*\((\d+\.?\d*)\s*点?\)$/.exec(t);
+  if (nmM) return parseFloat(nmM[2]);
+  /* 「点数：18」「スコア 18」のような項目名の前置きを除く */
+  t = t.replace(/^(点数|得点|スコア|測定値|実測値|値|結果)\s*[:：]?\s*(?=\d)/, "");
+  /* 漢数字（十八点・七十二歳・三点五） */
+  var kjM = /^([一二三四五六七八九十百千]+(?:点[一二三四五六七八九])?)(点|歳|才|回|日|人|名|歩)?$/.exec(t);
+  if (kjM){
+    var kv = kanjiNumValue(kjM[1]);
+    if (kv !== null) return kv;
+  }
+  /* 数字と紛らわしい文字の打ち間違い（7O歳・l8点・1O.5）。数字を含み、
+     残りが紛らわしい文字と単位だけの場合に限る */
+  if (/\d/.test(t) && /[OoIl|]/.test(t) &&
+      /^[0-9OoIl|.,]+\s*(歳|才|点|kg|g|cm|mm|m|%|回|日|分|秒)?$/.test(t))
+    t = t.replace(/[Oo]/g, "0").replace(/[Il|]/g, "1");
+  /* 小数点の重なり・読点の小数点・桁区切りのアポストロフィ */
+  t = t.replace(/^(\d+)\.\.(\d+)/, "$1.$2")
+       .replace(/^(\d+\.\d+)\.+(?=\s*(歳|才|点|kg|g|cm|mm|m|%|回|日|分|秒)?$)/, "$1")
+       .replace(/^(\d+)、(\d{1,2})(?=\s*(歳|才|点|kg|g|cm|mm|m|%|回|日|分|秒)?$)/, "$1.$2")
+       .replace(/^(\d{1,3})'(\d{3})(\.\d+)?$/, "$1$2$3");
+  if (isDateLikeCell(t)) return null;
   if (/^-?\d+\.?\d*\s*(?:±|\+-|\+\/-)\s*-?\d/.test(t)) return null;      /* 平均±SD */
   if (/^-?\d+\.?\d*\s*\(-?\d+\.?\d*\)$/.test(t)) return null;            /* 平均(SD) */
   if (/^-?\d+\.?\d*\s*\[[^\]]*\]$/.test(t)) return null;                 /* 中央値[IQR] */
   if (/^\d+\s*\(\d+\.?\d*\s*%\)$/.test(t)) return null;                  /* 人数(%) */
   if (/^[<>≦≧≤≥]/.test(t) || /(以上|以下|未満|超)$/.test(t)) return null; /* 打ち切り値 */
-  t = t.replace(/^(約|およそ|ほぼ)\s*/, "");
   var neg = false;
   if (/^[△▲]/.test(t)){ neg = true; t = t.slice(1).trim(); }           /* △5 は -5 */
   var pm = /^\((.+)\)$/.exec(t);
@@ -2083,7 +2284,10 @@ function columnTypes(headers, rows, mode){
     var nums = 0, non = 0;
     rows.forEach(function(r){
       if (isMissingCell(r[c])) return;
-      if (toNum && toNum(r[c]) !== null) nums++; else non++;
+      if (mode !== "cleaned" && isNonMeasureCell(r[c])) return;
+      if (toNum && toNum(r[c]) !== null) nums++;
+      else if (mode !== "cleaned" && isNumericLikeCell(r[c])) nums++;
+      else non++;
     });
     var numeric = nums > 0 && nums / (nums + non) >= 0.8;
     if (isCatHeader(h)){
@@ -2502,24 +2706,93 @@ function extractTableBlock(text){
     firstAllNum = false;
   }
   var headers, rows, noHeader = false;
-  /* 2行に分かれた見出し（上段が結合セル：基本情報／評価、下段：群・年齢／介入前・介入後） */
-  var twoRow = false;
-  if (!firstAllNum && grid.length >= 3){
+  /* 2〜3行に分かれた見出し。上段が結合セル（入院時／退院時・基本情報／評価）
+     で下段が項目名の形、結合セルの貼り付けで上段の途中が空白になる形、
+     上段が分類・中段が時点・下段が項目名の3段の形を合わせて読み取る。
+     以前は下段に「群・年齢・介入前」等がある場合だけ2段と判定していたため、
+     上段が入院時／退院時で下段がFIM合計・MMSE・右握力のような表では
+     上段だけが見出しになり、「入院時」だけの列と項目名の行がデータとして
+     残ってしまっていた。 */
+  var TIME_HEAD_RE = /^(入院時|退院時|初回|終回|最終|開始時|終了時|介入前|介入後|治療前|治療後|ベースライン|事前|事後)$/;
+  var KNOWN_ITEM_RE = /(年齢|性別|群|FIM|MMSE|HDS|MoCA|BBS|握力|筋力|合計|総得点|得点|スコア|歩行|移乗|移動|食事|整容|清拭|更衣|トイレ|排尿|排便|階段|理解|表出|記憶|関節可動域|疼痛|体重|身長|BMI|病名|疾患|診断|転帰|在院日数|入院日数|発症|麻痺|感覚|言語|嚥下|栄養|薬剤|血圧|脈拍|体温|周径|活動|制限|機能|係数|GMT|FBS|CRP|アルブミン|Barthel|バーセル|ARAT|SCIM|STEF|FMA|Brunnstrom|バランス|認知|高次脳)/i;
+  function allTextRow(r){
+    return r.some(function(c){ return c !== ""; }) &&
+      r.every(function(c){ return c === "" || !tableNumLike(c); });
+  }
+  function dupOrBlankRow(r){
+    return r.some(function(c, i){ return c === "" || r.indexOf(c) !== i; });
+  }
+  function mergeHeaderRows(top, bottom){
+    /* 結合セルは先頭の列にだけ値が入るため、上段は右へ補ってから合わせる */
+    var filled = [], lastTop = "";
+    top.forEach(function(c){
+      var t = cleanHeaderName(c);
+      if (t) lastTop = t;
+      filled.push(t || lastTop);
+    });
+    return bottom.map(function(c, i){
+      var b = cleanHeaderName(c), t = filled[i] || "";
+      if (!b) return t;
+      if (!t || t === b) return b;
+      var bUnit = b.replace(/^\((.*)\)$/, "$1");
+      if (RAW_UNIT_RE.test(bUnit) && (b === bUnit || /^\(.*\)$/.test(b)))
+        return isBrokenHeaderName(t) ? t : t + "(" + bUnit + ")";
+      if (/^(基本情報|背景情報|基本属性|対象者特性|属性情報)$/.test(t)) return b;
+      if (TIME_HEAD_RE.test(t)){
+        if (/^(入院時|退院時|初回|終回|最終|開始時|終了時|介入前|介入後|治療前|治療後)/.test(b)) return b;
+        return t + b;
+      }
+      if (TIME_HEAD_RE.test(b)){
+        if (t.indexOf(b) === 0) return t;
+        return b + t;
+      }
+      if (b.indexOf(t) === 0) return b;
+      return t + "・" + b;
+    });
+  }
+  var twoRow = false, threeRow = false;
+  if (!firstAllNum && grid.length >= 4){
+    var r0t = grid[0], r1t = grid[1], r2t = grid[2];
+    var r1TimeN = r1t.filter(function(c){ return TIME_HEAD_RE.test(cleanHeaderName(c)); }).length;
+    var r2KnownN = r2t.filter(function(c){ return KNOWN_ITEM_RE.test(c); }).length;
+    if (allTextRow(r2t) && r1TimeN >= 1 && (dupOrBlankRow(r0t) || dupOrBlankRow(r1t)) &&
+        r2KnownN >= 1 && !unitRowUnits(r2t) &&
+        grid.slice(3).some(function(r){ return r.some(tableNumLike); })) threeRow = true;
+  }
+  if (!firstAllNum && !threeRow && grid.length >= 3){
     var r0 = grid[0], r1 = grid[1];
-    var r1AllText = r1.some(function(c){ return c !== ""; }) &&
-      r1.every(function(c){ return c === "" || !tableNumLike(c); });
-    var r0DupOrBlank = r0.some(function(c, i){ return c === "" || r0.indexOf(c) !== i; });
     var r1HeaderLike = r1.some(function(c){
       return /^(群|年齢|性別|id|番号|時点|時期)$/i.test(c) || /(介入前|介入後|治療前|治療後|入院時|退院時)/.test(c);
     });
+    var topTimeN = r0.filter(function(c){ return TIME_HEAD_RE.test(cleanHeaderName(c)); }).length;
+    var topCatN = r0.filter(function(c){
+      return /^(基本情報|背景情報|背景因子|基本属性|対象者特性|評価|身体機能|認知機能|高次脳機能|ADL|検査値|栄養|歩行|上肢機能|下肢機能)$/i.test(cleanHeaderName(c));
+    }).length;
+    var r1KnownN = r1.filter(function(c){ return KNOWN_ITEM_RE.test(c); }).length;
     var dataNumeric = grid.slice(2).some(function(r){ return r.some(tableNumLike); });
-    if (r1AllText && r0DupOrBlank && r1HeaderLike && dataNumeric) twoRow = true;
+    if (allTextRow(r1) && dupOrBlankRow(r0) && dataNumeric && !unitRowUnits(r1) &&
+        (r1HeaderLike || ((topTimeN >= 1 || topCatN >= 1) && r1KnownN >= 1) || r1KnownN >= 3))
+      twoRow = true;
   }
-  if (twoRow){
-    headers = grid[1].map(function(c, i){
-      if (c) return (grid[0][i] && grid[0][i] !== c) ? grid[0][i] + "・" + c : c;
-      return grid[0][i] || "";
+  if (threeRow){
+    var baseHeads = mergeHeaderRows(grid[1], grid[2]);
+    var filledCat = [], lastCat = "";
+    grid[0].forEach(function(c){
+      var t = cleanHeaderName(c);
+      if (t) lastCat = t;
+      filledCat.push(t || lastCat);
     });
+    headers = baseHeads.map(function(h, i){
+      var cat = filledCat[i] || "";
+      if (!cat || h.indexOf(cat) >= 0) return h;
+      if (/^(基本情報|背景情報|背景因子|基本属性|対象者特性|属性情報|評価|身体機能|認知機能|高次脳機能|ADL|検査値|栄養|歩行|上肢機能|下肢機能)$/i.test(cat)) return h;
+      var tm = h.match(/^(入院時|退院時|初回|終回|最終|開始時|終了時|介入前|介入後|治療前|治療後)/);
+      return tm ? tm[1] + cat + h.slice(tm[1].length) : cat + "・" + h;
+    });
+    rows = grid.slice(3);
+    notes.push("3行に分かれた見出し（分類・時点・項目名）を合わせて読み取りました");
+  } else if (twoRow){
+    headers = mergeHeaderRows(grid[0], grid[1]);
     rows = grid.slice(2);
     notes.push("2行に分かれた見出しを合わせて読み取りました");
   } else if (firstAllNum && grid.length >= 2){
@@ -2558,13 +2831,18 @@ function extractTableBlock(text){
   } else {
     headers = grid[0].slice();
     rows = grid.slice(1);
-    /* 見出しの下の単位行（（歳）（cm）（点））は対象者ではない */
-    if (rows.length >= 3){
-      var neU = rows[0].filter(function(c){ return c !== ""; });
-      if (neU.length >= 2 && neU.every(function(c){ return /^\(.+\)$/.test(c) || RAW_UNIT_RE.test(c); })){
-        rows = rows.slice(1);
-        notes.push("見出しの下にある単位行を除いて読み取りました");
-      }
+  }
+  /* 見出しの下の単位行（（歳）（cm）（点）など）は対象者ではない。
+     捨てて単位を失わないよう、項目名に付けてから除く
+     （右上腕周径＋（cm）→右上腕周径（cm））。2〜3段見出しの下の単位行も同じ。 */
+  if (!noHeader && rows.length >= 2){
+    var units0 = unitRowUnits(rows[0]);
+    if (units0 && rows.slice(1).some(function(r){ return r.some(tableNumLike); })){
+      var mergedU = mergeUnitRow(headers, units0);
+      headers = mergedU.headers;
+      rows = rows.slice(1);
+      notes.push("見出しの下にある単位行を項目名に付けました" +
+        (mergedU.changed.length ? "（例：" + mergedU.changed.slice(0, 4).join("、") + "）" : ""));
     }
   }
   /* 集計行（平均・合計など）と、途中で繰り返される見出し行は対象者ではないので除く */
@@ -2611,7 +2889,18 @@ function extractTableBlock(text){
     rows = rows.map(function(r){ return keepIdx.map(function(i){ return r[i]; }); });
     notes.push("空の列を除いて読み取りました");
   }
-  headers = headers.map(function(h, i){ return h || ("列" + (i + 1)); });
+  /* 項目名のクリーニング：空の括弧（）・記号や番号の前置き・囲み・空白の
+     混入などを整える（クリーニング済みとして取り込む場合も、項目名だけは
+     同じ形にそろえ、抄録や表に（）が残らないようにする） */
+  var headCleanedEx = [];
+  headers = headers.map(function(h, i){
+    var cleanedH = cleanHeaderName(h);
+    if (cleanedH && cleanedH !== normCellText(h) && headCleanedEx.length < 4)
+      headCleanedEx.push("「" + normCellText(h) + "」→「" + cleanedH + "」");
+    return cleanedH || ("列" + (i + 1));
+  });
+  if (headCleanedEx.length)
+    notes.push("項目名の空の括弧・記号・空白などを整えました（" + headCleanedEx.join("、") + "）");
   /* 結合セルの貼り付けでは、群などが最初の行だけに入り下は空白になる。
      群・施設などの列で空白が複数ある場合は上の行の値で補い、その旨を明示する。 */
   headers.forEach(function(h, c){
@@ -2728,13 +3017,116 @@ function cleanRawTable(headersIn, rowsIn){
   var notes = [], warnings = [];
   function note(s){ if (notes.indexOf(s) < 0) notes.push(s); }
   function warn(s){ if (warnings.indexOf(s) < 0) warnings.push(s); }
+  /* 入力ミスの修正・値の復元で欠測にせず使えた件数（最後にまとめて知らせる）。
+     推測で値を埋めることはせず、根拠のある修正だけを数える。 */
+  var typoFixN = 0;
+  function countFix(n){ typoFixN += (n || 1); }
+  /* 日付セルの読み取り。和暦（令和6年・R6.4.1）・20240403・24/4/1・
+     Excelのシリアル値・月と日の取り違え（2024/13/5）・存在しない日
+     （2024/2/30）まで、入力ミスとして直せるものは直す。 */
+  function parseDateCell(cell){
+    var t = normCellText(cell);
+    if (!t || isMissingCell(t)) return null;
+    var m = /^(令和|平成|昭和|大正|明治)(\d+)年(\d{1,2})月(?:(\d{1,2})日)?$/.exec(t);
+    if (m){
+      var baseY = { "令和": 2018, "平成": 1988, "昭和": 1925, "大正": 1911, "明治": 1867 }[m[1]];
+      return { y: baseY + parseInt(m[2], 10), mo: parseInt(m[3], 10),
+               d: m[4] ? parseInt(m[4], 10) : null, fixed: true };
+    }
+    m = /^([RHS])\s*(\d{1,2})[.\/-](\d{1,2})(?:[.\/-](\d{1,2}))?$/i.exec(t);
+    if (m){
+      var baseS = { R: 2018, H: 1988, S: 1925 }[m[1].toUpperCase()];
+      return { y: baseS + parseInt(m[2], 10), mo: parseInt(m[3], 10),
+               d: m[4] ? parseInt(m[4], 10) : null, fixed: true };
+    }
+    m = /^(\d{4})(\d{2})(\d{2})$/.exec(t);
+    if (m) return { y: +m[1], mo: +m[2], d: +m[3], fixed: true };
+    m = /^(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?$/.exec(t) ||
+        /^(\d{4})[.\/-](\d{1,2})(?:[.\/-](\d{1,2}))?(?:\s+\d{1,2}:\d{2}(:\d{2})?)?$/.exec(t);
+    if (m) return { y: +m[1], mo: +m[2], d: m[3] ? +m[3] : null, fixed: false };
+    m = /^(\d{2})[.\/-](\d{1,2})[.\/-](\d{1,2})$/.exec(t);
+    if (m){
+      var yy = +m[1];
+      return { y: yy <= 40 ? 2000 + yy : 1900 + yy, mo: +m[2], d: +m[3], fixed: true };
+    }
+    if (/^\d{5}(\.\d+)?$/.test(t)){
+      var serial = parseFloat(t);
+      if (serial >= 30000 && serial <= 70000){
+        var sd = new Date(Date.UTC(1899, 11, 30) + Math.floor(serial) * 86400000);
+        return { y: sd.getUTCFullYear(), mo: sd.getUTCMonth() + 1,
+                 d: sd.getUTCDate(), fixed: true };
+      }
+    }
+    return null;
+  }
+  function fmtDateCell(dt){
+    if (!dt) return "";
+    var y = dt.y, mo = dt.mo, d = dt.d, fixed = !!dt.fixed;
+    if (mo > 12 && d != null && d >= 1 && d <= 12){ var tmp = mo; mo = d; d = tmp; fixed = true; }
+    if (!(y >= 1900 && y <= 2100) || !(mo >= 1 && mo <= 12)) return "";
+    if (d == null) return { text: y + "/" + mo, fixed: fixed, y: y, mo: mo, d: null };
+    var dim = [31, (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) ? 29 : 28,
+               31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+    if (d < 1) return "";
+    if (d > dim){ d = dim; fixed = true; }
+    return { text: y + "/" + mo + "/" + d, fixed: fixed, y: y, mo: mo, d: d };
+  }
+  function dateCellValue(cell){
+    var f = fmtDateCell(parseDateCell(cell));
+    return (f && f.d != null) ? Date.UTC(f.y, f.mo - 1, f.d) : null;
+  }
+  /* 水準名の1文字違い（介入郡／介入群など）を判定する。右／左・男／女・
+     軽度／重度のような対義の1文字違いは別水準なので対象にしない。 */
+  function levelTypoOf(a, b){
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    if (a.length < 3 || b.length < 3) return false;
+    var anti = "右左男女有無前後上下高低増減軽重強弱陽陰入退生死可否急慢初終新旧多少長短太細";
+    var i = 0, j = 0, diff = 0, diffChars = "";
+    while (i < a.length && j < b.length){
+      if (a.charAt(i) === b.charAt(j)){ i++; j++; continue; }
+      diff++; diffChars += a.charAt(i) + b.charAt(j);
+      if (diff > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else { i++; j++; }
+    }
+    if (i < a.length || j < b.length){ diff++; diffChars += a.slice(i) + b.slice(j); }
+    if (diff !== 1) return false;
+    if (/\d/.test(diffChars)) return false;
+    if (/[非不無未]/.test(diffChars) && a.length !== b.length) return false;
+    var dc = diffChars.split("");
+    if (dc.length === 2 && anti.indexOf(dc[0]) >= 0 && anti.indexOf(dc[1]) >= 0) return false;
+    return true;
+  }
   if (splitHeadWarn) warn(splitHeadWarn);
-  var headers = (headersIn || []).map(function(h, i){ return normCellText(h) || ("列" + (i + 1)); });
+  /* 項目名のクリーニング：空の括弧（）・記号や番号の前置き・囲み・空白の
+     混入などを整える。保存済みの旧データ（「初回右上腕周径（）」など）も
+     読み込むたびにここで直る */
+  var headCleanedEx2 = [];
+  var headers = (headersIn || []).map(function(h, i){
+    var cleanedH = cleanHeaderName(h);
+    if (cleanedH && cleanedH !== normCellText(h) && headCleanedEx2.length < 4)
+      headCleanedEx2.push("「" + normCellText(h) + "」→「" + cleanedH + "」");
+    return cleanedH || ("列" + (i + 1));
+  });
+  if (headCleanedEx2.length)
+    note("項目名の空の括弧・記号・空白などを整えました（" + headCleanedEx2.join("、") + "）");
   var rows = (rowsIn || []).map(function(r){
     return headers.map(function(_, i){ return normCellText(r && r[i] != null ? r[i] : ""); });
   });
   var rowsBefore = rows.length, colsBefore = headers.length;
   var agg = isAggregateTable(headers, rows);
+  /* 項目名が読み取れていない列（「入院時」だけ・単位だけ・列3など）は、
+     何の評価か分からないまま説明変数・目的変数にしない。データは消さず、
+     確認と項目名付けを促す（2段見出し・結合セルの読み取り漏れが多い） */
+  if (!agg){
+    var brokenHeads = headers.filter(function(h){ return isBrokenHeaderName(h); });
+    if (brokenHeads.length)
+      warn("項目名が読み取れていない列があります（" +
+        brokenHeads.slice(0, 6).map(function(h){ return "「" + h + "」"; }).join("、") +
+        (brokenHeads.length > 6 ? "など" + brokenHeads.length + "列" : "") +
+        "）。2段見出し・結合セル・単位だけの見出しの可能性があるため、元の表で項目名を確認し、取り込み後の「項目名を付ける」欄で名前を付けてください。この列は説明変数・目的変数の自動選択には使っていません");
+  }
   /* --- 行の整理 --- */
   var removed = { summary: 0, excluded: 0, empty: 0, dup: 0, unit: 0, repeat: 0 };
   /* 除外フラグ列（除外／解析対象などに「除外・脱落・対象外」とある行） */
@@ -2751,12 +3143,22 @@ function cleanRawTable(headersIn, rowsIn){
     });
   }
   var idCol = headers.map(function(h, i){ return i; }).filter(function(i){ return isIdHeader(headers[i]); })[0];
+  /* 見出しの下の単位行は、項目名に単位を付けてから除く（単位を失わない） */
+  var unitChangedEx = [];
+  if (!agg && rows.length >= 2){
+    var unitsC = unitRowUnits(rows[0]);
+    if (unitsC && rows.slice(1).some(function(r){ return r.some(tableNumLike); })){
+      var mergedC = mergeUnitRow(headers, unitsC);
+      headers = mergedC.headers;
+      unitChangedEx = mergedC.changed;
+      rows = rows.slice(1);
+      removed.unit++;
+    }
+  }
   var seenRow = {}, kept = [];
   rows.forEach(function(r, ri){
     var ne = r.filter(function(c){ return c !== ""; });
     if (!ne.length){ removed.empty++; return; }
-    if (ri === 0 && !agg && ne.length >= 2 &&
-        ne.every(function(c){ return /^\(.+\)$/.test(c) || RAW_UNIT_RE.test(c); })){ removed.unit++; return; }
     var isRepeat = ne.length >= 2 && r.every(function(c, i){ return c === "" || c === headers[i]; });
     if (isRepeat){ removed.repeat++; return; }
     var first = ne[0] || "";
@@ -2779,7 +3181,8 @@ function cleanRawTable(headersIn, rowsIn){
   if (removed.summary) note("集計行・注記行 " + removed.summary + "行を除きました（対象者ではないため）");
   if (removed.excluded) note("除外・脱落と記録された行 " + removed.excluded + "行を解析対象から除きました");
   if (removed.empty) note("空行・全項目が欠測の行 " + removed.empty + "行を除きました");
-  if (removed.unit) note("見出しの下の単位行を除きました");
+  if (removed.unit) note("見出しの下の単位行を項目名に付けました" +
+    (unitChangedEx.length ? "（例：" + unitChangedEx.slice(0, 4).join("、") + "）" : ""));
   if (removed.repeat) note("繰り返されていた見出し行 " + removed.repeat + "行を除きました");
   if (removed.dup) note("同じIDで全項目が同一の重複行 " + removed.dup + "行を1行にまとめました");
   if (!agg && idCol == null){
@@ -2788,7 +3191,40 @@ function cleanRawTable(headersIn, rowsIn){
     if (dupNoId) warn("全項目が同一の行が " + dupNoId + "行あります。IDの列がないため、別人の偶然の一致の可能性を考えて削除していません。二重登録の場合は元の表で確認してください");
   }
   if (!agg && idCol != null){
-    var idCount = {}, timeCol = headers.some(function(h){ return /(時点|時期)/.test(h); });
+    var timeCol = headers.some(function(h){ return /(時点|時期)/.test(h); });
+    if (!timeCol){
+      /* 同じIDの複数行でも、値が食い違わず欠測を互いに補える場合は
+         二重登録として1行に統合し、欠測を減らす。食い違う行は残す。 */
+      var canonEq = function(x, y){
+        if (x === y) return true;
+        var sx = x.replace(/^(女性|女姓)$/, "女").replace(/^(男性|男姓)$/, "男");
+        var sy = y.replace(/^(女性|女姓)$/, "女").replace(/^(男性|男姓)$/, "男");
+        if (sx === sy || sx + "群" === sy || sx === sy + "群") return true;
+        var nx = parseRawNum(x), ny = parseRawNum(y);
+        return nx !== null && ny !== null && nx === ny;
+      };
+      var byId = {}, mergedRows = [], mergedIdN = 0, mergedFillN = 0;
+      rows.forEach(function(r){
+        var idv = r[idCol];
+        if (isMissingCell(idv) || !byId[idv]){ mergedRows.push(r); if (!isMissingCell(idv)) byId[idv] = r; return; }
+        var base = byId[idv], conflict = false, fills = [];
+        for (var ci = 0; ci < headers.length; ci++){
+          if (ci === idCol) continue;
+          var bv = base[ci], rv = r[ci];
+          if (isMissingCell(bv) && !isMissingCell(rv)) fills.push(ci);
+          else if (!isMissingCell(bv) && !isMissingCell(rv) && !canonEq(bv, rv)){ conflict = true; break; }
+        }
+        if (conflict){ mergedRows.push(r); return; }
+        fills.forEach(function(ci){ base[ci] = r[ci]; mergedFillN++; });
+        mergedIdN++;
+      });
+      if (mergedIdN){
+        rows = mergedRows;
+        countFix(mergedFillN);
+        note("同じIDで値が食い違わない重複行 " + mergedIdN + "行を1行に統合し、欠測 " + mergedFillN + "件を補いました");
+      }
+    }
+    var idCount = {};
     rows.forEach(function(r){ if (!isMissingCell(r[idCol])) idCount[r[idCol]] = (idCount[r[idCol]] || 0) + 1; });
     var multiId = Object.keys(idCount).filter(function(k){ return idCount[k] > 1; }).length;
     if (multiId && !timeCol) warn("同じIDが複数行ある対象者が " + multiId + "名います。時点の列がないため、縦持ちデータか二重登録か判別できません。内容が異なる行はそのまま残しています");
@@ -2797,30 +3233,98 @@ function cleanRawTable(headersIn, rowsIn){
   if (headers.length >= 2){
     var dropCols = [];
     headers.forEach(function(h, c){
-      if (rows.length && rows.every(function(r){ return isMissingCell(r[c]); })) dropCols.push(c);
+      if (!rows.length || !rows.every(function(r){ return isMissingCell(r[c]); })) return;
+      /* 全欠測でも、他の列から一意に求まる項目（在院日数・BMI・合計点など）は
+         後段の補完で埋まるため落とさない */
+      var derivable = /(在院日数|入院日数|入院期間|発症後日数|受傷後日数)/.test(h) ||
+        (/bmi/i.test(h) && headers.some(function(x){ return /身長/.test(x); }) &&
+         headers.some(function(x){ return /体重/.test(x); })) ||
+        (/(合計|総得点|総計)/.test(h) && headers.some(function(x, i){ return i !== c && !isMissingCell((rows[0] || [])[i]); })) ||
+        (/^(年齢|age)/i.test(h) && headers.some(function(x){ return /生年月/.test(x); }));
+      if (!derivable) dropCols.push(c);
     });
-    /* 年齢（歳）と年齢のように、見出しの単位だけ違い値がほぼ同一の列 */
-    var baseName = function(h){ return h.replace(/\([^)]*\)$/, "").trim(); };
+    /* 年齢（歳）と年齢、初回右握力と入院時右握力のように、同じ項目が
+       別の見出しで重複している列は、欠測を互いに補ってから1列に統合する。
+       両方に値がある行で値が食い違う場合は別項目として残す。 */
+    var baseName = function(h){
+      return h.replace(/\([^)]*\)$/, "").trim()
+        .replace(/^初回/, "入院時").replace(/^(終回|最終)/, "退院時");
+    };
+    var mergedColNotes = [];
     for (var a = 0; a < headers.length; a++){
       if (dropCols.indexOf(a) >= 0) continue;
       for (var b = a + 1; b < headers.length; b++){
         if (dropCols.indexOf(b) >= 0) continue;
         if (baseName(headers[a]) !== baseName(headers[b])) continue;
-        var same = 0, tot = 0;
+        var both = 0, same = 0, fillable = 0;
         rows.forEach(function(r){
-          if (isMissingCell(r[a]) && isMissingCell(r[b])) return;
-          tot++; if (r[a] === r[b]) same++;
+          var av = r[a], bv = r[b];
+          if (isMissingCell(av) && isMissingCell(bv)) return;
+          if (isMissingCell(av) && !isMissingCell(bv)){ fillable++; return; }
+          if (!isMissingCell(av) && isMissingCell(bv)) return;
+          both++;
+          var na = parseRawNum(av), nb = parseRawNum(bv);
+          if (av === bv || (na !== null && nb !== null && na === nb)) same++;
         });
-        if (tot && same / tot >= 0.9) dropCols.push(b);
+        if (both === 0 || same / both >= 0.9){
+          var filledC = 0;
+          rows.forEach(function(r){
+            if (isMissingCell(r[a]) && !isMissingCell(r[b])){ r[a] = r[b]; filledC++; }
+          });
+          if (filledC){ countFix(filledC); mergedColNotes.push("「" + headers[b] + "」の値で「" + headers[a] + "」の欠測 " + filledC + "件を補い、重複列を統合しました"); }
+          dropCols.push(b);
+        }
       }
     }
+    mergedColNotes.forEach(function(n){ note(n); });
     if (dropCols.length && dropCols.length < headers.length){
-      note("全項目が欠測の列・値が重複する列（" + dropCols.map(function(c){ return "「" + headers[c] + "」"; }).join("、") + "）を除きました");
+      var dropNames = dropCols.filter(function(c){
+        return !mergedColNotes.some(function(n){ return n.indexOf("「" + headers[c] + "」") >= 0; });
+      });
+      if (dropNames.length)
+        note("全項目が欠測の列・値が重複する列（" + dropNames.map(function(c){ return "「" + headers[c] + "」"; }).join("、") + "）を除きました");
       headers = headers.filter(function(_, i){ return dropCols.indexOf(i) < 0; });
       rows = rows.map(function(r){ return r.filter(function(_, i){ return dropCols.indexOf(i) < 0; }); });
       idCol = headers.map(function(h, i){ return i; }).filter(function(i){ return isIdHeader(headers[i]); })[0];
     }
   }
+  /* 「血圧」列に120/80の形で入っている値は、そのままでは数値として使えず
+     全件欠測になってしまうため、収縮期血圧と拡張期血圧の2列に分ける。 */
+  if (!agg){
+    for (var bpC = headers.length - 1; bpC >= 0; bpC--){
+      var bpH = headers[bpC];
+      if (!/血圧/.test(bpH) || /(収縮期|拡張期|最高|最低)/.test(bpH)) continue;
+      var bpNon = 0, bpOk = 0;
+      rows.forEach(function(r){
+        if (isMissingCell(r[bpC])) return;
+        bpNon++;
+        if (/^\d{2,3}\s*\/\s*\d{2,3}$/.test(r[bpC])) bpOk++;
+      });
+      if (!bpNon || bpOk / bpNon < 0.7) continue;
+      var bpPrefix = bpH.replace(/血圧.*$/, "");
+      var bpBad = 0;
+      rows.forEach(function(r){
+        var m = /^(\d{2,3})\s*\/\s*(\d{2,3})$/.exec(r[bpC] || "");
+        if (m){ r.splice(bpC, 1, m[1], m[2]); }
+        else { if (!isMissingCell(r[bpC])) bpBad++; r.splice(bpC, 1, "", ""); }
+      });
+      headers.splice(bpC, 1, bpPrefix + "収縮期血圧", bpPrefix + "拡張期血圧");
+      countFix(bpOk);
+      note("「" + bpH + "」の120/80のような表記 " + bpOk + "件を、収縮期血圧と拡張期血圧の2列に分けました" +
+        (bpBad ? "（読み取れなかった " + bpBad + "件は欠測として扱いました）" : ""));
+      idCol = headers.map(function(h, i){ return i; }).filter(function(i){ return isIdHeader(headers[i]); })[0];
+    }
+  }
+  /* 項目名のクリーニングで同名になった列・値の違う同名列は、区別できる
+     よう番号を付ける（同じ名前のままでは結果表・抄録で取り違える） */
+  var seenHeadC = {}, dupHeadNames = [];
+  headers = headers.map(function(h){
+    if (seenHeadC[h]){ seenHeadC[h]++; dupHeadNames.push(h); return h + "（" + seenHeadC[h] + "）"; }
+    seenHeadC[h] = 1; return h;
+  });
+  if (dupHeadNames.length)
+    note("同じ項目名の列が複数あったため、区別できるよう番号を付けました（" +
+      dupHeadNames.slice(0, 4).map(function(h){ return "「" + h + "」"; }).join("、") + "）");
   /* --- 列ごとの型判定と値の統一 --- */
   var types = columnTypes(headers, rows, "raw");
   /* 数値が大半だが単位付き・打ち切り表記で型判定を外れた列も数値として整える */
@@ -2828,8 +3332,8 @@ function cleanRawTable(headersIn, rowsIn){
     if (types[c] === "num" || isIdHeader(h) || isDateHeader(h) || isCodeCatHeader(h) || agg) return;
     var nums = 0, non = 0, nonVals = {};
     rows.forEach(function(r){
-      if (isMissingCell(r[c])) return;
-      if (parseRawNum(r[c]) !== null) nums++; else { non++; nonVals[r[c]] = 1; }
+      if (isMissingCell(r[c]) || isNonMeasureCell(r[c])) return;
+      if (isNumericLikeCell(r[c])) nums++; else { non++; nonVals[r[c]] = 1; }
     });
     var nonAllCensored = Object.keys(nonVals).every(function(v){
       return /^[<>≦≧≤≥]/.test(v) || /(以上|以下|未満|超)$/.test(v) || /^\d+\.?\d*\s*[-~]\s*\d/.test(v);
@@ -2851,6 +3355,27 @@ function cleanRawTable(headersIn, rowsIn){
     if (/fim/i.test(h) && /運動/.test(h)) return [13, 91, "FIM運動項目"];
     if (/fim/i.test(h) && /認知/.test(h)) return [5, 35, "FIM認知項目"];
     if (/fim/i.test(h) && /項目\s*\d+/.test(h)) return [1, 7, "FIM項目"];
+    if (/fim/i.test(h) && /(食事|整容|清拭|更衣|トイレ|排尿|排便|移乗|移動|階段|理解|表出|社会的交流|問題解決|記憶)/.test(h) &&
+        !/(合計|総得点|運動|認知)/.test(h)) return [1, 7, "FIM項目"];
+    if (/(barthel|バーセル)/i.test(h) && !/(合計|総得点|index|指標)/i.test(h)){
+      if (/(移乗|歩行)/.test(h)) return [0, 15, "Barthel Index項目"];
+      if (/(整容|入浴)/.test(h)) return [0, 5, "Barthel Index項目"];
+      if (/(食事|トイレ|階段|更衣|排便|排尿)/.test(h)) return [0, 10, "Barthel Index項目"];
+    }
+    if (/(^|[^a-z])fac([^a-z]|$)|functional ambulation/i.test(h)) return [0, 5, "FAC"];
+    if (/(^|[^a-z])mas([^a-z]|$)|modified ashworth|筋緊張|痙縮/i.test(h)) return [0, 4, "MAS"];
+    if (/(^|[^a-z])(gmt|mmt)([^a-z]|$)|徒手筋力/i.test(h)) return [0, 5, "GMT/MMT"];
+    if (/(身長|height)/i.test(h)) return [80, 220, "身長"];
+    if (/(体重|weight)/i.test(h) && !/(変化|増減|減少|増加)/.test(h)) return [10, 300, "体重"];
+    if (/周径/.test(h)) return [10, 90, "周径"];
+    if (/握力/.test(h)) return [0, 90, "握力"];
+    if (/体温/.test(h)) return [30, 45, "体温"];
+    if (/(脈拍|心拍数)/.test(h)) return [30, 220, "脈拍"];
+    if (/収縮期血圧|最高血圧/.test(h)) return [60, 260, "収縮期血圧"];
+    if (/拡張期血圧|最低血圧/.test(h)) return [30, 160, "拡張期血圧"];
+    if (/活動係数/.test(h)) return [1, 2.5, "活動係数"];
+    if (/gnri/i.test(h)) return [50, 150, "GNRI"];
+    if (/conut/i.test(h)) return [0, 12, "CONUT"];
     if (/arat/i.test(h) && /(grasp|つかみ|把持)/i.test(h)) return [0, 18, "ARAT Grasp"];
     if (/arat/i.test(h) && /(grip|にぎり|握り)/i.test(h)) return [0, 12, "ARAT Grip"];
     if (/arat/i.test(h) && /(pinch|つまみ)/i.test(h)) return [0, 18, "ARAT Pinch"];
@@ -2892,11 +3417,11 @@ function cleanRawTable(headersIn, rowsIn){
        臨床的に異常でもあり得る値を、基準範囲外という理由で消さない。 */
     if (/(^|[^a-z])crp([^a-z]|$)|c反応性/i.test(h)) return [0, 100, "CRP", "lab"];
     if (/(^|[^a-z])wbc([^a-z]|$)|白血球/i.test(h)) return [0, 200, "WBC", "lab"];
-    if (/(^|[^a-z])hb([^a-z]|$)|ヘモグロビン|血色素/i.test(h) && !/hba1c/i.test(h)) return [0, 25, "Hb", "lab"];
-    if (/(^|[^a-z])ht([^a-z]|$)|ヘマトクリット/i.test(h)) return [0, 80, "Ht", "lab"];
-    if (/アルブミン|albumin|(^|[^a-z])alb([^a-z]|$)/i.test(h)) return [0, 8, "アルブミン", "lab"];
-    if (/総蛋白|total protein|(^|[^a-z])tp([^a-z]|$)/i.test(h)) return [0, 15, "総蛋白", "lab"];
-    if (/クレアチニン|creatinine|(^|[^a-z])cr([^a-z]|$)/i.test(h) && !/crp|egfr/i.test(h)) return [0, 30, "クレアチニン", "lab"];
+    if (/(^|[^a-z])hb([^a-z]|$)|ヘモグロビン|血色素/i.test(h) && !/hba1c/i.test(h)) return [3, 25, "Hb", "lab"];
+    if (/(^|[^a-z])ht([^a-z]|$)|ヘマトクリット/i.test(h)) return [10, 80, "Ht", "lab"];
+    if (/アルブミン|albumin|(^|[^a-z])alb([^a-z]|$)/i.test(h)) return [1, 8, "アルブミン", "lab"];
+    if (/総蛋白|total protein|(^|[^a-z])tp([^a-z]|$)/i.test(h)) return [3, 15, "総蛋白", "lab"];
+    if (/クレアチニン|creatinine|(^|[^a-z])cr([^a-z]|$)/i.test(h) && !/crp|egfr/i.test(h)) return [0.1, 30, "クレアチニン", "lab"];
     if (/(^|[^a-z])bun([^a-z]|$)|尿素窒素/i.test(h)) return [0, 300, "BUN", "lab"];
     if (/egfr/i.test(h)) return [0, 200, "eGFR", "lab"];
     if (/hba1c|ヘモグロビンa1c/i.test(h)) return [0, 25, "HbA1c", "lab"];
@@ -2907,54 +3432,180 @@ function cleanRawTable(headersIn, rowsIn){
     if (/(^|[^a-z])k([^a-z]|$)|カリウム/i.test(h)) return [1, 10, "K", "lab"];
     return null;
   }
+  /* 取り違えの入れ替え：範囲外として消える前に直す。
+     身長55・体重165、収縮期85・拡張期140のように、互いの範囲に
+     収まる場合は入力欄の取り違えとして入れ替える。 */
+  if (!agg){
+    var findCol = function(re){
+      return headers.map(function(hh, ii){ return ii; })
+        .filter(function(ii){ return re.test(headers[ii]); })[0];
+    };
+    var swapPairs = [
+      { a: findCol(/(身長|height)/i), b: findCol(/(体重|weight)/i),
+        aOk: function(v){ return v >= 80 && v <= 220; },
+        bOk: function(v){ return v >= 10 && v <= 150; },
+        label: "身長と体重" },
+      { a: findCol(/収縮期血圧|最高血圧/), b: findCol(/拡張期血圧|最低血圧/),
+        aOk: function(v){ return v >= 80 && v <= 260; },
+        bOk: function(v){ return v >= 30 && v <= 160; },
+        label: "収縮期血圧と拡張期血圧" }
+    ];
+    swapPairs.forEach(function(pr){
+      if (pr.a == null || pr.b == null || pr.a === pr.b) return;
+      var swapN = 0;
+      rows.forEach(function(r){
+        var va = parseRawNum(r[pr.a]), vb = parseRawNum(r[pr.b]);
+        if (va === null || vb === null) return;
+        var badNow = !pr.aOk(va) || !pr.bOk(vb) ||
+          (/血圧/.test(pr.label) && va < vb);
+        if (badNow && pr.aOk(vb) && pr.bOk(va) && va !== vb){
+          var tmpS = r[pr.a]; r[pr.a] = r[pr.b]; r[pr.b] = tmpS; swapN++;
+        }
+      });
+      if (swapN){
+        countFix(swapN * 2);
+        note(pr.label + "を取り違えたらしい行 " + swapN + "件を入れ替えました");
+      }
+    });
+  }
   headers.forEach(function(h, c){
     if (isIdHeader(h)) return;
     if (isDateHeader(h)){
-      var wareki = 0;
+      var dateFixN = 0, dateBadN = 0;
       rows.forEach(function(r){
-        var m = /^(令和|平成|昭和|大正|明治)(\d+)年(\d{1,2})月(?:(\d{1,2})日)?$/.exec(r[c]);
-        if (m){
-          var base = { "令和": 2018, "平成": 1988, "昭和": 1925, "大正": 1911, "明治": 1867 }[m[1]];
-          r[c] = (base + parseInt(m[2], 10)) + "/" + parseInt(m[3], 10) + (m[4] ? "/" + parseInt(m[4], 10) : "");
-          wareki++;
-        } else {
-          r[c] = r[c].replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/, "$1/$2/$3")
-                     .replace(/^(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?$/, function(_, y, mo, d){
-                       return y + "/" + parseInt(mo, 10) + (d ? "/" + parseInt(d, 10) : ""); });
-          if (isMissingCell(r[c])) r[c] = "";
-        }
+        if (isMissingCell(r[c])){ r[c] = ""; return; }
+        var f = fmtDateCell(parseDateCell(r[c]));
+        if (f && f.text){
+          if (f.fixed) dateFixN++;
+          r[c] = f.text;
+        } else { dateBadN++; r[c] = ""; }
       });
-      if (wareki) note("「" + h + "」の和暦 " + wareki + "件を西暦に直しました");
+      if (dateFixN){ countFix(dateFixN); note("「" + h + "」の日付表記（和暦・20240403・月と日の取り違えなど）" + dateFixN + "件を西暦の日付に直しました"); }
+      if (dateBadN) warn("「" + h + "」の日付として読めないセル " + dateBadN + "件を欠測として扱いました。元の表を確認してください");
       return;
     }
     if (types[c] === "num" && !agg){
       var converted = 0, toMissing = [], censored = 0, pctCells = 0;
+      var gradeN = 0, fracN = 0, timeN = 0, unitConvN = 0, lodN = 0, rangeN = 0;
       var vals = [];
+      /* 見出しの単位とセルの単位が違う場合の換算（身長(cm)の列に1.65m、
+         周径(cm)の列に305mm、訓練時間(分)の列に3600秒など）。
+         単位が明記されている場合だけ換算し、推測では換算しない。 */
+      var headUnitM = /\(([^()]+)\)$/.exec(h);
+      var headUnit = headUnitM ? headUnitM[1].trim() : "";
+      var unitFactors = {
+        "mm>cm": 0.1, "cm>mm": 10, "m>cm": 100, "cm>m": 0.01, "km>m": 1000, "m>km": 0.001,
+        "g>kg": 0.001, "kg>g": 1000, "mg>g": 0.001, "g>mg": 1000,
+        "秒>分": 1/60, "分>秒": 60, "分>時間": 1/60, "時間>分": 60, "秒>時間": 1/3600,
+        "m/分>m/秒": 1/60, "cm/秒>m/秒": 0.01, "km/h>m/秒": 1/3.6,
+        "mg/L>mg/dL": 0.1, "g/L>g/dL": 0.1, "週間>日": 7, "週>日": 7, "日>週間": 1/7,
+        "年>か月": 12, "か月>年": 1/12, "ヶ月>年": 1/12
+      };
+      var isLabHeader = /(^|[^a-z])(crp|wbc|hb|ht|alb|tp|cr|bun|egfr|hba1c|bnp|plt|na|k)([^a-z]|$)|アルブミン|総蛋白|クレアチニン|尿素窒素|血糖|血小板|白血球|ヘモグロビン|血色素|ヘマトクリット|ナトリウム|カリウム|検査値/i.test(h) && !/hba1c.*(変化|差)/i.test(h);
       rows.forEach(function(r){
         var cell = r[c];
-        if (isMissingCell(cell)){ if (cell !== "") converted++; r[c] = ""; return; }
+        if (isMissingCell(cell) || isNonMeasureCell(cell)){
+          if (cell !== "") converted++;
+          r[c] = ""; return;
+        }
         if (/[%％]$/.test(cell)) pctCells++;
-        var v = parseRawNum(cell);
-        /* Brunnstrom stageの「1A/1B」やローマ数字表記は、数値列として
-           読まれた列でも欠測にせず段階の数値として保持する
-           （固定定義：1A=1、1B=1.5。解析時の注意にも残る） */
+        var v = null, kind = "";
+        var cellT = cell.trim();
+        /* 段階表記は parseRawNum より先に読む（4- を -4 と誤読しないため）。
+           GMT/MMTの4+は4.5、4-は3.5、MASの1+は1.5として数値化する。 */
+        var gradeM = /^([0-5])([+-])$/.exec(cellT);
+        if (gradeM && /(^|[^a-z])(gmt|mmt)([^a-z]|$)|徒手筋力|筋力/i.test(h)){
+          v = parseFloat(gradeM[1]) + (gradeM[2] === "+" ? 0.5 : -0.5);
+          v = Math.max(0, Math.min(5, v)); kind = "grade";
+        } else if (gradeM && /(^|[^a-z])mas([^a-z]|$)|modified ashworth|筋緊張|痙縮/i.test(h)){
+          v = parseFloat(gradeM[1]) + (gradeM[2] === "+" ? 0.5 : -0.5);
+          v = Math.max(0, Math.min(4, v)); kind = "grade";
+        }
+        /* Brunnstrom stageの「1A/1B」やローマ数字表記（固定定義：1A=1、1B=1.5） */
         if (v === null && /brunnstrom|ブルンストローム|(^|[^a-z])brs([^a-z]|$)/i.test(h)){
-          var st = cell.trim().toUpperCase();
+          var st = cellT.toUpperCase();
           var stm = st.match(/^([1-6])([AB])$/);
           var romanMap = { I:1, II:2, III:3, IV:4, V:5, VI:6 };
           if (stm) v = (stm[1]==="1" && stm[2]==="B") ? CLINICAL_DEFS.brs1B : parseFloat(stm[1]) + (stm[2] === "B" ? 0.5 : 0);
           else if (romanMap[st] != null) v = romanMap[st];
-          if (v !== null) note("「" + h + "」の段階表記（1A/1B・ローマ数字）を数値に直しました（1A=1、1B=1.5）");
+          if (v !== null) kind = "grade";
+        }
+        /* 得点の分数（MMSE 24/30・BBS 45/56・疼痛 3/10）と、
+           収縮期／拡張期の列に入った血圧表記（120/80） */
+        if (v === null){
+          var fracCell = /^(\d+\.?\d*)\s*\/\s*(\d+\.?\d*)$/.exec(cellT);
+          if (fracCell){
+            var numF = parseFloat(fracCell[1]), denF = parseFloat(fracCell[2]);
+            if (/収縮期|最高血圧/.test(h) && numF >= 60 && numF <= 260 && denF >= 30 && denF <= 160){ v = numF; kind = "frac"; }
+            else if (/拡張期|最低血圧/.test(h) && numF >= 60 && numF <= 260 && denF >= 30 && denF <= 160){ v = denF; kind = "frac"; }
+            else if (!/血圧|日付|年月/.test(h) && numF <= denF &&
+                ([5,7,10,12,15,20,30,35,56,57,66,91,100,126].indexOf(denF) >= 0 ||
+                 /(点|スコア|合計|総得点|mmse|hds|moca|bbs|berg|arat|scim|fim|barthel|バーセル|疼痛|nrs|vas|copm|mal|stef)/i.test(h))){
+              v = numF; kind = "frac";
+            }
+          }
+        }
+        /* 所要時間の時刻式（1:30）・分秒併記（1分30秒）・期間の年月併記（1年6か月） */
+        if (v === null && /(時間|秒|分|tug|timed up|所要|期間|経過|日数|月数|年数)/i.test(h)){
+          var tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(cellT);
+          var dm = /^(\d+)分(\d+)秒$/.exec(cellT) || /^(\d+)時間(\d+)分$/.exec(cellT);
+          var ym = /^(\d+)年(\d+)(?:か月|ヶ月|カ月|ヵ月)$/.exec(cellT);
+          if (tm){
+            var secT = (+tm[1]) * 60 + (+tm[2]) + (tm[3] ? (+tm[3]) / 60 : 0);
+            v = headUnit === "分" ? secT / 60 : secT; kind = "time";
+          } else if (dm && /分/.test(cellT) && /秒/.test(cellT)){
+            var secD = (+dm[1]) * 60 + (+dm[2]);
+            v = headUnit === "分" ? secD / 60 : secD; kind = "time";
+          } else if (dm){
+            var minD = (+dm[1]) * 60 + (+dm[2]);
+            v = headUnit === "時間" ? minD / 60 : minD; kind = "time";
+          } else if (ym && /(月|か月)/.test(headUnit + h) && !/日数/.test(h)){
+            v = (+ym[1]) * 12 + (+ym[2]); kind = "time";
+          } else if (ym && /年/.test(headUnit)){
+            v = (+ym[1]) + (+ym[2]) / 12; kind = "time";
+          }
+        }
+        /* 検査値の検出限界未満（CRP <0.1など）は、限界値の半分として扱う
+           （検査値で広く用いられる扱いであり、方法にも明記する）。
+           それ以外の打ち切り・範囲表記は値を推測せず欠測にする。 */
+        if (v === null && isLabHeader){
+          var lodM = /^[<≦≤]\s*(\d+\.?\d*)$/.exec(cellT) ||
+                     /^(\d+\.?\d*)\s*未満$/.exec(cellT);
+          if (lodM){ v = parseFloat(lodM[1]) / 2; kind = "lod"; }
+        }
+        if (v === null){
+          v = parseRawNum(cell);
+          if (v !== null && headUnit){
+            var unitM = /^-?\d[\d,]*\.?\d*\s*([^\s(]+)(?:\(.+\))?$/.exec(cellT);
+            var cellUnit = unitM ? unitM[1] : "";
+            var factor = unitFactors[cellUnit + ">" + headUnit];
+            if (cellUnit && cellUnit !== headUnit && factor){
+              v = parseFloat((v * factor).toFixed(4)); kind = "unit";
+            }
+          }
         }
         if (v === null){
           if (/^[<>≦≧≤≥]/.test(cell) || /(以上|以下|未満|超)$/.test(cell)) censored++;
+          else if (/^-?\d+\.?\d*\s*[-~]\s*-?\d/.test(cell)) rangeN++;
           else if (toMissing.indexOf(cell) < 0 && toMissing.length < 3) toMissing.push(cell);
           r[c] = ""; converted++;
           return;
         }
+        if (kind === "grade") gradeN++;
+        else if (kind === "frac") fracN++;
+        else if (kind === "time") timeN++;
+        else if (kind === "unit") unitConvN++;
+        else if (kind === "lod") lodN++;
+        if (kind) countFix(1);
         if (String(v) !== cell) converted++;
         r[c] = String(v); vals.push(v);
       });
+      if (gradeN) note("「" + h + "」の段階表記（4+・4-・1+など）" + gradeN + "件を数値に直しました（＋は0.5上、－は0.5下として数値化。例：4+は4.5、1+は1.5）");
+      if (fracN) note("「" + h + "」の分数表記（24/30など）" + fracN + "件から得点の部分を読み取りました");
+      if (timeN) note("「" + h + "」の時間表記（1:30・1分30秒など）" + timeN + "件を数値に直しました");
+      if (unitConvN) note("「" + h + "」で見出しの単位と違う単位で書かれた値 " + unitConvN + "件を見出しの単位に換算しました");
+      if (lodN) note("「" + h + "」の検出限界未満（<0.1など）" + lodN + "件は、検出限界値の半分として扱いました");
+      if (rangeN) warn("「" + h + "」の範囲表記（10-20など）" + rangeN + "件は、値を推測せず欠測として扱いました。元の表で実測値を確認してください");
       /* 欠測コード（999・-999など）：分布から大きく外れた9並びの値だけ欠測にする */
       if (vals.length >= 4){
         var q1 = quantileOf(vals, 0.25), q3 = quantileOf(vals, 0.75), iqr = q3 - q1;
@@ -3042,23 +3693,127 @@ function cleanRawTable(headersIn, rowsIn){
           vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); }).filter(function(v){ return v !== null; });
         });
       })();
-      /* 既知の尺度の範囲外（入力ミス・欠測コード） */
+      /* 既知の尺度・測定値の範囲外は、まず入力ミスとして直せるか試す。
+         列全体が別の単位（身長がm、周径がmm、Hbがg/Lなど）なら列ごと換算し、
+         個別の値なら桁・小数点・符号のミスとして、範囲内に収まる直し方が
+         一つだけの場合に限って修正する。直し方が複数考えられる値や
+         直せない値は、推測せず欠測にして元の表の確認を促す。 */
       var range = scaleRange(h);
       if (range && vals.length){
-        var outVals = vals.filter(function(v){ return v < range[0] || v > range[1]; });
+        var inRange = function(v){ return v >= range[0] && v <= range[1]; };
+        var outVals = vals.filter(function(v){ return !inRange(v); });
         if (outVals.length && outVals.length / vals.length > 0.35){
-          warn("「" + h + "」は" + range[2] + "として想定する範囲（" + range[0] + "〜" + range[1] + "）を外れる値が " + outVals.length + "/" + vals.length + "件と多いため、単位や尺度の定義が想定と違う可能性があります。値を消さずに残しました。元の表の単位・定義を確認してください");
-        } else if (outVals.length){
-          var outN = 0, outEx = [];
+          var scaleFactors = [0.001, 0.01, 0.1, 10, 100, 1000];
+          var bestFactor = null;
+          scaleFactors.forEach(function(fct){
+            var okN = vals.filter(function(v){ return inRange(v * fct); }).length;
+            if (okN / vals.length >= 0.95 && !bestFactor) bestFactor = fct;
+          });
+          if (bestFactor){
+            var scaledN = 0;
+            rows.forEach(function(r){
+              if (r[c] === "") return;
+              r[c] = String(parseFloat((parseFloat(r[c]) * bestFactor).toFixed(4)));
+              scaledN++;
+            });
+            countFix(scaledN);
+            var unitRename = { "身長": ["(m)", "(cm)"], "体重": ["(g)", "(kg)"],
+                               "周径": ["(mm)", "(cm)"], "握力": ["(g)", "(kg)"] }[range[2]];
+            if (unitRename && headers[c].indexOf(unitRename[0]) >= 0)
+              headers[c] = headers[c].replace(unitRename[0], unitRename[1]);
+            note("「" + h + "」は列全体が想定と違う単位で書かれていたため、" + scaledN +
+              "件を" + range[2] + "の通常の単位に換算しました");
+            vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); })
+              .filter(function(v){ return v !== null; });
+            outVals = vals.filter(function(v){ return !inRange(v); });
+          } else {
+            warn("「" + h + "」は" + range[2] + "として想定する範囲（" + range[0] + "〜" + range[1] + "）を外れる値が " + outVals.length + "/" + vals.length + "件と多いため、単位や尺度の定義が想定と違う可能性があります。値を消さずに残しました。元の表の単位・定義を確認してください");
+            outVals = [];
+          }
+        }
+        if (outVals.length){
+          /* 検査値で知られた別単位の換算（Hb g/L→g/dL、クレアチニン μmol/L→mg/dLなど） */
+          var labConvert = function(v){
+            if (/(^|[^a-z])hb([^a-z]|$)|ヘモグロビン|血色素/i.test(h) && !/hba1c/i.test(h) && v >= 40 && v <= 250) return v / 10;
+            if (/アルブミン|albumin|(^|[^a-z])alb([^a-z]|$)/i.test(h) && v >= 15 && v <= 80) return v / 10;
+            if (/総蛋白|total protein|(^|[^a-z])tp([^a-z]|$)/i.test(h) && v >= 30 && v <= 120) return v / 10;
+            if (/(^|[^a-z])crp([^a-z]|$)|c反応性/i.test(h) && v > 100 && v <= 500) return v / 10;
+            if (/クレアチニン|creatinine|(^|[^a-z])cr([^a-z]|$)/i.test(h) && !/crp|egfr/i.test(h) && v >= 30 && v <= 2000) return v / 88.4;
+            if (/(^|[^a-z])wbc([^a-z]|$)|白血球/i.test(h) && v > 1000 && v <= 200000) return v / 1000;
+            if (/血小板|platelet|(^|[^a-z])plt([^a-z]|$)/i.test(h) && v > 10000 && v <= 1000000) return v / 10000;
+            if (/hba1c/i.test(h) && v >= 20 && v <= 150) return v * 0.09148 + 2.152;
+            return null;
+          };
+          var inVals = vals.filter(inRange);
+          var intRatio = inVals.length
+            ? inVals.filter(function(v){ return Math.abs(v - Math.round(v)) < 1e-9; }).length / inVals.length : 0;
+          var halfOk = /(^|[^a-z])(mas|gmt|mmt|brs)([^a-z]|$)|筋緊張|痙縮|徒手筋力|brunnstrom|ブルンストローム/i.test(h);
+          var refYear = null;
+          if (/^(年齢|age)/i.test(h)){
+            var admCol = headers.map(function(hh, ii){ return ii; })
+              .filter(function(ii){ return /(入院日|測定日|評価日|開始日)/.test(headers[ii]); })[0];
+            if (admCol != null){
+              var years = rows.map(function(r){
+                var f = fmtDateCell(parseDateCell(r[admCol])); return f ? f.y : null;
+              }).filter(function(y){ return y; }).sort(function(x, y){ return x - y; });
+              if (years.length) refYear = years[Math.floor(years.length / 2)];
+            }
+            if (!refYear) refYear = new Date().getFullYear();
+          }
+          var fixN = 0, fixEx = [], outN = 0, outEx = [];
           rows.forEach(function(r){
             if (r[c] === "") return;
             var v = parseFloat(r[c]);
-            if (v < range[0] || v > range[1]){
+            if (inRange(v)) return;
+            var cands = [];
+            var addCand = function(x){
+              if (x == null || !isFinite(x) || !inRange(x)) return;
+              x = parseFloat(x.toFixed(4));
+              if (intRatio >= 0.9 && !halfOk && Math.abs(x - Math.round(x)) > 1e-9) return;
+              if (cands.indexOf(x) < 0) cands.push(x);
+            };
+            var labV = labConvert(v);
+            if (labV !== null) addCand(labV);
+            else {
+              if (refYear && v >= 1900 && v <= refYear) addCand(refYear - v);
+              [0.1, 0.01, 0.001, 10, 100].forEach(function(fct){ addCand(v * fct); });
+              addCand(-v);
+              var vs = String(Math.round(v));
+              if (/^(\d)\1+$/.test(vs) && v === Math.round(v)) addCand(parseFloat(vs.charAt(0)));
+            }
+            if (cands.length > 1 && inVals.length >= 3){
+              /* 300→30と300→3のように直し方が複数ある場合は、列の中央値に
+                 近く、桁のずれが小さい方を選ぶ（0の付け過ぎ・小数点の
+                 付け忘れが最も多い入力ミスのため） */
+              var medC = quantileOf(inVals, 0.5);
+              if (medC > 0){
+                var scored = cands.map(function(x){
+                  return { x: x, score: Math.abs(Math.log(x / medC)) +
+                    0.5 * Math.abs(Math.log10(Math.abs(v / x))) };
+                }).sort(function(p2, q2){ return p2.score - q2.score; });
+                if (scored.length === 1 || scored[1].score - scored[0].score >= 0.7)
+                  cands = [scored[0].x];
+              }
+            }
+            if (cands.length === 1){
+              if (fixEx.length < 3) fixEx.push(r[c] + "→" + cands[0]);
+              r[c] = String(cands[0]); fixN++;
+            } else {
               if (outEx.length < 3) outEx.push(r[c]);
               r[c] = ""; outN++;
             }
           });
-          if (outN) warn("「" + h + "」に" + range[2] + "の範囲（" + range[0] + "〜" + range[1] + "）を外れる値が " + outN + "件（例：" + outEx.join("、") + "）あったため、欠測として扱いました。元の表を確認してください");
+          if (fixN){
+            countFix(fixN);
+            note("「" + h + "」の" + range[2] + "の範囲（" + range[0] + "〜" + range[1] +
+              "）を外れる値 " + fixN + "件を、桁・小数点・単位などの入力ミスとして修正しました（例：" +
+              fixEx.join("、") + "）");
+          }
+          if (outN) warn("「" + h + "」に" + range[2] + "の範囲（" + range[0] + "〜" + range[1] +
+            "）を外れ、入力ミスとして一意に修正できない値が " + outN + "件（例：" + outEx.join("、") +
+            "）あったため、欠測として扱いました。元の表を確認してください");
+          vals = rows.map(function(r){ return r[c] === "" ? null : parseFloat(r[c]); })
+            .filter(function(v){ return v !== null; });
         }
       }
       if (converted) note("「" + h + "」の表記ゆれ（全角・単位付き・欠測表記など）" + converted + "件をそろえました");
@@ -3079,11 +3834,46 @@ function cleanRawTable(headersIn, rowsIn){
     var map = {};
     var isSex = /(性別|sex|gender)/i.test(h);
     var isTime = /(時点|時期)/.test(h);
-    levels.forEach(function(lv){
-      var t = lv;
+    /* 水準名のクリーニング：空の括弧・記号の前置きを整え、全水準にコードが
+       付いている場合（1：自宅／2：施設、自宅（1）／施設（2）、1（男）／2（女））
+       はコードを除いて水準名だけにする（一部だけに付く数字は意味がある
+       可能性があるため除かない） */
+    var cleanedLevels = levels.map(function(l){ return cleanHeaderName(l) || l; });
+    var codePrefixAll = levels.length >= 2 && cleanedLevels.every(function(l){
+      return /^\d+\s*[:：.]\s*\S/.test(l); });
+    var codeSuffixAll = levels.length >= 2 && cleanedLevels.every(function(l){
+      return /\S\(\d+\)$/.test(l); });
+    var codeParenAll = levels.length >= 2 && cleanedLevels.every(function(l){
+      return /^\d+\([^()]+\)$/.test(l); });
+    levels.forEach(function(lv, li){
+      var t = cleanedLevels[li];
+      if (codePrefixAll) t = t.replace(/^\d+\s*[:：.]\s*/, "");
+      if (codeSuffixAll) t = t.replace(/\(\d+\)$/, "");
+      if (codeParenAll) t = t.replace(/^\d+\(([^()]+)\)$/, "$1");
+      /* よくある誤字・表記ゆれは辞書で直す（脳硬塞・介入郡・女姓など）。
+         意味が変わる言い換えはせず、同じ語の誤記だけを対象にする。 */
+      t = t.replace(/脳硬塞/g, "脳梗塞").replace(/脳梗そく/g, "脳梗塞")
+           .replace(/脳出欠/g, "脳出血").replace(/クモ膜下/g, "くも膜下")
+           .replace(/大腿骨頚部/g, "大腿骨頸部").replace(/脊柱管狭さく/g, "脊柱管狭窄")
+           .replace(/圧迫骨析/g, "圧迫骨折").replace(/骨析/g, "骨折")
+           .replace(/介入郡/g, "介入群").replace(/対照郡/g, "対照群")
+           .replace(/治療郡/g, "治療群").replace(/介入グルーブ/g, "介入群")
+           .replace(/男姓/g, "男性").replace(/女姓/g, "女性")
+           .replace(/廃用性症候群/g, "廃用症候群");
       if (isSex){
+        var sexCode = /^(?:\d+\s*[:：]\s*)?(男性|女性|男|女)(?:\s*\(\d+\))?$/.exec(t);
+        if (sexCode) t = sexCode[1];
         if (/^(男性|男|male|m|♂)$/i.test(t)) t = "男";
         else if (/^(女性|女|female|f|♀)$/i.test(t)) t = "女";
+      }
+      if (/(麻痺側|患側|左右|側性)/.test(h)){
+        if (/^(右側|右麻痺|r)$/i.test(t)) t = "右";
+        else if (/^(左側|左麻痺|l)$/i.test(t)) t = "左";
+        else if (/^(両側麻痺|両方)$/.test(t)) t = "両側";
+      }
+      if (/(退院先|転帰|退院場所)/.test(h)){
+        if (/^自宅退院$/.test(t) && cleanedLevels.indexOf("自宅") >= 0) t = "自宅";
+        else if (/^施設入所$/.test(t) && cleanedLevels.indexOf("施設") >= 0) t = "施設";
       }
       if (isTime){
         if (/^前$/.test(t) && levels.indexOf("介入前") >= 0) t = "介入前";
@@ -3093,8 +3883,8 @@ function cleanRawTable(headersIn, rowsIn){
         else if (/^post$/i.test(t)) t = "介入後";
       }
       /* 介入と介入群のように「群」の有無だけ違う水準はそろえる（治療群と介入群は別群として残す） */
-      if (!/群$/.test(t) && levels.indexOf(t + "群") >= 0) t = t + "群";
-      if (/^コントロール群?$/.test(t) && levels.indexOf("対照群") >= 0) t = "対照群";
+      if (!/群$/.test(t) && cleanedLevels.indexOf(t + "群") >= 0) t = t + "群";
+      if (/^コントロール群?$/.test(t) && cleanedLevels.indexOf("対照群") >= 0) t = "対照群";
       map[lv] = t;
     });
     /* 有無の表記ゆれ（有／あり／○ と 無／なし／×） */
@@ -3102,18 +3892,47 @@ function cleanRawTable(headersIn, rowsIn){
     var noTokens = { "無": 1, "なし": 1, "無し": 1, "いいえ": 1, "no": 1, "n": 1, "false": 1 };
     var circleTokens = { "○": 1, "◯": 1, "◎": 1, "〇": 1 };
     var crossTokens = { "×": 1, "✕": 1, "✖": 1, "x": 1 };
-    var lowerLevels = levels.map(function(l){ return l.toLowerCase(); });
+    var lowerLevels = levels.map(function(l){ return String(map[l] || l).toLowerCase(); });
     var allYesNo = levels.length >= 2 && lowerLevels.every(function(l){
       return yesTokens[l] || noTokens[l] || circleTokens[l] || crossTokens[l];
     });
     if (allYesNo){
       var hasWord = lowerLevels.some(function(l){ return yesTokens[l] || noTokens[l]; });
       levels.forEach(function(lv){
-        var l = lv.toLowerCase();
+        var l = String(map[lv] || lv).toLowerCase();
         if (yesTokens[l]) map[lv] = "有";
         else if (noTokens[l]) map[lv] = "無";
         else if (circleTokens[l]) map[lv] = hasWord ? "有" : "○";
         else if (crossTokens[l]) map[lv] = hasWord ? "無" : "×";
+      });
+    }
+    /* 有無の列の1/0コードは有/無に直す（1=有、0=無） */
+    if (/有無/.test(h) && levels.length &&
+        levels.every(function(lv){ return /^(1|0|有|無|あり|なし|有り|無し|○|◯|×|✕)$/.test(String(map[lv] || lv)); })){
+      levels.forEach(function(lv){
+        if (String(map[lv]) === "1") map[lv] = "有";
+        else if (String(map[lv]) === "0") map[lv] = "無";
+      });
+    }
+    /* 1文字違いで件数が極端に少ない水準は誤字として多い方に寄せる
+       （対義の1文字違いは levelTypoOf で除外済み） */
+    if (!agg && levels.length >= 2 && levels.length <= 30){
+      var levelCounts = colLevelsCounts(rows, c).counts;
+      var mappedCounts = {};
+      levels.forEach(function(lv){
+        mappedCounts[map[lv]] = (mappedCounts[map[lv]] || 0) + (levelCounts[lv] || 0);
+      });
+      var mappedLevels = Object.keys(mappedCounts);
+      levels.forEach(function(lv){
+        var cur = map[lv], curN = mappedCounts[cur] || 0;
+        if (curN > 3) return;
+        var target = null;
+        mappedLevels.forEach(function(other){
+          if (other === cur) return;
+          if ((mappedCounts[other] || 0) >= Math.max(3, curN * 5) &&
+              levelTypoOf(cur, other)) target = other;
+        });
+        if (target) map[lv] = target;
       });
     }
     /* 英字の大文字小文字だけ違う水準（Male／maleなど） */
@@ -3140,8 +3959,222 @@ function cleanRawTable(headersIn, rowsIn){
         exclCols.indexOf(c) < 0)
       warn("「" + h + "」は全員が「" + lvAfter[0] + "」で、比較には使えません");
   });
-  /* FIM合計と運動・認知の整合：合計が欠測で下位項目がそろう場合は合計を補い、
-     合計≠運動＋認知の行が多い場合は入力ミスの可能性を知らせる（勝手に直さない）。 */
+  /* 欠測の補完：他の列から一意に求まる値だけを補う（推測では埋めない）。
+     合計点は下位項目・下位尺度から、BMIは身長・体重から、年齢は生年月日と
+     入院日から、在院日数などは日付の差から求める。 */
+  if (!agg){
+    var colOf = function(re, excludeRe){
+      return headers.map(function(hh, ii){ return ii; }).filter(function(ii){
+        return re.test(headers[ii]) && !(excludeRe && excludeRe.test(headers[ii]));
+      })[0];
+    };
+    var numAt = function(r, ci){ return ci == null ? null : parseRawNum(r[ci]); };
+    var fillNote = function(name, n, how){
+      if (n){ countFix(n); note("「" + name + "」の欠測 " + n + "件を" + how + "で補いました"); }
+    };
+    /* 入院日と退院日の取り違え（退院日が入院日より前で、入れ替えると
+       在院期間が妥当になる場合だけ入れ替える） */
+    var admDateCol = colOf(/入院日(?!数)/), disDateCol = colOf(/退院日(?!数)/);
+    if (admDateCol != null && disDateCol != null){
+      var dateSwapN = 0;
+      rows.forEach(function(r){
+        var a = dateCellValue(r[admDateCol]), d = dateCellValue(r[disDateCol]);
+        if (a !== null && d !== null && d < a && (a - d) / 86400000 <= 730){
+          var tmpD = r[admDateCol]; r[admDateCol] = r[disDateCol]; r[disDateCol] = tmpD;
+          dateSwapN++;
+        }
+      });
+      if (dateSwapN){ countFix(dateSwapN * 2); note("入院日と退院日を取り違えたらしい行 " + dateSwapN + "件を入れ替えました"); }
+    }
+    /* FIM：項目→運動・認知・合計、合計と下位尺度から欠けた1項目 */
+    var fimItemNames = ["食事","整容","清拭","更衣(上半身)","更衣(下半身)","トイレ動作",
+      "排尿","排便","移乗(ベッド・椅子・車椅子)","移乗(トイレ)","移乗(浴槽・シャワー)",
+      "移動(歩行・車椅子)","階段","理解","表出","社会的交流","問題解決","記憶"];
+    var fimGroups = {};
+    headers.forEach(function(hh, ci){
+      if (!/fim/i.test(hh)) return;
+      var tk = (hh.match(/初回|終回|最終|入院時|退院時|開始時|終了時|介入前|介入後/) || [""])[0]
+        .replace("初回", "入院時").replace(/終回|最終/, "退院時");
+      if (!fimGroups[tk]) fimGroups[tk] = { items: {}, name: hh };
+      var g = fimGroups[tk];
+      var im = /項目\s*(\d{1,2})/.exec(hh);
+      if (im && +im[1] >= 1 && +im[1] <= 18) g.items[+im[1]] = ci;
+      else if (/(合計|総得点|総計|total)/i.test(hh)) g.total = ci;
+      else if (/運動/.test(hh)) g.motor = ci;
+      else if (/認知/.test(hh)) g.cog = ci;
+      else {
+        for (var ni = 0; ni < fimItemNames.length; ni++){
+          var baseItem = fimItemNames[ni].replace(/\(.+\)$/, "");
+          if (hh.indexOf(baseItem) >= 0 && !g.items[ni + 1]){ g.items[ni + 1] = ci; break; }
+        }
+      }
+    });
+    Object.keys(fimGroups).forEach(function(tk){
+      var g = fimGroups[tk];
+      var itemCols = Object.keys(g.items).map(function(k){ return +k; });
+      if (itemCols.length < 5 && g.total == null) return;
+      var filledT = 0, filledM = 0, filledC = 0, filledI = 0;
+      rows.forEach(function(r){
+        var sumRange = function(from, to){
+          var sum = 0;
+          for (var ii = from; ii <= to; ii++){
+            if (g.items[ii] == null) return null;
+            var v = numAt(r, g.items[ii]);
+            if (v === null) return null;
+            sum += v;
+          }
+          return sum;
+        };
+        var motorSum = sumRange(1, 13), cogSum = sumRange(14, 18);
+        if (g.motor != null && numAt(r, g.motor) === null && motorSum !== null){
+          r[g.motor] = String(motorSum); filledM++;
+        }
+        if (g.cog != null && numAt(r, g.cog) === null && cogSum !== null){
+          r[g.cog] = String(cogSum); filledC++;
+        }
+        var mv = numAt(r, g.motor), cv = numAt(r, g.cog);
+        if (g.total != null && numAt(r, g.total) === null){
+          if (mv !== null && cv !== null){ r[g.total] = String(mv + cv); filledT++; }
+          else if (motorSum !== null && cogSum !== null){
+            r[g.total] = String(motorSum + cogSum); filledT++;
+          }
+        }
+        /* 合計（または運動・認知）と他の項目がそろい、欠けた項目が1つだけなら求まる */
+        var tv = numAt(r, g.total);
+        [[1, 13, mv], [14, 18, cv]].forEach(function(part){
+          var missingItems = [];
+          var known = 0;
+          for (var ii = part[0]; ii <= part[1]; ii++){
+            if (g.items[ii] == null) continue;
+            var v = numAt(r, g.items[ii]);
+            if (v === null) missingItems.push(ii); else known += v;
+          }
+          var partTotal = part[2];
+          if (partTotal === null && tv !== null){
+            var other = part[0] === 1 ? cv : mv;
+            if (other !== null) partTotal = tv - other;
+          }
+          if (partTotal !== null && missingItems.length === 1 &&
+              itemCols.length >= (part[1] - part[0] + 1)){
+            var derived = partTotal - known;
+            if (derived >= 1 && derived <= 7 && derived === Math.round(derived)){
+              r[g.items[missingItems[0]]] = String(derived); filledI++;
+            }
+          }
+        });
+        if (g.motor != null && numAt(r, g.motor) === null && tv !== null && cv !== null){
+          r[g.motor] = String(tv - cv); filledM++;
+        }
+        if (g.cog != null && numAt(r, g.cog) === null && tv !== null && mv !== null){
+          r[g.cog] = String(tv - mv); filledC++;
+        }
+      });
+      if (g.total != null) fillNote(headers[g.total], filledT, "運動項目と認知項目の合計");
+      if (g.motor != null) fillNote(headers[g.motor], filledM, "運動項目の合計");
+      if (g.cog != null) fillNote(headers[g.cog], filledC, "認知項目の合計");
+      if (filledI){ countFix(filledI); note("FIMの欠けた項目 " + filledI + "件を、合計点と他の項目から求めて補いました"); }
+    });
+    /* 下位尺度の合計（ARAT・SCIM）と、合計から欠けた下位尺度 */
+    [["ARAT", /arat/i, [/(grasp|つかみ|把持)/i, /(grip|にぎり|握り)/i, /(pinch|つまみ)/i, /(gross|粗大)/i]],
+     ["SCIM", /scim/i, [/(セルフケア|self.?care)/i, /(呼吸|排泄|respiration|sphincter)/i, /(移動|mobility)/i]]
+    ].forEach(function(spec){
+      var totalCol = headers.map(function(hh, ii){ return ii; }).filter(function(ii){
+        return spec[1].test(headers[ii]) && /(合計|総得点|total)/i.test(headers[ii]);
+      })[0];
+      var partCols = spec[2].map(function(re){
+        return headers.map(function(hh, ii){ return ii; }).filter(function(ii){
+          return spec[1].test(headers[ii]) && re.test(headers[ii]) &&
+            !/(合計|総得点|total)/i.test(headers[ii]);
+        })[0];
+      });
+      if (totalCol == null || partCols.some(function(ci){ return ci == null; })) return;
+      var filledS = 0, filledP = 0;
+      rows.forEach(function(r){
+        var pv = partCols.map(function(ci){ return numAt(r, ci); });
+        var tv2 = numAt(r, totalCol);
+        if (tv2 === null && pv.every(function(v){ return v !== null; })){
+          r[totalCol] = String(pv.reduce(function(a2, b2){ return a2 + b2; }, 0)); filledS++;
+        } else if (tv2 !== null && pv.filter(function(v){ return v === null; }).length === 1){
+          var missIdx = pv.indexOf(null);
+          var derivedP = tv2 - pv.reduce(function(a2, b2){ return a2 + (b2 || 0); }, 0);
+          if (derivedP >= 0){ r[partCols[missIdx]] = String(derivedP); filledP++; }
+        }
+      });
+      fillNote(headers[totalCol], filledS, "下位尺度の合計");
+      if (filledP){ countFix(filledP); note(spec[0] + "の欠けた下位尺度 " + filledP + "件を、合計点と他の下位尺度から求めて補いました"); }
+    });
+    /* 身長・体重・BMIのうち欠けた1つを他の2つから求める。
+       3つそろっていてBMIが合わない場合は、桁ミスで合う場合だけ直す。 */
+    var heightCol = colOf(/(身長|height)/i), weightCol = colOf(/(体重|weight)/i),
+        bmiCol = colOf(/bmi/i);
+    if (heightCol != null && weightCol != null && bmiCol != null){
+      var bmiFill = 0, wFill = 0, hFill = 0, bmiFix = 0;
+      rows.forEach(function(r){
+        var hv = numAt(r, heightCol), wv = numAt(r, weightCol), bv = numAt(r, bmiCol);
+        var hm = hv === null ? null : (hv <= 2.5 ? hv : hv / 100);
+        if (bv === null && hm && wv){
+          r[bmiCol] = String(parseFloat((wv / (hm * hm)).toFixed(1))); bmiFill++;
+        } else if (wv === null && hm && bv){
+          r[weightCol] = String(parseFloat((bv * hm * hm).toFixed(1))); wFill++;
+        } else if (hv === null && wv && bv){
+          r[heightCol] = String(parseFloat((Math.sqrt(wv / bv) * 100).toFixed(1))); hFill++;
+        } else if (hm && wv && bv){
+          var calc = wv / (hm * hm);
+          if (Math.abs(calc - bv) / bv > 0.2){
+            if (Math.abs(wv * 10 / (hm * hm) - bv) / bv <= 0.05){
+              r[weightCol] = String(parseFloat((wv * 10).toFixed(1))); bmiFix++;
+            } else if (Math.abs(wv / 10 / (hm * hm) - bv) / bv <= 0.05){
+              r[weightCol] = String(parseFloat((wv / 10).toFixed(1))); bmiFix++;
+            }
+          }
+        }
+      });
+      fillNote(headers[bmiCol], bmiFill, "身長と体重からの計算");
+      fillNote(headers[weightCol], wFill, "身長とBMIからの計算");
+      fillNote(headers[heightCol], hFill, "体重とBMIからの計算");
+      if (bmiFix){ countFix(bmiFix); note("身長・BMIと合わない体重 " + bmiFix + "件を、小数点の入力ミスとして修正しました"); }
+    }
+    /* 年齢（生年月日と入院日から）・在院日数・発症から入院までの日数 */
+    var birthCol = colOf(/(生年月日|生年月|出生日)/), ageCol = colOf(/^(年齢|age)/i);
+    if (birthCol != null && ageCol != null && admDateCol != null){
+      var ageFill = 0;
+      rows.forEach(function(r){
+        if (numAt(r, ageCol) !== null) return;
+        var b = dateCellValue(r[birthCol]), a2 = dateCellValue(r[admDateCol]);
+        if (b === null || a2 === null || a2 < b) return;
+        var bd = new Date(b), ad = new Date(a2);
+        var age = ad.getUTCFullYear() - bd.getUTCFullYear();
+        if (ad.getUTCMonth() < bd.getUTCMonth() ||
+            (ad.getUTCMonth() === bd.getUTCMonth() && ad.getUTCDate() < bd.getUTCDate())) age--;
+        if (age >= 0 && age <= 120){ r[ageCol] = String(age); ageFill++; }
+      });
+      fillNote(headers[ageCol], ageFill, "生年月日と入院日からの計算");
+    }
+    var stayCol = colOf(/(在院日数|入院日数|入院期間)/);
+    if (stayCol != null && admDateCol != null && disDateCol != null){
+      var stayFill = 0;
+      rows.forEach(function(r){
+        if (numAt(r, stayCol) !== null) return;
+        var a3 = dateCellValue(r[admDateCol]), d3 = dateCellValue(r[disDateCol]);
+        if (a3 === null || d3 === null || d3 < a3) return;
+        r[stayCol] = String(Math.round((d3 - a3) / 86400000)); stayFill++;
+      });
+      fillNote(headers[stayCol], stayFill, "入院日と退院日の差（退院日−入院日）");
+    }
+    var onsetCol = colOf(/(発症日|受傷日|発症年月日)/);
+    var onsetDaysCol = colOf(/(発症後日数|発症から入院|受傷後日数|発症後期間)/);
+    if (onsetCol != null && onsetDaysCol != null && admDateCol != null){
+      var onsetFill = 0;
+      rows.forEach(function(r){
+        if (numAt(r, onsetDaysCol) !== null) return;
+        var o = dateCellValue(r[onsetCol]), a4 = dateCellValue(r[admDateCol]);
+        if (o === null || a4 === null || a4 < o) return;
+        r[onsetDaysCol] = String(Math.round((a4 - o) / 86400000)); onsetFill++;
+      });
+      fillNote(headers[onsetDaysCol], onsetFill, "発症日と入院日の差");
+    }
+  }
+  /* FIM合計と運動・認知の整合確認（合計≠運動＋認知の行が多い場合は知らせる） */
   if (!agg){
     var fimTriples=[];
     headers.forEach(function(h,c){
@@ -3157,16 +4190,32 @@ function cleanRawTable(headersIn, rowsIn){
       if (mc!=null && cc!=null) fimTriples.push({ total:c, motor:mc, cog:cc, name:h });
     });
     fimTriples.forEach(function(tr){
-      var filled=0, mismatch=0, checked=0;
+      var mismatch=0, checked=0;
       rows.forEach(function(r){
         var tv=parseRawNum(r[tr.total]), mv=parseRawNum(r[tr.motor]), cv=parseRawNum(r[tr.cog]);
-        if (tv===null && mv!==null && cv!==null){ r[tr.total]=String(mv+cv); filled++; }
-        else if (tv!==null && mv!==null && cv!==null){ checked++; if (Math.abs(tv-(mv+cv))>0.5) mismatch++; }
+        if (tv!==null && mv!==null && cv!==null){ checked++; if (Math.abs(tv-(mv+cv))>0.5) mismatch++; }
       });
-      if (filled) note("「"+tr.name+"」が欠測で運動・認知項目がそろっていた "+filled+"件は、合計を運動＋認知で補いました");
       if (checked && mismatch/checked>0.05)
         warn("「"+tr.name+"」が運動＋認知と一致しない行が "+mismatch+"/"+checked+"件あります。入力ミスや時点の取り違えがないか元の表を確認してください（値は変更していません）");
     });
+  }
+  if (!agg && typoFixN > 0)
+    note("入力ミスの修正・値の復元・他の列からの補完により、" + typoFixN +
+      "件を欠測にせず使える値に直しました（修正した内容は上記のとおりです）");
+  if (!agg && rows.length){
+    var missByCol = headers.map(function(hh, ci){
+      return { name: hh, miss: rows.filter(function(r){ return r[ci] === ""; }).length };
+    }).filter(function(x){ return x.miss > 0; })
+      .sort(function(x, y){ return y.miss - x.miss; });
+    var missTotal = missByCol.reduce(function(sm, x){ return sm + x.miss; }, 0);
+    if (missTotal > 0){
+      var topMiss = missByCol.slice(0, 3).map(function(x){
+        return "「" + x.name + "」" + x.miss + "/" + rows.length + "件";
+      }).join("、");
+      note("クリーニング後も欠測が残る項目は" + topMiss +
+        (missByCol.length > 3 ? "など" : "") +
+        "です。元の表でも空欄・未測定のものは、値を推測して埋めていません");
+    }
   }
   types = columnTypes(headers, rows, "raw");
   return {
@@ -3375,6 +4424,122 @@ function collapseEnumerations(text){
 }
 function hasEnumeration(text){
   return collapseEnumerations(text) !== String(text||"");
+}
+
+/* 略語のスペルアウト。本文が1000字以上の場合は初出で正式名称を正確に書き
+   （例：日常生活動作（activities of daily living：ADL）、
+   機能的自立度評価法（Functional Independence Measure：FIM））、
+   1000字未満の場合は日常生活動作（ADL）の形でよい。
+   節を順に通して初出だけを定義し、2回目以降は略語のままにする。 */
+var ABBR_SPELLOUT = [
+  ["IADL", "手段的日常生活動作", "instrumental activities of daily living"],
+  ["ADL", "日常生活動作", "activities of daily living"],
+  ["QOL", "生活の質", "quality of life"],
+  ["FIM", "機能的自立度評価法", "Functional Independence Measure"],
+  ["SCIM", "脊髄損傷自立度評価尺度", "Spinal Cord Independence Measure"],
+  ["ARAT", "", "Action Research Arm Test"],
+  ["FMA", "Fugl-Meyer評価", "Fugl-Meyer Assessment"],
+  ["BBS", "Bergバランス尺度", "Berg Balance Scale"],
+  ["MMSE", "", "Mini-Mental State Examination"],
+  ["HDS-R", "改訂長谷川式簡易知能評価スケール", "Revised Hasegawa's Dementia Scale"],
+  ["MoCA", "", "Montreal Cognitive Assessment"],
+  ["FAC", "機能的歩行分類", "Functional Ambulation Categories"],
+  ["FOIS", "機能的経口摂取尺度", "Functional Oral Intake Scale"],
+  ["NIHSS", "", "National Institutes of Health Stroke Scale"],
+  ["mRS", "修正Rankin尺度", "modified Rankin Scale"],
+  ["GCS", "Glasgow昏睡尺度", "Glasgow Coma Scale"],
+  ["VAS", "視覚的アナログ尺度", "visual analogue scale"],
+  ["NRS", "数値評価尺度", "numerical rating scale"],
+  ["BMI", "体格指数", "body mass index"],
+  ["CRP", "C反応性蛋白", "C-reactive protein"],
+  ["eGFR", "推算糸球体濾過量", "estimated glomerular filtration rate"],
+  ["HbA1c", "ヘモグロビンA1c", "glycated hemoglobin"],
+  ["BNP", "脳性ナトリウム利尿ペプチド", "brain natriuretic peptide"],
+  ["MAS", "修正Ashworth尺度", "Modified Ashworth Scale"],
+  ["MMT", "徒手筋力検査", "manual muscle testing"],
+  ["ROM", "関節可動域", "range of motion"],
+  ["TUG", "", "Timed Up and Go test"],
+  ["SPPB", "", "Short Physical Performance Battery"],
+  ["STEF", "簡易上肢機能検査", "Simple Test for Evaluating Hand Function"],
+  ["WMFT", "", "Wolf Motor Function Test"],
+  ["MAL", "", "Motor Activity Log"],
+  ["COPM", "カナダ作業遂行測定", "Canadian Occupational Performance Measure"],
+  ["WISCI", "脊髄損傷歩行指数", "Walking Index for Spinal Cord Injury"],
+  ["SIAS", "脳卒中機能障害評価セット", "Stroke Impairment Assessment Set"],
+  ["SLTA", "標準失語症検査", "Standard Language Test of Aphasia"],
+  ["PHQ-9", "", "Patient Health Questionnaire-9"],
+  ["HADS", "", "Hospital Anxiety and Depression Scale"],
+  ["ODI", "Oswestry腰痛障害質問票", "Oswestry Disability Index"],
+  ["DASH", "", "Disabilities of the Arm, Shoulder and Hand"],
+  ["WOMAC", "", "Western Ontario and McMaster Universities Osteoarthritis Index"],
+  ["GNRI", "高齢者栄養リスク指数", "Geriatric Nutritional Risk Index"],
+  ["CONUT", "", "Controlling Nutritional Status"],
+  ["MNA", "簡易栄養状態評価表", "Mini Nutritional Assessment"],
+  ["RCT", "ランダム化比較試験", "randomized controlled trial"],
+  ["AUC", "曲線下面積", "area under the curve"],
+  ["ROC", "受信者動作特性", "receiver operating characteristic"]
+];
+function spellOutAbbreviations(texts){
+  var list = (texts || []).map(function(t){ return String(t || ""); });
+  var total = list.join("").replace(/\s/g, "").length;
+  var fullForm = total >= 1000;
+  ABBR_SPELLOUT.forEach(function(entry){
+    var abbr = entry[0], jp = entry[1], en = entry[2];
+    var escAbbr = abbr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var definedRe = new RegExp("[（(][^（）()]*" + escAbbr + "[^（）()]*[）)]");
+    var shortDef = jp ? jp + "（" + abbr + "）" : "";
+    var fullDef = jp ? jp + "（" + en + "：" + abbr + "）" : en + "（" + abbr + "）";
+    var done = false;
+    for (var i = 0; i < list.length && !done; i++){
+      var t = list[i];
+      if (t.indexOf(abbr) < 0) continue;
+      if (definedRe.test(t)){
+        /* 1000字以上で日本語名（略語）の形だけの場合は、英語正式名称まで補う */
+        if (fullForm && shortDef && t.indexOf(shortDef) >= 0 &&
+            t.indexOf(en) < 0)
+          list[i] = t.replace(shortDef, fullDef);
+        done = true;
+        continue;
+      }
+      var bareRe = new RegExp("(^|[^A-Za-z])" + escAbbr + "(?![A-Za-z])");
+      var m = bareRe.exec(t);
+      if (!m) continue;
+      var replacement = fullForm ? fullDef : (jp ? shortDef : fullDef);
+      /* 直前に日本語名が既にある場合（日常生活動作ADLなど）は重ねない */
+      if (jp && t.slice(0, m.index + m[1].length).endsWith(jp))
+        replacement = "（" + (fullForm ? en + "：" : "") + abbr + "）";
+      list[i] = t.slice(0, m.index) + m[1] + replacement +
+        t.slice(m.index + m[0].length);
+      done = true;
+    }
+  });
+  /* 定義の重複を除き、日本語名が略語より先に出る場合は初出の日本語名に定義を付ける */
+  var joined = list.join("\u0001");
+  ABBR_SPELLOUT.forEach(function(entry){
+    var abbr = entry[0], jp = entry[1], en = entry[2];
+    if (!jp) return;
+    var escAbbr = abbr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var defRe = new RegExp(jp + "[（(][^（）()]*" + escAbbr + "[^（）()]*[）)]", "g");
+    var first = defRe.exec(joined);
+    if (!first) return;
+    var seen = false;
+    joined = joined.replace(defRe, function(m){
+      if (!seen){ seen = true; return m; }
+      return abbr;
+    });
+    var jpIdx = joined.indexOf(jp);
+    var defIdx = joined.indexOf(first[0]);
+    if (jpIdx >= 0 && jpIdx < defIdx){
+      var paren = fullForm ? "（" + en + "：" + abbr + "）" : "（" + abbr + "）";
+      joined = joined.slice(0, jpIdx + jp.length) + paren +
+        joined.slice(jpIdx + jp.length);
+      var movedIdx = joined.indexOf(first[0], jpIdx + jp.length + paren.length);
+      if (movedIdx >= 0)
+        joined = joined.slice(0, movedIdx) + abbr +
+          joined.slice(movedIdx + first[0].length);
+    }
+  });
+  return joined.split("\u0001");
 }
 function sanitizeProseText(text){
   var t = String(text||"");
@@ -5070,6 +6235,7 @@ function ensureQuantData(){
         var clE = cleanRawTable(hE, rE);
         hE = clE.headers; rE = clE.rows; tE = clE.types;
       } else {
+        hE = cleanHeaderList(hE);
         tE = columnTypes(hE, rE, qdata.mode);
       }
       qdata = { headers:hE, rows:rE, types:tE, toNum:qdata.toNum, mode:qdata.mode,
@@ -5266,7 +6432,7 @@ function renderQuant(){
   '<div class="chips" role="group" aria-label="データの扱い">' +
   '<button type="button" data-qmode="raw" aria-pressed="true">生データ（自動クリーニング）</button>' +
   '<button type="button" data-qmode="cleaned" aria-pressed="false">クリーニング済み（そのまま）</button></div>' +
-  '<p class="small">生データは、欠測表記の統一（NA・未測定・欠測（中止）など）・全角/半角カナや群名・性別の表記ゆれの統一・単位付き数値（72歳・18点）の数値化・集計行（全体・平均など）と除外行・空行・重複行の除去・欠測コード（999など）の欠測化などのクリーニングをしてから取り込み、何をしたかと確認してほしい点をその場で表示します。クリーニング済みは、内容を変えずそのまま取り込みます（解析時は、数値として読めるセルだけを数値として扱います）。</p>' +
+  '<p class="small">生データは、2段・3段見出し（上段が入院時／退院時・分類など）の結合、単位行の項目名への付与、項目名の空の括弧（）・記号・空白の除去、欠測表記の統一（NA・未測定・欠測（中止）など）、全角/半角カナや群名・性別・水準コード（1：自宅など）の表記ゆれの統一、単位付き数値（72歳・18点）の数値化、<b>入力ミスの修正</b>（900点→90点のような桁・小数点のミス、単位の取り違え、身長と体重・入院日と退院日の取り違え、GMTの4+やMASの1+のような段階表記、MMSEの24/30のような分数表記、血圧120/80の収縮期・拡張期への分割、脳硬塞・介入郡のような誤字など。直し方が一意に決まる場合だけ修正します）、他の列から一意に求まる値の補完（合計点・BMI・年齢・在院日数など）、集計行（全体・平均など）と除外行・空行・重複行の除去、欠測コード（999など）の欠測化などのクリーニングをしてから取り込み、何を直したか・確認してほしい点・欠測として残る項目と件数をその場で表示します。元の表でも空欄・未測定のものは、値を推測して埋めません。項目名が読み取れていない列（「入院時」だけなど）は警告し、説明変数・目的変数の自動選択には使いません。クリーニング済みは、値の内容を変えずそのまま取り込みます（項目名の空の括弧などだけは整えます。解析時は、数値として読めるセルだけを数値として扱います）。</p>' +
   '<div class="intoolbar">' +
   ipPlusHtml("q", ipMenuItem("file","","ファイルを選ぶ") + ipMenuItem("click","qSample","サンプルデータを入れる") + ipMenuItem("focus","qSavedPick","保存済みデータセットから選ぶ")) +
   '<label class="btn" for="qFile">ファイルを選ぶ（Excel・CSV）</label><input type="file" class="filevh" id="qFile">' +
@@ -5475,7 +6641,7 @@ function renderQuant(){
     var id = this.value; if (!id) return;
     var rec = store.data.datasets.filter(function(x){ return x.id===id; })[0]; if (!rec) return;
     loadDataset(id); refreshTargetSelect(id);
-    $("#qClean").innerHTML = '<div class="notice"><b>読み取った内容</b>（保存済みデータセット「'+esc(rec.name)+'」）：'+qdata.rows.length+'行 × '+qdata.headers.length+'列（見出し：'+esc(qdata.headers.join("、"))+'）／データの扱い：'+esc(modeLabel(rec.mode))+'。解析対象に設定しました。そのままステップ2へ進めます。' +
+    $("#qClean").innerHTML = '<div class="notice"><b>読み取った内容</b>（保存済みデータセット「'+esc(rec.name)+'」）：'+qdata.rows.length+'行 × '+qdata.headers.length+'列（見出し：'+esc(headListText(qdata.headers))+'）／データの扱い：'+esc(modeLabel(rec.mode))+'。解析対象に設定しました。そのままステップ2へ進めます。' +
       (qdata.cleanNotes && qdata.cleanNotes.length ? '<br><b>クリーニングで行った処理</b><br>' + qdata.cleanNotes.map(function(n){ return "・" + esc(n); }).join("<br>") : "") + '</div>' +
       (qdata.cleanWarnings && qdata.cleanWarnings.length ? '<div class="notice warnbox"><b>確認してください</b><br>' + qdata.cleanWarnings.map(function(w){ return "・" + esc(w); }).join("<br>") + '</div>' : "") +
       '<div class="card"><h3 style="margin-top:0">解析に使うデータ</h3>' + cleanPreviewHtml(qdata.headers, qdata.rows) + '</div>';
@@ -5568,8 +6734,11 @@ function afterLoad(){
   if (typeof rcRefreshQuantPanel==="function") rcRefreshQuantPanel();
 }
 function headListText(headers){
-  if (headers.length <= 24) return headers.join("、");
-  return headers.slice(0, 24).join("、") + "…ほか" + (headers.length - 24) + "項目（全" + headers.length + "列）";
+  var names = headers.map(function(h){
+    return (typeof qDisplayName === "function") ? qDisplayName(h) : h;
+  });
+  if (names.length <= 24) return names.join("、");
+  return names.slice(0, 24).join("、") + "…ほか" + (names.length - 24) + "項目（全" + names.length + "列）";
 }
 function cleanPreviewHtml(headers, rows){
   var vw = (typeof window!=="undefined" && window.innerWidth) ? window.innerWidth : 1024;
@@ -5580,7 +6749,7 @@ function cleanPreviewHtml(headers, rows){
           : mode==="narrow" ? (vw<=560 ? 6 : 10)
           : (vw<=560 ? 8 : (vw<=1024 ? 16 : 24));
   var showCols = Math.min(headers.length, cap);
-  var head = '<tr>' + headers.slice(0, showCols).map(function(h){ return '<th>' + esc(h) + '</th>'; }).join("") + '</tr>';
+  var head = '<tr>' + headers.slice(0, showCols).map(function(h){ return '<th>' + esc((typeof qDisplayName === "function") ? qDisplayName(h) : h) + '</th>'; }).join("") + '</tr>';
   var body = rows.slice(0, 8).map(function(r){
     var tds = "";
     for (var i = 0; i < showCols; i++) tds += '<td>' + esc(r[i] || "") + '</td>';
@@ -5596,8 +6765,9 @@ function cleanPreviewHtml(headers, rows){
    中身の要約を見ながら項目名を付けられる欄。付けた名前は結果表の左端に表示される。 */
 function qRenameCardHtml(headers, rows, types, toNum){
   var generic = headers.map(function(h, i){ return i; }).filter(function(i){
-    var t = String(headers[i] || "").trim();
-    return /^列\d+$/.test(t) || /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t);
+    return (typeof isBrokenHeaderName === "function")
+      ? isBrokenHeaderName(headers[i])
+      : /^列\d+$/.test(String(headers[i] || "").trim());
   });
   if (!generic.length) return "";
   var fields = generic.map(function(i){
@@ -5616,7 +6786,7 @@ function qRenameCardHtml(headers, rows, types, toNum){
       '" placeholder="例：群／年齢／退院時FIM"></div></div>';
   }).join("");
   return '<div class="card" id="qRenameCard"><h3 style="margin-top:0">項目名を付ける（見出しが読み取れなかった列）</h3>' +
-    '<p class="small">見出し行（項目名の行）が読み取れなかった列があります。このままだと解析結果の表の左端が「列1・列2…」のようになり、何の項目か分かりません。下の欄に項目名を入れて「項目名を反映する」を押すか、Excelで見出し行を含めてコピーし直してください。</p>' +
+    '<p class="small">項目名が読み取れていない列があります（「列1」や「入院時」だけの見出しなど。2段見出し・結合セルの読み取り漏れが多い形です）。この列は説明変数・目的変数の自動選択には使っていません。下の欄に項目名を入れて「項目名を反映する」を押すか、Excelで見出し行を含めてコピーし直してください。</p>' +
     fields +
     '<p><button type="button" class="btn" id="qRenameApply">項目名を反映する</button></p></div>';
 }
@@ -5724,7 +6894,7 @@ function parseQuant(silent){
       colReport.push(types[c2]==="num" ? "「"+headers[c2]+"」数値：数値として読めるセル "+nums2+"件／読めないセル "+nonNum+"件"
                             : "「"+headers[c2]+"」カテゴリ：値のあるセル "+(nums2+nonNum)+"件");
     }
-    out.innerHTML = '<div class="notice"><b>取り込み結果</b>（クリーニング済み・そのまま）：'+rows.length+'行 × '+ncol+'列。欠測の統一・重複の検出・数値化などの加工は行っていません。内容は入力のまま保存され、解析時は数値として読めるセルだけを数値として扱います。'+
+    out.innerHTML = '<div class="notice"><b>取り込み結果</b>（クリーニング済み・そのまま）：'+rows.length+'行 × '+ncol+'列。値の欠測の統一・重複の検出・数値化などの加工は行っていません（項目名の空の括弧・記号などだけは整えています）。内容は入力のまま保存され、解析時は数値として読めるセルだけを数値として扱います。'+
       (ncol > 40 ? '<details class="more"><summary>列の状態（全'+ncol+'列）</summary>'+colReport.map(esc).join("<br>")+'</details>'
                  : '<br>'+colReport.map(esc).join("<br>"))+'</div>' +
       '<div class="card"><h3 style="margin-top:0">取り込んだデータ</h3><div id="qCleanPreview">' + cleanPreviewHtml(headers, rows) + '</div></div>';
@@ -5745,7 +6915,7 @@ function parseQuant(silent){
     var changed = [];
     $$("[data-rename-col]").forEach(function(inp){
       var idx = parseInt(inp.getAttribute("data-rename-col"), 10);
-      var nm = inp.value.trim();
+      var nm = cleanHeaderName(inp.value);
       if (!nm || !qdata || qdata.headers[idx] === nm) return;
       changed.push("「" + qdata.headers[idx] + "」→「" + nm + "」");
       qdata.headers[idx] = nm;
@@ -5810,6 +6980,7 @@ function loadDataset(id){
     dsHeaders = cl.headers; dsRows = cl.rows; dsTypes = cl.types;
     dsNotes = dsNotes.concat(cl.notes); dsWarnings = (Array.isArray(rec.cleanWarnings) ? rec.cleanWarnings : []).concat(cl.warnings);
   } else {
+    dsHeaders = cleanHeaderList(dsHeaders);
     dsTypes = columnTypes(dsHeaders, dsRows, rec.mode);
   }
   qdata = { headers: dsHeaders, rows: dsRows, types: dsTypes, toNum: rec.mode==="cleaned" ? toNumClean : toNumRaw,
@@ -5862,6 +7033,8 @@ function previewDataset(rec){
   if (rec.mode !== "cleaned"){
     var cl = cleanRawTable(headers, rows);
     headers = cl.headers; rows = cl.rows; notes = cl.notes; warnings = cl.warnings;
+  } else {
+    headers = cleanHeaderList(headers);
   }
   box.innerHTML = '<div class="card"><h3 style="margin-top:0">'+esc(rec.name)+'（解析に使う内容・先頭8行）</h3>' +
     cleanPreviewHtml(headers, rows) +
@@ -6378,6 +7551,9 @@ function qConceptColLabel(h, concept){
    「退院時FIM」とあれば終回FIM合計を最優先し、初回FIMは目的変数にしない。 */
 function qMentionScore(h, question){
   var q=String(question||""), t=String(h||"");
+  /* 項目名が読み取れていない列（「入院時」だけなど）は、依頼文に
+     「入院時」とあっても目的変数・説明変数に選ばない */
+  if (typeof isBrokenHeaderName === "function" && isBrokenHeaderName(t)) return -200;
   if (!q) return 0;
   var sc=0, scale=qScaleOf(t), time=qTimeOf(t), part=qPartOf(t);
   if (q.indexOf(t)>=0 && t.length>=2) sc+=200;
@@ -6414,6 +7590,11 @@ function qMentionScore(h, question){
    研究領域で使わない疾患特異的評価を外す。依頼文で名指しされた列は残す。 */
 function qPredictorBlockReason(outH, h, question, domain){
   var q=String(question||"");
+  /* 項目名が読み取れていない列（「入院時」だけ・単位だけ・列3など）は、
+     何の評価か分からないため説明変数にしない。抄録の候補列挙に
+     「入院時」だけが並ぶのを防ぐ（依頼文で名指しされても同じ） */
+  if (typeof isBrokenHeaderName === "function" && isBrokenHeaderName(h))
+    return "項目名が読み取れていない列のため（「"+h+"」だけでは何の評価か分からず、説明変数として解釈できない。元の表で項目名を確認してください）";
   /* 質問で名前が出た変数でも、結果側の変数（退院先・在院日数・転倒など）と
      目的変数と同じ尺度・同じ時点の構成要素は説明変数にしない。
      目的変数そのものを質問で名指ししたことが、説明変数化の理由にはならない。 */
@@ -6490,6 +7671,7 @@ function qIsItemCol(h){
 }
 function qOutcomeScore(h, i){
   var t=String(h||""), sc=0;
+  if (typeof isBrokenHeaderName === "function" && isBrokenHeaderName(t)) sc-=200;
   if (/(合計|総得点|総点|total)/i.test(t)) sc+=60;
   if (qTimeOf(t)==="post") sc+=35;
   if (/(FIM|Barthel|バーセル|歩行速度|歩行自立|自宅退院|退院先|在院日数|入院日数|BBS|Berg|MMSE|HDS|MoCA|握力|QOL|VAS|NRS|FOIS|ADL|IADL|FMA|Brunnstrom|BRS|復職|社会参加|嚥下|栄養|疼痛|関節可動域|筋力|バランス|認知機能|抑うつ|転倒)/i.test(t)) sc+=30;
@@ -6510,6 +7692,7 @@ function qOutcomeScore(h, i){
 }
 function qGroupScore(h, i, question){
   var t=String(h||""), sc=0;
+  if (typeof isBrokenHeaderName === "function" && isBrokenHeaderName(t)) return -999;
   var lc=(qdata && i!=null)? colLevelsCounts(qdata.rows,i) : { levels:[], counts:{}, total:0 };
   var lv=lc.levels;
   if (lv.length<2 || lv.length>8) return -999;
@@ -9154,6 +10337,7 @@ function rerunAnalysisOnDataset(ds, question, baseAn, opts){
       var clR = cleanRawTable(hR, rR);
       hR = clR.headers; rR = clR.rows; typesR = clR.types;
     } else {
+      hR = cleanHeaderList(hR);
       typesR = columnTypes(hR, rR, ds.mode);
     }
     if (hR.length < 2 || rR.length < 3) return null;
@@ -10757,45 +11941,108 @@ function reshapeForAnalysis(headers, rows){
 var FIM_ITEM_NAMES=["食事","整容","清拭","更衣（上半身）","更衣（下半身）","トイレ動作","排尿管理","排便管理",
   "ベッド・椅子・車椅子への移乗","トイレ移乗","浴槽・シャワー移乗","歩行・車椅子","階段","理解","表出","社会的交流","問題解決","記憶"];
 function qDisplayName(name){
-  var t=String(name==null?"":name).replace(/している|できる/g,"").replace(/_/g,"");
-  var m=/FIM項目\s*(\d{1,2})/i.exec(t);
-  if(m){ var n=parseInt(m[1],10);
-    if(n>=1 && n<=18 && t.indexOf("（"+FIM_ITEM_NAMES[n-1]+"）")<0)
-      return t.replace(m[0], m[0]+"（"+FIM_ITEM_NAMES[n-1]+"）"); }
-  if(/^列\d+$/.test(t.trim())) return t+"（見出しなし）";
-  return t;
+  /* 表示名も項目名クリーニングを通す：空の括弧（）・記号・囲みなどを除き、
+     括弧は全角にそろえる（入院時FIM移乗(ベッド・椅子・車椅子)→
+     入院時FIM移乗（ベッド・椅子・車椅子）、初回右上腕周径()→初回右上腕周径）。
+     保存済みの旧解析・クリーニング済みデータの項目名もここで直る */
+  var t = (typeof cleanHeaderName === "function")
+    ? cleanHeaderName(name)
+    : String(name==null?"":name).replace(/_/g,"");
+  t = t.replace(/している|できる/g, "");
+  var m = /FIM項目\s*(\d{1,2})/i.exec(t);
+  if (m){ var n = parseInt(m[1], 10);
+    if (n>=1 && n<=18 && t.indexOf("（"+FIM_ITEM_NAMES[n-1]+"）")<0 &&
+        t.indexOf("("+FIM_ITEM_NAMES[n-1]+")")<0)
+      t = t.replace(m[0], m[0]+"（"+FIM_ITEM_NAMES[n-1]+"）"); }
+  if (/^列\d+$/.test(t)) return t+"（見出しなし）";
+  if (typeof isBrokenHeaderName === "function" && isBrokenHeaderName(t))
+    return t.replace(/\(/g,"（").replace(/\)/g,"）")+"（項目名なし）";
+  return t.replace(/\(/g,"（").replace(/\)/g,"）");
 }
 /* 抄録・論文の文章で使う項目名。データ列名の「終回」「初回」などは
    学術文章の表記（退院時・入院時）に直す。表・Excelでは元の列名のまま
-   （qDisplayName）にして、データとの対応が追えるようにする。 */
-var Q_PROSE_SCALE_RE = "(?:FIM|Barthel|バーセル|BI|ARAT|SCIM|MMSE|HDS-?R|MoCA|BBS|Berg|ADL|IADL|歩行|握力|筋力|評価|得点|合計|総得点|自立度|速度|距離|関節可動域|疼痛|VAS|NRS|QOL|FOIS|嚥下|体重|BMI|栄養|CRP|アルブミン|eGFR|HbA1c|BNP|薬剤数|在院日数|転倒|STEF|WMFT|SLTA|COPM|FMA|JOA|ODI|WOMAC|DASH|TUG|SPPB|MAS|NIHSS|mRS|GCS|Brunnstrom|BRS|膝|股|足関節|肩|肘|手指|体幹|嚥下|認知|バランス|疼痛|可動域|体重|身長|血圧|脈拍|体温|検査値|スコア|得点|速度|時間|距離|回数)";
+   （qDisplayName）にして、データとの対応が追えるようにする。
+   以前は既知の尺度名が続く場合だけ変換していたため、初回右握力・
+   初回言語機能・初回感覚機能・初回活動係数のような項目名が抄録に
+   そのまま残っていた。項目名については時点の表記を無条件にそろえる。 */
+var Q_PROSE_SCALE_RE = "(?:FIM|Barthel|バーセル|BI|ARAT|SCIM|MMSE|HDS-?R|MoCA|BBS|Berg|ADL|IADL|歩行|握力|筋力|評価|得点|合計|総得点|自立度|速度|距離|関節可動域|疼痛|VAS|NRS|QOL|FOIS|嚥下|体重|BMI|栄養|CRP|アルブミン|eGFR|HbA1c|BNP|薬剤数|在院日数|転倒|STEF|WMFT|SLTA|COPM|FMA|JOA|ODI|WOMAC|DASH|TUG|SPPB|MAS|NIHSS|mRS|GCS|Brunnstrom|BRS|膝|股|足関節|肩|肘|手指|体幹|認知|バランス|可動域|身長|血圧|脈拍|体温|検査値|スコア|時間|回数|言語|感覚|活動|周径|右|左|上肢|下肢|機能|係数|制限|移乗|移動|食事|整容|清拭|更衣|トイレ|排尿|排便|階段|理解|表出|記憶|GMT|FBS|麻痺|痙縮|高次脳|注意|無視|失語|薬剤)";
 function qProseName(name){
   var t = qDisplayName(name);
   /* 内部処理の注記は文章・題名に出さない（旧版で保存された項目名も含む） */
   t = t.replace(/（段階を数値化）/g, "");
+  /* 得点の単位だけの括弧は文章では落とす（入院時FIM合計（点）→入院時FIM合計）。
+     cm・kgなどの単位は情報なので残す */
+  t = t.replace(/（点）$/, "");
+  /* 項目名なしの時点だけの列は、時点の表記だけそろえる */
+  t = t.replace(/^初回（項目名なし）$/, "入院時（項目名なし）")
+       .replace(/^(終回|最終)（項目名なし）$/, "退院時（項目名なし）");
+  /* 末尾の時点表記を先頭へ（右握力（初回）→入院時右握力・右握力初回→入院時右握力） */
+  var sufM = t.match(/^(.+?)（(初回|終回|最終|入院時|退院時)）$/);
+  if (sufM && !(typeof isBrokenHeaderName === "function" && isBrokenHeaderName(sufM[1])))
+    t = (sufM[2]==="初回" ? "入院時" : (sufM[2]==="終回"||sufM[2]==="最終") ? "退院時" : sufM[2]) + sufM[1];
+  t = t.replace(/^(.{2,}?)(初回|終回)$/, function(m, base, tp){
+    return (tp==="初回" ? "入院時" : "退院時") + base;
+  });
   /* 「歩行速度退院時」のような列名由来の語順を「退院時歩行速度」に直す */
   t = t.replace(/^(.{2,}?)(退院時|入院時|終了時|開始時)$/, function(m, base, tm){
     return /変化量|利得|改善量/.test(base)? m : tm+base;
   });
-  t = t.replace(new RegExp("^(終回|最終)(?=_?"+Q_PROSE_SCALE_RE+")"), "退院時");
-  t = t.replace(new RegExp("^(初回)(?=_?"+Q_PROSE_SCALE_RE+")"), "入院時");
-  t = t.replace(/^(終回|最終)$/, "退院時").replace(/^初回$/, "入院時");
-  t = t.replace(/^初回(?=[A-Za-zＡ-Ｚａ-ｚ0-9０-９])/, "入院時");
-  t = t.replace(/^(終回|最終)(?=[A-Za-zＡ-Ｚａ-ｚ0-9０-９])/, "退院時");
+  /* 先頭の時点表記は項目名によらずそろえる */
+  t = t.replace(/^初回(?=\S)/, "入院時")
+       .replace(/^(終回|最終)(?=\S)/, "退院時")
+       .replace(/([・／])初回(?=\S)/g, "$1入院時")
+       .replace(/([・／])(終回|最終)(?=\S)/g, "$1退院時");
+  /* 「入院FIM合計」「退院FIM合計」のような「時」の欠けた表記もそろえる
+     （入院日数・入院期間・退院先のような項目名は変えない） */
+  t = t.replace(/^入院(?=(FIM|MMSE|HDS|MoCA|BBS|ARAT|SCIM|Barthel|バーセル|握力|歩行|ADL|認知|言語|感覚|関節|疼痛|栄養|体重|BMI|CRP|GMT|FBS))/i, "入院時")
+       .replace(/^退院(?=(FIM|MMSE|HDS|MoCA|BBS|ARAT|SCIM|Barthel|バーセル|握力|歩行|ADL|認知|言語|感覚|関節|疼痛|栄養|体重|BMI|CRP|GMT|FBS))/i, "退院時");
   return t;
 }
-/* 生成した文章の中に残った列名表記（終回FIM合計など）を文章表記にそろえる */
+/* 生成した文章の中に残った列名表記・空の括弧などを文章表記にそろえる。
+   ルール生成・AI生成・保存済み下書きのどの経路でも最後に通す最終整形。 */
 function cleanProseNames(text){
   var t = String(text||"");
   t = t.replace(/（段階を数値化）/g, "");
+  /* 空の括弧（()・（）・(・)など）は単位や注記が読み取れていない残骸。
+     抄録・論文の本文に残さない */
+  var prevP;
+  do { prevP = t;
+    t = t.replace(/[（(]\s*[・、,;：:\-]?\s*[）)]/g, "")
+         .replace(/【\s*】/g, "").replace(/\[\s*\]/g, "");
+  } while (t !== prevP);
+  /* 説明変数の列挙の中にある「入院時」だけの項目（項目名が読み取れていない
+     列）は列挙から除く。時点の列挙（入院時、退院時、…に評価した）は
+     文章として正しいため、候補・変数の列挙の文だけを対象にする */
+  t = t.split(/(。)/).map(function(sent){
+    if (!/(候補は|説明変数|調整因子|共変量|候補変数)/.test(sent)) return sent;
+    return sent
+      .replace(/、(入院時|退院時|初回|終回|最終)、/g, "、")
+      .replace(/、(入院時|退院時|初回|終回|最終)(とした|である|であった)/g, "$2")
+      .replace(/(候補は|変数は|項目は)(入院時|退院時|初回|終回|最終)、/g, "$1、");
+  }).join("");
+  /* 【入院時】MMSE のような囲みは時点表記に直す（【量的】などの見出しは残す） */
+  t = t.replace(/【(入院時|退院時|初回|終回|最終)】/g, function(m, tp){
+    return tp==="初回" ? "入院時" : (tp==="終回"||tp==="最終") ? "退院時" : tp;
+  });
   t = t.replace(/(歩行速度|歩行自立|FIM合計|FIM|MMSE|HDS-R|MoCA|BBS|握力|筋力|関節可動域|疼痛|嚥下|認知機能|高次脳機能|言語機能|バランス能力|ADL|QOL|FOIS|ARAT|SCIM|STEF|WMFT|SLTA|COPM|FMA上肢|FMA下肢|FMA|Barthel Index|Barthel|在院日数|自宅退院)(退院時|入院時|終了時|開始時)(?![一-龯])/g, "$2$1");
-  t = t.replace(new RegExp("(終回|最終)(?=_?"+Q_PROSE_SCALE_RE+")", "g"), "退院時");
-  t = t.replace(new RegExp("初回(?=_?"+Q_PROSE_SCALE_RE+")", "g"), "入院時");
-  t = t.replace(/初回(?=[A-Za-zＡ-Ｚａ-ｚ0-9０-９])/g, "入院時");
-  t = t.replace(/(終回|最終)(?=[A-Za-zＡ-Ｚａ-ｚ0-9０-９])/g, "退院時");
+  /* 初回＋項目名は入院時にそろえる（初回右握力・初回感覚機能など）。
+     初回介入・初回投与のような出来事の「初回」は文章として正しいため残す */
+  t = t.replace(/初回(?=[一-龯ァ-ヶA-Za-z0-9])/g, function(m, offset, str){
+    var next = str.slice(offset+2, offset+7);
+    if (/^(介入|投与|接種|手術|受診|診察|面接|訪問|参加|実施|治療|訓練|入院|退院|発症|骨折|転倒|再入院|リハビリ|化学療法|放射線)/.test(next)) return m;
+    return "入院時";
+  });
+  t = t.replace(/終回(?=[一-龯ァ-ヶA-Za-z0-9])/g, "退院時");
+  /* 最終は「最終評価」のような時点表記だけ退院時にそろえ、
+     最終確認・最終時点のような文章表現は残す */
+  t = t.replace(new RegExp("最終(?=_?"+Q_PROSE_SCALE_RE+")", "g"), "退院時");
   /* 初回_しているFIM食事 のような生列名表記も文章表記へ */
   t = t.replace(/初回_?(している|できる)/g, "入院時");
   t = t.replace(/(終回|最終)_?(している|できる)/g, "退院時");
+  /* 半角括弧は日本語の文章では全角にそろえる（FIM移乗(ベッド・椅子・車椅子)・
+     右上腕周径(cm)など）。英語の引用・数式の括弧は変えない */
+  t = t.replace(/\(([^()]*[ぁ-んァ-ヶ一-龯][^()]*)\)/g, "（$1）");
+  t = t.replace(/([ぁ-んァ-ヶ一-龯々ー])\(([^()]*)\)/g, "$1（$2）");
   return t;
 }
 /* 病名・カテゴリの水準が多数あるとき、本文・画面・要約で全水準を羅列せず、
@@ -10853,8 +12100,9 @@ function diseaseBreakdownText(disease, totalN, withPct){
 }
 function qGenericHeaders(headers){
   return (headers||[]).filter(function(h){
-    var t=String(h||"").trim();
-    return /^列\d+$/.test(t) || /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t);
+    return (typeof isBrokenHeaderName === "function")
+      ? isBrokenHeaderName(h)
+      : /^列\d+$/.test(String(h||"").trim());
   });
 }
 /* Fisher-Freeman-Halton正確検定（周辺度数を固定した全表の列挙）。
@@ -13211,7 +14459,7 @@ function qFactsSheets(f, opts){
   if (f.regression && (f.regression.vars||[]).length){
     var regRows = [["背景因子を調整した重回帰分析（目的変数："+(f.regression.outcome || f.outcome || "")+"）"],
       ["n", numOrNull(f.regression.n), "調整済みR²", numOrNull(f.regression.adjR2),
-       "調整因子", (f.regression.predNames||[]).join("、")],
+       "調整因子", (f.regression.predNames||[]).map(function(nm){ return qDisplayName(nm); }).join("、")],
       ["説明変数", "未調整係数（単変量）", "未調整 p値",
        "偏回帰係数（調整後）", "95%信頼区間 下限", "95%信頼区間 上限", "標準化β", "p値", "VIF", "HC3 p値"]];
     f.regression.vars.forEach(function(v){
@@ -14657,7 +15905,7 @@ function buildQuantRCode(sel, question){
           "), drop = FALSE], na.rm = FALSE)  # 下位項目合計の合算で作った開始時合計");
       });
       regR.predCols.forEach(function(ci){ if (ci>=0 && qdata.types[ci]==="cat") L.push("df$" + rBt(H[ci]) + " <- factor(df$" + rBt(H[ci]) + ")"); });
-      L.push("# 目的変数：" + aName + " ／ 説明変数：" + regR.predNames.join("、") + "（アプリの一括解析で自動選択した変数）");
+      L.push("# 目的変数：" + aName + " ／ 説明変数：" + regR.predNames.map(function(nm){ return qDisplayName(nm); }).join("、") + "（アプリの一括解析で自動選択した変数）");
       L.push("model <- lm(" + rBt(aName) + " ~ " + regR.predCols.map(function(ci, idx){ return rBt(ci>=0? H[ci] : regR.predNames[idx]); }).join(" + ") + ", data = df)");
       L.push("summary(model)  # 偏回帰係数・標準誤差・t値・p値、R²・調整済みR²");
       L.push("confint(model)  # 偏回帰係数の95%信頼区間");
@@ -14876,7 +16124,7 @@ function buildQuantRCode(sel, question){
           "), drop = FALSE], na.rm = FALSE)  # 下位項目合計の合算で作った開始時合計");
       });
       predIdx.forEach(function(ci){ if (ci>=0 && qdata.types[ci]==="cat") L.push("df$" + rBt(H[ci]) + " <- factor(df$" + rBt(H[ci]) + ")  # カテゴリ変数を因子にする（ダミー化）"); });
-      L.push("# 目的変数：" + A + " ／ 説明変数：" + predNamesR.join("、") + "（アプリの重回帰と同じく、対象者数に合わせて自動選択した変数）");
+      L.push("# 目的変数：" + A + " ／ 説明変数：" + predNamesR.map(function(nm){ return qDisplayName(nm); }).join("、") + "（アプリの重回帰と同じく、対象者数に合わせて自動選択した変数）");
       L.push("model <- lm(" + bA + " ~ " + predIdx.map(function(i, idx){ return rBt(i>=0? H[i] : predNamesR[idx]); }).join(" + ") + ", data = df)");
       L.push("summary(model)  # 偏回帰係数・標準誤差・t値・p値、R²・調整済みR²");
       L.push("confint(model)  # 偏回帰係数の95%信頼区間");
@@ -14907,7 +16155,7 @@ function buildQuantRCode(sel, question){
           d.components.map(function(cn){ return rStr(cn); }).join(", ") +
           "), drop = FALSE], na.rm = FALSE)  # 下位項目合計の合算で作った開始時合計");
       });
-      L.push("# 目的変数：" + A + "（出来事＝" + logFitR.eventLabel + "）／ 説明変数：" + predNamesL.join("、") + "（アプリと同じく、出来事の人数に合わせて自動選択した変数）");
+      L.push("# 目的変数：" + A + "（出来事＝" + logFitR.eventLabel + "）／ 説明変数：" + predNamesL.map(function(nm){ return qDisplayName(nm); }).join("、") + "（アプリと同じく、出来事の人数に合わせて自動選択した変数）");
       L.push("df$outcome01 <- ifelse(df$" + bA + " == " + rStr(String(logFitR.eventLabel)) + ", 1, 0)");
       predIdxL.forEach(function(ci){ if (ci>=0 && qdata.types[ci]==="cat") L.push("df$" + rBt(H[ci]) + " <- factor(df$" + rBt(H[ci]) + ")  # カテゴリ変数を因子にする（ダミー化）"); });
       L.push("model <- glm(outcome01 ~ " + predIdxL.map(function(i, idx){ return rBt(i>=0? H[i] : predNamesL[idx]); }).join(" + ") + ", data = df, family = binomial)");
@@ -19070,7 +20318,7 @@ window.__analysisProseForAi = function(an, opts){ return analysisProse(an, opts)
    背景は臨床的課題・評価の位置づけ・未解決点、方法は選択理由・欠測・
    推定値の読み方、結果は対象の流れ・分布・各変数の解釈、考察は
    臨床的意味・代替説明・一般化・限界・次の検証を、事実に即して述べる。 */
-function expandPools(anP){
+function expandPools(anP, isPaper){
 var pools = { intro:[], methods:[], results:[], discussion:[], conclusion:[] };
 if (!anP || !anP.facts) return pools;
 var f = anP.facts, info = anP.info || {}, outcome = anP.outcome || "主要評価項目";
@@ -19095,17 +20343,19 @@ if (f.domainFilter && f.domainFilter.severity)
 pools.methods.push("対象を"+f.domainFilter.severity.cohortLabel+"（"+f.domainFilter.severity.definition+"と定義）に限定したのは、重症度によって回復過程や改善の余地が異なり、異なる重症度を混ぜると関連の解釈が曖昧になるためである。ただし、開始時点の値の範囲が限られるため、その変数の係数は範囲制限の影響を受ける点に注意が必要である。絞り込み前後の人数を示し、解析対象の範囲が分かるようにした。");
 else if (f.domainFilter)
 pools.methods.push("対象を"+(f.domainFilter.label||"")+"疾患に限定したのは、疾患によって用いる評価や回復過程が異なり、異なる領域を混ぜると関連の解釈が曖昧になるためである。絞り込み前後の人数を示し、解析対象の範囲が分かるようにした。");
-if (f.kind==="reg" || f.kind==="logistic"){
+if ((f.kind==="reg" || f.kind==="logistic") && isPaper){
 pools.methods.push("説明変数の候補は、"+((f.domain==="脳血管"||f.domain==="運動器")? f.domain+"疾患で用いる評価・背景因子を全て候補とし、重要度の高い順に並べたうえで、" : "臨床的に関連が想定される項目を重要度の高い順に並べたうえで、")+"対象者数"+(f.kind==="logistic"? "（出来事の少ない方の人数）" : "")+"に応じて、説明変数1つに10名以上を目安として選択した。目的変数より前の時点で測定された項目を用い、目的変数の構成要素や、目的変数と同じ時点以降に測定された変数は、関連を過大に見せるため候補から除いた。合計点とその構成要素のように数学的に重複する組は、重要度の高い方だけを残した。");
 if ((f.droppedVars||[]).length){
 var dropNames = f.droppedVars.slice(0,4).map(function(x){ return String(x).replace(/（.*$/,""); }).join("、");
 pools.methods.push("候補から除いた変数には"+dropNames+"などがあり、除外の理由は解析の記録に残した。対象疾患領域で用いない評価も、解釈を誤らせるため候補に含めていない。");
 }
 }
-if (f.kind==="reg")
+if (f.kind==="reg" && isPaper)
 pools.methods.push("偏回帰係数は、他の説明変数を一定としたときの、説明変数1単位の増加に対する"+outcome+"の平均的な変化を表す。標準化βは、単位の異なる変数同士で関連の相対的な大きさを比べるために示した。");
-if (f.kind==="logistic")
+if (f.kind==="logistic" && isPaper)
 pools.methods.push("オッズ比は、説明変数が1単位増えたとき、あるいは基準カテゴリと比べたときに、出来事の起こりやすさが何倍になるかを示す。説明変数の数は、出来事の少ない方の人数を踏まえて絞り、推定が不安定にならないようにした。");
+if (!isPaper && (f.kind==="reg" || f.kind==="logistic") && f.n!=null)
+pools.methods.push("解析対象は"+f.n+"名であり、"+outcome+"を目的変数として、投入した説明変数"+(f.vars||[]).length+"項目を同時に調整したモデルで関連を推定した。未調整（単変量）と調整後（多変量）の推定値をあわせて示し、調整によって推定値がどう変わるかを確認できるようにした。");
 if (f.kind==="corr")
 pools.methods.push("相関係数は関連の強さと向きを示すが、因果関係を示すものではない。散布図で外れ値や非線形の関係がないかを確認し、相関係数と95%信頼区間をあわせて示した。");
 if (f.kind==="prepost")
@@ -19122,7 +20372,7 @@ if ((f.secondary||[]).length>=2)
 pools.methods.push("副次評価項目は探索的な位置づけとし、多重比較の調整を行っていないため、有意性だけで結論を決めず、効果の大きさと95%信頼区間をあわせて解釈した。");
 if (f.sensitivity && f.sensitivity.methodLabel)
 pools.methods.push("主手法の前提が結果を左右していないかを確認するため、感度分析として"+f.sensitivity.methodLabel+"でも同じ比較を行い、結論が一致するかを確認した。");
-pools.methods.push("解析に用いた変数の定義と除外の理由を記録し、同じデータから再現できるようにした。");
+if (isPaper) pools.methods.push("解析に用いた変数の定義と除外の理由を記録し、同じデータから再現できるようにした。");
 /* ---- 結果 ---- */
 if (f.domainFilter && f.n!=null)
 pools.results.push("対象者の流れは、元の"+f.domainFilter.originalRows+"名から"+
@@ -19154,10 +20404,13 @@ else if (v.coef!=null)
 pools.results.push(nm+"が1単位高いほど"+outcome+"は平均"+f3(Math.abs(v.coef))+(v.coef>=0?(/所要時間|歩行時間/.test(outcome)?"長く":"高く"):(/所要時間|歩行時間/.test(outcome)?"短く":"低く"))+"、95%信頼区間は"+f3(v.lo)+"〜"+f3(v.hi)+"であった。信頼区間の幅から、推定の精度もあわせて判断できる。");
 });
 nonVars.slice(0,3).forEach(function(v){
-pools.results.push(qProseName(v.name)+"は有意ではなかった（"+v.pText+"）が、これは関連がないことの証明ではなく、推定値の信頼区間の範囲で解釈する必要がある。");
+pools.results.push(qProseName(v.name)+"は有意ではなかった（"+
+  (f.kind==="logistic" && v.or!=null? "調整後のオッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"
+   : v.coef!=null? "調整後の偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、": "")+
+  v.pText+"）が、これは関連がないことの証明ではなく、推定値の信頼区間の範囲で解釈する必要がある。");
 });
 var vifs = (f.vars||[]).map(function(v){ return v.vif; }).filter(function(x){ return x!=null && isFinite(x); });
-if (vifs.length){
+if (vifs.length && (isPaper || Math.max.apply(null, vifs) >= 5)){
 var vifMax = Math.max.apply(null, vifs);
 pools.results.push(vifMax<5
 ? "説明変数間の多重共線性の指標であるVIFは最大で"+f2(vifMax)+"であり、推定が大きく不安定になる水準ではなかった。"
@@ -19289,8 +20542,13 @@ return "";
 }
 return popMap[f.domain||""] || "";
 })();
-var candNamesPf = (f.predNames && f.predNames.length)? f.predNames
-  : (f.vars||[]).map(function(v){ return v.name; });
+var candNamesPf = ((f.predNames && f.predNames.length)? f.predNames
+  : (f.vars||[]).map(function(v){ return v.name; }))
+  /* 保存済みの旧解析に項目名が読み取れていない列（「入院時」だけなど）が
+     説明変数として残っていても、抄録・論文の候補列挙には出さない */
+  .filter(function(nm){
+    return !(typeof isBrokenHeaderName === "function" && isBrokenHeaderName(nm));
+  });
 var candLabelsPf = [];
 candNamesPf.forEach(function(nm){
   var lb = (typeof constructLabel==="function")? constructLabel(nm): nm;
@@ -19564,16 +20822,20 @@ if (abs && f.outcomeDesc && f.outcomeDesc.mean!=null)
 results += outcome+"は平均"+f2(f.outcomeDesc.mean)+"±"+f2(f.outcomeDesc.sd)+
 "（中央値"+f2(f.outcomeDesc.median)+"［"+f2(f.outcomeDesc.q1)+"–"+f2(f.outcomeDesc.q3)+"］）であった。";
 if (abs)
-results += outcome+"を目的変数とした"+methodLabel+"（n="+f.n+"）では、調整済みR²は"+f3(f.adjR2)+
-(f.diag && f.diag.r2Corrected!=null? "、ブートストラップ内部検証による補正済みR²は"+f3(f.diag.r2Corrected): "")+
+results += outcome+"を目的変数とした"+methodLabel+"（n="+f.n+"、説明変数"+(f.vars||[]).length+"項目）では、調整済みR²は"+f3(f.adjR2)+
 "であり、モデル全体は"+(sig? "有意であった": "有意ではなかった")+"（"+(f.pText||"")+"）。";
 else
 results += outcome+"を目的変数とした"+methodLabel+"では、モデル全体の決定係数はR²="+f3(f.r2)+
 (f.adjR2!=null? "（調整済みR²="+f3(f.adjR2)+"）": "")+"であった"+testParen()+"。";
 if (sigVars.length)
 results += "有意な説明変数は"+(abs? sigVars.slice(0,6): sigVars).map(function(v){
-return ((typeof qDisplayName==="function")? qProseName(v.name) : v.name)+"（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+
-(v.betaStd!=null && !(abs && sigVars.length>3)? "、標準化β="+f3(v.betaStd): "")+"、"+v.pText+"）";
+return ((typeof qDisplayName==="function")? qProseName(v.name) : v.name)+
+(abs && v.crudeCoef!=null
+  ? "（未調整の偏回帰係数"+f3(v.crudeCoef)+"、95%信頼区間 "+f3(v.crudeLo)+"〜"+f3(v.crudeHi)+"、"+(v.crudePText||"")+
+    "；調整後の偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+
+    (v.betaStd!=null? "、標準化β="+f3(v.betaStd): "")+"、"+v.pText+"）"
+  : "（偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+
+    (v.betaStd!=null && !(abs && sigVars.length>3)? "、標準化β="+f3(v.betaStd): "")+"、"+v.pText+"）");
 }).join("、")+"であった。";
 else results += "有意な説明変数は認められなかった。";
 if (abs && sigVars.length){
@@ -19594,9 +20856,13 @@ if (dirParts.length) results += "すなわち、"+dirParts.map(function(dp, di){
 }
 if (abs && sigVars.length>6) results += "その他の有意な説明変数も認めた。";
 else if (nonVars.length && sigVars.length)
-results += (abs? nonVars.slice(0,3): nonVars).map(function(v){ return qProseName(v.name)+"（"+v.pText+"）"; }).join("、")+(abs && nonVars.length>3? "など": "")+"は有意ではなかった。";
+results += (abs? nonVars.slice(0,3): nonVars).map(function(v){
+return qProseName(v.name)+(abs? "（調整後の偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）": "（"+v.pText+"）");
+}).join("、")+(abs && nonVars.length>3? "など": "")+"は有意ではなかった。";
 else if (nonVars.length && !sigVars.length)
-results += "候補とした説明変数は"+(abs? nonVars.slice(0,4): nonVars).map(function(v){ return qProseName(v.name)+"（"+v.pText+"）"; }).join("、")+(abs && nonVars.length>4? "など": "")+"であった。";
+results += "投入した説明変数は"+(abs? nonVars.slice(0,4): nonVars).map(function(v){
+return qProseName(v.name)+(abs? "（調整後の偏回帰係数"+f3(v.coef)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）": "（"+v.pText+"）");
+}).join("、")+(abs && nonVars.length>4? "など": "")+"であり、いずれも有意ではなかった。";
 var vifBad=(f.vars||[]).filter(function(v){ return v.vif!=null && v.vif>10; });
 if (vifBad.length) results += vifBad.map(function(v){ return v.name; }).join("、")+
 "はVIFが10を超えており、多重共線性の影響で推定が不安定な可能性がある。";
@@ -19625,20 +20891,28 @@ results += outcome+"を目的変数とした"+(f.firth? "Firth罰則付き" : ""
 (f.pseudoR2!=null? "、McFadden疑似R²="+f3(f.pseudoR2): "")+"）。";
 if (f.diag && f.diag.auc!=null)
 results += "判別能はAUC "+f3(f.diag.auc)+"（95%信頼区間 "+f3(f.diag.aucLo)+"〜"+f3(f.diag.aucHi)+"）"+
-(f.diag.aucCorrected!=null? "、ブートストラップ内部検証による補正済みAUCは"+f3(f.diag.aucCorrected): "")+
+(!abs && f.diag.aucCorrected!=null? "、ブートストラップ内部検証による補正済みAUCは"+f3(f.diag.aucCorrected): "")+
 (abs? "であった。"
 : "、較正勾配（内部検証）は"+f3(f.diag.calibSlopeBoot)+"、Hosmer-Lemeshow検定は"+fmtPeq(f.diag.hlP)+
   "、Brierスコアは"+f3(f.diag.brier)+"であった。")+
 (f.diag.auc>=0.999? "AUCがほぼ1であり完全分離に近いため、判別能は過大評価の可能性があり、説明変数に結果側の情報が混ざっていないか確認が必要である。" : "");
 if (sigVarsL.length)
-results += "有意な説明変数は"+sigVarsL.map(function(v){
-return qProseName(v.name)+"（オッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+results += "有意な説明変数は"+(abs? sigVarsL.slice(0,6): sigVarsL).map(function(v){
+return qProseName(v.name)+
+(abs && v.crudeOr!=null
+  ? "（未調整のオッズ比"+f3(v.crudeOr)+"、95%信頼区間 "+f3(v.crudeLo)+"〜"+f3(v.crudeHi)+"、"+(v.crudePText||"")+
+    "；調整後のオッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）"
+  : "（オッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）");
 }).join("、")+"であった。";
 else results += "有意な説明変数は認められなかった。";
 if (nonVarsL.length && sigVarsL.length)
-results += (abs? nonVarsL.slice(0,3): nonVarsL).map(function(v){ return qProseName(v.name)+"（オッズ比"+f3(v.or)+"、"+v.pText+"）"; }).join("、")+(abs && nonVarsL.length>3? "など": "")+"は有意ではなかった。";
+results += (abs? nonVarsL.slice(0,3): nonVarsL).map(function(v){
+return qProseName(v.name)+"（"+(abs? "調整後の": "")+"オッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+}).join("、")+(abs && nonVarsL.length>3? "など": "")+"は有意ではなかった。";
 else if (nonVarsL.length && !sigVarsL.length)
-results += "候補とした説明変数は"+(abs? nonVarsL.slice(0,4): nonVarsL).map(function(v){ return qProseName(v.name)+"（オッズ比"+f3(v.or)+"、"+v.pText+"）"; }).join("、")+(abs && nonVarsL.length>4? "など": "")+"であった。";
+results += "投入した説明変数は"+(abs? nonVarsL.slice(0,4): nonVarsL).map(function(v){
+return qProseName(v.name)+"（"+(abs? "調整後の": "")+"オッズ比"+f3(v.or)+"、95%信頼区間 "+f3(v.lo)+"〜"+f3(v.hi)+"、"+v.pText+"）";
+}).join("、")+(abs && nonVarsL.length>4? "など": "")+"であり、いずれも有意ではなかった。";
 } else if (f.kind==="survival"){
 info.kind = "survival"; info.groups = groupNames;
 results += (f.groups||[]).map(function(g){
@@ -19742,7 +21016,10 @@ return ((typeof qDisplayName==="function")? qProseName(v.name) : v.name)+"（偏
 info.regression = f.regression;
 } else if (f.regression){
 var rSigVars = (f.regression.vars||[]).filter(function(v){ return v.p!=null && v.p<0.05; });
-var predText = (f.regression.predNames||[]).length? "（調整因子："+f.regression.predNames.join("、")+"）": "";
+var predNamesTxt = (f.regression.predNames||[])
+  .filter(function(nm){ return !(typeof isBrokenHeaderName === "function" && isBrokenHeaderName(nm)); })
+  .map(function(nm){ return qProseName(nm); });
+var predText = predNamesTxt.length? "（調整因子："+predNamesTxt.join("、")+"）": "";
 results += "背景因子を調整した重回帰分析"+predText+"（n="+f.regression.n+"、調整済みR²="+f3(f.regression.adjR2)+"）では、";
 if (f.regression.groupCoef){
 var gc2=f.regression.groupCoef;
@@ -19862,19 +21139,31 @@ else if (f.kind==="categorical")
 methods += "主要評価項目は"+outcome+outcomeDef+"とし、その分布（割合）を群間で比較した。"+
   "割合の分母は各群の有効データ数とし、人数と割合をあわせて示した。"+
   "期待度数が小さい場合はFisherの正確検定を用い、割合の差とオッズ比に95%信頼区間を付けた。";
-else if (f.kind==="logistic"){
-methods += "主要評価項目は"+outcome+"とし、出来事は「"+(f.eventLabel||"")+"」と定義した。";
-if (abs && candNamesPf.length)
-  methods += "説明変数の候補は、"+candNamesPf.map(function(nm){ return qProseName(nm); }).join("、")+
-    "とした。"+
-    "説明変数は、対象疾患で用いる評価・背景因子を重要度の高い順に、出来事の少ない方の人数に応じて選択した（目安：1変数に出来事10名以上）。選択は結果との関連の強さや有意性を見て行わなかった。退院時の評価など結果側の変数、対象疾患領域で用いない評価は、候補から除いた。未調整（単変量）と調整後（多変量）のオッズ比を併記し、判別能と較正をブートストラップ内部検証で評価した。";
+else if (f.kind==="logistic" || f.kind==="reg"){
+/* 抄録の方法には変数選択のルール（候補の列挙・重要度・1変数に10名などの
+   目安・除外の決め方）は書かず、実際に投入した説明変数と使用した
+   統計手法、効果指標を具体的に書く。 */
+if (f.kind==="logistic")
+  methods += "主要評価項目は"+outcome+"とし、出来事は「"+(f.eventLabel||"")+"」と定義した。";
+else
+  methods += "主要評価項目は"+outcome+outcomeDef+"とした。";
+if (abs){
+  var enteredNames = [];
+  (f.vars || []).forEach(function(v){
+    var baseNm = qProseName(v.name).replace(/（[^（）]*／基準：[^（）]*）$/, "");
+    if (enteredNames.indexOf(baseNm) < 0) enteredNames.push(baseNm);
+  });
+  if (enteredNames.length)
+    methods += "説明変数は"+enteredNames.slice(0, 12).join("、")+
+      (enteredNames.length > 12? "など計" + enteredNames.length + "項目": "")+"とした。";
+  methods += f.kind==="logistic"
+    ? "統計解析には"+(f.firth? "Firth罰則付き": "")+methodLabel+
+      "を用い、未調整（単変量）と調整後（多変量）のオッズ比と95%信頼区間、"+
+      "モデル全体の尤度比検定、判別能のAUCを示した。"
+    : "統計解析には"+methodLabel+
+      "を用い、未調整（単変量）と調整後（多変量）の偏回帰係数と95%信頼区間、"+
+      "標準化β、モデル全体の調整済みR²を示した。";
 }
-else if (f.kind==="reg"){
-methods += "主要評価項目は"+outcome+outcomeDef+"とした。";
-if (abs && candNamesPf.length)
-  methods += "説明変数の候補は、"+candNamesPf.map(function(nm){ return qProseName(nm); }).join("、")+
-    "とした。"+
-    "説明変数は、対象疾患で用いる評価・背景因子を重要度の高い順に、対象者数に応じて選択した（目安：1変数に10名以上）。選択は目的変数との相関や有意性を見て行わなかった。目的変数の構成要素、目的変数と同じ時点以降に測定された変数、対象疾患領域で用いない評価は、候補から除いた。未調整（単変量）と調整後（多変量）の係数を併記し、前提（不均一分散・線形性・影響点・多重共線性）とブートストラップ内部検証を確認した。";
 }
 else if (f.kind==="survival")
 methods += "主要評価項目は"+outcome+"までの期間とし、期間は"+qProseName(f.timeName||"追跡期間")+
@@ -19889,7 +21178,9 @@ methods += "各項目の記述統計（平均±標準偏差、中央値［四分
   "割合の分母は各項目の有効データ数とし、欠測のある項目は有効データ数と欠測数をあわせて示した。"+
   "群間比較や関連の検定は行わず、対象集団の実態を記述することに目的を限った。";
 if ((f.kind==="reg" || f.kind==="logistic") && f.diag && f.diag.excluded>0){
-methods += "解析は完全ケースで行い、説明変数に欠測のあった"+f.diag.excluded+"名を除外した。"+
+methods += abs
+  ? "解析に必要な項目に欠測のあった"+f.diag.excluded+"名を除き、"+(f.n!=null? f.n+"名": "")+"を解析対象とした。"
+  : "解析は完全ケースで行い、説明変数に欠測のあった"+f.diag.excluded+"名を除外した。"+
 (f.diag.excludedOutcomeSmd!=null
 ? "解析対象と除外者との目的変数の標準化平均差は"+f3(f.diag.excludedOutcomeSmd)+"であり、"+
   (Math.abs(f.diag.excludedOutcomeSmd)>=0.1
@@ -19898,17 +21189,16 @@ methods += "解析は完全ケースで行い、説明変数に欠測のあっ�
 : "");
 }
 if (gaitTimeNote)
-methods += "なお、歩行速度として記録された値は中央値が3.5超35未満であったため、固定した判定により秒単位の所要時間として扱い、本稿では歩行所要時間と表記した。値が小さいほど速く歩けることを示す。";
+methods += "歩行速度として記録された値は秒単位の所要時間として扱い、本稿では歩行所要時間と表記した。値が小さいほど速く歩けることを示す。";
 if ((f.secondary||[]).length)
 methods += abs
 ? "副次評価項目は"+f.secondary.slice(0,3).map(function(sf){ return qProseName(sf.outcome); }).filter(Boolean).join("、")+"とした。"
 : "副次評価項目は"+f.secondary.map(function(sf){ return qProseName(sf.outcome); }).filter(Boolean).join("、")+"とした。";
 if (f.kind!=="descriptive" && !f.noTest){
 if (abs){
-if (f.kind==="reg")
-  methods += "統計解析には"+methodLabel+"を用い、関連の大きさは偏回帰係数と95%信頼区間、標準化βで示した。";
-else if (f.kind==="logistic")
-  methods += "統計解析には"+methodLabel+"を用い、関連の大きさはオッズ比と95%信頼区間で示した。説明変数の数は出来事の少ない方の人数を踏まえて絞った。";
+if (f.kind==="reg" || f.kind==="logistic"){
+  /* 使用した手法と効果指標は主要評価項目の文で具体的に書いたため、ここでは重ねない */
+}
 else if (f.kind==="corr")
   methods += "統計解析には"+methodLabel+"を用い、相関係数と95%信頼区間で関連の強さを示した。";
 else if (f.kind==="prepost")
@@ -20838,7 +22128,7 @@ if (!anP){
 briefNote += "目標"+tgtX+"字に対して現在の本文は"+totalX()+"字です。解析結果を選ぶと、数値と解釈に基づく文で各節を厚くできます。材料にない事実は作らないため、羅列や水増しでは長くしていません。";
 return;
 }
-var poolsX = expandPools(anP);
+var poolsX = expandPools(anP, isPaper);
 var addedX = 0;
 function alreadyIn(k, sent){
 var ta = $("#"+cfg.tab+"-"+k); if (!ta) return true;
@@ -21033,6 +22323,20 @@ if (totalR2>0){
 var taS = $("#"+cfg.tab+"-"+k);
 if (taS && taS.value && taS.value!=="未記載") taS.value = sanitizeProseText(taS.value);
 });
+/* 略語のスペルアウト：本文1000字以上は正式名称を正確に、1000字未満は
+   日常生活動作（ADL）の形で初出を定義する */
+(function(){
+var keysSp = cfg.sections.map(function(sec){ return sec.key; });
+var textsSp = keysSp.map(function(k){
+  var ta = $("#"+cfg.tab+"-"+k);
+  return (ta && ta.value!=="未記載")? ta.value: "";
+});
+var spelledSp = spellOutAbbreviations(textsSp);
+keysSp.forEach(function(k, i){
+  var ta = $("#"+cfg.tab+"-"+k);
+  if (ta && ta.value!=="未記載") ta.value = spelledSp[i];
+});
+})();
 /* 構成比調整のあとの実測で案内の文字数をそろえる */
 (function(){
   var tgtF=parseInt(($("#"+cfg.tab+"TgtTotal")||{}).value,10)||0;
@@ -21504,7 +22808,8 @@ function detectPlus(text){
   var omo = 0, omoAt = -1;
   sents.forEach(function(s){ if (/と思われる|と考えられる|が考えられる/.test(s.text)){ omo++; if (omoAt<0) omoAt = s.start; } });
   if (omo>=3) addIssue("文章", "推量表現の多用", omoAt, "", "「〜と思われる／考えられる」が"+omo+"回使われています。結果の文まで推量で書くと、根拠のない弱い印象になります。", "結果は数値に基づいて言い切り、推量は考察に限定して「先行研究では〜と報告されており、本結果はこれと一致する」のように根拠を添えます。", "例：「改善したと思われる」→「有意に改善した（p=〔 〕）」（結果）／「〜が関与したと考えられる」（考察・根拠つき）");
-  /* 内容：略語の未定義 */
+  /* 内容：略語の未定義（スペルアウトは本文1000字以上で正式名称まで正確に、
+     1000字未満では日常生活動作（ADL）の形でよい） */
   var abbrSeen = {}; var abbrCount = 0;
   scanAll(text, /[A-Z]{2,6}/g, function(m){
     var ab = m[0]; if (abbrSeen[ab]) return; abbrSeen[ab] = 1;
@@ -21512,7 +22817,7 @@ function detectPlus(text){
     if (abbrCount>=6) return;
     var win = text.slice(Math.max(0, m.index-40), m.index+m[0].length+40);
     var defined = new RegExp("（[^）]{0,40}"+ab+"[^）]{0,10}）").test(win) || new RegExp(ab+"[（(][^）)]{1,40}[）)]").test(win);
-    if (!defined){ abbrCount++; addIssue("内容", "略語の未定義", m.index, ab, "略語「"+ab+"」が、初出の場所で定義（正式名称の併記）なしに使われています。", "初出の場所で「正式名称（"+ab+"）」の形で併記し、2回目以降は略語だけを使います。", "例：「日常生活動作（ADL）」のように、正式名称の直後に括弧で略語を入れる"); }
+    if (!defined){ abbrCount++; addIssue("内容", "略語の未定義", m.index, ab, "略語「"+ab+"」が、初出の場所で定義（正式名称の併記）なしに使われています。", "初出の場所で正式名称と略語を併記し、2回目以降は略語だけを使います。"+(text.replace(/\s/g,"").length>=1000? "本文が1000字以上のため、英語の正式名称まで正確に書きます。": "本文が1000字未満のため、日本語名（略語）の形で構いません。"), text.replace(/\s/g,"").length>=1000? "例：「日常生活動作（activities of daily living：ADL）」のように、正式名称まで書く": "例：「日常生活動作（ADL）」のように、正式名称の直後に括弧で略語を入れる"); }
   });
   /* 内容：対象の呼び方の混在 */
   var callKinds = [];
@@ -21938,7 +23243,7 @@ return { headers: clP.headers, rows: clP.rows, types: clP.types, toNum: toNumRaw
 cleanNotes: clP.notes, cleanWarnings: clP.warnings };
 }
 function prDsFromSaved(rec){
-if (rec.mode === "cleaned") return { headers: rec.headers, rows: rec.rows, types: columnTypes(rec.headers, rec.rows, rec.mode), toNum: toNumClean, name: rec.name||"" };
+if (rec.mode === "cleaned"){ var headsC = cleanHeaderList(rec.headers); return { headers: headsC, rows: rec.rows, types: columnTypes(headsC, rec.rows, rec.mode), toNum: toNumClean, name: rec.name||"" }; }
 var headers = rec.headers, rows = rec.rows;
 if (typeof reshapeForAnalysis === "function"){
 var reshapedS = reshapeForAnalysis(headers, rows);
@@ -23825,7 +25130,7 @@ function ovResearchPlan(body){
     var sel = $("#rpDsSel"); if (!sel || !sel.value) return null;
     var rec = (store.data.datasets||[]).filter(function(x){ return x.id===sel.value; })[0];
     if (!rec) return null;
-    if (rec.mode === "cleaned") return { name: rec.name, headers: rec.headers, types: rec.types, rows: rec.rows };
+    if (rec.mode === "cleaned") return { name: rec.name, headers: cleanHeaderList(rec.headers), types: rec.types, rows: rec.rows };
     var clR = cleanRawTable(rec.headers, rec.rows);
     return { name: rec.name, headers: clR.headers, types: clR.types, rows: clR.rows };
   }
@@ -25839,9 +27144,9 @@ var aiRatioText = aiTgtTotal>0
             : "背景・目的2：方法3：結果4：考察・結論1の文字数割合");
 var user = "次の資料だけを使って、" + (isPaper? "論文の本文": "学会抄録") + "を組み立ててください。まず最初の行に「タイトル：」に続けて、資料と指定内容から考えたタイトルを1行で書いてください（タイトルにも、資料にない数値・事実は入れないでください）。その後に、各項目を見出し（「背景・目的」「方法」「結果」" + (isPaper? "「考察」「結論」": "「考察・結論」") + "）だけの行で始め、本文を続けてください。資料にない項目は「未記載」や〔 〕のプレースホルダを本文に入れず、書ける範囲で文章にしてください。表データについては、資料中の【端末内で集計した結果】の数値（対象者数・平均±標準偏差・p値など）をそのまま使い、自分で平均やp値を計算しないでください。結論は、集計結果の方向と有意性に基づいて目的に答える文章にしてください。数値は資料の表記のまま使ってください。\n" +
 (isPaper
-? "必須要素（資料にあるものは漏らさないこと）：背景は依頼文・指定文の言い換えにせず、対象集団の臨床的課題→なぜ改善・達成が難しいとされているか（機序・障壁）→現在考えられる要因と先行知見→まだ分かっていないこと→目的の順に、臨床の言葉で書く。背景に統計手法・信頼区間・交絡調整などの方法論は書かない（方法に書く）。結果の冒頭には対象者数と群別人数、解析対象者数と欠測・除外の内訳、群別の背景（年齢・性別・ベースライン値など）と偏りの程度を置く。主要評価項目は実測値・平均差または中央値の差・割合の差・95%信頼区間・効果量・正確なp値の順に示し、背景因子を調整した解析（調整因子と調整後の群の係数）が資料にあれば必ず含める。副次評価項目は有意でなかったものも含め、多重比較の調整を行っていない場合は探索的である旨を明記する。3群以上の比較では多重比較の調整後p値を示す。結論は有意／非有意だけでなく、差の大きさと信頼区間、調整後も方向が保たれたかに答える。回帰分析の資料がある場合は、未調整（単変量）と調整後（多変量）の推定値、説明変数の選択方法（結果を見て選んでいないこと）、モデル診断（不均一分散・線形性・影響点・多重共線性、ロジスティック回帰では判別能AUCと較正）、ブートストラップ内部検証による補正済み性能、完全ケース解析で除外された人数と除外者との偏りが資料にあれば必ず含める。背景で先行研究の不足を主張する場合は、確認できた引用がある場合に限る。\n"
-: "抄録の構成（厳守）：背景・目的／方法／結果／考察・結論を2：3：4：1の割合で書く（" + aiRatioText + "）。背景・目的は臨床的課題→なぜ改善・達成が難しいか→現在考えられる要因→未解決点→目的1文の順に臨床の言葉で書き（統計手法などの方法論は背景に入れない）、方法は対象と人数・主要評価項目の定義・候補因子や群分け・統計手法・欠測の扱い・有意水準（資料にある範囲で倫理承認）まで具体的に書き、結果は対象特性→主要結果→調整後／副次1項目の順に最も厚く書く。考察・結論は全体の1割程度に収め、目的への答えと解釈・限界だけを短く書く。結果は、対象の要約（人数・群別人数・年齢・性別など1文）→主要評価項目の実測値・平均差または中央値の差・95%信頼区間・効果量・正確なp値（1〜2文に統合）→背景因子を調整した解析の要点または最も重要な副次評価項目1つ（1文）までに絞る。記述統計の全項目、群別背景の全項目と標準化平均差、副次評価項目の全件、相関・重回帰の全係数を並べる羅列は絶対にしない（資料中の数値一覧やJSONは参照用であり、全てを本文に入れるものではない）。有意でなかった主要結果は省かないが、副次項目は有意・非有意を問わず最も重要な1つだけを示す。考察・結論では結果の数値を繰り返さず、目的への答えと解釈の注意だけを書く。\n") +
-"作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「研究の目的・伝えたい内容」に沿って、対象集団の臨床的課題、なぜ改善・達成が難しいとされているか（機序・障壁）、現在考えられる要因、まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。背景に統計手法・信頼区間などの方法論は書かない。考察・結論は本研究の結果に即して書き、一般論の繰り返しや間延びした段落で水増ししない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった主要結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語は初出で正式名称（略語）と定義し、タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を1文で置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→なぜ改善・達成が難しいか→現在考えられる要因と先行知見→未解決点→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示す。" + (isPaper? "副次評価項目と有意でなかった結果も省略しない。": "抄録では副次評価項目は最も重要な1つだけに絞り、記述統計・群別背景・副次項目の羅列にしない。") + "結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序と代替説明（交絡・自然回復・併用療法・測定時期）→対象特性による違い（サブグループ）→測定の妥当性（天井・床効果、評価時期、主観的変化との一致）→臨床的意義と実施可能性（人員・時間・費用・負担・有害事象・公平性）→限界（対象・交絡・測定・一般化）→今後の課題」の順に、複数の視点から論じ、結果の単なる繰り返しにしない。抄録では考察・結論（全体の1割）の中に、目的への答えに加えて、臨床的意味と限界の視点を短く含める。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。データ列名の「終回」「最終」は「退院時」、「初回」は「入院時」と表記し（例：終回FIM合計→退院時FIM合計、初回MMSE→入院時MMSE）、列名をそのまま本文に書かない。タイトルと目的文に「〜の検討をしたい」「〜してほしい」のような依頼・希望の言い回しを残さない（例：「退院時FIMに影響する因子の検討」）。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では全体を学会抄録の体裁（背景・目的2：方法3：結果4：考察・結論1の割合）にし、指定された文字数がある場合はその範囲に収める。削る場合は副次項目・背景因子の列挙から削り、主要評価項目の数値と結論の答えは削らない。") + "\n\n" + "臨床的な解釈では、身体機能・活動・参加のどの水準を測る評価かを取り違えないこと。ARAT等の物品操作評価とFMA等の運動麻痺、FIM・Barthel・SCIMの介助量・ADL自立度、COPMの作業遂行・満足度は別の構成概念として扱うこと。検査値は生理学的状態であり機能回復そのものではないこと、薬剤の関連では適応による交絡・鎮静・せん妄・転倒・参加への影響、脳病巣では残存機能との違い、脊髄損傷では損傷高位・完全不全による到達可能性の違いを、資料の範囲で考察に含めること。教科書・参考資料は書き方と評価選択の土台であり、本文の参考文献や先行研究として引用しないこと。" + "\n\n" + source.slice(0, 16000);
+? "必須要素（資料にあるものは漏らさないこと）：背景は依頼文・指定文の言い換えにせず、対象集団の臨床的課題→なぜ改善・達成が難しいとされているか（機序・障壁）→現在考えられる要因と先行知見→まだ分かっていないこと→目的の順に、臨床の言葉で書く。背景に統計手法・信頼区間・交絡調整などの方法論は書かない（方法に書く）。結果の冒頭には対象者数と群別人数、解析対象者数と欠測・除外の内訳、群別の背景（年齢・性別・ベースライン値など）と偏りの程度を置く。主要評価項目は実測値・平均差または中央値の差・割合の差・95%信頼区間・効果量・正確なp値の順に示し、背景因子を調整した解析（調整因子と調整後の群の係数）が資料にあれば必ず含める。副次評価項目は有意でなかったものも含め、多重比較の調整を行っていない場合は探索的である旨を明記する。3群以上の比較では多重比較の調整後p値を示す。結論は有意／非有意だけでなく、差の大きさと信頼区間、調整後も方向が保たれたかに答える。回帰分析の資料がある場合は、投入した説明変数、使用した統計手法（モデル名）、未調整（単変量）と調整後（多変量）の推定値と95%信頼区間・p値、モデル全体の適合（調整済みR²またはAUCなど）、欠測で除外された人数と解析対象者数が資料にあれば必ず含める。変数選択のルール（候補の列挙、重要度の順位、1変数に10名などの目安、除外の決め方）やモデル診断・内部検証の詳細は本文に書かない。背景で先行研究の不足を主張する場合は、確認できた引用がある場合に限る。\n"
+: "抄録の構成（厳守）：背景・目的／方法／結果／考察・結論を2：3：4：1の割合で書く（" + aiRatioText + "）。背景・目的は臨床的課題→なぜ改善・達成が難しいか→現在考えられる要因→未解決点→目的1文の順に臨床の言葉で書き（統計手法などの方法論は背景に入れない）、方法は対象と人数・主要評価項目の定義・実際に投入した説明変数や群分け・使用した統計手法と効果指標・欠測の扱い・有意水準（資料にある範囲で倫理承認）まで具体的に書き、変数選択のルール（候補の列挙、重要度の順位、1変数に10名などの目安、除外の決め方）は書かず、結果は対象特性→主要結果→調整後／副次1項目の順に最も厚く書く。考察・結論は全体の1割程度に収め、目的への答えと解釈・限界だけを短く書く。結果は、対象の要約（人数・群別人数・年齢・性別など1文）→主要評価項目の実測値・平均差または中央値の差・95%信頼区間・効果量・正確なp値（1〜2文に統合）→背景因子を調整した解析の要点または最も重要な副次評価項目1つ（1文）までに絞る。記述統計の全項目、群別背景の全項目と標準化平均差、副次評価項目の全件、相関・重回帰の全係数を並べる羅列は絶対にしない（資料中の数値一覧やJSONは参照用であり、全てを本文に入れるものではない）。有意でなかった主要結果は省かないが、副次項目は有意・非有意を問わず最も重要な1つだけを示す。考察・結論では結果の数値を繰り返さず、目的への答えと解釈の注意だけを書く。\n") +
+"作成の水準（学術誌の査読に耐える完成度にすること。材料にない事実は作らない範囲で、文章・論理・構成を最高水準に仕上げること）：タイトルは、対象（集団）・介入または要因・主要評価項目・研究デザインのうち資料から分かる要素を含め、一目で研究内容が伝わる具体的なものにし、「〜に関する検討」だけの漠然とした題名にしない。背景・目的は、「研究の目的・伝えたい内容」に沿って、対象集団の臨床的課題、なぜ改善・達成が難しいとされているか（機序・障壁）、現在考えられる要因、まだ分かっていない点（本研究の必要性）を示し、最後に目的を1文で明示する。目的文だけにしない。背景に統計手法・信頼区間などの方法論は書かない。考察・結論は本研究の結果に即して書き、一般論の繰り返しや間延びした段落で水増ししない。方法は、デザイン名・対象と人数・研究期間・主要評価項目・統計手法・有意水準・倫理承認と同意の取得（資料にある場合）を漏らさず書く。結果は、主要評価項目から順に、実測値（平均±標準偏差など、ばらつきの指標とセットで）・95%信頼区間（資料にある場合）・p値の実測表記で書き、p=0.000とは書かない。有意でなかった主要結果も省かない。" + (isPaper? "考察は、主要な結果の要約→先行研究との比較と解釈→臨床的意義→研究の限界→今後の課題の順に書き、限界は正直に書く。": "") + "結論は結果の範囲内で目的に答える1〜2文にし、観察研究では因果を断定しない。あわせて次の水準も守ること：略語のスペルアウトは、本文が1000字以上の場合は初出で正式名称を正確に書き（例：日常生活動作（activities of daily living：ADL）、機能的自立度評価法（Functional Independence Measure：FIM））、本文が1000字未満の場合は日常生活動作（ADL）の形でよい。タイトルには略語を使わない。数値の小数桁は項目ごとに統一する。結果の冒頭には対象の基本属性（年齢・性別など、資料にある範囲）を1文で置き、方法の対象者数と結果の人数が違う場合は除外・欠測の理由を結果の冒頭に書く。統計解析の文には使用ソフト名と有意水準（資料にある場合）を含め、選択・除外基準と評価の時期（資料にある場合）も方法に含める。結果には解釈を混ぜず、考察には結果にない数値を出さない。利益相反・資金提供は資料に記載がある場合のみ末尾に書き、資料にない場合は書かない。出力する前に、以上の基準と資料を見比べて自己点検し、資料にあるのに漏れている必須要素があれば補ってから出力する。さらに次を守ること：(a)各段落は一つの主題に絞り、段落の冒頭で主題を示す。(b)背景は「臨床的課題→なぜ改善・達成が難しいか→現在考えられる要因と先行知見→未解決点→目的」の順に論理を積み上げ、目的は最後に一文で言い切る。(c)方法は第三者が再現できる順序（デザイン・対象・期間・介入／観察・評価項目と時期・統計・倫理）で書く。(d)結果は主要評価項目を最初に、実測値・平均差・95%信頼区間・効果量・p値の順で示す。" + (isPaper? "副次評価項目と有意でなかった結果も省略しない。": "抄録では副次評価項目は最も重要な1つだけに絞り、記述統計・群別背景・副次項目の羅列にしない。") + "結果に解釈を混ぜない。(e)考察は「主要知見の要約→先行研究との一致・不一致と理由→機序と代替説明（交絡・自然回復・併用療法・測定時期）→対象特性による違い（サブグループ）→測定の妥当性（天井・床効果、評価時期、主観的変化との一致）→臨床的意義と実施可能性（人員・時間・費用・負担・有害事象・公平性）→限界（対象・交絡・測定・一般化）→今後の課題」の順に、複数の視点から論じ、結果の単なる繰り返しにしない。抄録では考察・結論（全体の1割）の中に、目的への答えに加えて、臨床的意味と限界の視点を短く含める。(f)結論は目的への答えを一文で示し、結果の範囲を超える因果の断定や一般化をしない。(g)一文は短く保ち、主語と述語を対応させ、推量表現の多用、同じ文末の連続、冗長な言い回しを避ける。文体は「だ・である」調に統一する。(h)数値の小数桁、単位、略語の定義、群名の表記を全文で統一する。(i)材料にない倫理承認・期間・施設・ソフト名・利益相反は作らず、書けない要素は省略してよいが、その分、書ける要素を査読水準まで具体化する。データ列名の「終回」「最終」は「退院時」、「初回」は「入院時」と表記し（例：終回FIM合計→退院時FIM合計、初回MMSE→入院時MMSE、初回右握力→入院時右握力）、列名をそのまま本文に書かない。空の括弧（）や半角括弧の注記を残さず（括弧は全角にそろえる）、項目名が読み取れていない列（「入院時」だけなど）は説明変数・調整因子として列挙しない。タイトルと目的文に「〜の検討をしたい」「〜してほしい」のような依頼・希望の言い回しを残さない（例：「退院時FIMに影響する因子の検討」）。" + (isPaper? "論文では、背景・方法・結果・考察をそれぞれ複数段落で十分に展開し、抄録の要約のような短い本文にしない。考察では限界を項目ごとに正直に述べ、今後の研究デザインまで具体的に示す。": "抄録では全体を学会抄録の体裁（背景・目的2：方法3：結果4：考察・結論1の割合）にし、指定された文字数がある場合はその範囲に収める。削る場合は副次項目・背景因子の列挙から削り、主要評価項目の数値と結論の答えは削らない。") + "\n\n" + "臨床的な解釈では、身体機能・活動・参加のどの水準を測る評価かを取り違えないこと。ARAT等の物品操作評価とFMA等の運動麻痺、FIM・Barthel・SCIMの介助量・ADL自立度、COPMの作業遂行・満足度は別の構成概念として扱うこと。検査値は生理学的状態であり機能回復そのものではないこと、薬剤の関連では適応による交絡・鎮静・せん妄・転倒・参加への影響、脳病巣では残存機能との違い、脊髄損傷では損傷高位・完全不全による到達可能性の違いを、資料の範囲で考察に含めること。教科書・参考資料は書き方と評価選択の土台であり、本文の参考文献や先行研究として引用しないこと。" + "\n\n" + source.slice(0, 16000);
 {
 var specHead = "指定内容は次の2つに分かれています。混同しないでください。\n";
 if (purposeTx) specHead += "【研究の目的・伝えたい内容】「" + purposeTx + "」\nタイトル・背景・目的・結論はこの目的を中心にし、結論はこの目的への答えとして書いてください。解析結果にない評価項目の結果は書かないでください。\n";
@@ -26076,7 +27381,7 @@ $("#pfAiRun").addEventListener("click", function(){
 var out = $("#pfAiOut");
 var text = $("#pfText").value;
 if (!text.trim()){ out.innerHTML = '<div class="notice warnbox">添削する文章を入力してください。</div>'; return;}
-aiRunInto(out, { system: AI_SYS + "あなたは医学・リハビリテーション分野の学術誌の査読にも携わる校正者です。学術誌・学会で採択される水準を意識し、誤字脱字・表記ゆれ・句読点に加えて、文章（一文の長さ、主語と述語の対応、一文一義、文末や接続詞の繰り返し、冗長さ、根拠のない推量「〜と思われる」の言い切りへの整え）と体裁（見出し・段落・括弧・図表番号・引用形式・日付や単位の表記の統一）も直し、段落どうしの論理のつながり（背景→目的、結果→結論の対応）が読み取れる文章に整えてください。あわせて査読水準の整えとして、結果の中の解釈表現は考察へ移し（結果は数値と事実のみにする）、考察に結果にない数値を置かず、略語は初出で正式名称（略語）と定義し、文体は「だ・である」調に統一し、数値の小数桁は項目ごとにそろえ、「有意傾向」のような曖昧な表現は実測のp値に基づく言い切りに直してください。そのうえで、修正後の全文だけを出力してください。ただし内容面で、原文にない情報・数値は絶対に足さないでください（不足している要素は全文の修正では補わず、そのままにしてください。不足の指摘は「AIで文章・内容・体裁を点検する」側で行います）。数値・統計量・固有名詞は変えないでください。数値の値・桁・出現回数は原文のまま保持し、漢数字への変換、数値の追加・削除は絶対にしないでください（全角数字を半角にそろえる表記の統一は行ってください）。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, guardRetry: true, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
+aiRunInto(out, { system: AI_SYS + "あなたは医学・リハビリテーション分野の学術誌の査読にも携わる校正者です。学術誌・学会で採択される水準を意識し、誤字脱字・表記ゆれ・句読点に加えて、文章（一文の長さ、主語と述語の対応、一文一義、文末や接続詞の繰り返し、冗長さ、根拠のない推量「〜と思われる」の言い切りへの整え）と体裁（見出し・段落・括弧・図表番号・引用形式・日付や単位の表記の統一）も直し、段落どうしの論理のつながり（背景→目的、結果→結論の対応）が読み取れる文章に整えてください。あわせて査読水準の整えとして、結果の中の解釈表現は考察へ移し（結果は数値と事実のみにする）、考察に結果にない数値を置かず、略語のスペルアウトは、本文が1000字以上の場合は初出で正式名称を正確に書き（例：日常生活動作（activities of daily living：ADL））、1000字未満の場合は日常生活動作（ADL）の形でよい。文体は「だ・である」調に統一し、数値の小数桁は項目ごとにそろえ、「有意傾向」のような曖昧な表現は実測のp値に基づく言い切りに直してください。そのうえで、修正後の全文だけを出力してください。ただし内容面で、原文にない情報・数値は絶対に足さないでください（不足している要素は全文の修正では補わず、そのままにしてください。不足の指摘は「AIで文章・内容・体裁を点検する」側で行います）。数値・統計量・固有名詞は変えないでください。数値の値・桁・出現回数は原文のまま保持し、漢数字への変換、数値の追加・削除は絶対にしないでください（全角数字を半角にそろえる表記の統一は行ってください）。", user: "次の文章を添削してください。\n\n" + text, source: text, strictSource: text, guardRetry: true, fallback: function(){ var b = document.getElementById("pfRun"); if (b) b.click(); }, onPass: function(txt){
 var os = pfSplitSents(text), ns = pfSplitSents(txt);
 var dHtml = "", changed = 0;
 var mx = Math.max(os.length, ns.length);
