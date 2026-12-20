@@ -787,7 +787,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>ホーム</b>：「よく使う機能」は、標準では「抄録を作成／データを解析／添削／倫理申請を作る」の4つが表示されます。見出し横の「カスタマイズ」から、自分のよく使う機能に変更できます（選んだ内容はこの端末に保存されます）。研究計画書・学会予定・発表の想定質問も、ホームの「すべての機能」から直接開けます。</li>
 <li><b>画面の移動（端からのスワイプ）</b>：画面の<b>左端から右へ</b>スワイプすると前の画面に<b>戻り</b>、<b>右端から左へ</b>スワイプすると次の画面へ<b>進み</b>ます（ブラウザの「戻る／進む」と同じ動きです。「その他」の中の機能画面どうしの移動も対象です）。スワイプの途中では端に矢印が出て、十分に引くと色が変わります。その状態で指を離すと移動します。ホームへ戻るときは、フローティングボタン（家のマーク）や各画面の「ホームに戻る」ボタンも使えます。</li>
 <li><b>資料検索</b>：知りたい語句や内容を入力すると、該当する箇所の抜粋だけを表示します。本文を一覧で見たり、通して読んだりすることはできません。必要な文言の確認や、書き方の参考を探すときに使います。評価指標（ARAT・SCIMなど）、検査値（CRP・アルブミン・eGFRなど）、薬剤（多剤内服・抗コリンなど）、脳画像、脊髄損傷に関する語句でも検索できます。</li>
-<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一括で計算します。画面では主な結果とまとめ文だけを表示し、詳しい結果は全てExcelでのみ表示します。<b>「Excelで書き出す」ボタンで、実施した処理と選択の根拠・主結果・対象特性と群別背景・記述統計・副次評価項目・多重比較・調整済み解析・全表・図・元データをシートごとの.xlsxファイルに書き出し、全てExcelで確認できます</b>。手動の単独解析と保存済み解析からもExcelに書き出せます。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。依頼文で疾患領域を指定し、データに他領域の症例も混ざっている場合は、その領域の症例だけに絞って解析し、元の人数と解析人数を表示します。評価は疾患領域・測定時点・構成概念（ADL、物品操作、炎症、栄養、薬剤負担など）を見て選び、説明変数は年齢・性別・発症後日数・麻痺側・病型・開始時の同尺度評価・ADL・認知機能・高次脳機能などの中核変数と、テーマ（上肢麻痺・歩行・認知機能など）に沿った評価を優先して選びます。全体の合計点の列がなく下位項目ごとの合計だけがある場合は、下位合計を足して全体の合計を求めます。病型など水準が多い項目は、人数の多い水準を残して残りを「その他」にまとめて候補に残します。目的変数の構成要素や同じ概念の重複、結果側の変数は説明変数に入れません。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
+<li><b>統計解析（量的）</b>：「統計処理でやってほしいことから自動解析」の1つの流れで、ステップ1でデータを取り込み（生データは自動クリーニング：欠測表記の統一、群名・性別などの表記ゆれの統一、単位付き数値の数値化、集計行・除外行・空行・重複行の除去、欠測コードの欠測化まで行い、何をしたかと確認点、クリーニング後のデータ表示とCSVダウンロードがその場で出ます／クリーニング済みはそのまま、データセットとして保存も可能。以前に保存した生データも読み込むときにクリーニングし直します）、ステップ2で統計処理でやってほしいこと（計算の指示）を書くと、その指示とデータの性質（変数の型・群数・分布の歪み・対応の有無）から端末内のルールで手法を自動選択し、そのまま統計エンジンで実行して、統計量・p値・効果量・解釈と、選択の根拠（判定理由と、参考になる記述の抜粋）を表示します。手動の方法選択、サンプルサイズ、Table 1、ランダム化もこの端末内で計算します。<b>Rコードの作成</b>もこの画面です：ステップ1のデータと「統計処理でやってほしいこと」を書いて「Rコードを作成」を押すと、手法を自動で選んで（自分で選ぶこともできます）、データを埋め込んだ、そのままRで実行できるコードを作成します。作成したコードは保存され、あとからコピー・ダウンロードできます。自動解析の結果欄にある「この解析のRコードを作成」からも作れます。<b>自動解析は一括実施</b>です：①データ確認（欠測・外れ値）・記述統計（全体・群別・度数）②正規性の確認（Anderson-Darling検定・QQプロット・歪度）と等分散性の確認（Levene検定）③差の検定・群間比較（効果量・95%信頼区間つき）④箱ひげ図⑤相関⑥重回帰分析（群・性別などのカテゴリ変数もダミー化して説明変数にし、対象者数に合わせて変数を自動選択）⑦結果のまとめ文までを一括で計算します。画面では主な結果とまとめ文だけを表示し、詳しい結果は全てExcelでのみ表示します。<b>「Excelで書き出す」ボタンで、実施した処理と選択の根拠・主結果・対象特性と群別背景・記述統計・副次評価項目・多重比較・調整済み解析・全表・図・元データをシートごとの.xlsxファイルに書き出し、全てExcelで確認できます</b>。手動の単独解析と保存済み解析からもExcelに書き出せます。変数が1つだけ・行数が少ない場合も、説明変数を絞る・代替手法に切り替えるなどして実行できる形にし、理由を表示します。群ごとにまとめた集計値の表（n・平均・SD、平均±SDの表、度数表）も読み取り、集計値から群間検定・効果量・図を作成します。項目が縦・対象者が横に並んだ表は、1行＝1人分の形に自動で直してから解析します。依頼文で疾患領域を指定し、データに他領域の症例も混ざっている場合は、その領域の症例だけに絞って解析し、元の人数と解析人数を表示します。説明変数は、脳血管疾患・運動器疾患ではそれぞれの疾患で使う評価・背景因子（年齢・性別・発症後／受傷後日数・病型・麻痺側／患側・疾患特異的な機能評価・ADL・認知機能・高次脳機能・歩行・バランス・筋力・関節可動域・疼痛・栄養・薬剤など）を全て候補にし、対象者数（ロジスティック回帰では出来事の少ない方の人数）に応じて、説明変数1つに10名以上を目安として、重要度の高いものから順に選択します。対象者数が十分ならその疾患で使う評価は全て入り、人数が少ない場合は重要度の高いものだけに絞られます（入らなかった変数と理由はExcelに表示します）。全体の合計点の列がなく下位項目ごとの合計だけがある場合は、下位合計を足して全体の合計を求めます。病型など水準が多い項目は、人数の多い水準を残して残りを「その他」にまとめて候補に残します。合計点とその構成要素（下位項目合計・項目別）のように数学的に重複する組、目的変数より後の時点の変数、結果側の変数は説明変数に入れませんが、異なる尺度・部位・関節の評価は同じ構成概念を測っていても全て候補に残します。見出し行（項目名の行）が読み取れなかった列は、取り込み直後の「項目名を付ける」欄で名前を付けられ、付けた名前が結果表の左端に表示されます（FIM項目1〜18は「食事」「整容」などの標準の項目名も添えて表示します）（正規性・相関・重回帰は1行＝1人分の生データが必要です）。手動解析でも「一括解析（記述統計〜重回帰）」を選べます。<b>列数・行数に上限は設けていません</b>（数百列・数万行の大きなデータも取り込み・クリーニング・一括解析・Excel書き出しができます。プレビューや図の点は表示だけ先頭部分・間引きになることがありますが、計算は全データで行います）。ただし、データセットや質的コーパスの<b>端末内保存はブラウザの保存容量の範囲内</b>です。容量を超える大きなデータは保存できませんが、その旨を表示したうえで、画面を開いている間はそのまま解析できます（CSV・Excel書き出しで手元に残してください）。</li>
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「研究の目的・伝えたい内容」と「作り方の希望」（学会・文字数・強調したい点など）を分けて指定して作成すると、<b>タイトルと本文（背景・目的／方法／結果／考察・結論を2：3：4：1の割合で）を自動で組み立て</b>ます。タイトルは、研究の目的・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。目的は「研究の目的・伝えたい内容」から、方法は解析結果・データの項目名と行数から組み立て、結論は目的への答えとして組み立てます（材料がない項目は「未記載」と示します）。構造化抄録（背景・目的／方法／結果／考察・結論、2：3：4：1）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。抄録・論文では、評価が測る水準（身体機能・活動・参加）や、検査値・薬剤・病巣・脊髄損傷の重症度に関する解釈上の注意も、材料の範囲で考察・結論に反映します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>内容</b>（目的・対象・研究期間・評価項目・統計解析・倫理配慮・結論の要素の有無、数値のない主張、略語の定義、観察研究での因果表現、統計ソフト名・有意水準の記載、「有意傾向」の曖昧な表現、結果と考察の混在、考察での新規数値、対象者数と解析対象者数の食い違い、研究の限界、利益相反の開示、先行研究への引用）、<b>体裁</b>（見出しの形式、段落の長さと字下げ、括弧の対応、図表番号の欠けと本文での言及、引用形式・日付・単位の表記統一）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）を点検します。各指摘には「どこ（何文目・何行目）」と「どこをどう変えるか」を一文で示し、本文の文全体で修正前と修正案を見比べられます（修正案では変えた部分を赤字で表示）。直せるものは修正前／修正後を選んでその場で反映できます。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で使えます（AIモードには「AIで文章・内容・体裁を点検する」ボタンがあります）。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
@@ -6417,7 +6417,7 @@ function qPredictorBlockReason(outH, h, question, domain){
   /* 質問で名前が出た変数でも、結果側の変数（退院先・在院日数・転倒など）と
      目的変数と同じ尺度・同じ時点の構成要素は説明変数にしない。
      目的変数そのものを質問で名指ししたことが、説明変数化の理由にはならない。 */
-  if (q && q.indexOf(h)>=0 && !/(退院先|自宅退院|在院日数|入院日数|入院期間|復職|転倒|再入院|死亡|退院時|終回|最終)/.test(h)){
+  if (q && q.indexOf(h)>=0 && !/(退院先|自宅退院|在院日数|入院日数|入院期間|復職|転倒(?!歴|経験)|再入院|死亡|退院時|終回|最終)/.test(h)){
     var scN=qScaleOf(h), scON=qScaleOf(outH), tN=qTimeOf(h), tON=qTimeOf(outH);
     var sameComp = scN && scON && scN.name===scON.name && (!tN || !tON || tN===tON);
     if (!sameComp) return null;
@@ -6465,7 +6465,7 @@ function qPredictorBlockReason(outH, h, question, domain){
     if (hTime===oTime && oTime!=="pre" && !(oScale && hScale && oScale.name===hScale.name))
       return "目的変数と同じ時点の評価のため（影響因子ではなく、併存する結果として扱う）";
   }
-  if (/(在院日数|入院日数|入院期間|自宅退院|退院先|復職|転倒|再入院|死亡)/.test(h) ||
+  if (/(在院日数|入院日数|入院期間|自宅退院|退院先|復職|転倒(?!歴|経験)|再入院|死亡)/.test(h) ||
       (/(歩行自立|自立歩行|独歩可能)/.test(h) && qTimeOf(h)!=="pre"))
     return "退院時点に決まる結果側の変数のため、影響因子にはしない";
   /* 目的変数が退院時点の出来事（在院日数・自宅退院・転倒など）のとき、
@@ -8987,7 +8987,7 @@ function factsMatchIntentSpec(spec, facts){
       facts.n || (facts.regression && facts.regression.n) || null;
     var capBaseQ = (kind==="logistic" && facts.events!=null && facts.nonevents!=null)
       ? Math.min(facts.events, facts.nonevents) : analysisNQ;
-    var atPredCap = !!(capBaseQ && predNamesQ.length>=Math.max(2, Math.floor(capBaseQ/10)));
+    var atPredCap = !!(capBaseQ && predNamesQ.length>=Math.max(2, Math.min(kind==="logistic"? 60 : 80, Math.floor(capBaseQ/10))));
     var hasAgeCol = facts.headers.some(function(h){ return /(年齢|age)/i.test(h); });
     var ageInPred = predNamesQ.some(function(n){ return /(年齢|age)/i.test(n); });
     if (hasAgeCol && !ageInPred && predNamesQ.length){
@@ -9039,6 +9039,50 @@ function factsMatchIntentSpec(spec, facts){
       var derivedInPred = predNamesQ.some(function(n){ return /下位合計の合算|運動・認知の合算/.test(n); });
       if (!baseColQ && subBaseCols.length>=3 && subInPred && !derivedInPred)
         hard.push("説明変数の選択（開始時の下位項目合計を尺度全体の代表として使っている）");
+    }
+    /* 脳血管・運動器で使う評価がデータにあるのに説明変数に入っていない
+       解析（上限が小さかった旧解析など）は、重要度順に全て候補にして
+       解析し直す。対象者数の上限まで入っている場合は人数の制約として扱う。 */
+    var catalogDomainQ=(spec.domain && Q_PRED_CATALOG[spec.domain.key])? spec.domain : null;
+    if (!catalogDomainQ && typeof qScaleOf==="function"){
+      var strokeHitsQ=0, mskHitsQ=0;
+      facts.headers.forEach(function(h){
+        var sc=qScaleOf(h);
+        if (sc && sc.domain==="stroke") strokeHitsQ++;
+        else if (sc && sc.domain==="msk") mskHitsQ++;
+      });
+      if (strokeHitsQ>=2 && strokeHitsQ>mskHitsQ) catalogDomainQ={ key:"stroke", label:"脳血管" };
+      else if (mskHitsQ>=2 && mskHitsQ>strokeHitsQ) catalogDomainQ={ key:"msk", label:"運動器" };
+    }
+    if (catalogDomainQ && typeof qDiseasePredRank==="function" && predNamesQ.length){
+      var missingCatalogQ=facts.headers.filter(function(h){
+        if (h===outcome || predNamesQ.indexOf(h)>=0) return false;
+        if (qDiseasePredRank(h, catalogDomainQ)==null) return false;
+        var tQ=qTimeOf(h);
+        if (tQ==="post" || tQ==="follow" || tQ==="change") return false;
+        if (/(在院日数|入院日数|入院期間|自宅退院|退院先|復職|転倒(?!歴|経験)|再入院|死亡|除外|脱落|対象外|備考|メモ|フラグ|解析対象|施設|担当|病棟)/.test(h)) return false;
+        var scQ=qScaleOf(h), partQ=qPartOf(h);
+        /* 合計点が説明変数に入っている尺度の下位項目・項目別は重複のため除く */
+        if (scQ && (partQ==="sub" || partQ==="item") &&
+            predNamesQ.some(function(nm){
+              var s2=qScaleOf(nm);
+              return s2 && s2.name===scQ.name && qPartOf(nm)==="total";
+            })) return false;
+        /* 部位別合計が2つ以上入っている尺度の全体合計は和の重複のため除く */
+        if (scQ && partQ==="total" && !/(上肢|下肢|手指|運動|認知)/.test(h) &&
+            predNamesQ.filter(function(nm){
+              var s2=qScaleOf(nm);
+              return s2 && s2.name===scQ.name && /(合計|総得点|総点)/.test(nm) &&
+                /(上肢|下肢|手指|運動|認知)/.test(nm);
+            }).length>=2) return false;
+        if (/fim/i.test(h) && /(運動|認知)/.test(h) &&
+            predNamesQ.some(function(nm){ return /合算/.test(nm); })) return false;
+        return true;
+      });
+      if (missingCatalogQ.length>=2){
+        if (atPredCap) soft.push("対象者数に対して説明変数が上限まで入っているため、"+catalogDomainQ.label+"で使う評価の一部（"+missingCatalogQ.slice(0,3).join("・")+"など）は説明変数に入っていない");
+        else hard.push("説明変数の選択（"+catalogDomainQ.label+"で使う評価（"+missingCatalogQ.slice(0,3).join("・")+"など"+missingCatalogQ.length+"項目）が説明変数に入っていない）");
+      }
     }
   }
   if (spec.domain){
@@ -10868,8 +10912,9 @@ function solveOLS(X, y){
   var XtX=[], XtY=[];
   for(var i=0;i<dim;i++){ XtX.push(new Array(dim).fill(0)); XtY.push(0); }
   X.forEach(function(xv,ri){
-    for(var a=0;a<dim;a++){ XtY[a]+=xv[a]*y[ri]; for(var b=0;b<dim;b++) XtX[a][b]+=xv[a]*xv[b]; }
+    for(var a=0;a<dim;a++){ XtY[a]+=xv[a]*y[ri]; for(var b=a;b<dim;b++) XtX[a][b]+=xv[a]*xv[b]; }
   });
+  for(var a2=0;a2<dim;a2++) for(var b2=a2+1;b2<dim;b2++) XtX[b2][a2]=XtX[a2][b2];
   var aug=XtX.map(function(row,i){
     var id=[]; for(var j=0;j<dim;j++) id.push(i===j?1:0);
     return row.concat(id);
@@ -10916,9 +10961,226 @@ function corrPair(xs, ys){
    しない（上限のあるモデルで中核変数が落ち、周辺的な評価だけが残る
    選択にしないため）。テーマ（上肢麻痺・歩行・認知など）に沿った評価は
    さらに優先する。 */
-function qPredPriority(h, outH, question){
+/* ===== 疾患別に使う説明変数の全セット（重要度の高い順） =====
+   脳血管疾患・運動器疾患の因子検討では、その疾患で使う評価・背景因子を
+   全て説明変数の候補にし、対象者数（ロジスティック回帰では出来事の少ない
+   方の人数）で入れられる数が限られる場合は、この重要度順に上から選択する。
+   並びは「基本属性・疾患の重症度 → 疾患特異的な機能評価 → ADL・認知・
+   高次脳機能 → 歩行・バランス・筋力などの身体機能 → 併存疾患・栄養・
+   薬剤・心理・社会背景 → 検査値」の順で、同じ尺度の合計点とその構成要素
+   （下位項目合計・項目別）だけは数学的に重複するため同時には入れない
+   （重要度の高い方を残す）。異なる尺度・異なる部位・異なる関節の評価は、
+   同じ構成概念を測っていても全て候補に残す。 */
+var Q_PRED_CATALOG={
+stroke:[
+ [/介入群|対照群|割付|割り付け|治療群|^群$|介入の有無|実施の有無/,"介入・割付"],
+ [/(年齢|age)/i,"年齢"],
+ [/(性別|sex|gender)/i,"性別"],
+ [/発症.*(日数|期間)|入院までの日数|発症から|発症後日数|発症後期間/,"発症後日数"],
+ [/(疾患名|診断名|病名|病型|疾患区分|疾患分類)/,"病型・疾患名"],
+ [/nihss/i,"NIHSS"],
+ [/(^|[^a-z])mrs([^a-z]|$)|modified rankin/i,"mRS"],
+ [/^(?!.*(?:握力|筋力)).*麻痺側|障害側/,"麻痺側"],
+ [/病巣|損傷部位|梗塞部位|出血部位|内包|皮質脊髄路|放線冠|病変体積|梗塞体積|出血量/,"病巣・損傷の程度"],
+ [/(?=.*(?:fma|fugl))(?=.*(?:上肢|手指|upper))/i,"FMA上肢"],
+ [/(?=.*(?:fma|fugl))(?=.*(?:下肢|lower))/i,"FMA下肢"],
+ [/(?=.*(?:brunnstrom|ブルンストローム|br\.?\s?s([^a-z]|$)|br-?stage))(?=.*(?:上肢|upper))/i,"Brunnstrom上肢"],
+ [/(?=.*(?:brunnstrom|ブルンストローム|br\.?\s?s([^a-z]|$)|br-?stage))(?=.*手指)/i,"Brunnstrom手指"],
+ [/(?=.*(?:brunnstrom|ブルンストローム|br\.?\s?s([^a-z]|$)|br-?stage))(?=.*(?:下肢|lower))/i,"Brunnstrom下肢"],
+ [/(?:fma|fugl)/i,"FMA"],
+ [/brunnstrom|ブルンストローム|(^|[^a-z])br\.?\s?s([^a-z]|$)|br-?stage/i,"Brunnstrom"],
+ [/sias/i,"SIAS"],
+ [/利き手|利き足/,"利き手"],
+ [/(?=.*fim)(?=.*(?:合計|総得点|総点|total))(?!.*(?:運動|認知|項目))/i,"FIM合計"],
+ [/(?=.*(?:barthel|バーセル))(?=.*(?:合計|総得点|総点|total))(?!.*項目)/i,"Barthel Index合計"],
+ [/(?=.*fim)(?=.*(?:歩行|車椅子|移乗))/i,"FIM歩行・移乗項目"],
+ [/(?=.*fim)(?=.*(?:運動|認知))/i,"FIM運動・認知項目"],
+ [/(?:barthel|バーセル)/i,"Barthel Index"],
+ [/arat|action research arm/i,"ARAT"],
+ [/stef/i,"STEF"],
+ [/wmft|wolf motor|box and block|ボックスアンドブロック|(^|[^a-z])bbt([^a-z]|$)|(^|[^a-z])mal([^a-z]|$)|motor activity log|jasmid/i,"上肢活動評価（WMFT・BBT・MAL等）"],
+ [/mmse/i,"MMSE"],
+ [/hds/i,"HDS-R"],
+ [/moca/i,"MoCA"],
+ [/認知機能/,"認知機能"],
+ [/高次脳機能|注意障害/,"高次脳機能"],
+ [/半側空間無視|行動性無視|(^|[^a-z])bit([^a-z]|$)/i,"半側空間無視"],
+ [/slta|標準失語症検査|失語|言語機能/i,"言語機能"],
+ [/(^|[^a-z])tmt([^a-z]|$)|trail making|標準注意検査/i,"注意機能（TMT・CAT）"],
+ [/rbmt|リバーミード/i,"記憶機能（RBMT）"],
+ [/bads|(^|[^a-z])fab([^a-z]|$)|前頭葉機能|wais/i,"遂行・前頭葉機能"],
+ [/感覚障害|感覚鈍麻|表在感覚|深部感覚|位置覚|触覚|痛覚|感覚機能/,"感覚機能"],
+ [/痙縮|筋緊張|modified ashworth|(^|[^a-z])mas([^a-z]|$)/i,"痙縮・筋緊張"],
+ [/関節可動域|(^|[^a-z])rom([^a-z]|$)/i,"関節可動域"],
+ [/体幹機能|体幹保持|座位保持/,"体幹機能"],
+ [/(^|[^a-z])bbs([^a-z]|$)|berg balance/i,"BBS"],
+ [/(^|[^a-z])fac([^a-z]|$)|functional ambulation|歩行自立|自立歩行/i,"歩行自立度（FAC）"],
+ [/歩行速度|10m歩行|gait speed|歩行所要時間/i,"歩行速度"],
+ [/(^|[^a-z])tug([^a-z]|$)|timed up/i,"TUG"],
+ [/6分間歩行|6mwt/i,"6分間歩行"],
+ [/sppb|片脚立位|cs-?30|30秒椅子/i,"SPPB・片脚立位"],
+ [/握力|grip/i,"握力"],
+ [/膝伸展|大腿四頭筋|筋力|(^|[^a-z])mmt([^a-z]|$)/i,"筋力"],
+ [/fois|嚥下|藤島|兵頭|rsst|mwst|eat-?10/i,"嚥下機能"],
+ [/併存疾患|合併症数|チャールソン|charlson|既往歴数/i,"併存疾患の負担"],
+ [/糖尿病|高血圧|心房細動|心不全|腎不全|既往/,"既往歴"],
+ [/(^|[^a-z])mna([^a-z]|$)|gnri|栄養/i,"栄養状態（MNA・GNRI）"],
+ [/アルブミン|albumin|(^|[^a-z])alb([^a-z]|$)/i,"アルブミン"],
+ [/(^|[^a-z])bmi([^a-z]|$)|体重/i,"BMI・体重"],
+ [/薬剤数|内服薬数|服薬数|処方薬数|多剤内服|ポリファーマシー|polypharmacy/i,"薬剤負担"],
+ [/抗コリン|鎮静薬|睡眠薬|抗不安薬|ベンゾジアゼピン|抗精神病薬/i,"鎮静・抗コリン系薬剤"],
+ [/教育歴|教育年数|就学年数/,"教育歴"],
+ [/抑うつ|(^|[^a-z])(gds|phq|hads)([^a-z]|$)/i,"抑うつ"],
+ [/(^|[^a-z])(vas|nrs)([^a-z]|$)|疼痛/i,"疼痛"],
+ [/要介護|介護度|同居|家族構成|独居/,"介護・同居状況"],
+ [/eq-?5d|sf-?36|sf-?12|qol/i,"QOL"],
+ [/(^|[^a-z])(crp|wbc)([^a-z]|$)|白血球|炎症/i,"炎症（CRP・WBC）"],
+ [/(^|[^a-z])hb([^a-z]|$)|ヘモグロビン|血色素|(^|[^a-z])ht([^a-z]|$)|ヘマトクリット/i,"貧血（Hb）"],
+ [/egfr|クレアチニン|creatinine|(^|[^a-z])bun([^a-z]|$)|尿素窒素/i,"腎機能"],
+ [/hba1c|血糖|glucose/i,"血糖コントロール"],
+ [/nt-?probnp|(^|[^a-z])bnp([^a-z]|$)/i,"心負荷（BNP）"],
+ [/血圧|収縮期|拡張期/,"血圧"],
+ [/喫煙|飲酒/,"喫煙・飲酒"]
+],
+msk:[
+ [/介入群|対照群|割付|割り付け|治療群|^群$|介入の有無|実施の有無/,"介入・割付"],
+ [/(年齢|age)/i,"年齢"],
+ [/(性別|sex|gender)/i,"性別"],
+ [/受傷.*(日数|期間)|術後日数|手術から.*日数|発症.*(日数|期間)|入院までの日数|発症から|発症後日数/,"受傷・術後日数"],
+ [/(疾患名|診断名|病名|病型|疾患区分|疾患分類|骨折部位|手術方法|手術術式)/,"疾患名・骨折部位・手術術式"],
+ [/^(?!.*(?:握力|筋力)).*患側|障害側/,"患側"],
+ [/荷重/,"荷重条件"],
+ [/(^|[^a-z])joa([^a-z]|$)/i,"JOA"],
+ [/joabpeq/i,"JOABPEQ"],
+ [/(^|[^a-z])odi([^a-z]|$)|oswestry/i,"ODI"],
+ [/womac/i,"WOMAC"],
+ [/koos/i,"KOOS"],
+ [/(^|[^a-z])dash([^a-z]|$)/i,"DASH"],
+ [/(^|[^a-z])ases([^a-z]|$)|lysholm|harris hip|ikdc/i,"関節特異的評価（ASES・Lysholm等）"],
+ [/(?=.*fim)(?=.*(?:合計|総得点|総点|total))(?!.*(?:運動|認知|項目))/i,"FIM合計"],
+ [/(?=.*(?:barthel|バーセル))(?=.*(?:合計|総得点|総点|total))(?!.*項目)/i,"Barthel Index合計"],
+ [/(?=.*fim)(?=.*(?:歩行|車椅子|移乗))/i,"FIM歩行・移乗項目"],
+ [/(?=.*fim)(?=.*(?:運動|認知))/i,"FIM運動・認知項目"],
+ [/(?:barthel|バーセル)/i,"Barthel Index"],
+ [/(^|[^a-z])(vas|nrs)([^a-z]|$)|疼痛|痛み/i,"疼痛"],
+ [/関節可動域|(^|[^a-z])rom([^a-z]|$)/i,"関節可動域"],
+ [/膝伸展|大腿四頭筋|筋力|(^|[^a-z])mmt([^a-z]|$)/i,"筋力"],
+ [/握力|grip/i,"握力"],
+ [/(^|[^a-z])bbs([^a-z]|$)|berg balance/i,"BBS"],
+ [/(^|[^a-z])fac([^a-z]|$)|functional ambulation|歩行自立|自立歩行/i,"歩行自立度（FAC）"],
+ [/歩行速度|10m歩行|gait speed|歩行所要時間/i,"歩行速度"],
+ [/(^|[^a-z])tug([^a-z]|$)|timed up/i,"TUG"],
+ [/6分間歩行|6mwt/i,"6分間歩行"],
+ [/sppb|片脚立位|cs-?30|30秒椅子/i,"SPPB・片脚立位"],
+ [/(^|[^a-z])smi([^a-z]|$)|骨格筋量/i,"骨格筋量（SMI）"],
+ [/骨密度|(^|[^a-z])yam([^a-z]|$)|骨粗鬆/i,"骨密度・骨粗鬆症"],
+ [/転倒歴|転倒経験/,"転倒歴"],
+ [/フレイル|サルコペニア/,"フレイル・サルコペニア"],
+ [/mmse|hds|moca|認知機能/i,"認知機能"],
+ [/高次脳機能|注意障害/,"高次脳機能"],
+ [/併存疾患|合併症数|チャールソン|charlson|既往歴数/i,"併存疾患の負担"],
+ [/糖尿病|高血圧|心房細動|心不全|腎不全|既往/,"既往歴"],
+ [/(^|[^a-z])mna([^a-z]|$)|gnri|栄養/i,"栄養状態（MNA・GNRI）"],
+ [/アルブミン|albumin|(^|[^a-z])alb([^a-z]|$)/i,"アルブミン"],
+ [/(^|[^a-z])bmi([^a-z]|$)|体重/i,"BMI・体重"],
+ [/薬剤数|内服薬数|服薬数|処方薬数|多剤内服|ポリファーマシー|polypharmacy/i,"薬剤負担"],
+ [/抗コリン|鎮静薬|睡眠薬|抗不安薬|ベンゾジアゼピン|抗精神病薬|オピオイド|鎮痛薬/i,"鎮静・鎮痛系薬剤"],
+ [/教育歴|教育年数|就学年数/,"教育歴"],
+ [/抑うつ|(^|[^a-z])(gds|phq|hads)([^a-z]|$)/i,"抑うつ"],
+ [/要介護|介護度|同居|家族構成|独居/,"介護・同居状況"],
+ [/eq-?5d|sf-?36|sf-?12|qol/i,"QOL"],
+ [/(^|[^a-z])(crp|wbc)([^a-z]|$)|白血球|炎症/i,"炎症（CRP・WBC）"],
+ [/(^|[^a-z])hb([^a-z]|$)|ヘモグロビン|血色素|(^|[^a-z])ht([^a-z]|$)|ヘマトクリット/i,"貧血（Hb）"],
+ [/egfr|クレアチニン|creatinine|(^|[^a-z])bun([^a-z]|$)|尿素窒素/i,"腎機能"],
+ [/hba1c|血糖|glucose/i,"血糖コントロール"],
+ [/nt-?probnp|(^|[^a-z])bnp([^a-z]|$)/i,"心負荷（BNP）"],
+ [/血圧|収縮期|拡張期/,"血圧"],
+ [/喫煙|飲酒/,"喫煙・飲酒"]
+]};
+/* 列が疾患別セットの何番目（重要度順位）か。セット外は null */
+function qDiseasePredRank(h, domain){
+  if (!domain || !Q_PRED_CATALOG[domain.key]) return null;
+  var t=String(h||""), list=Q_PRED_CATALOG[domain.key];
+  for (var i=0;i<list.length;i++) if (list[i][0].test(t)) return i;
+  return null;
+}
+function qDiseasePredLabel(h, domain){
+  var r=qDiseasePredRank(h, domain);
+  return r==null? null : Q_PRED_CATALOG[domain.key][r][1];
+}
+/* 依頼文・疾患列で領域が決まらない場合でも、疾患特異的な評価列がデータに
+   あれば、その疾患のセットで説明変数を選ぶ（例：FMA・BRS・ARATが並ぶ
+   データは脳血管、JOA・ODI・WOMACが並ぶデータは運動器）。これは説明変数の
+   優先順位付けだけに使い、他領域の評価を候補から外す判定には使わない。 */
+function qInferCatalogDomain(){
+  if (typeof qdata==="undefined" || !qdata) return null;
+  var strokeHits=0, mskHits=0;
+  qdata.headers.forEach(function(h){
+    var sc=qScaleOf(h);
+    if (!sc) return;
+    if (sc.domain==="stroke") strokeHits++;
+    else if (sc.domain==="msk") mskHits++;
+  });
+  if (strokeHits>=2 && strokeHits>mskHits) return { key:"stroke", label:"脳血管", source:"評価列" };
+  if (mskHits>=2 && mskHits>strokeHits) return { key:"msk", label:"運動器", source:"評価列" };
+  if (strokeHits>=1 && mskHits===0) return { key:"stroke", label:"脳血管", source:"評価列" };
+  if (mskHits>=1 && strokeHits===0) return { key:"msk", label:"運動器", source:"評価列" };
+  return null;
+}
+/* テーマ（上肢麻痺・歩行・認知など）に沿った評価の優先ブースト用パターン */
+function qConceptBoostRe(conceptKey){
+  return {
+      upperImp:/麻痺側|感覚|痙縮|関節可動域|高次脳|無視|失語|言語|上肢|握力/,
+      upperAct:/麻痺側|感覚|痙縮|関節可動域|高次脳|無視|失語|言語|上肢|握力|巧緻/,
+      lowerImp:/下肢|歩行|バランス|筋力|疼痛|関節可動域|痙縮/,
+      gait:/下肢|歩行|バランス|筋力|疼痛|関節可動域/,
+      gaitIndep:/下肢|歩行|バランス|筋力|疼痛|関節可動域|認知/,
+      balance:/下肢|歩行|バランス|筋力|疼痛|感覚/,
+      cognition:/教育歴|抑うつ|薬剤|鎮静|抗コリン|高次脳|言語|栄養/,
+      higherBrain:/教育歴|抑うつ|薬剤|鎮静|抗コリン|認知|言語|無視/,
+      dysphagia:/栄養|認知|高次脳|言語|口腔|歯/,
+      language:/高次脳|認知|無視|教育歴/,
+      neglect:/高次脳|認知|言語|感覚/,
+      adl:/認知|高次脳|歩行|バランス|握力|栄養|介護|同居/,
+      pain:/抑うつ|関節可動域|筋力|薬剤|睡眠/,
+      home:/介護|同居|家族|認知|fim|barthel|歩行|栄養/i,
+      fall:/薬剤|鎮静|バランス|歩行|認知|視力|筋力/,
+      grip:/麻痺側|上肢|筋力|栄養/,
+      strength:/筋力|握力|栄養|疼痛/,
+      rom:/痙縮|疼痛|麻痺|筋力/,
+      spasticity:/関節可動域|疼痛|麻痺|薬剤/,
+      trunk:/バランス|歩行|下肢|筋力/,
+      nutrition:/栄養|体重|bmi|嚥下|薬剤|抑うつ/i,
+      depression:/抑うつ|疼痛|睡眠|薬剤|認知|栄養/,
+      qol:/疼痛|抑うつ|adl|fim|歩行|認知/i
+    }[conceptKey] || null;
+}
+function qPredPriority(h, outH, question, domain){
   var t=String(h||""), q=String(question||""), pri=0;
   var time=qTimeOf(t), oScale=qScaleOf(outH), hScale=qScaleOf(t);
+  /* 脳血管・運動器のセットに含まれる変数は、重要度順位そのものを
+     優先順位の主軸にする（セット外の変数より必ず先に選ばれ、対象者数で
+     入れられる数が限られる場合は重要度の高い順に残る）。開始時の同尺度・
+     同じ構成概念、依頼文での名指し、テーマに沿った評価は順位を数段上げる。 */
+  var catDomain=domain || ((typeof qDetectDomain==="function")? qDetectDomain(q) : null);
+  var catRank=qDiseasePredRank(t, catDomain);
+  if (catRank!=null){
+    pri=2000-catRank*10;
+    if (q && q.indexOf(t)>=0) pri+=80;
+    if (time==="pre") pri+=5;
+    if (oScale && hScale && oScale.name===hScale.name && time==="pre")
+      pri+= qPartOf(t)==="total"? 60 : 35;
+    var oConsC=qConstructOf(outH), hConsC=qConstructOf(t);
+    if (oConsC && hConsC && oConsC.key===hConsC.key && time==="pre") pri+=50;
+    var conceptC=(typeof qConceptOfRequest==="function")? qConceptOfRequest(q) : null;
+    var boostC=conceptC? qConceptBoostRe(conceptC.key) : null;
+    if (boostC && boostC.test(t)) pri+=40;
+    if (qPartOf(t)==="total") pri+=3;
+    if (qPartOf(t)==="item") pri-=35;
+    else if (qPartOf(t)==="sub" && !/(合計|総得点|総点)/.test(t)) pri-=20;
+    if (qPartOf(t)==="gain" || /変化量|改善量/.test(t)) pri-=45;
+    return pri;
+  }
   if (q && q.indexOf(t)>=0) pri+=120;
   if (time==="pre") pri+=20;
   if (oScale && hScale && oScale.name===hScale.name && time==="pre")
@@ -10972,31 +11234,7 @@ function qPredPriority(h, outH, question){
   /* テーマに沿った評価を優先する（上肢麻痺なら感覚・痙縮・可動域・高次脳など） */
   var concept=(typeof qConceptOfRequest==="function")? qConceptOfRequest(q) : null;
   if (concept){
-    var boostRe={
-      upperImp:/麻痺側|感覚|痙縮|関節可動域|高次脳|無視|失語|言語|上肢|握力/,
-      upperAct:/麻痺側|感覚|痙縮|関節可動域|高次脳|無視|失語|言語|上肢|握力|巧緻/,
-      lowerImp:/下肢|歩行|バランス|筋力|疼痛|関節可動域|痙縮/,
-      gait:/下肢|歩行|バランス|筋力|疼痛|関節可動域/,
-      gaitIndep:/下肢|歩行|バランス|筋力|疼痛|関節可動域|認知/,
-      balance:/下肢|歩行|バランス|筋力|疼痛|感覚/,
-      cognition:/教育歴|抑うつ|薬剤|鎮静|抗コリン|高次脳|言語|栄養/,
-      higherBrain:/教育歴|抑うつ|薬剤|鎮静|抗コリン|認知|言語|無視/,
-      dysphagia:/栄養|認知|高次脳|言語|口腔|歯/,
-      language:/高次脳|認知|無視|教育歴/,
-      neglect:/高次脳|認知|言語|感覚/,
-      adl:/認知|高次脳|歩行|バランス|握力|栄養|介護|同居/,
-      pain:/抑うつ|関節可動域|筋力|薬剤|睡眠/,
-      home:/介護|同居|家族|認知|fim|barthel|歩行|栄養/,
-      fall:/薬剤|鎮静|バランス|歩行|認知|視力|筋力/,
-      grip:/麻痺側|上肢|筋力|栄養/,
-      strength:/筋力|握力|栄養|疼痛/,
-      rom:/痙縮|疼痛|麻痺|筋力/,
-      spasticity:/関節可動域|疼痛|麻痺|薬剤/,
-      trunk:/バランス|歩行|下肢|筋力/,
-      nutrition:/栄養|体重|bmi|嚥下|薬剤|抑うつ/i,
-      depression:/抑うつ|疼痛|睡眠|薬剤|認知|栄養/,
-      qol:/疼痛|抑うつ|adl|fim|歩行|認知/i
-    }[concept.key];
+    var boostRe=qConceptBoostRe(concept.key);
     if (boostRe && boostRe.test(t)) pri+=20;
   }
   if (qPartOf(t)==="total") pri+=12;
@@ -11051,7 +11289,7 @@ function qScaleMaxGuess(label){
 /* 開始時の全体の合計点の列がなく、下位項目ごとの合計だけがある場合に、
    下位合計を足した開始時合計を説明変数の候補として作る（下位項目1つの
    合計を開始時重症度の代表にしない）。FIMは運動・認知の合算も作る。 */
-function qDerivedBaselineCandidates(A, question){
+function qDerivedBaselineCandidates(A, question, domain, catalogDomain){
   var H=qdata.headers, outH=H[A], cands=[];
   function trySum(scaleRe, limbRe, label, maxVal, minCols, subOnly){
     var whole=H.some(function(h,i){
@@ -11083,10 +11321,11 @@ function qDerivedBaselineCandidates(A, question){
     var vals=values.filter(function(v){ return v!==null; });
     if (complete<10 || (maxVal && plausible/complete<0.9) || !(sd(vals)>0)) return;
     var name="入院時"+label+"合計（下位合計の合算）";
-    if (qPredictorBlockReason(outH, name, question, qDetectDomain(question))) return;
-    cands.push({ col:-1, name:name, kind:"num", derived:true,
+    if (qPredictorBlockReason(outH, name, question, domain || qDetectDomain(question))) return;
+    var rankD1=qDiseasePredRank(name, catalogDomain || domain);
+    cands.push({ col:-1, name:name, kind:"num", derived:true, rank:rankD1,
       components:cols.map(function(ci){ return H[ci]; }),
-      pri:qPredPriority(name, outH, question)+20,
+      pri:qPredPriority(name, outH, question, catalogDomain || domain)+(rankD1!=null? 3 : 20),
       cols:[{ name:name, col:-1, level:null, values:values }] });
   }
   var oScale=qScaleOf(outH);
@@ -11122,11 +11361,12 @@ function qDerivedBaselineCandidates(A, question){
     var vals=values.filter(function(v){ return v!==null; });
     if (complete<10 || plausible/complete<0.9 || !(sd(vals)>0)) return;
     var name="入院時FIM合計（運動・認知の合算）";
-    if (qPredictorBlockReason(outH, name, question, qDetectDomain(question))) return;
+    if (qPredictorBlockReason(outH, name, question, domain || qDetectDomain(question))) return;
     if (cands.some(function(c){ return c.name===name; })) return;
-    cands.push({ col:-1, name:name, kind:"num", derived:true,
+    var rankD2=qDiseasePredRank(name, catalogDomain || domain);
+    cands.push({ col:-1, name:name, kind:"num", derived:true, rank:rankD2,
       components:[H[motor], H[cog]],
-      pri:qPredPriority(name, outH, question)+20,
+      pri:qPredPriority(name, outH, question, catalogDomain || domain)+(rankD2!=null? 3 : 20),
       cols:[{ name:name, col:-1, level:null, values:values }] });
   })();
   return cands;
@@ -11142,18 +11382,155 @@ function qCandColValue(c, r, ri){
 /* 重回帰：数値変数＋カテゴリ変数（群・性別などはダミー化）を候補にし、
    完全ケース数に合わせて説明変数を自動選択する。行数が足りない場合も
    変数を絞って必ず推定できる形にし、絞った変数と理由を明示する。 */
+/* 候補同士の重複整理（重回帰・ロジスティック回帰で共通）。
+   疾患別セットに含まれる変数は、異なる尺度・部位・関節であれば同じ構成
+   概念を測っていても全て残す。落とすのは数学的に重複する場合だけ：
+   合計点とその構成要素（下位項目合計・項目別・合算の元列）、および
+   ほぼ同一情報（|r|≧0.98、セット外同士は従来どおり0.9）の組で、
+   重要度の高い方（先に並んでいる方）を残す。FIMの歩行・移乗項目は
+   合計点とは別に開始時能力を表すため、合計点と一緒でも残す。 */
+function qDedupPredCandidates(candidates, outH, question, dropped, maxK){
+  var q=question||"", keptC=[];
+  /* 数値候補の値は一度だけ配列化して相関計算に使い回す（候補が多い大きな
+     データでも重複整理が終わらなくならないため） */
+  var useCache = qdata.rows.length*candidates.length<=4000000;
+  function valsOf(cand){
+    if (!useCache) return null;
+    if (!cand._vals){
+      var arr=new Float64Array(qdata.rows.length);
+      qdata.rows.forEach(function(r,ri){
+        var v=qCandColValue(cand.cols[0], r, ri);
+        arr[ri]=(v===null? NaN : v);
+      });
+      cand._vals=arr;
+    }
+    return cand._vals;
+  }
+  function fastCorr(cand, k){
+    var n=0, sx=0, sy=0, sxx=0, syy=0, sxy=0;
+    var va=valsOf(cand), vb=valsOf(k);
+    if (va && vb){
+      for (var ri=0;ri<va.length;ri++){
+        var a=va[ri], b=vb[ri];
+        if (a!==a || b!==b) continue;
+        n++; sx+=a; sy+=b; sxx+=a*a; syy+=b*b; sxy+=a*b;
+      }
+    } else {
+      qdata.rows.forEach(function(r,ri){
+        var a=qCandColValue(cand.cols[0], r, ri), b=qCandColValue(k.cols[0], r, ri);
+        if (a===null || b===null) return;
+        n++; sx+=a; sy+=b; sxx+=a*a; syy+=b*b; sxy+=a*b;
+      });
+    }
+    if (n<3) return null;
+    var vx=sxx-sx*sx/n, vy=syy-sy*sy/n;
+    if (!(vx>0 && vy>0)) return null;
+    return (sxy-sx*sy/n)/Math.sqrt(vx*vy);
+  }
+  /* 部位・領域別の合計（FMA上肢合計・FIM運動合計など）。全体の合計点と
+     同時に入れると和の重複になるため、下位合計として判定する */
+  function isSubTotal(name){
+    return /(合計|総得点|総点)/.test(name) &&
+      (qPartOf(name)==="sub" || /(上肢|下肢|手指|運動|認知|セルフケア|排泄|移乗|移動|コミュニケーション|社会的認知)/.test(name));
+  }
+  candidates.forEach(function(cand){
+    var candScale=qScaleOf(cand.name), candTime=qTimeOf(cand.name),
+        candPart=qPartOf(cand.name), redundant=null, redundantWhy="";
+    keptC.forEach(function(k){
+      if (redundant) return;
+      /* 合算した開始時合計と、その元列（運動・認知など）は同時に入れない */
+      if (k.derived && (k.components||[]).indexOf(cand.name)>=0){
+        redundant=k; redundantWhy="「"+k.name+"」の構成要素のため、合計点だけ使う"; return;
+      }
+      if (cand.derived && (cand.components||[]).indexOf(k.name)>=0){
+        redundant=k; redundantWhy="「"+k.name+"」を含む合算のため、構成要素と同時には入れない"; return;
+      }
+      var kScale=qScaleOf(k.name), kTime=qTimeOf(k.name), kPart=qPartOf(k.name);
+      if (candScale && kScale && candScale.name===kScale.name &&
+          (!candTime || !kTime || candTime===kTime)){
+        var gaitItem=/(fim|barthel|バーセル)/i.test(cand.name) && /(歩行|車椅子|移乗)/.test(cand.name);
+        if ((candPart==="sub" || candPart==="item") && kPart==="total" && !gaitItem){
+          redundant=k; redundantWhy="同じ尺度・同じ時点の合計点「"+k.name+"」を使うため、下位項目は同時に入れない"; return;
+        }
+        /* 部位別合計（FMA上肢合計など）が全体の合計と別の部位別合計の両方と
+           そろう場合も、和の重複になるため入れない */
+        if (isSubTotal(cand.name) && kPart==="total" && !isSubTotal(k.name) &&
+            keptC.some(function(k2){
+              var s2=qScaleOf(k2.name);
+              return k2!==k && s2 && s2.name===candScale.name && isSubTotal(k2.name);
+            })){
+          redundant=k; redundantWhy="全体の合計点「"+k.name+"」と他の部位別合計がそろっているため、和の重複になる"; return;
+        }
+        if (candPart==="item" && (kPart==="sub" || kPart==="score") && !gaitItem &&
+            /(合計|総得点|総点)/.test(k.name)){
+          redundant=k; redundantWhy="「"+k.name+"」の構成項目のため、合計だけ使う"; return;
+        }
+      }
+    });
+    if (!redundant && candPart==="total" && candScale){
+      /* 上肢・下肢など下位合計が2つ以上そろっている場合、全体の合計は
+         その和そのものになるため入れない（下位合計の方を残す） */
+      var subKept=keptC.filter(function(k){
+        var kScale=qScaleOf(k.name);
+        return kScale && kScale.name===candScale.name && isSubTotal(k.name) &&
+          (!candTime || !qTimeOf(k.name) || candTime===qTimeOf(k.name));
+      });
+      if (subKept.length>=2){
+        redundant=subKept[0];
+        redundantWhy="下位合計（"+subKept.map(function(k){ return k.name; }).join("・")+"）の和と重複するため、下位合計だけ使う";
+      }
+    }
+    if (redundant){ dropped.push(cand.name+"（"+redundantWhy+"）"); return; }
+    /* 同じ構成概念の重複整理は、疾患別セット外の変数が関わる場合だけ行う。
+       セット内の変数同士（FIM合計とBarthel、MMSEとHDS-R、BBSとSPPB、
+       歩行速度とFAC、CRPとWBCなど）は全て残す。 */
+    var candCons=qConstructOf(cand.name), consDup=null;
+    if (candCons && cand.rank==null && !(q && q.indexOf(cand.name)>=0)){
+      keptC.forEach(function(k){
+        if (consDup || (q && q.indexOf(k.name)>=0)) return;
+        var kCons=qConstructOf(k.name), kTime=qTimeOf(k.name);
+        if (kCons && kCons.key===candCons.key && (!candTime || !kTime || candTime===kTime)) consDup=k;
+      });
+    }
+    if (consDup){
+      dropped.push(cand.name+"（「"+consDup.name+"」と同じ構成概念（"+candCons.label+"）を測るため、優先順位の高い方だけ使う）");
+      return;
+    }
+    if (cand.kind!=="num"){ keptC.push(cand); return; }
+    /* 選択上限を大きく超えた位置のセット外候補は、欠測で上位が落ちた場合の
+       予備であり、相関の重複整理まで行うと列数が多いデータで終わらなくなる。
+       構成要素・構成概念の整理は済ませたうえで、相関判定だけ省略する。 */
+    var keptCols=keptC.reduce(function(sum,k){ return sum+k.cols.length; },0);
+    if (maxK && cand.rank==null && keptCols>maxK+20){ keptC.push(cand); return; }
+    var dup=null;
+    keptC.forEach(function(k){
+      if (dup || k.kind!=="num") return;
+      var r=fastCorr(cand, k);
+      var thr=(cand.rank!=null && k.rank!=null)? 0.98 : 0.9;
+      if (r!=null && Math.abs(r)>=thr) dup=k;
+    });
+    var outScale=qScaleOf(outH);
+    var sameScaleBaseline = candScale && outScale && candScale.name===outScale.name &&
+      qTimeOf(cand.name)==="pre" && qPartOf(cand.name)==="total";
+    if (dup && !sameScaleBaseline) dropped.push(cand.name+"（「"+dup.name+"」とほぼ同じ情報のため、片方だけ使う）");
+    else keptC.push(cand);
+  });
+  return keptC;
+}
 function fitRegression(A, question){
   var H=qdata.headers, q=question||"";
   if(qdata.types[A]!=="num") return { ok:false, reason:"目的変数が数値ではありません" };
   var yAll=qdata.rows.map(function(r){ return qdata.toNum(r[A]); });
-  /* 説明変数の上限は対象者数に応じて広げる（目安：説明変数1つに10名以上。
-     対象者が多い大きなデータでは最大30列まで自動選択する） */
   var nY=yAll.filter(function(v){ return v!==null; }).length;
-  /* 説明変数は対象者10名に1つまでを目安にする（入れ過ぎると推定が不安定になり、
-     査読で過適合を指摘される）。 */
-  var maxK = Math.max(2, Math.min(15, Math.floor(nY/10)));
+  /* 説明変数の数は対象者数で決める（目安：説明変数1つに10名以上。
+     入れ過ぎると推定が不安定になり査読で過適合を指摘されるため）。
+     脳血管・運動器で使う評価は全て候補にし、対象者数が十分なら全て入り、
+     足りない場合は重要度の高い順に上から選択する。 */
+  var maxK = Math.max(2, Math.min(80, Math.floor(nY/10)));
   var candidates=[], dropped=[];
   var regDomain = qDetectDomain(q);
+  var catalogDomain = (regDomain && Q_PRED_CATALOG[regDomain.key])? regDomain
+    : (!regDomain? qInferCatalogDomain() : null);
   /* 同じ尺度・同じ時点に合計点がある場合、下位項目・項目別は候補にしない
      （合計と下位を同時に入れると多重共線性で解釈できなくなる） */
   function hasTotalSibling(h){
@@ -11172,9 +11549,12 @@ function fitRegression(A, question){
       var namedInQ = q && q.indexOf(h)>=0;
       var block = qPredictorBlockReason(H[A], h, q, regDomain);
       if(block){ dropped.push(h+"（"+block+"）"); return; }
+      var rankNum=qDiseasePredRank(h, catalogDomain);
       var baseSameCons = qTimeOf(h)==="pre" && qConstructOf(h) && qConstructOf(H[A]) &&
         qConstructOf(h).key===qConstructOf(H[A]).key;
-      if(!namedInQ && !baseSameCons && (qPartOf(h)==="item" || qPartOf(h)==="sub") && hasTotalSibling(h)){
+      /* 疾患別セットの変数（FMA上肢合計・FIM運動合計など）は事前に落とさず、
+         合計点との重複は重要度順の重複整理で判定する */
+      if(!namedInQ && rankNum==null && !baseSameCons && (qPartOf(h)==="item" || qPartOf(h)==="sub") && hasTotalSibling(h)){
         dropped.push(h+"（同じ尺度・同じ時点の合計点を使うため、下位項目は同時に入れない）"); return;
       }
       if(!namedInQ && /(除外|脱落|対象外|備考|メモ|フラグ|解析対象|施設|担当|病棟)/.test(h)){
@@ -11195,10 +11575,14 @@ function fitRegression(A, question){
          （データを見てから有意な変数だけ拾う形を避ける）。中核変数
          （年齢・性別・発症後日数・麻痺側・病型・開始時の同尺度・ADL・認知・
          高次脳機能など）が上限のあるモデルで落ちない順序にする。 */
-      var pri=qPredPriority(h, H[A], q) + Math.abs(cp?cp.r:0)*10 - miss*20;
-      if (qPartOf(h)==="sub" && /(合計|総得点|総点)/.test(h))
+      /* セット内の変数は重要度順位を崩さない範囲で、相関と欠測を同順位内の
+         並び替えにだけ使う */
+      var pri=qPredPriority(h, H[A], q, catalogDomain) +
+        (rankNum!=null? Math.abs(cp?cp.r:0)*2 - miss*4
+                      : Math.abs(cp?cp.r:0)*10 - miss*20);
+      if (rankNum==null && qPartOf(h)==="sub" && /(合計|総得点|総点)/.test(h))
         pri += Math.min(15, Math.log10(Math.abs(mean(xs))+1)*8);
-      candidates.push({ col:i, name:h, kind:"num", pri:pri, corrR:cp?cp.r:0,
+      candidates.push({ col:i, name:h, kind:"num", pri:pri, rank:rankNum, corrR:cp?cp.r:0,
         cols:[{ name:h, col:i, level:null }] });
     } else {
       var lcR=colLevelsCounts(qdata.rows,i), lv=lcR.levels;
@@ -11215,7 +11599,7 @@ function fitRegression(A, question){
       var namedCat = q && q.indexOf(h)>=0;
       var blockC = qPredictorBlockReason(H[A], h, q, regDomain);
       if(blockC){ dropped.push(h+"（"+blockC+"）"); return; }
-      if(!namedCat && /(改善度|自立度|転帰|退院先|満足度|結果|合併症|転倒|再入院|死亡)/.test(h) && !/(群|介入|割付)/.test(h)){
+      if(!namedCat && /(改善度|自立度|転帰|退院先|満足度|結果|合併症|転倒(?!歴|経験)|再入院|死亡)/.test(h) && !/(群|介入|割付)/.test(h)){
         dropped.push(h+"（結果・出来事側の変数のため、調整因子にはしない）"); return;
       }
       /* 人数の極端に少ない区分（例：有3名）は推定が不安定なため入れない。
@@ -11230,59 +11614,31 @@ function fitRegression(A, question){
       if(!namedCat && /(除外|脱落|対象外|備考|メモ|フラグ|解析対象|担当|病棟)/.test(h)){
         dropped.push(h+"（管理用の列のため）"); return;
       }
-      var collapsed=qCollapseCatCols(h, i, lv, countsY, Math.min(4, maxK));
-      var pri2=qPredPriority(h, H[A], q) - (collapsed.cols.length-1)*8 - missCat*20;
-      if(qGroupScore(h,i)>40) pri2+=30;
+      var rankCat=qDiseasePredRank(h, catalogDomain);
+      /* 病型・疾患名などセット内のカテゴリ変数は、水準をできるだけ残す
+         （人数の多い水準から最大8水準、残りは「その他」） */
+      var collapsed=qCollapseCatCols(h, i, lv, countsY,
+        Math.min(rankCat!=null? 8 : 4, maxK));
+      var pri2=qPredPriority(h, H[A], q, catalogDomain) -
+        (collapsed.cols.length-1)*(rankCat!=null? 2 : 8) -
+        missCat*(rankCat!=null? 4 : 20);
+      if(rankCat==null && qGroupScore(h,i)>40) pri2+=30;
       if(/(時点|時期)/.test(h)) pri2-=60; /* 時点そのものは背景因子ではない */
       if(lv.length===2){
         var g0=[], g1=[];
         qdata.rows.forEach(function(r,ri){ if(yAll[ri]===null) return; if(r[i]===lv[0])g0.push(yAll[ri]); else if(r[i]===lv[1])g1.push(yAll[ri]); });
         var yv=yAll.filter(function(v){return v!==null;});
-        if(g0.length&&g1.length&&sd(yv)>0) pri2+=Math.abs(mean(g1)-mean(g0))/sd(yv)*10;
+        if(g0.length&&g1.length&&sd(yv)>0)
+          pri2+=Math.abs(mean(g1)-mean(g0))/sd(yv)*(rankCat!=null? 2 : 10);
       }
-      candidates.push({ col:i, name:h, kind:"cat", pri:pri2, base:collapsed.base,
+      candidates.push({ col:i, name:h, kind:"cat", pri:pri2, rank:rankCat, base:collapsed.base,
         cols:collapsed.cols });
     }
   });
   /* 開始時の全体の合計点がなく下位合計だけがある場合は、合算した開始時合計を候補に加える */
-  qDerivedBaselineCandidates(A, q).forEach(function(dc){ candidates.push(dc); });
+  qDerivedBaselineCandidates(A, q, regDomain, catalogDomain).forEach(function(dc){ candidates.push(dc); });
   candidates.sort(function(a,b){ return b.pri-a.pri; });
-  /* ほぼ同じ情報を表す変数同士（|r|≧0.9）は優先順位の高い方だけ残す */
-  (function(){
-    var keptC=[];
-    candidates.forEach(function(cand){
-      var candCons=qConstructOf(cand.name), candTime=qTimeOf(cand.name), consDup=null;
-      if(candCons && !(q && q.indexOf(cand.name)>=0)){
-        keptC.forEach(function(k){
-          if(consDup || (q && q.indexOf(k.name)>=0)) return;
-          var kCons=qConstructOf(k.name), kTime=qTimeOf(k.name);
-          if(kCons && kCons.key===candCons.key && (!candTime || !kTime || candTime===kTime)) consDup=k;
-        });
-      }
-      if(consDup){
-        dropped.push(cand.name+"（「"+consDup.name+"」と同じ構成概念（"+candCons.label+"）を測るため、優先順位の高い方だけ使う）");
-        return;
-      }
-      if(cand.kind!=="num"){ keptC.push(cand); return; }
-      var dup=null;
-      keptC.forEach(function(k){
-        if(dup || k.kind!=="num") return;
-        var xs2=[], ys2=[];
-        qdata.rows.forEach(function(r,ri){
-          var a=qCandColValue(cand.cols[0], r, ri), b=qCandColValue(k.cols[0], r, ri);
-          if(a!==null&&b!==null){ xs2.push(a); ys2.push(b); }
-        });
-        var cp2=corrPair(xs2,ys2);
-        if(cp2 && Math.abs(cp2.r)>=0.9) dup=k;
-      });
-      var candScale=qScaleOf(cand.name), outScale=qScaleOf(H[A]);
-      var sameScaleBaseline = candScale && outScale && candScale.name===outScale.name &&
-        qTimeOf(cand.name)==="pre" && qPartOf(cand.name)==="total";
-      if(dup && !sameScaleBaseline) dropped.push(cand.name+"（「"+dup.name+"」とほぼ同じ情報のため、片方だけ使う）");
-      else keptC.push(cand);
-    });
-    candidates=keptC;
-  })();
+  candidates=qDedupPredCandidates(candidates, H[A], q, dropped, maxK);
   function completeRows(sel){
     var rows=[];
     qdata.rows.forEach(function(r,ri){
@@ -11315,7 +11671,7 @@ function fitRegression(A, question){
   candidates.forEach(function(cand){
     var trial=selected.concat([cand]);
     var k=trial.reduce(function(s,c){return s+c.cols.length;},0);
-    if(k>maxK){ dropped.push(cand.name+"（説明変数の上限"+maxK+"列を超えるため）"); return; }
+    if(k>maxK){ dropped.push(cand.name+"（対象者数（目的変数の有効数"+nY+"名）に対して説明変数は"+maxK+"列まで（目安：1変数に10名以上）のため、重要度の高い順に選択し、この変数は入らなかった）"); return; }
     var trialIdx=candCompleteIdx(cand, curIdx);
     /* 一部の疾患・対象でしか測られていない変数（例：他疾患混在データの
        FMA上肢）を入れると、解析対象がその subset に静かに置き換わる。
@@ -11394,6 +11750,10 @@ function fitRegression(A, question){
   });
   sheetRows.push(["n",nR],["R²",qRound(R2)],["調整済みR²",qRound(adjR2)],["F値",qRound(FR)],["モデル全体のp値",qRound(pFR)],
     ["残差の正規性（Anderson-Darling）A²",residAD?qRound(residAD.A2):null,"p値",residAD?qRound(residAD.p):null]);
+  sheetRows.push(["説明変数の選択方法",
+    (catalogDomain? (catalogDomain.key==="stroke"? "脳血管疾患" : "運動器疾患")+"で使う評価・背景因子を全て候補にし、重要度の高い順に、" : "臨床的に関連が想定される項目を重要度の高い順に、")+
+    "対象者数（目的変数の有効数"+nY+"名）に応じて選択した（目安：説明変数1つに10名以上、上限"+maxK+"列、選択"+kR+"列）。"+
+    "合計点とその構成要素など数学的に重複する組だけは重要度の高い方を残した。"]);
   if(dropped.length) sheetRows.push(["使わなかった変数と理由",dropped.join("／")]);
   /* 画面では主な結果（有意な説明変数とモデル全体）だけを表示する。
      全ての係数・標準誤差・VIF・使わなかった変数と理由はExcelに入る。 */
@@ -11414,6 +11774,8 @@ function fitRegression(A, question){
       : '<p>有意な説明変数は認められませんでした。</p>'+
         '<table class="qtable"><tr><th>説明変数（標準化βの大きい順）</th><th>偏回帰係数</th><th>95%信頼区間</th><th>p値</th><th>標準化β</th></tr>'+trs+'</table>')+
     (nonSigNames.length && sigRowsR.length? '<p class="small">有意でなかった説明変数：'+esc(nonSigNames.join("、"))+'</p>' : '')+
+    '<p class="small">説明変数は'+(catalogDomain? (catalogDomain.key==="stroke"? '脳血管疾患' : '運動器疾患')+'で使う評価・背景因子を全て候補にし、重要度の高い順に、' : '重要度の高い順に、')+
+    '対象者数に応じて'+kR+'列選択しました（目安：1変数に10名以上）。</p>'+
     '<p class="small">'+sigSentence(pFR)+
     (warnDof? '対象者数が少ないため、推定できる最小限の形に絞っています。結果の解釈には注意してください。':'')+
     '全ての係数・標準誤差・VIF'+(dropped.length? '、使わなかった変数と理由':'')+'はExcelに入っています。'+
@@ -11425,7 +11787,8 @@ function fitRegression(A, question){
     predNames:selected.map(function(c){return c.name;}), predCols:selected.map(function(c){return c.col;}),
     predDerived:selected.filter(function(c){ return c.derived; })
       .map(function(c){ return { name:c.name, components:c.components||[] }; }),
-    domain:regDomain? regDomain.label : null };
+    domain:regDomain? regDomain.label : null,
+    catalogDomain:catalogDomain? catalogDomain.label : null, maxK:maxK };
 }
 /* ロジスティック回帰（二値の結果の要因：自宅退院・転倒・歩行自立など）。
    説明変数の選び方は重回帰と同じ原則（入院時の背景因子・評価を優先し、
@@ -11450,10 +11813,15 @@ function fitLogistic(A, question){
   var nonevents=yAll.filter(function(v){ return v===0; }).length;
   if(!events || !nonevents)
     return { ok:false, reason:"目的変数「"+H[A]+"」の区分が一方だけのため、要因の解析はできません（出来事"+events+"名／なし"+nonevents+"名）" };
-  var maxK=Math.max(1, Math.min(10, Math.floor(Math.min(events,nonevents)/10)));
+  /* 説明変数の数は出来事の少ない方の人数で決める（目安：1変数に出来事・
+     なし各10名以上）。脳血管・運動器で使う評価は全て候補にし、人数が
+     足りない場合は重要度の高い順に上から選択する。 */
+  var maxK=Math.max(1, Math.min(60, Math.floor(Math.min(events,nonevents)/10)));
   var warnFew=Math.min(events,nonevents)<10;
   var candidates=[], dropped=[];
   var regDomain=qDetectDomain(q);
+  var catalogDomain = (regDomain && Q_PRED_CATALOG[regDomain.key])? regDomain
+    : (!regDomain? qInferCatalogDomain() : null);
   H.forEach(function(h,i){
     if(i===A || isIdHeader(h) || isDateHeader(h)) return;
     var namedInQ=q && q.indexOf(h)>=0;
@@ -11463,7 +11831,7 @@ function fitLogistic(A, question){
       dropped.push(h+"（管理用の列のため）"); return;
     }
     if(qdata.types[i]==="num"){
-      if(qIsBinaryCol(i) && /(転倒|再入院|死亡|自宅退院|退院先|復職)/.test(h) && !namedInQ){
+      if(qIsBinaryCol(i) && /(転倒(?!歴|経験)|再入院|死亡|自宅退院|退院先|復職)/.test(h) && !namedInQ){
         dropped.push(h+"（結果・出来事側の変数のため）"); return;
       }
       var vals=qdata.rows.map(function(r){ return qdata.toNum(r[i]); });
@@ -11473,13 +11841,27 @@ function fitLogistic(A, question){
       if(!(sd(xs)>0)){ dropped.push(h+"（値がすべて同じ）"); return; }
       var miss=1-pairs.length/Math.max(1,events+nonevents);
       if(!namedInQ && miss>0.75){ dropped.push(h+"（目的変数が有効な対象者の中で欠測が"+Math.round(miss*100)+"%と多いため）"); return; }
+      var rankNumL=qDiseasePredRank(h, catalogDomain);
+      /* 合計点がある尺度の下位項目・項目別は、セット外の場合だけ事前に落とす
+         （セット内は重要度順の重複整理で判定する） */
+      if(!namedInQ && rankNumL==null && (qPartOf(h)==="item" || qPartOf(h)==="sub")){
+        var scL=qScaleOf(h);
+        var hasTotalL=scL && H.some(function(h2,j){
+          if(j===A) return false;
+          var sc2=qScaleOf(h2);
+          return sc2 && sc2.name===scL.name && qPartOf(h2)==="total" && qTimeOf(h2)===qTimeOf(h);
+        });
+        if(hasTotalL){ dropped.push(h+"（同じ尺度・同じ時点の合計点を使うため、下位項目は同時に入れない）"); return; }
+      }
       var cp=corrPair(xs, pairs.map(function(p){ return p[1]; }));
-      var pri=qPredPriority(h, H[A], q) + Math.abs(cp?cp.r:0)*10 - miss*20;
-      candidates.push({ col:i, name:h, kind:"num", pri:pri, cols:[{ name:h, col:i, level:null }] });
+      var pri=qPredPriority(h, H[A], q, catalogDomain) +
+        (rankNumL!=null? Math.abs(cp?cp.r:0)*2 - miss*4
+                       : Math.abs(cp?cp.r:0)*10 - miss*20);
+      candidates.push({ col:i, name:h, kind:"num", pri:pri, rank:rankNumL, cols:[{ name:h, col:i, level:null }] });
     } else {
       var lcR=colLevelsCounts(qdata.rows,i), lv=lcR.levels;
       if(lv.length<2){ dropped.push(h+"（水準が1つだけ）"); return; }
-      if(!namedInQ && /(改善度|自立度|転帰|退院先|満足度|結果|合併症|転倒|再入院|死亡)/.test(h) && !/(群|介入|割付)/.test(h)){
+      if(!namedInQ && /(改善度|自立度|転帰|退院先|満足度|結果|合併症|転倒(?!歴|経験)|再入院|死亡)/.test(h) && !/(群|介入|割付)/.test(h)){
         dropped.push(h+"（結果・出来事側の変数のため、調整因子にはしない）"); return;
       }
       var countsYL={}, totalYL=0;
@@ -11496,52 +11878,21 @@ function fitLogistic(A, question){
       }
       var missCatL=1-totalYL/Math.max(1,events+nonevents);
       if(!namedInQ && missCatL>0.75){ dropped.push(h+"（目的変数が有効な対象者の中で欠測が"+Math.round(missCatL*100)+"%と多いため）"); return; }
-      var collapsedL=qCollapseCatCols(h, i, lv, countsYL, Math.min(4, maxK));
-      var pri2=qPredPriority(h, H[A], q) - (collapsedL.cols.length-1)*8 - missCatL*20;
-      if(qGroupScore(h,i)>40) pri2+=30;
+      var rankCatL=qDiseasePredRank(h, catalogDomain);
+      var collapsedL=qCollapseCatCols(h, i, lv, countsYL,
+        Math.min(rankCatL!=null? 8 : 4, maxK));
+      var pri2=qPredPriority(h, H[A], q, catalogDomain) -
+        (collapsedL.cols.length-1)*(rankCatL!=null? 2 : 8) -
+        missCatL*(rankCatL!=null? 4 : 20);
+      if(rankCatL==null && qGroupScore(h,i)>40) pri2+=30;
       if(/(時点|時期)/.test(h)) pri2-=60;
-      candidates.push({ col:i, name:h, kind:"cat", pri:pri2, base:collapsedL.base,
+      candidates.push({ col:i, name:h, kind:"cat", pri:pri2, rank:rankCatL, base:collapsedL.base,
         cols:collapsedL.cols });
     }
   });
-  qDerivedBaselineCandidates(A, q).forEach(function(dc){ candidates.push(dc); });
+  qDerivedBaselineCandidates(A, q, regDomain, catalogDomain).forEach(function(dc){ candidates.push(dc); });
   candidates.sort(function(a,b){ return b.pri-a.pri; });
-  /* 同じ構成概念・ほぼ同じ情報の変数は優先順位の高い方だけ残す（重回帰と同じ原則） */
-  (function(){
-    var keptL=[];
-    candidates.forEach(function(cand){
-      var candCons=qConstructOf(cand.name), candTime=qTimeOf(cand.name), consDup=null;
-      if(candCons && !(q && q.indexOf(cand.name)>=0)){
-        keptL.forEach(function(k){
-          if(consDup || (q && q.indexOf(k.name)>=0)) return;
-          var kCons=qConstructOf(k.name), kTime=qTimeOf(k.name);
-          if(kCons && kCons.key===candCons.key && (!candTime || !kTime || candTime===kTime)) consDup=k;
-        });
-      }
-      if(consDup){
-        dropped.push(cand.name+"（「"+consDup.name+"」と同じ構成概念（"+candCons.label+"）を測るため、優先順位の高い方だけ使う）");
-        return;
-      }
-      if(cand.kind!=="num"){ keptL.push(cand); return; }
-      var dup=null;
-      keptL.forEach(function(k){
-        if(dup || k.kind!=="num") return;
-        var xs2=[], ys2=[];
-        qdata.rows.forEach(function(r,ri){
-          var a=qCandColValue(cand.cols[0], r, ri), b=qCandColValue(k.cols[0], r, ri);
-          if(a!==null&&b!==null){ xs2.push(a); ys2.push(b); }
-        });
-        var cp2=corrPair(xs2,ys2);
-        if(cp2 && Math.abs(cp2.r)>=0.9) dup=k;
-      });
-      var candScale=qScaleOf(cand.name), outScale=qScaleOf(H[A]);
-      var sameScaleBaseline = candScale && outScale && candScale.name===outScale.name &&
-        qTimeOf(cand.name)==="pre" && qPartOf(cand.name)==="total";
-      if(dup && !sameScaleBaseline) dropped.push(cand.name+"（「"+dup.name+"」とほぼ同じ情報のため、片方だけ使う）");
-      else keptL.push(cand);
-    });
-    candidates=keptL;
-  })();
+  candidates=qDedupPredCandidates(candidates, H[A], q, dropped, maxK);
   function candCompleteIdx(cand, baseIdx){
     return baseIdx.filter(function(ri){
       var r=qdata.rows[ri];
@@ -11556,7 +11907,7 @@ function fitLogistic(A, question){
   candidates.forEach(function(cand){
     var trial=selected.concat([cand]);
     var k=trial.reduce(function(s,c){ return s+c.cols.length; },0);
-    if(k>maxK){ dropped.push(cand.name+"（説明変数の上限"+maxK+"列を超えるため。出来事の少ない方の人数から決めています）"); return; }
+    if(k>maxK){ dropped.push(cand.name+"（出来事の少ない方の人数（"+Math.min(events,nonevents)+"名）に対して説明変数は"+maxK+"列まで（目安：1変数に出来事10名以上）のため、重要度の高い順に選択し、この変数は入らなかった）"); return; }
     var trialIdx=candCompleteIdx(cand, curIdx);
     var nYL=events+nonevents;
     var guardFracL = cand.pri>=75? 0.6 : 0.65;
@@ -11676,6 +12027,10 @@ function fitLogistic(A, question){
   sheetRows.push(["n",nL],["出来事（"+eventLabel+"）",evL],["出来事なし",nL-evL],
     ["モデル全体のp値（尤度比検定）",qRound(pModel)],
     ["McFadden疑似R²",separated? "推定不能（完全分離）" : qRound(pseudoR2)]);
+  sheetRows.push(["説明変数の選択方法",
+    (catalogDomain? (catalogDomain.key==="stroke"? "脳血管疾患" : "運動器疾患")+"で使う評価・背景因子を全て候補にし、重要度の高い順に、" : "臨床的に関連が想定される項目を重要度の高い順に、")+
+    "出来事の少ない方の人数（"+Math.min(events,nonevents)+"名）に応じて選択した（目安：説明変数1つに出来事10名以上、上限"+maxK+"列、選択"+kL+"列）。"+
+    "合計点とその構成要素など数学的に重複する組だけは重要度の高い方を残した。"]);
   if(dropped.length) sheetRows.push(["使わなかった変数と理由",dropped.join("／")]);
   var sigRowsL=coefRows.filter(function(c){ return c.p!=null && c.p<0.05; });
   var showRowsL=sigRowsL.length? sigRowsL
@@ -11696,6 +12051,8 @@ function fitLogistic(A, question){
       : '<p>有意な説明変数は認められませんでした。</p>'+
         '<table class="qtable"><tr><th>説明変数</th><th>オッズ比</th><th>95%信頼区間</th><th>p値</th></tr>'+trsL+'</table>')+
     (nonSigNamesL.length && sigRowsL.length? '<p class="small">有意でなかった説明変数：'+esc(nonSigNamesL.join("、"))+'</p>' : '')+
+    '<p class="small">説明変数は'+(catalogDomain? (catalogDomain.key==="stroke"? '脳血管疾患' : '運動器疾患')+'で使う評価・背景因子を全て候補にし、重要度の高い順に、' : '重要度の高い順に、')+
+    '出来事の人数に応じて'+kL+'列選択しました（目安：1変数に出来事10名以上）。</p>'+
     '<p class="small">'+sigSentence(pModel)+
     (warnFew? '出来事の人数が少ないため、説明変数を絞っています。推定の精度には注意してください。':'')+
     (separated? '<b>注意：完全分離に近い状態のため、オッズ比・95%信頼区間は推定不能として表示していません。説明変数を減らす、カテゴリをまとめる、罰則付き（Firth）ロジスティック回帰を検討してください。</b>':'')+
@@ -11707,7 +12064,8 @@ function fitLogistic(A, question){
     predNames:selected.map(function(c){ return c.name; }), predCols:selected.map(function(c){ return c.col; }),
     predDerived:selected.filter(function(c){ return c.derived; })
       .map(function(c){ return { name:c.name, components:c.components||[] }; }),
-    domain:regDomain? regDomain.label : null };
+    domain:regDomain? regDomain.label : null,
+    catalogDomain:catalogDomain? catalogDomain.label : null, maxK:maxK };
 }
 function qFigScale(vals, lo, hi){
   var mn=arrMin(vals), mx=arrMax(vals);
@@ -17953,7 +18311,7 @@ pools.methods.push("対象を"+f.domainFilter.severity.cohortLabel+"（"+f.domai
 else if (f.domainFilter)
 pools.methods.push("対象を"+(f.domainFilter.label||"")+"疾患に限定したのは、疾患によって用いる評価や回復過程が異なり、異なる領域を混ぜると関連の解釈が曖昧になるためである。絞り込み前後の人数を示し、解析対象の範囲が分かるようにした。");
 if (f.kind==="reg" || f.kind==="logistic"){
-pools.methods.push("説明変数の候補は、目的変数より前の時点で測定され、臨床的に関連が想定される項目から選んだ。目的変数の構成要素や、目的変数と同じ時点以降に測定された変数は、関連を過大に見せるため候補から除いた。");
+pools.methods.push("説明変数の候補は、"+((f.domain==="脳血管"||f.domain==="運動器")? f.domain+"疾患で用いる評価・背景因子を全て候補とし、重要度の高い順に並べたうえで、" : "臨床的に関連が想定される項目を重要度の高い順に並べたうえで、")+"対象者数"+(f.kind==="logistic"? "（出来事の少ない方の人数）" : "")+"に応じて、説明変数1つに10名以上を目安として選択した。目的変数より前の時点で測定された項目を用い、目的変数の構成要素や、目的変数と同じ時点以降に測定された変数は、関連を過大に見せるため候補から除いた。合計点とその構成要素のように数学的に重複する組は、重要度の高い方だけを残した。");
 if ((f.droppedVars||[]).length){
 var dropNames = f.droppedVars.slice(0,4).map(function(x){ return String(x).replace(/（.*$/,""); }).join("、");
 pools.methods.push("候補から除いた変数には"+dropNames+"などがあり、除外の理由は解析の記録に残した。対象疾患領域で用いない評価も、解釈を誤らせるため候補に含めていない。");
@@ -18730,14 +19088,14 @@ methods += "主要評価項目は"+outcome+"とし、出来事は「"+(f.eventLa
 if (abs && candNamesPf.length)
   methods += "説明変数の候補は、"+candNamesPf.map(function(nm){ return qProseName(nm); }).join("、")+
     "とした。"+
-    "退院時の評価など結果側の変数、対象疾患領域で用いない評価は、候補から除いた。";
+    "説明変数は、対象疾患で用いる評価・背景因子を重要度の高い順に、出来事の少ない方の人数に応じて選択した（目安：1変数に出来事10名以上）。退院時の評価など結果側の変数、対象疾患領域で用いない評価は、候補から除いた。";
 }
 else if (f.kind==="reg"){
 methods += "主要評価項目は"+outcome+outcomeDef+"とした。";
 if (abs && candNamesPf.length)
   methods += "説明変数の候補は、"+candNamesPf.map(function(nm){ return qProseName(nm); }).join("、")+
     "とした。"+
-    "目的変数の構成要素、目的変数と同じ時点以降に測定された変数、対象疾患領域で用いない評価は、候補から除いた。";
+    "説明変数は、対象疾患で用いる評価・背景因子を重要度の高い順に、対象者数に応じて選択した（目安：1変数に10名以上）。目的変数の構成要素、目的変数と同じ時点以降に測定された変数、対象疾患領域で用いない評価は、候補から除いた。";
 }
 else if (f.kind==="survival")
 methods += "主要評価項目は"+outcome+"までの期間とし、期間は"+qProseName(f.timeName||"追跡期間")+
@@ -19256,7 +19614,7 @@ if (isAbs && (an || dataText)) guideNotes.push("抄録の構成：背景・目�
 if (an && an.question) guideNotes.push("統計処理でやってほしいこと：「"+an.question+"」は手法の選択と計算に反映済みです。この指示文は目的文には使っていません。");
 if (an && an.facts && an.facts.warnings && an.facts.warnings.length)
   an.facts.warnings.forEach(function(w){ guideNotes.push("解析の注意："+w); });
-if (an && an.facts && an.facts.domain) guideNotes.push("変数の選択：疾患領域を「"+an.facts.domain+"」と判定し、その領域で使わない疾患特異的な評価、目的変数の構成要素（合計点に対する下位項目）、目的変数より後の時点の変数は、解析の候補から外しています。使わなかった変数と理由はExcelで確認できます。領域の判定が違う場合は、依頼文に疾患名を明記して解析し直してください。");
+if (an && an.facts && an.facts.domain) guideNotes.push("変数の選択：疾患領域を「"+an.facts.domain+"」と判定し、その疾患で使う評価・背景因子を全て説明変数の候補にし、対象者数に応じて重要度の高いものから順に選択しています（目安：説明変数1つに10名以上）。その領域で使わない疾患特異的な評価、目的変数の構成要素（合計点に対する下位項目）、目的変数より後の時点の変数は、解析の候補から外しています。使わなかった変数と理由はExcelで確認できます。領域の判定が違う場合は、依頼文に疾患名を明記して解析し直してください。");
 if (purpose) guideNotes.push("研究の目的・伝えたい内容：「"+purpose+"」をタイトル・背景・目的・結論の中心にしました。");
 if (brief) guideNotes.push((typeof themeTextOf === "function" && themeTextOf(brief) && intentPurpose !== purpose)
   ? (isPaper? "論文": "抄録")+"の作り方の希望：「"+brief+"」に書かれた研究テーマを意図として扱い、解析結果と照合しました（食い違う場合は元データで解析し直しています）。文字数・構成・強調の指定は作り方にだけ使っています。"
