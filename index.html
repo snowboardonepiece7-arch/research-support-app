@@ -3396,6 +3396,9 @@ function sanitizeProseText(text){
   t = t.replace(/性別（女／基準：男）が高いほど/g, "男性と比べて女性で");
   t = t.replace(/性別（男／基準：女）が高いほど/g, "女性と比べて男性で");
   t = collapseEnumerations(t);
+  /* 段落の冒頭が接続詞で始まる文（圧縮で課題文が落ちた旧下書きなど）は
+     接続詞を外して読み始められる形にする */
+  t = t.replace(/(^|\n)(しかし|一方で|また|さらに|なお|ただし|一方)、/g, "$1");
   return t;
 }
 function factsTextNoLevels(facts){
@@ -6286,7 +6289,7 @@ var Q_CONCEPTS=[
  {key:"strength",label:"筋力",req:/筋力|下肢筋力|膝伸展筋力/,scales:[],
   cols:[[/膝伸展|大腿四頭筋/,"膝伸展筋力"],[/筋力|GMT|MMT/i,"筋力"],[/握力/,"握力"]]},
  {key:"rom",label:"関節可動域",req:/関節可動域|可動域/,scales:[],
-  cols:[[/関節可動域|ROM/i,"関節可動域"]]},
+  cols:[[/関節可動域|(^|[^A-Za-z])ROM([^A-Za-z]|$)/i,"関節可動域"]]},
  {key:"spasticity",label:"痙縮",req:/痙縮|筋緊張/,scales:[],
   cols:[[/MAS|Modified Ashworth/i,"MAS"],[/痙縮|筋緊張/,"痙縮"]]},
  {key:"trunk",label:"体幹機能",req:/体幹機能|体幹の改善/,scales:["SIAS"],
@@ -6420,6 +6423,11 @@ function qPredictorBlockReason(outH, h, question, domain){
     if (!sameComp) return null;
   }
   var oScale=qScaleOf(outH), hScale=qScaleOf(h), oTime=qTimeOf(outH), hTime=qTimeOf(h);
+  /* 変化量・利得の列（前回解析で作られた派生列を含む）は、入院から退院までの
+     変化そのものであり、影響因子ではなく併存する結果。依頼文でその列名が
+     明示された場合だけ候補に残す。 */
+  if (hTime==="change" && !(q && q.indexOf(h)>=0))
+    return "変化量・利得の列は入院から退院までの変化そのものであり、影響因子ではなく併存する結果のため";
   if (!qDomainRelevant(h, domain) &&
       !(oScale && hScale && oScale.name===hScale.name)){
     var scD=qScaleOf(h);
@@ -6484,7 +6492,7 @@ function qOutcomeScore(h, i){
   var t=String(h||""), sc=0;
   if (/(合計|総得点|総点|total)/i.test(t)) sc+=60;
   if (qTimeOf(t)==="post") sc+=35;
-  if (/(FIM|Barthel|バーセル|歩行速度|歩行自立|自宅退院|退院先|在院日数|入院日数|BBS|Berg|MMSE|HDS|MoCA|握力|QOL|VAS|NRS|FOIS|ADL|IADL|FMA|Brunnstrom|BRS|復職|社会参加|嚥下|栄養|疼痛|関節可動域|ROM|筋力|バランス|認知機能|抑うつ|転倒)/i.test(t)) sc+=30;
+  if (/(FIM|Barthel|バーセル|歩行速度|歩行自立|自宅退院|退院先|在院日数|入院日数|BBS|Berg|MMSE|HDS|MoCA|握力|QOL|VAS|NRS|FOIS|ADL|IADL|FMA|Brunnstrom|BRS|復職|社会参加|嚥下|栄養|疼痛|関節可動域|筋力|バランス|認知機能|抑うつ|転倒)/i.test(t)) sc+=30;
   if (/(自宅退院|歩行自立)/.test(t)) sc+=20;
   if (/arat|scim|copm|stef|wmft|box and block|slta|wisci|(^|[^a-z])mal([^a-z]|$)/i.test(t)) sc+=12; /* 疾患・部位特異的評価は、指定がない場合にADL合計より優先しない */
   var ocScale=qScaleOf(t);
@@ -6561,7 +6569,11 @@ function qBestOutcomeIdx(numIdx, question){
     if (concept){
       var tier=qConceptColTier(qdata.headers[i], concept);
       /* 概念（上肢麻痺・歩行・認知機能など）に合う列を最優先し、
-         合わない列（退院時FIM合計など）への置き換えを防ぐ */
+         合わない列（退院時FIM合計など）への置き換えを防ぐ。
+         ただし改善・因子検討で入院時（開始時）の概念列は目的変数に
+         しない（ペア列・退院時列がない場合は代替解析として明示する）。 */
+      if (tier && /(改善|回復|変化量|改善量|利得|向上|低下|悪化|因子|要因)/.test(q) &&
+          qTimeOf(qdata.headers[i])==="pre") tier=0;
       sc+= tier? 160+25*tier : -160;
     }
     return sc;
@@ -6605,6 +6617,8 @@ function autoSelect(question){
     q = q.replace(/(記述統計|正規性の確認|等分散性の確認|群間比較|差の検定|箱ひげ図|相関分析|相関|重回帰分析|多変量解析|統計解析|検定)[^、。]*?(まで|を)?(全部|すべて|全て|一括)?(やってほしい|行ってほしい|実施してほしい|してほしい)?/g, "");
     q = q.replace(/(全部|一括|すべて|全て)(やってほしい|行ってほしい|実施してほしい|してほしい)?/g, "");
   }
+  /* 前回の解析の警告・欠測概念を持ち越さない */
+  qLastSelWarnings = []; qLastSelMissing = null;
   var H = qdata.headers;
   var numIdx = H.map(function(h,i){ return i; }).filter(function(i){
     if (qdata.types[i]!=="num") return false;
@@ -7102,7 +7116,7 @@ function autoSelect(question){
         var tb=qTimeOf(H[b])==="post"?0 : qTimeOf(H[b])==="pre"?2 : 1;
         var ea=(H[a].indexOf(reqConcept.label)>=0 || H[a]===tiers[ti].label)?0:1;
         var eb=(H[b].indexOf(reqConcept.label)>=0 || H[b]===tiers[ti].label)?0:1;
-        return ea-eb || ta-tb || wholeTotalScore(H[b])-wholeTotalScore(H[a]) ||
+        return ta-tb || ea-eb || wholeTotalScore(H[b])-wholeTotalScore(H[a]) ||
           qMentionScore(H[b],q)-qMentionScore(H[a],q) || a-b;
       });
       return cands[0];
@@ -7656,7 +7670,12 @@ function autoSelect(question){
           why:why, kw:["回帰","検定の選び方"] });
       }
     }
-    warnSel("依頼は変化量・利得の因子検討だが、入院時と退院時のペア列がないため変化量を求められない。代わりに実施可能な解析を主結果にした");
+    if (reqConcept && !missingRequested){
+      missingRequested = reqConcept.label;
+      warnSel("依頼にある「"+reqConcept.label+"」の改善を測る退院時列・入院時と退院時のペア列がデータにないため、その項目自体の改善因子解析はできない（入院時の値を目的変数にはしない）。主結果はデータにある項目で実施した代替解析であり、抄録の題名・目的にも「"+reqConcept.label+"」の改善因子を解析したとは書かない。退院時の「"+reqConcept.label+"」の評価列を含めて取り込み直すと、その項目で解析できる");
+    } else {
+      warnSel("依頼は変化量・利得の因子検討だが、入院時と退院時のペア列がないため変化量を求められない。代わりに実施可能な解析を主結果にした");
+    }
   }
   qLastSelWarnings = selWarnings.slice();
   qLastSelMissing = missingRequested;
@@ -8257,7 +8276,7 @@ var qLastSelMissing = null;
 var Q_DOMAIN_EXPLICIT=[
   ["sci",/脊髄損傷|頸髄損傷|胸髄損傷|腰髄損傷/],
   ["stroke",/脳血管|脳卒中|脳梗塞|脳出血|くも膜下出血|脳疾患/],
-  ["msk",/運動器|整形外科|大腿骨頸部骨折|大腿骨近位部骨折|人工股関節|人工膝関節|人工関節|変形性膝関節|変形性股関節|変形性関節|腰部脊柱管狭窄|脊柱管狭窄/],
+  ["msk",/運動器|整形外科|大腿骨頸部骨折|大腿骨近位部骨折|大腿骨骨折|脊椎骨折|圧迫骨折|骨折患者|骨折後|人工股関節|人工膝関節|人工関節|変形性膝関節|変形性股関節|変形性関節|腰部脊柱管狭窄|脊柱管狭窄/],
   ["cognition",/認知症|アルツハイマー|レビー小体|前頭側頭/],
   ["dysphagia",/嚥下障害/],
   ["respiratory",/呼吸器疾患|COPD|間質性肺炎|慢性閉塞性肺疾患/i],
@@ -8454,6 +8473,34 @@ function qDomainFilterFor(question){
             originalRows:qdata.rows.length, filteredRows:inc0.length,
             excludedRows:exc0, unknownRows:unk0, rows:inc0 });
         }
+      }
+    }
+  }
+  /* 疾患列の水準名そのもの（大腿骨骨折・脳梗塞など）が依頼文に1つだけ
+     名指しされた場合は、その水準の症例だけに絞る。領域の大分類
+     （脳血管疾患・運動器疾患など）の場合は下の領域判定で広く拾う。
+     「疾患名が影響するか」のように疾患自体が説明変数の場合は絞らない。 */
+  if (!/(かどうか|疾患名|診断名|病名|疾患区分)/.test(q)){
+    for (var c1=0;c1<qdata.headers.length;c1++){
+      if (!/(疾患|診断|病名|障害名|主病名|diagnosis)/i.test(qdata.headers[c1])) continue;
+      var lv1 = colLevelsCounts(qdata.rows, c1).levels;
+      var named1 = lv1.filter(function(l){
+        return l && l.length>=3 && q.indexOf(l)>=0 &&
+          !/^(脳血管疾患|運動器疾患|脳血管|運動器|その他)$/.test(l);
+      });
+      if (named1.length!==1 || lv1.length<2) continue;
+      var inc1=[], exc1=0, unk1=0, counts1={};
+      qdata.rows.forEach(function(r){
+        var lv=String(r[c1]==null? "":r[c1]).trim();
+        if (!lv || isMissingCell(lv)){ unk1++; return; }
+        if (lv===named1[0]){ inc1.push(r); counts1[lv]=(counts1[lv]||0)+1; }
+        else exc1++;
+      });
+      if (inc1.length>=10 && inc1.length<qdata.rows.length){
+        return qCombineCohortFilter(q, { key:"namedLevel", label:named1[0], col:c1,
+          colName:qdata.headers[c1], levels:named1, levelCounts:counts1,
+          originalRows:qdata.rows.length, filteredRows:inc1.length,
+          excludedRows:exc1, unknownRows:unk1, rows:inc1 });
       }
     }
   }
@@ -9113,7 +9160,44 @@ function rerunAnalysisOnDataset(ds, question, baseAn, opts){
     if (!opts.keepExport) qLastExport = savedExport;
   }
 }
-/* 意図（目的欄を優先し、なければ統計処理の依頼文）と解析結果が食い違う場合に、
+/* 「作り方の希望」欄やタイトル欄に研究テーマそのもの（概念・対象疾患＋
+   因子／改善／検討など）が書かれた場合は、それも研究意図として扱う。
+   テーマだけが希望欄にあり、解析結果が別テーマのまま組み立てられると、
+   タイトル・目的と方法・結果が食い違う抄録になるため。文字数・構成・
+   強調などの作り方の指定はテーマとして拾わない。 */
+function themeTextOf(text){
+  var t=String(text||"").trim();
+  if (!t) return "";
+  var sents=t.split(/[。\n]/).map(function(x){ return x.trim(); }).filter(Boolean);
+  for (var i=0;i<sents.length;i++){
+    /* 文字数・学会名・媒体の指定がテーマと同居しても拾えるよう、先に外す */
+    var sent=sents[i]
+      .replace(/第\s*\d+\s*回[^、。]{0,24}?(学会|大会|研究会)(向け|用)?(に)?/g, "")
+      .replace(/\d+\s*(文字|字)(以内|程度|前後|ほど)?(で|に)?/g, "")
+      .replace(/(ポスター|スライド|発表|学会)(用|向け)?(に|で)?/g, "")
+      .replace(/(を|について)?(作ってほしい|作成してほしい|作ってください|作成してください|お願いします|お願い|ほしい|ください)$/, "")
+      .replace(/^[、。\s]+|[、。\s]+$/g, "").trim();
+    if (sent.length<6 || sent.length>90) continue;
+    if (/(構成|強調|見出し|体裁|引用|参考文献)/.test(sent)) continue;
+    if (!/(因子|要因|改善|影響|検討|関連|予測|効果|比較|実態|カットオフ|特徴)/.test(sent)) continue;
+    var hasConcept=(typeof qConceptOfRequest==="function") && qConceptOfRequest(sent);
+    var hasDomain=(typeof qExplicitDomains==="function") && qExplicitDomains(sent).length>0;
+    var hasScale=(typeof qScalesMentionedIn==="function") && qScalesMentionedIn(sent).length>0;
+    if (hasConcept || hasDomain || hasScale) return sent;
+  }
+  return "";
+}
+/* 目的欄に概念があれば目的欄を優先し、なければ希望欄・タイトル欄の
+   テーマを意図の先頭に置く（解析依頼文のテーマより優先する） */
+function intentPurposeText(purpose, brief, title){
+  var p=String(purpose||"").trim();
+  var theme=themeTextOf(brief) || themeTextOf(title);
+  if (!theme) return p;
+  if (p && typeof qConceptOfRequest==="function" && qConceptOfRequest(p)) return p;
+  if (p && p.indexOf(theme)>=0) return p;
+  return theme + (p? "。"+p : "");
+}
+/* 意図（目的欄を優先し、なければ統計処理の依頼文）と解析結果が食い違う場合に,
    元データで解析し直して意図に合わせる。戻り値：
    { an, intent, changed, mismatch, note } */
 /* 意図の仕様から、判定しやすい標準的な依頼文を作る。元の依頼文の言い回しで
@@ -10643,7 +10727,7 @@ function qDisplayName(name){
 /* 抄録・論文の文章で使う項目名。データ列名の「終回」「初回」などは
    学術文章の表記（退院時・入院時）に直す。表・Excelでは元の列名のまま
    （qDisplayName）にして、データとの対応が追えるようにする。 */
-var Q_PROSE_SCALE_RE = "(?:FIM|Barthel|バーセル|BI|ARAT|SCIM|MMSE|HDS-?R|MoCA|BBS|Berg|ADL|IADL|歩行|握力|筋力|評価|得点|合計|総得点|自立度|速度|距離|ROM|関節可動域|疼痛|VAS|NRS|QOL|FOIS|嚥下|体重|BMI|栄養|CRP|アルブミン|eGFR|HbA1c|BNP|薬剤数|在院日数|転倒|STEF|WMFT|SLTA|COPM|FMA|JOA|ODI|WOMAC|DASH|TUG|SPPB|MAS|NIHSS|mRS|GCS|Brunnstrom|BRS|膝|股|足関節|肩|肘|手指|体幹|嚥下|認知|バランス|疼痛|可動域|体重|身長|血圧|脈拍|体温|検査値|スコア|得点|速度|時間|距離|回数)";
+var Q_PROSE_SCALE_RE = "(?:FIM|Barthel|バーセル|BI|ARAT|SCIM|MMSE|HDS-?R|MoCA|BBS|Berg|ADL|IADL|歩行|握力|筋力|評価|得点|合計|総得点|自立度|速度|距離|関節可動域|疼痛|VAS|NRS|QOL|FOIS|嚥下|体重|BMI|栄養|CRP|アルブミン|eGFR|HbA1c|BNP|薬剤数|在院日数|転倒|STEF|WMFT|SLTA|COPM|FMA|JOA|ODI|WOMAC|DASH|TUG|SPPB|MAS|NIHSS|mRS|GCS|Brunnstrom|BRS|膝|股|足関節|肩|肘|手指|体幹|嚥下|認知|バランス|疼痛|可動域|体重|身長|血圧|脈拍|体温|検査値|スコア|得点|速度|時間|距離|回数)";
 function qProseName(name){
   var t = qDisplayName(name);
   /* 内部処理の注記は文章・題名に出さない（旧版で保存された項目名も含む） */
@@ -16253,6 +16337,10 @@ var table = [
  [/抗コリン/i, "抗コリン負担"],
  [/鎮静薬|睡眠薬|抗不安薬/i, "鎮静系薬剤の負担"],
  [/病巣|損傷部位|梗塞部位|出血部位|病変体積|梗塞体積/i, "脳病変の部位・大きさ"],
+ [/上肢機能|上肢の機能/i, "上肢機能"],
+ [/下肢機能|下肢の機能/i, "下肢機能"],
+ [/GMT|MMT|徒手筋力/i, "筋力"],
+ [/体幹機能|体幹/i, "体幹機能"],
  [/歩行自立|自立歩行|FAC|Functional Ambulation/i, "歩行の自立度"],
  [/歩行所要時間|10m歩行時間/i, "歩行能力（所要時間）"],
  [/FIM|機能的自立度/i, "日常生活動作（ADL）の自立度"],
@@ -16265,7 +16353,7 @@ var table = [
  [/在院日数|入院期間/i, "入院期間と医療資源の利用"],
  [/自宅退院|退院先/i, "自宅退院の可否"],
  [/疼痛|痛み|VAS|NRS/i, "疼痛の程度"],
- [/関節可動域|ROM/i, "関節可動域"],
+ [/関節可動域|(^|[^A-Za-z])ROM([^A-Za-z]|$)/i, "関節可動域"],
  [/嚥下|摂食|FOIS/i, "嚥下・摂食機能"],
  [/抑うつ|うつ|GDS|PHQ/i, "抑うつ状態"],
  [/転倒/i, "転倒の発生"],
@@ -16355,7 +16443,7 @@ var table = [
  [/BBS|Berg|バランス|TUG/i, "バランス能力"],
  [/歩行自立|自立歩行|FAC/i, "歩行自立"],
  [/歩行速度|歩行/i, "歩行能力"],
- [/関節可動域|ROM/i, "関節可動域"],
+ [/関節可動域|(^|[^A-Za-z])ROM([^A-Za-z]|$)/i, "関節可動域"],
  [/SIAS.*言語|失語|言語機能/i, "言語機能"],
  [/SIAS.*感覚|感覚/i, "感覚機能"],
  [/SIAS.*体幹|体幹/i, "体幹機能"],
@@ -16385,7 +16473,7 @@ if (/(VAS|NRS|疼痛|痛み|在院日数|入院日数|入院期間|TUG|Timed Up|
 return "値が小さいほど良好な状態を示す";
 if (/(薬剤数|内服薬数|多剤内服|ポリファーマシー|抗コリン|鎮静薬|睡眠薬)/i.test(t))
 return "値が大きいほど薬剤負担が大きいことを示す（必要な治療の違いも含むため、単純に小さいほど良いとは限らない）";
-if (/(FIM|Barthel|バーセル|SCIM|ARAT|STEF|WMFT|Box and Block|MAL|JASMID|SLTA|BIT|WISCI|ASIA|BBS|Berg|MMSE|HDS|MoCA|握力|筋力|歩行速度|QOL|FOIS|ADL|IADL|FMA|関節可動域|ROM|栄養|アルブミン|Hb|eGFR|歩数|活動量|社会参加|復職|自宅退院|歩行自立|COPM)/i.test(t))
+if (/(FIM|Barthel|バーセル|SCIM|ARAT|STEF|WMFT|Box and Block|MAL|JASMID|SLTA|BIT|WISCI|ASIA|BBS|Berg|MMSE|HDS|MoCA|握力|筋力|歩行速度|QOL|FOIS|ADL|IADL|FMA|関節可動域|栄養|アルブミン|Hb|eGFR|歩数|活動量|社会参加|復職|自宅退院|歩行自立|COPM)/i.test(t))
 return "値が大きいほど良好な状態を示す";
 return "";
 }
@@ -16625,7 +16713,9 @@ return { purpose: joinSegs(purpose), brief: joinSegs(wish) };
    ①「研究の目的・伝えたい内容」欄 → ②旧「作ってほしい内容」の目的文 →
    ③統計処理の指示に含まれる実質的な主題（純粋な計算指示は使わない） */
 function resolvePurposeCore(purposeText, briefText, anQuestion){
-return purposeCoreOf(purposeText) || briefPurposeCore(briefText) ||
+return purposeCoreOf(purposeText) ||
+  (typeof themeTextOf==="function"? themeTextOf(briefText): "") ||
+  briefPurposeCore(briefText) ||
   (anQuestion? questionCore(anQuestion): "");
 }
 try {
@@ -17157,6 +17247,8 @@ else if (numIdx.length) mainIdx = numIdx.slice().sort(function(a,b){
 function conceptScoreT(i){
 if (!conceptT || typeof qConceptColTier!=="function") return 0;
 var tier=qConceptColTier(H[i], conceptT);
+/* 改善・因子検討で入院時の概念列を主要評価項目にしない */
+if (tier && /(改善|回復|変化量|改善量|利得|向上|低下|悪化|因子|要因)/.test(briefStr) && isPre(i)) tier=0;
 return tier? 160+25*tier : -160;
 }
 var sa=outcomeScoreT(a)+(namedNum.indexOf(a)>=0? 20:0)+conceptScoreT(a);
@@ -19149,8 +19241,10 @@ var used = [], missing = [];
    元データで意図どおりに解析し直してから組み立てる。解析し直せない場合は
    記述研究の本文にすり替えず、限界を本文と案内の両方に明記する。 */
 var intentInfo = null;
+var intentPurpose = (typeof intentPurposeText === "function")
+  ? intentPurposeText(purpose, brief, manualTitle) : purpose;
 if (an && typeof ensureAnalysisMatchesIntent === "function" && !isMixed){
-intentInfo = ensureAnalysisMatchesIntent(an, purpose, an.question || "",
+intentInfo = ensureAnalysisMatchesIntent(an, intentPurpose, an.question || "",
   dataText ? { tableText: tableTexts.length ? tableTexts[0] : dataText,
                tableName: "貼り付けたデータ" } : {});
 an = intentInfo.an || an;
@@ -19164,7 +19258,9 @@ if (an && an.facts && an.facts.warnings && an.facts.warnings.length)
   an.facts.warnings.forEach(function(w){ guideNotes.push("解析の注意："+w); });
 if (an && an.facts && an.facts.domain) guideNotes.push("変数の選択：疾患領域を「"+an.facts.domain+"」と判定し、その領域で使わない疾患特異的な評価、目的変数の構成要素（合計点に対する下位項目）、目的変数より後の時点の変数は、解析の候補から外しています。使わなかった変数と理由はExcelで確認できます。領域の判定が違う場合は、依頼文に疾患名を明記して解析し直してください。");
 if (purpose) guideNotes.push("研究の目的・伝えたい内容：「"+purpose+"」をタイトル・背景・目的・結論の中心にしました。");
-if (brief) guideNotes.push((isPaper? "論文": "抄録")+"の作り方の希望：「"+brief+"」は学会・文字数・構成・強調の指定としてだけ使い、本文の事実・目的には入れていません。");
+if (brief) guideNotes.push((typeof themeTextOf === "function" && themeTextOf(brief) && intentPurpose !== purpose)
+  ? (isPaper? "論文": "抄録")+"の作り方の希望：「"+brief+"」に書かれた研究テーマを意図として扱い、解析結果と照合しました（食い違う場合は元データで解析し直しています）。文字数・構成・強調の指定は作り方にだけ使っています。"
+  : (isPaper? "論文": "抄録")+"の作り方の希望：「"+brief+"」は学会・文字数・構成・強調の指定としてだけ使い、本文の事実・目的には入れていません。");
 if (plan) guideNotes.push("使用した研究計画書：「"+(plan.title||"無題")+"」。");
 if (src) guideNotes.push("使用した取り込み元：「"+(src.title||"無題")+"」。");
 function pick(){ for (var i=0;i<arguments.length;i++){ var v = arguments[i]; if (v && String(v).trim()) return String(v).trim(); } return ""; }
@@ -19690,7 +19786,7 @@ var dropRules = [
 { key:"conclusion", test:function(sent,i){ return i>0; } },
 { key:"results", test:function(sent){ return tgt<=600 && /調整済みR²|モデル全体は/.test(sent); } },
 { key:"results", test:function(sent){ return tgt<=600 && /(高いほど|低いほど|比べて).*(高かった|低かった|大きかった|小さかった)。$/.test(sent); } },
-{ key:"intro", test:function(sent,i,all){ return tgt<=500 && i<all.length-1; } },
+{ key:"intro", test:function(sent,i,all){ return tgt<=500 && i>0 && i<all.length-1; } },
 { key:"methods", test:function(sent){ return tgt<=600 && /疾患の内訳は/.test(sent); } }
 ];
 var removed = 0;
@@ -24507,7 +24603,9 @@ if (!plan && !an && !src && !pasteText && !mxAiText && !manualAiText && !purpose
    プロンプトと生成文チェックの両方で扱う。 */
 var aiIntentInfo = null;
 if (an && typeof ensureAnalysisMatchesIntent === "function"){
-aiIntentInfo = ensureAnalysisMatchesIntent(an, purposeTx, an.question || "",
+aiIntentInfo = ensureAnalysisMatchesIntent(an,
+  (typeof intentPurposeText === "function")? intentPurposeText(purposeTx, briefTx0, "") : purposeTx,
+  an.question || "",
   aiTableTexts.length ? { tableText: aiTableTexts[0], tableName: "貼り付けたデータ" } : {});
 an = aiIntentInfo.an || an;
 } else if (!an && aiTableTexts.length && typeof intentKindOf === "function"){
