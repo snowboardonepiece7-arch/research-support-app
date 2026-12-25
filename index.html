@@ -469,8 +469,8 @@ font-weight:700;font-size:.88rem;color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 .chips button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.3rem.85rem;cursor:pointer;font-weight:600}
 .chips button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.listitem{display:flex;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.7rem.9rem;margin:.5rem 0;background:var(--surface)}
-.listitem .grow{flex:1;min-width:0}
+.listitem{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.7rem.9rem;margin:.5rem 0;background:var(--surface)}
+.listitem .grow{flex:1 1 220px;min-width:0}
 .check li{margin:.3rem 0}
 .featgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
 @media (max-width:560px){.featgrid{grid-template-columns:1fr}}
@@ -541,8 +541,8 @@ progress{width:100%;height:10px}
 .pv-title{font-size:44px;font-weight:700;line-height:1.35;margin:1.2rem 0 0}
 .pv-auth{font-size:24px;color:var(--ink2);margin:1.2rem 0 0}
 .pv-slide-body{height:100%;display:flex;flex-direction:column;padding:2.2rem 3rem;overflow:hidden}
-.pv-label{font-size:31px;font-weight:700;margin:0;padding-bottom:.6rem;border-bottom:3px solid var(--accent)}
-.pv-body{font-size:21px;line-height:1.75;white-space:pre-wrap;margin:1.1rem 0 0}
+.pv-label{font-size:34px;font-weight:700;margin:0;padding-bottom:.6rem;border-bottom:4px solid var(--accent)}
+.pv-body{font-size:28px;line-height:1.65;white-space:pre-wrap;margin:auto 0}
 /* ページ番号は専用の行に均等ボタンで中央配置し、前へ／次へは別の行の
    左右に分ける（1行に押し込むと番号が折り返してズレて見えるため）。 */
 .pv-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin-top:.7rem}
@@ -555,22 +555,60 @@ progress{width:100%;height:10px}
 .pv-note h4{margin:0 0 .3rem;font-size:.95rem}
 .pv-note textarea{width:100%}
 .pv-sum{font-size:.82rem;color:var(--ink2);margin-top:.35rem}
-.pv-phead{background:var(--accent);color:#fff;text-align:center;padding:2.2rem 2.5rem}
-.pv-ptitle{font-size:42px;font-weight:700;line-height:1.35;margin:0}
-.pv-pauth{font-size:23px;margin:.7rem 0 0;opacity:.88}
-.pv-pev{font-size:19px;margin:.4rem 0 0;opacity:.75}
-.pv-pgrid{display:grid;align-items:start;gap:20px;padding:24px}
-.pv-pbox{border:1px solid var(--line);border-radius:8px;padding:20px}
-.pv-plabel{font-size:25px;font-weight:700;margin:0;padding-bottom:.5rem;border-bottom:3px solid var(--accent)}
-.pv-pbody{font-size:20px;line-height:1.7;white-space:pre-wrap;margin:.8rem 0 0}
+/* ポスターは学術発表の標準形：タイトル帯の下に結論帯、その下は
+   縦向き2列・横向き3列の段組みで、左列の上から下へ、次に右列へ読む。
+   図表も全幅に広げず列の中に入れ、用紙の縦横比ちょうどのシートに
+   収める（内容が多い場合は全体を縮小して1枚に収め、縦に伸ばさない）。 */
+.pv-poster-stage{overflow:hidden}
+.pv-poster-inner{display:flex;flex-direction:column;transform-origin:top left}
+.pv-poster-inner>*{min-width:0}
+.pv-pbox{min-width:0}
+.pv-pbox .pv-table{table-layout:fixed}
+.pv-pbox .pv-table th,.pv-pbox .pv-table td{word-break:break-word}
+.pv-pbox .pv-table-dense{font-size:13.5px}
+.pv-fbox{min-width:0}
+/* 横向き（3列）は高さが限られるため、帯と枠をやや詰める */
+.pv-poster-land .pv-phead{padding:1rem 2.2rem}
+.pv-poster-land .pv-ptitle{font-size:34px}
+.pv-poster-land .pv-pband{margin-top:14px;padding:10px 18px}
+.pv-poster-land .pv-pband-txt{font-size:22px}
+.pv-poster-land .pv-pcols{padding:14px 20px 18px;gap:15px}
+.pv-poster-land .pv-pcol{gap:15px}
+.pv-poster-land .pv-pbox{padding:12px 14px}
+.pv-poster-land .pv-plabel{font-size:21px}
+.pv-poster-land .pv-pbullets,.pv-poster-land .pv-pbody{font-size:19px}
+.pv-poster-land .pv-ptake{font-size:20px}
+.pv-phead{background:var(--accent);color:#fff;text-align:center;padding:1.55rem 2.5rem}
+.pv-ptitle{font-size:40px;font-weight:700;line-height:1.35;margin:0}
+.pv-pauth{font-size:22px;margin:.55rem 0 0;opacity:.88}
+.pv-pev{font-size:18px;margin:.3rem 0 0;opacity:.75}
+.pv-pcols{display:flex;align-items:stretch;gap:18px;padding:18px 22px 22px}
+.pv-pcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.pv-poster-inner.fill .pv-pcols{flex:1 1 auto;min-height:0}
+.pv-poster-inner.fill .pv-pbox{flex:1 1 auto}
+.pv-pbox{border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface)}
+.pv-plabel{font-size:22px;font-weight:700;margin:0;padding:.42rem .7rem;border-radius:7px;background:var(--accent);color:#fff;line-height:1.35}
+.pv-pbody{font-size:21px;line-height:1.6;white-space:pre-wrap;margin:.7rem 0 0}
+.pv-ptake{font-size:23px;font-weight:700;line-height:1.55;margin:.7rem 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:9px;padding:.6rem .85rem}
+.pv-prefs{margin:0 22px 18px;font-size:15px;color:var(--ink2);line-height:1.5}
 /* ===== 図表（スライド／ポスター共通・学術体裁） =====
    表のタイトルは表の上（左寄せ）、図のタイトル（キャプション）は図の下。
    表は縦線なし・項目間の横線なし（見出しの上下と末尾の罫のみ）。
    グラフは枠・影・グラデーションなし、色は基調色を基本に絞り、
    値はデータの近くに直接書く。 */
 .pv-fig{margin-top:.9rem}
-.pv-hasfig{padding-top:1.25rem;padding-bottom:1.25rem}
-.pv-hasfig .pv-fig{margin-top:.55rem}
+.pv-hasfig{padding:1.05rem 2.6rem}
+.pv-hasfig .pv-fig{margin-top:.5rem}
+.pv-hasfig .pv-label{font-size:28px;padding-bottom:.35rem}
+.pv-hasfig .pv-take{font-size:25px;margin-top:.55rem;padding:.5rem .9rem}
+.pv-hasfig .pv-chart{max-height:224px}
+.pv-hasfig .pv-figcap,.pv-hasfig .pv-tabcap{font-size:17px}
+.pv-hasfig .pv-fignote{font-size:14px}
+.pv-table-dense{font-size:14.5px}
+.pv-table-dense th,.pv-table-dense td{padding:.16em .5em}
+.pv-table-xdense{font-size:12.5px;line-height:1.4}
+.pv-table-xdense th,.pv-table-xdense td{padding:.1em .45em}
+.pv-pbox .pv-table-xdense{font-size:12px}
 .pv-tabcap{font-size:19px;font-weight:700;margin:0 0 .45rem;text-align:left;line-height:1.45}
 .pv-tabcap .pv-no{color:var(--accent-strong)}
 .pv-figcap{font-size:19px;font-weight:700;margin:.55rem 0 0;text-align:center;line-height:1.45}
@@ -589,31 +627,44 @@ progress{width:100%;height:10px}
 .pv-fbox .fv{font-size:24px;font-weight:700;line-height:1.3}
 .pv-fbox .fs{font-size:17.5px;color:var(--ink);line-height:1.5;font-weight:600}
 .pv-farrow{display:flex;align-items:center;padding:0 .4rem;font-size:25px;color:var(--accent-strong);font-weight:700}
-.pv-bullets{font-size:24px;line-height:1.55;margin:1.05rem 0 0;padding:0;list-style:none}
-.pv-bullets li{padding-left:1.05em;text-indent:-1.05em;margin:.5em 0}
+.pv-bullets{font-size:30px;line-height:1.6;margin:auto 0;padding:0;list-style:none}
+.pv-bullets li{padding-left:1.05em;text-indent:-1.05em;margin:.65em 0}
 .pv-bullets li::before{content:"・";color:var(--accent-strong);font-weight:700}
 .pv-num{font-weight:800;color:var(--accent-strong)}
-.pv-take{font-size:24px;font-weight:700;line-height:1.5;margin:.85rem 0 0;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:10px;padding:.55rem .9rem}
-.pv-concl .pv-bullets{font-size:27px}
+.pv-take-long{font-size:20px!important;line-height:1.45}
+.pv-take{font-size:27px;font-weight:700;line-height:1.5;margin:.85rem 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:10px;padding:.65rem 1rem}
+.pv-concl .pv-bullets{font-size:32px}
+.pv-concl .pv-body{font-size:32px;font-weight:700;line-height:1.6}
 .pv-concl .pv-label{color:var(--accent-strong)}
 .pv-foot{margin-top:auto;padding-top:.7rem;display:flex;justify-content:space-between;gap:1rem;font-size:15px;color:var(--ink2)}
-.pv-pbox-wide{grid-column:span 2}
-.pv-pbullets{font-size:20px;line-height:1.55;margin:.7rem 0 0;padding:0;list-style:none}
-.pv-pbullets li{padding-left:1.05em;text-indent:-1.05em;margin:.42em 0}
+.pv-pbullets{font-size:21.5px;line-height:1.58;margin:.65rem 0 0;padding:0;list-style:none}
+.pv-pbullets li{padding-left:1.05em;text-indent:-1.05em;margin:.5em 0}
 .pv-pbullets li::before{content:"・";color:var(--accent-strong);font-weight:700}
-.pv-pnum{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;font-size:19px;font-weight:700;padding:.02em .45em;margin-right:.45em;vertical-align:.08em}
-.pv-pband{margin:22px 24px 0;border:3px solid var(--accent);border-radius:12px;padding:18px 24px;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
-.pv-pband .pv-plabel{border-bottom:0;padding-bottom:.2rem;color:var(--accent-strong)}
-.pv-pband-txt{font-size:27px;font-weight:700;line-height:1.5;margin:.2rem 0 0}
+.pv-pnum{display:inline-block;background:#fff;color:var(--accent-strong);border-radius:50%;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;font-size:18px;font-weight:800;margin-right:.5em;vertical-align:.02em}
+.pv-pband{margin:18px 22px 0;border:3px solid var(--accent);border-radius:12px;padding:13px 20px;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.pv-pband .pv-plabel{display:inline-block;padding:.18rem .8rem;font-size:20px}
+.pv-pband-txt{font-size:28px;font-weight:800;line-height:1.5;margin:.45rem 0 0}
 .pv-cards{display:flex;flex-wrap:wrap;gap:14px;margin-top:.55rem}
 .pv-card{flex:1 1 0;min-width:150px;border:2px solid var(--accent);border-radius:12px;padding:.7rem .8rem;text-align:center;background:var(--surface)}
 .pv-card .v{display:block;font-size:40px;font-weight:800;line-height:1.2;color:var(--accent-strong)}
 .pv-card .l{display:block;font-size:16px;color:var(--ink2);line-height:1.4;margin-top:.15rem}
 .pv-pband .pv-card .v{font-size:34px}
 .pv-pbox .pv-table{font-size:16.5px}
-.pv-pbox .pv-fbox .fv{font-size:20px}
+.pv-pbox .pv-table th,.pv-pbox .pv-table td{padding:.26em .5em}
+.pv-pbox .pv-fbox{padding:.5rem .45rem}
+.pv-pbox .pv-fbox .fl{font-size:15px}
+.pv-pbox .pv-fbox .fv{font-size:19px}
+.pv-pbox .pv-fbox .fs{font-size:15.5px}
+.pv-pbox .pv-farrow{padding:0 .25rem;font-size:20px}
 .pv-pbox .pv-tabcap,.pv-pbox .pv-figcap{font-size:17px}
-.pv-pbox .pv-fignote{font-size:14px}
+.pv-pbox .pv-fignote{font-size:13px}
+/* 行数の多い表の詰め表示は .card table の指定より優先させる */
+.pv-stage .pv-table-dense{font-size:14.5px}
+.pv-stage .pv-table-dense th,.pv-stage .pv-table-dense td{padding:.16em .5em}
+.pv-stage .pv-table-xdense{font-size:12.5px;line-height:1.4}
+.pv-stage .pv-table-xdense th,.pv-stage .pv-table-xdense td{padding:.1em .45em}
+.pv-stage .pv-pbox .pv-table-dense{font-size:13.5px}
+.pv-stage .pv-pbox .pv-table-xdense{font-size:12px}
 /* ホーム「最近の下書き」の削除確認行 */
 .hr-confirm{background:var(--warn-soft);border-color:var(--warn)}
 .hr-undo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
@@ -830,7 +881,7 @@ scroll-margin-top:calc(var(--header-h,120px) + 14px)}
 <li><b>統計解析（質的）</b>：テキストを原文のまま／整形して登録し、頻出語・KWIC・共起・感情分析を行い、KH Coder用に書き出せます。量的のデータセットから自由記述を送って登録することもできます。<b>Rコードの作成</b>もこの画面です：コーパスと「やりたい事」から、解析の種類（頻出語／KWIC／共起／感情分析／行列と発展分析）を自動で選んで（自分で選ぶこともできます）、そのままRで実行できるコードを作成します。</li>
 <li><b>論文作成／抄録作成</b>：テンプレートで下書きを作成・保存。論文・抄録とも、Excel（.xlsx）またはWord（.docx）のファイルでデータを入れ、「研究の目的・伝えたい内容」と「作り方の希望」（学会・文字数・強調したい点など）を分けて指定して作成すると、<b>タイトルと本文（背景・目的／方法／結果／考察・結論を2：3：4：1の割合で）を自動で組み立て</b>ます。タイトルは、研究の目的・データの項目名・研究デザインから候補を自動で作り、タイトル欄の下に並ぶ候補から選び直せます（「タイトル候補を作る」ボタンではタイトルだけ先に作れます）。背景は、臨床的課題→なぜ改善・達成が難しいとされているか（機序・障壁）→現在考えられる要因→未解決点→目的の順に、テーマに即した臨床の言葉で組み立てます（統計手法などの方法論は背景に入れず方法に書きます。API連携なしでもこの形で書け、API連携時は実在する先行研究をWeb検索し、確認できた文献だけを背景・考察に引用します）。目的は「研究の目的・伝えたい内容」から、方法は解析結果・データの項目名と行数から組み立て、結論は目的への答えとして組み立てます（材料がない項目は「未記載」と示します）。構造化抄録（背景・目的／方法／結果／考察・結論、2：3：4：1）を端末内のテンプレートで自動で組み立てることができます（保存済みの研究計画書・解析結果・論文下書きも追加の材料として選べます。数値は元の資料からそのまま転記し、ない項目は「未記載」と明示します）。<b>混合研究法にも対応しています</b>：抄録作成の「混合研究法で作成する場合」で型（収束型／説明的順次型／探索的順次型／埋め込み型）を選び、量的パート・質的パート・統合結果を分けて入れると、方法・結果が【量的】【質的】【統合】の構成で組み立てられます（研究デザインの自動判定でも、量的・質的の両方の材料がある場合は混合研究法と判定します）。計画書のWordファイル（.docx／.doc）は、論文・抄録の各画面の資料欄に追加すると研究計画書として保存され、そのまま「研究計画書」の欄で選べます。関連する記述の抜粋も自動で探して案内します。抄録・論文では、評価が測る水準（身体機能・活動・参加）や、検査値・薬剤・病巣・脊髄損傷の重症度に関する解釈上の注意も、材料の範囲で考察・結論に反映します。また、論文・抄録・研究計画書では<b>研究デザイン</b>（ケースレポート、シングルケースデザイン、量的研究、質的研究など）を、資料・入力内容からの<b>自動判定</b>または<b>手動選択</b>で指定できます。分類は教科書の分け方に沿っており、選んだデザインは「方法」への反映と、デザインごとの確認ポイントの表示に使われます（下書きと一緒に保存されます）。</li>
 <li><b>添削</b>：指摘は<b>内容</b>（最も詳しく：タイトル、研究デザインの明示と矛盾、背景の未解決点、目的とデザイン・結果・結論の一致、選択・除外基準、研究設定、対象者特性、介入の頻度・時間・期間・実施者、主要評価項目と評価時期、評価者の盲検化、有害事象、脱落・追跡、倫理承認番号と同意、臨床研究登録、対象者数の流れの数値整合、開始時点の群間差への対処、主要評価項目が非有意なのに結論が肯定的な「スピン」、非有意を効果なしと解釈する誤り、一般化と推奨の言い過ぎ、考察の観点（先行研究との比較・機序・代替的な解釈・臨床への応用・限界・今後の課題）、測定した評価項目の結果の欠落、結果の述べる順序、症例報告・質的研究・レビュー・診断精度研究などデザイン別の必須要素、要素の欠落、数値のない主張、略語の定義、観察研究での因果表現、結果と考察の混在、考察・結論での新規数値、対象者数と解析対象者数の食い違い、利益相反の開示、先行研究への引用）、<b>統計解析手法</b>（検定名、手法とデータの型・対応の有無・群数の対応、順序尺度へのPearson相関、回帰モデルの目的変数の型、多群比較でのt検定の繰り返し、相関のみでの因子の主張、p値による説明変数の選択、ステップワイズ法、多重検定、欠測・除外の扱い、要約統計量と検定の不一致、分布と等分散の確認、期待度数、サンプルサイズの根拠、対象者数に対する説明変数の多さ、回帰の前提診断、予測モデルの性能評価、生存時間解析、交絡への対処と調整変数の選択理由、結果側・媒介変数の調整、サブグループ解析、ROC・カットオフ、同一対象の複数データの独立性、繰り返し測定、片側検定、有意水準、割合の分母、外れ値除外、二値化、オッズ比と相関の解釈、未調整と調整後の併記、p値の実測値・「有意傾向」・効果量と95%信頼区間、信頼区間と主張の整合、範囲外の統計量）、<b>体裁</b>（学術的な形式：見出しの順序と番号、抄録の見出し、図表の出現順と番号、信頼区間・p値・割合・範囲の表記統一、引用と参考文献リストの対応と出現順、キーワード、データ入手可能性、段落・字下げ・括弧、引用形式・日付・単位）、<b>文章</b>（一文の長さ、主語と述語の対応、文末・接続詞・指示語の繰り返し、文体の混在）、<b>表記</b>（表記ゆれ・誤字・句読点・数字表記）の順に点検します。結果は観点別の件数、講評と修正の優先順位、重要度（要修正／要確認／推奨）と場所を付けた指摘、添削後の全文の順に示します。同種の指摘は別々にせず1件にまとめて該当箇所を列挙します。見出しは【方法】形式・「方法：」形式・「1. 方法」のような番号付き見出し・英文見出し（Methods: など）に対応し、引用は[1]形式・（1）形式・（著者、年）形式のいずれでも照合します。各指摘には該当箇所・問題点・修正案や追記案・対応方法を示し、添削後の全文には意味と数値を変えない安全な書き換えだけを反映します。この点検は、端末内のルール処理（AI連携なし）と、設定でAPIキーを登録した場合のAIモードの<b>両方</b>で、まったく同じ形式で使えます（AIの指摘はルールの指摘と統合され、同種のものは1件にまとめられます）。判定が曖昧な点は断定せず確認を促します。数値・統計量は書き換えません。適用する修正は自分で選んだものだけが反映されます。</li>
-<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。<b>文字を減らし、図表で示せるものは図表にします</b>：本文は1枚・1枠に最大4行の要点だけに絞り、元の文章は発表者ノート（スライド）と元の下書きに残ります。抄録・原稿だけの場合も文章から読み取れる範囲で、対象者の流れ図・対象者の特性表・研究の流れ（方法）・入院時と退院時の推移・群別比較の棒グラフ・相関とAUCの横棒グラフ・効果量のフォレスト図・主要数値カードを作ります。「図表の材料」で保存済み解析・データセットを選んだり資料欄にExcel／CSVの解析データを追加した場合は、そのデータから計算した図表（記述統計の表、群比較の棒グラフと表、散布図、分割表）を、解析の種類に合わせて入れます。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは値を直接表示）で配置し、ポスターでは結論をタイトルのすぐ下に大きく示し、結果の枠と図表を広く取ります。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
+<li><b>発表資料</b>：スライド／ポスターの構成案を下書きから作成します。<b>文字を減らし、図表で示せるものは図表にします</b>：本文は文章の切り取りではなく短い要点フレーズだけにし（ポスターは1枠2点まで・結果は要点1行＋図表、スライドは1枚3点まで）、元の文章は発表者ノート（スライド）と元の下書きに残ります。抄録・原稿だけの場合も文章から読み取れる範囲で、対象者の流れ図・対象者の特性表・研究の流れ（方法）・入院時と退院時の推移・群別比較の棒グラフ・相関とAUCの横棒グラフ・効果量のフォレスト図・主要数値カードを作ります。「図表の材料」で保存済み解析・データセットを選んだり資料欄にExcel／CSVの解析データを追加した場合は、そのデータから計算した図表（記述統計の表、群比較の棒グラフと表、散布図、分割表）を、解析の種類に合わせて入れます。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは値を直接表示）で配置し、ポスターは学術発表の標準形で、結論をタイトルのすぐ下に大きく示し、その下を縦向き2列・横向き3列の段組みにして、左列の上から下へ、次に右列へ読む配置にします。図表も列の中に入れ、用紙の縦横比ちょうど1枚に収まるよう全体を調整します（縦長に伸びません）。スライドは枚数と発表時間を指定でき、全スライドに発表者ノート（目安時間つき）が付き、プレビューでそのまま編集できます。</li>
 <li><b>倫理審査申請書類</b>：倫理様式に沿って項目を埋め、未入力は（未入力）として書き出します。保存時に受付番号（例：R8-0001）が自動で割り振られ、申請書類は番号順に一括管理できます。申請日と研究期間は日付で指定できます。<b>作成の基本は、「新しく作る」を選んでステップ1で研究計画書のWordファイル（.docx）を取り込むこと</b>です。ファイルを選ぶか枠にドロップすると、内容が申請書類の各項目へ自動で反映され、そのまま確認・修正して保存できます。取り込まずに手入力で作ることもでき、アプリ内で作成した計画書や論文・抄録の下書きから取り込む方法も残っています。計画書を直した後は「全書類へ一括再反映」で全書類へ反映できます。様式第1号〜第4号は、1つの計画書から<b>同じ受付番号でまとめて作成</b>でき、作成が終わると「保存済みを見る」画面へ自動で進み、4書類は一覧で<b>1件の申請セット</b>としてまとめて表示されます。セットの見出しの「共通項目を修正」から課題名・申請日・研究期間を全書類に一括で修正でき、各書類は開いて個別に修正・Word書き出しができ、編集画面から同じセットの他の書類へ切り替えられます。セットごとの削除もできます。</li>
 <li><b>データの入れ方（全画面共通）</b>：倫理・抄録・論文・添削・発表・統計解析（量的・質的）・ライブラリの各画面では、AIチャットの入力欄と同じように、大きな欄に<b>貼り付ける</b>／<b>ファイルを追加</b>／<b>保存済みから選ぶ</b>という同じ操作で資料を入れられます。入力欄の左下にある丸い<b>「＋」ボタン</b>を押すと、その画面で使える追加方法（ファイルを選ぶ／貼り付けた内容を追加／サンプルを使う／保存済みから選ぶなど）のメニューが開きます。ファイルを枠にドラッグすると「ここにドロップして追加」という案内が浮かび上がり、離すとそのまま取り込めます。追加した資料はチップで並び、1件ずつ外せます。入れた後は「読み取った内容」（文字数・行数・列の構成など）が表示されるので、間違いがないか確認してから次へ進めます。倫理では、貼り付けた資料も反映元として複数ためておき、1件ずつ選んで反映できます。Word（.docx）やExcel（.xlsx）のファイルもそのまま追加でき、中の文章や表を取り込みます（このアプリが書き出した .doc も読み取れます。Wordの旧形式の .doc は、.docxで保存し直してから追加してください）。</li>
 <li><b>研究計画書／学会予定／発表の想定質問</b>：ホームから開く独立した画面です。研究計画書は、最初の選択で<b>「自動で作る」</b>を選ぶのが基本です：やりたい事と使うデータを書く（または保存済みデータセットを選ぶ）と、研究デザインを自動判定し、統計解析方法を「やりたい事」とデータの性質から自動で選んで、16項目の下書きを組み立てます（判定・選択の根拠も表示します。AI連携時は「AIで計画書を作成する」も選べ、その場合も自動判定したデザインと手法が土台になります）。作成が終わると<b>「手動で作成・編集する」</b>画面へ自動で進むので、16項目を確認・修正して保存してください。自分で最初から項目を埋めることもできます。保存した計画書は倫理審査申請書類への取り込み元になります。他の画面でも、最初に「自動／手動」などの大きな選択ボタンが出て、押すと対応する画面へ進みます（量的解析＝自動で解析／手動で解析／Rコード／保存済み・その他の計算、論文・抄録＝自動で作る／自分で書く・編集する、質的解析＝自動でコード候補／種類を選んで解析、など）。学会予定では主要学会の大会日程と演題締切を確認できます。AI連携をしている場合は「更新」を押すと、AIが各大会の公式ページをWeb検索で確認して、最新の会期・会場・演題締切にその場で更新します（結果は端末に保存されます）。発表の想定質問は、抄録・論文などの資料から想定質問を作成し、回答は資料の内容（対象・評価項目・数値・結果）をもとに、口頭でそのまま答えられる完成文として自動で作成します。同じ質問の重複はなく、資料に書かれていない統計手法についての質問は出しません。資料に記載がない点は、その旨を明記したうえで資料から言える範囲で答えます。</li>
@@ -921,6 +972,27 @@ var PREFIX = "standalone-research-v1:";
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+/* 文の区切りは「。」だけでなく半角ピリオド（小数点は除く）でも分ける。
+   抄録・原稿には半角の句読点で書かれたものが多く、「。」だけで分けると
+   全文が1文になって背景・目的の振り分けや要点抽出が崩れるため。 */
+function splitSentences(t){
+var out = [];
+String(t||"").split(/\n+/).forEach(function(line){
+line = line.trim(); if (!line) return;
+var buf = "";
+for (var i=0; i<line.length; i++){
+var ch = line.charAt(i);
+var prev = i>0? line.charAt(i-1): "";
+var next = i+1<line.length? line.charAt(i+1): "";
+buf += ch;
+var isEnd = (ch==="。" || ch==="．") ||
+(ch==="." && !/[0-9]/.test(prev) && !/[0-9]/.test(next));
+if (isEnd){ if (buf.trim()) out.push(buf.trim()); buf = ""; }
+}
+if (buf.trim()) out.push(buf.trim());
+});
+return out;
+}
 /* 保存済み解析結果のHTMLを画面へ出す前に無害化する。バックアップファイルの
    取り込みで他人の作ったHTMLが入る可能性があるため、許可したタグ・属性以外は
    すべて取り除く（script・イベント属性・javascript:リンク等を実行させない）。 */
@@ -6063,7 +6135,7 @@ function sentencesMatching(pages, kws, cap, book){
   var out = [], topicScore = refTopicScore(book, kws);
   pages.forEach(function(t){
     if (!t) return;
-    (String(t).match(/[^。]+。|[^。]+$/g)||[]).forEach(function(s){
+    splitSentences(t).forEach(function(s){
       var ss = s.replace(/\s+/g, " ").trim();
       if (ss.length < 15 || ss.length > 220) return;
       var score = topicScore;
@@ -6117,7 +6189,7 @@ function renderLibrary(){
     if (!text.trim()){ needInput($("#libIpText"), out, "まだ資料が入っていません。欄に文章を貼り付けるかファイルを選んでから、もう一度大きなボタンを押してください。"); return; }
     var topWords = keywordsFrom(text);
     var sents = [];
-    (text.match(/[^。]+。|[^。]+$/g)||[]).forEach(function(s){
+    splitSentences(text).forEach(function(s){
       var ss = s.replace(/\s+/g," ").trim();
       if (ss.length<15 || ss.length>220) return;
       var score = 0;
@@ -18363,11 +18435,11 @@ if (isOperationalOnly(q)) return "";
 var s = String(q||"").trim().replace(/。+$/,"");
 /* 「〜を検討したい。あと男女差も見たい」のような複合依頼は、前半を主題にする
    （後半まで名詞句化すると題名・目的文が崩れる。後半は解析側で注意表示する） */
-var compoundParts = s.split(/。\s*(?:あと|また|ついでに|それと)/);
+var compoundParts = s.split(/[。.]\s*(?:あと|また|ついでに|それと)/);
 if (compoundParts.length>1 && compoundParts[0].length>=4) s = compoundParts[0];
 /* 「〜を検討したい。記述統計から重回帰まで全部やってほしい」のように、
    後半が統計処理の指示だけの文は主題に含めない（目的文・題名への混入防止） */
-var sentParts = s.split(/。/).map(function(x){ return x.trim(); }).filter(Boolean);
+var sentParts = splitSentences(s);
 if (sentParts.length>1){
   var substantive = sentParts.filter(function(x){ return !isOperationalOnly(x); });
   if (substantive.length) s = substantive[0];
@@ -22327,7 +22399,7 @@ return ta.value.indexOf(head)>=0;
 function addSentX(k, sent){
 var ta = $("#"+cfg.tab+"-"+k); if (!ta || ta.value==="未記載") return false;
 if (k==="intro"){
-var sents = ta.value.match(/[^。]+。|[^。]+$/g) || [ta.value];
+var sents = splitSentences(ta.value);
 var last = sents[sents.length-1] || "";
 if (/目的とした。?$/.test(last.trim()) && sents.length>1){
 sents.splice(sents.length-1, 0, sent);
@@ -22417,7 +22489,7 @@ if (tgt<=600){
     }
   }
 }
-function sentsOf(v){ return (String(v||"").match(/[^。]+。|[^。]+$/g)||[]).map(function(x){ return x.trim(); }).filter(Boolean); }
+function sentsOf(v){ return splitSentences(v); }
 var dropRules = [
 { key:"results", test:function(sent){ return sent.length>400 || sent.split(/\s+/).length>=28; } },
 { key:"methods", test:function(sent){ return sent.length>400 || sent.split(/\s+/).length>=28; } },
@@ -22484,7 +22556,7 @@ var keysR = ["intro","methods","results","conclusion"];
 var ratioR = { intro:0.2, methods:0.3, results:0.4, conclusion:0.1 };
 function lenOf(k){ var ta = $("#"+cfg.tab+"-"+k);
   return ta && ta.value!=="未記載"? ta.value.replace(/\s/g,"").length: 0; }
-function sentsR(v){ return (String(v||"").match(/[^。]+。|[^。]+$/g)||[]).map(function(x){ return x.trim(); }).filter(Boolean); }
+function sentsR(v){ return splitSentences(v); }
 var totalR = keysR.reduce(function(sm,k){ return sm+lenOf(k); },0);
 if (!totalR) return;
 var tgtR = parseInt(($("#"+cfg.tab+"TgtTotal")||{}).value,10) || 0;
@@ -24591,7 +24663,7 @@ function renderPres(){
 var el = $("#tab-pres"); if (el.dataset.done){ refreshSrc(); prRefreshFigSrc(); return; } el.dataset.done="1";
 el.innerHTML =
 '<h1>'+iconSvg("presentation")+'発表資料</h1>' +
-'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。<b>文字を減らし、図表で示せるものは図表にします</b>：本文は1枚・1枠に最大4行の要点だけに絞り（元の文章は発表者ノートに残ります）、抄録・原稿だけの場合も文章から読み取れる範囲で、対象者の流れ図・対象者の特性表・研究の流れ（方法）・入院時と退院時の推移・群別比較の棒グラフ・相関とAUCの横棒グラフ・効果量のフォレスト図・主要数値カードを作ります。解析データ（保存済み解析・データセット、または下の資料欄に追加したExcel／CSVの表）を選んだ場合は、そのデータから記述統計の表・群比較の棒グラフと表・散布図などを解析の種類に合わせて作ります。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは色を絞り値を直接表示）で配置し、ポスターでは結論をタイトルのすぐ下に大きく示します。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
+'<p class="small">スライド／ポスターの構成案を、保存済みの論文下書き・抄録から作成します。数値は元の下書きからそのまま転記し、ない項目は「未記載」と表示します。<b>文字を減らし、図表で示せるものは図表にします</b>：本文は短い要点フレーズだけに絞り（ポスターは1枠2点まで・結果は要点1行＋図表、スライドは1枚3点まで。元の文章は発表者ノートに残ります）、抄録・原稿だけの場合も文章から読み取れる範囲で、対象者の流れ図・対象者の特性表・研究の流れ（方法）・入院時と退院時の推移・群別比較の棒グラフ・相関とAUCの横棒グラフ・効果量のフォレスト図・主要数値カードを作ります。解析データ（保存済み解析・データセット、または下の資料欄に追加したExcel／CSVの表）を選んだ場合は、そのデータから対象者の背景表・群比較の棒グラフなど要点の図表を、解析の種類に合わせて作ります。図表は学術体裁（表の題は表の上、図の題は図の下、表は縦線なし、グラフは色を絞り値を直接表示）で配置し、ポスターは学術発表の標準形で、結論をタイトルのすぐ下に大きく示し、その下を縦向き2列・横向き3列の段組み（左列の上から下へ、次に右列へ読む配置）にします。図表も列の中に入れ、用紙の縦横比ちょうど1枚に収めます。スライドでは、枚数と発表時間を指定すると、その枚数に合わせた構成になり、全スライドに発表者ノート（話す内容と1枚あたりの目安時間）も一緒に作成します。</p>' +
 '<div class="formgrid c3"><div><label for="prKind">種別</label><select id="prKind"><option value="slide">スライド</option><option value="poster">ポスター</option></select></div>' +
 '<div><label for="prSize">サイズ</label><select id="prSize"></select></div>' +
 '<div><label for="prSrc">元の下書き</label><select id="prSrc"></select></div></div>' +
@@ -24606,7 +24678,7 @@ el.innerHTML =
 '<p class="small fieldhint" id="prTimeHint" aria-live="polite"></p>' +
 '<div class="formgrid c2"><div><label for="prFigSrc">図表の材料（解析データ）</label><select id="prFigSrc"></select></div>' +
 '<div><label for="prFigMode">図表の入れ方</label><select id="prFigMode"><option value="auto">自動で入れる（推奨）</option><option value="off">図表を入れない（文章のみ）</option></select></div></div>' +
-'<p class="small fieldhint">解析データを選ぶと、そのデータから計算した図表（記述統計の表・群比較の棒グラフと表・散布図など）を入れます。選ばない場合は、抄録・原稿の文章から読み取れる範囲で図表を作ります。下の資料欄にExcel／CSVの表データを追加した場合も、その表から図表を作ります（スライド・ポスター共通）。</p>' +
+'<p class="small fieldhint">解析データを選ぶと、そのデータから計算した図表（対象者の背景表・群比較の棒グラフなど、要点のものだけ）を入れます。選ばない場合は、抄録・原稿の文章から読み取れる範囲で図表を作ります。下の資料欄にExcel／CSVの表データを追加した場合も、その表から図表を作ります（スライド・ポスター共通）。</p>' +
 ipPanelHtml("prIp", { label:"原稿・抄録の文章を貼り付け", placeholder:"例：\n背景・目的\n（文章）\n方法\n（文章）\n結果\n（文章）\nのように見出しごとに分けて貼ると、そのまま構成案に振り分けます。Word（.docx）の原稿は「ファイルを追加」からそのまま取り込めます。", guide:"保存済みの下書きの代わりに、手元の原稿からも作れます。<b>貼り付けるか、ファイルを選ぶだけで大丈夫です。</b>左下の丸い「＋」ボタンからも追加方法を選べます。ファイルをこの枠にドラッグすると「ここにドロップして追加」と出て、離すと取り込めます。追加した資料はチップで並びます。", pasteName:"貼り付けた原稿" }) +
 '<div class="actionbar"><button type="button" class="btn big" id="prGen">'+iconSvg("sparkles")+'発表資料を作成する</button></div>' +
 '<p class="small">貼り付けた原稿・追加したファイルがあればそれを、なければ「元の下書き」で選んだ保存済み下書きを使って作ります。</p>' +
@@ -24689,7 +24761,7 @@ function updateKindUI(){
 var isSlide = $("#prKind").value==="slide";
 $("#prSlideOpts").style.display = isSlide? "": "none";
 var hint = $("#prTimeHint");
-if (!isSlide){ hint.textContent = "ポスターでは、枚数と発表時間の指定はありません。"; return; }
+if (!isSlide){ hint.textContent = "ポスターでは、枚数と発表時間の指定はありません。縦向きは2列、横向きは3列の段組みで、用紙の縦横比ちょうど1枚に収まるレイアウトで作成します。"; return; }
 var n = slideCountVal(), m = minutesVal();
 hint.textContent = "全"+n+"枚・合計"+m+"分（1枚あたり平均 約"+fmtDur(m*60/n)+"）。全スライドに発表者ノートも一緒に作成します。";
 }
@@ -24714,7 +24786,7 @@ return secs;
 function buildSlidePlan(n, S, title){
 function sentsOf(t){
 if (!t || t==="未記載") return [];
-return (String(t).match(/[^。]+。|[^。]+$/g)||[]).map(function(x){ return x.trim(); }).filter(Boolean);
+return splitSentences(t).map(function(x){ return x.trim(); }).filter(Boolean);
 }
 function joinOr(arr, fallback){ return arr.length? arr.join(""): fallback; }
 var introS = sentsOf(S("intro")), methS = sentsOf(S("methods")),
@@ -24723,7 +24795,14 @@ var purposeS = introS.filter(function(x){ return /目的/.test(x); });
 var backS = introS.filter(function(x){ return !/目的/.test(x); });
 var targetS = methS.filter(function(x){ return /(対象|患者|名|例|入院|除外|選択基準|適格)/.test(x); });
 var methodS = methS.filter(function(x){ return targetS.indexOf(x)<0; });
-if (!methodS.length){ methodS = methS; }
+if (!methodS.length && methS.length===1){
+/* 「〜を対象とし、〜を解析した」の1文は対象と方法に分けて重複を避ける */
+var mm = methS[0].match(/^(.+?を対象と(?:し|して))[、,](.+)$/) || methS[0].match(/^(.+?を対象に)[、,](.+)$/);
+if (mm){ targetS = [mm[1].replace(/を対象とし$/, "を対象とした").replace(/を対象として$/, "を対象とした") + "。"]; methodS = [mm[2]]; }
+}
+if (!methodS.length){
+methodS = methS.length? ["主要評価項目・解析方法の要点は、原稿の方法を確認してここに示してください。対象の詳細は次スライドに示します。"]: methS;
+}
 if (!targetS.length) targetS = methS.slice(0, 1);
 var half = Math.max(1, Math.ceil(resS.length/2));
 var res1 = resS.slice(0, half), res2 = resS.slice(half);
@@ -24752,11 +24831,22 @@ var base = [
 if (n===base.length) return base;
 if (n<base.length){
 var removable = ["謝辞・利益相反","限界と今後の課題","対象","目的","結果２","考察","方法","背景"];
+/* 枚数を減らすときは本文を捨てず、近いスライドへ統合する
+   （結果の後半にある効果量などの主要数値を落とさないため） */
+var mergeInto = {"限界と今後の課題":"考察","対象":"方法","目的":"背景","結果２":"結果１","考察":"結論","方法":"対象","背景":"目的"};
 var plan = base.slice();
 for (var i=0; i<removable.length && plan.length>n; i++){
 var idx = -1;
 plan.forEach(function(s, j){ if (s.label===removable[i]) idx = j; });
-if (idx>0) plan.splice(idx, 1);
+if (idx>0){
+var removed = plan.splice(idx, 1)[0];
+var destLabel = mergeInto[removed.label];
+var dest = null;
+plan.forEach(function(s){ if (s.label===destLabel) dest = s; });
+if (!dest && removed.label!=="謝辞・利益相反") dest = plan[Math.min(idx, plan.length-1)];
+if (dest && removed.body && removed.body!=="未記載" && dest.body.indexOf(removed.body)<0)
+dest.body = (dest.body && dest.body!=="未記載"? dest.body: "") + removed.body;
+}
 }
 var resCount = 0;
 plan.forEach(function(s){ if (s.label.indexOf("結果")===0) resCount++; });
@@ -24813,77 +24903,186 @@ if (b.length>1500) b = b.slice(0, 1500) + "…";
 return g + "\n伝える内容（元の文章）：" + b;
 }
 /* ================= 本文の要約（図表中心・文字を減らす） =================
-   スライド／ポスターの本文は、元の文章から要点の文だけを選び、1行を
-   短く整えた箇条書きにする（1枚・1枠に最大4行）。数値は文・節の単位で
-   そのまま残し、途中で切らない。落とした文章は発表者ノート（スライド）と
-   元の下書きに残るので、情報は失われない。 */
+   スライド／ポスターの本文は文章の切り取りではなく、短い要点フレーズ
+   だけにする（ポスターは1枠2点まで・1点38字まで、結果は要点1行＋図表、
+   スライドは1枚3点まで・1点44字まで）。数値で示せるものは図表と
+   主要数値カードに回し、本文に数値を並べない。落とした文章は
+   発表者ノート（スライド）と元の下書きに残るので、情報は失われない。 */
 function prSents(t){
 var out = [];
 String(t||"").split(/\n+/).forEach(function(line){
 line = line.trim(); if (!line) return;
-(line.match(/[^。]+。|[^。]+$/g)||[]).forEach(function(x){ x = x.trim(); if (x) out.push(x); });
+var buf = "";
+for (var i=0; i<line.length; i++){
+var ch = line.charAt(i);
+var prev = i>0? line.charAt(i-1): "";
+var next = i+1<line.length? line.charAt(i+1): "";
+buf += ch;
+var isEnd = (ch==="。" || ch==="．") ||
+(ch==="." && !/[0-9]/.test(prev) && !/[0-9]/.test(next));
+if (isEnd){ if (buf.trim()) out.push(buf.trim()); buf = ""; }
+}
+if (buf.trim()) out.push(buf.trim());
 });
 return out;
 }
-function prShortenSent(s, maxLen){
-s = String(s||"").replace(/\s+/g, " ").trim().replace(/。$/, "");
-s = s.replace(/^(そこで本研究では|本研究では|本研究は|そこで|なお|また|さらに|一方で|一方|このため|そのため|しかしながら|しかし|具体的には|すなわち|つまり|加えて|次に|まず)[、,]?/, "");
-s = s.replace(/を明らかにすることを目的とした$/, "が目的");
+/* 文を短い要点フレーズへ整える。途中で切って「…」を付けたり、
+   括弧の途中・数値の途中で切ったりはしない。節（読点で区切れる単位）の
+   中から要点の節だけを選び、予算内に収まる組み合わせを採る。 */
+function prPhraseClean(s){
+s = String(s||"").replace(/\s+/g, " ").trim().replace(/[。.．]$/, "");
+s = s.replace(/【[^】]{1,14}】/g, "").replace(/（\s*）|\(\s*\)/g, "");
+s = s.replace(/(\d{4})年(\d{1,2})月\d{1,2}日から(\d{4})年(\d{1,2})月\d{1,2}日まで/, "$1.$2〜$3.$4");
+s = s.replace(/当院/, "");
+s = s.replace(/病棟へ入院した/, "病棟入院の");
+s = s.replace(/を対象とした$/, "が対象");
+s = s.replace(/回復期リハビリテーション病棟/g, "回復期リハ病棟");
+s = s.replace(/(主要評価項目|主要アウトカム|説明変数|目的変数|評価項目|指標)(は|として)/g, "$1：");
+s = s.replace(/を用いた$/, "");
+s = s.replace(/相関係数とAUCがともに最も高い/g, "相関・AUCとも最高");
+s = s.replace(/がともに最も高い$/, "が最高");
+s = s.replace(/相関係数とAUCがともに最も高く/g, "相関・AUCとも最高");
+s = s.replace(/とし(?=[、,])/g, "");
+s = s.replace(/^(そこで本研究では|本研究では|本研究は|そこで|なお|また|さらに|一方で|一方|このため|そのため|しかしながら|しかし|具体的には|すなわち|つまり|加えて|次に|まず|なかでも|特に)[、,]?/, "");
+s = s.replace(/を明らかにすることを目的とした$/, "の検討が目的");
+s = s.replace(/を検討することを目的とした$/, "の検討が目的");
+s = s.replace(/することを目的とした$/, "ことが目的");
 s = s.replace(/を目的とした$/, "が目的");
-s = s.replace(/(であった|である|だった|です|ます)$/, "");
-s = s.replace(/(とした|とする)$/, "");
 s = s.replace(/ことが示唆された$/, "ことが示唆");
+s = s.replace(/と示唆された$/, "と示唆");
 s = s.replace(/と考えられた$/, "と考えられる");
-if (s.length<=maxLen) return s;
+s = s.replace(/(であった|である|だった|です|ます|とした|とする|された|している|していた|されている)$/, "");
+s = s.replace(/(を示した|が認められた|を認めた|が得られた|がみられた)$/, "");
+s = s.replace(/を明らかにし$/, "の検討が目的");
+s = s.replace(/を検討し$/, "の検討");
+s = s.replace(/を評価し$/, "の評価");
+s = s.replace(/を([^、,]{1,8})し$/, "を$1");
+s = s.replace(/(であり|であって)$/, "");
+s = s.replace(/(高|低|多|少|強|弱)く$/, "$1い");
+s = s.replace(/いずれも(?=p\s*[<=>])/, "");
+s = s.replace(/どの程度/, "");
+return s.trim();
+}
+function prStripParen(s, budget){
+if (s.length<=budget) return s;
+return s.replace(/（([^）]{1,90})）|\(([^)]{1,90})\)/g, function(m, a, b){
+var inner = a||b||"";
+if (inner.length<=6 && s.length<=budget+6) return m;
+if (/(p\s*[<=>]|AUC|ρ|rs\s*=|オッズ比|ハザード比|信頼区間)/.test(inner) && inner.length<=36) return m;
+return "";
+}).replace(/\s+/g, " ").trim();
+}
+function prClauseScore(c, purposeSent){
+var sc = 0.5;
+if (/(?:\d+\.\d+|\d+\s*(?:%|％|名|例|点|歳|日)|p\s*[<=>]|ρ\s*=|AUC|オッズ比|ハザード比|信頼区間)/.test(c)) sc += 3;
+else if (/[0-9０-９]/.test(c)) sc += 1;
+if (/(目的|有意|関連|相関|示唆|結論|重要|必要|課題|未解明|限界|困難|予測|独立|改善|効果)/.test(c)) sc += 2.5;
+if (/(主要評価項目|主要アウトカム)/.test(c)) sc += 4;
+else if (/(対象|評価項目|解析|検討|比較)/.test(c)) sc += 1.2;
+if (/^(対象は|対象者は|年齢|男性|女性)/.test(c)) sc -= 2;
+if (purposeSent && /(との関連|との相関|効果|影響|比較|予測|妥当性|信頼性)/.test(c)) sc += 3;
+if (purposeSent && /目的(?!変数)/.test(c)) sc -= 3;
+if (/^関連項目については/.test(c)) sc -= 2;
+if (c.length>38) sc -= 1;
+return sc;
+}
+function prSplitClauses(s){
 var clauses = [], depth = 0, buf = "";
-for (var ci=0; ci<s.length; ci++){
-var ch = s.charAt(ci);
+for (var i=0; i<s.length; i++){
+var ch = s.charAt(i);
 if (ch==="（" || ch==="(") depth++;
 if (ch==="）" || ch===")") depth = Math.max(0, depth-1);
-if (ch==="、" && depth===0){ clauses.push(buf); buf = ""; }
+if ((ch==="、" || ch==="，" || ch===",") && depth===0){ if (buf.trim()) clauses.push(buf.trim()); buf = ""; }
 else buf += ch;
 }
-if (buf) clauses.push(buf);
+if (buf.trim()) clauses.push(buf.trim());
+return clauses;
+}
+function prShortenSent(s, maxLen){
+s = prPhraseClean(s);
+if (!s) return s;
+if (s.length<=maxLen) return s;
+s = prPhraseClean(prStripParen(s, maxLen));
+if (s.length<=maxLen) return s;
+var clauses = prSplitClauses(s);
 if (clauses.length>1){
-/* 最初と最後（述語）の節を必ず残し、数値・要点の節を予算内で足す */
-var pickedIdx = { 0: 1 }, len = clauses[0].length;
-var lastIdx = clauses.length-1;
-if (len+1+clauses[lastIdx].length<=maxLen+26){ pickedIdx[lastIdx] = 1; len += 1+clauses[lastIdx].length; }
-for (var i=1; i<lastIdx; i++){
-var c = clauses[i];
-var keep = /[0-9０-９]/.test(c) || /(有意|関連|目的|対象|評価|解析|結論|示唆|重要|必要|課題|限界|改善|効果|未解明|困難)/.test(c);
-if (keep && len+1+c.length<=maxLen+14){ pickedIdx[i] = 1; len += 1+c.length; }
+var n = Math.min(clauses.length, 10);
+var best = null;
+for (var mask=1; mask<(1<<n); mask++){
+var picked = [], len = 0, sc = 0;
+for (var i=0; i<n; i++){
+if (!(mask & (1<<i))) continue;
+picked.push(i);
+len += clauses[i].length + (picked.length>1? 1: 0);
+sc += prClauseScore(clauses[i], /目的(?!変数)/.test(s));
 }
-var joined = clauses.filter(function(c, i){ return pickedIdx[i]; }).join("、");
-if (joined.length<s.length) s = joined;
+if (len>maxLen) continue;
+if (/目的(?!変数)/.test(s)){
+var rq = -1;
+clauses.forEach(function(c, ci){ if (rq<0 && /(との関連|との相関|に与える影響|の効果|を比較)/.test(c)) rq = ci; });
+if (rq>=0 && picked.indexOf(rq)<0) sc -= 4;
 }
-if (s.length>maxLen+26){
-var cut = s.lastIndexOf("、", maxLen+26);
-if (cut>=Math.floor(maxLen*0.6)) s = s.slice(0, cut);
-else {
-cut = maxLen+26;
-while (cut>10 && /[0-9０-９.,．%]/.test(s.charAt(cut))) cut--;
-var open = (s.slice(0, cut).match(/[（(]/g)||[]).length, close = (s.slice(0, cut).match(/[）)]/g)||[]).length;
-s = s.slice(0, cut) + (open>close? "）": "") + "…";
+if (picked.indexOf(clauses.length-1)>=0) sc += 1.6;
+if (picked.indexOf(0)>=0) sc += 0.8;
+sc -= len*0.012;
+if (!best || sc>best.sc) best = { sc: sc, picked: picked, len: len };
+}
+if (best && best.len>=10){
+var joined = best.picked.map(function(i){ return clauses[i]; }).join("、");
+return prPhraseClean(joined);
 }
 }
-return s;
+/* 節に分けられない長い文は、助詞の切れ目で前半か後半の
+   どちらか要点を含む側を採る（数値・括弧の途中では切らない） */
+var bounds = [];
+var re = /(について|において|における|に関する|に対する|として|により|による|から|まで|より|では|には|とは|は|が|を|に|へ|と|で|の)/g, m;
+while ((m = re.exec(s))){
+var at = m.index + m[0].length;
+var depth = 0;
+for (var j=0; j<at; j++){
+if (s.charAt(j)==="（" || s.charAt(j)==="(") depth++;
+if (s.charAt(j)==="）" || s.charAt(j)===")") depth--;
 }
-function prCondense(body, maxItems, maxLen, demoteDemo){
+if (depth===0) bounds.push(at);
+}
+var head = "";
+bounds.forEach(function(at){
+if (at<=maxLen && at>=Math.floor(maxLen*0.55)) head = s.slice(0, at);
+});
+head = prPhraseClean(head.replace(/(について|において|における|に関する|に対する|として|により|による|から|まで|より|では|には|とは|は|が|を|に|へ|と|で|の)$/, ""));
+if (head.length>=Math.floor(maxLen*0.55) && !/[0-9０-９.,．%]$/.test(head)) return head;
+var tail = "";
+bounds.forEach(function(at){
+var cand = s.slice(at);
+if (cand.length<=maxLen && cand.length>=Math.floor(maxLen*0.55) && !tail) tail = cand;
+});
+if (tail) return prPhraseClean(tail);
+return head || s.slice(0, maxLen);
+}
+function prCondense(body, maxItems, maxLen, demoteDemo, opts){
 var b = String(body||"").trim();
 if (!b || b==="未記載") return b;
-var lines = b.split(/\n/).map(function(x){ return x.trim(); }).filter(Boolean);
-if (lines.length>1 && lines.length<=maxItems && lines.every(function(l){ return l.length<=maxLen+22; })) return lines.join("\n");
+opts = opts || {};
 var sents = prSents(b);
 if (!sents.length) return b;
+if (opts.excludeConclusion){
+var kept = sents.filter(function(s){ return !/【結論】/.test(s) && !/^(結論として|結論は|以上より|以上から)/.test(s.trim()); });
+if (kept.length) sents = kept;
+}
 var scored = sents.map(function(s, i){
 var sc = 0;
-if (/(?:\d+\.\d+|\d+\s*(?:%|％|名|例|点|歳|日)|p\s*[<=>]|ρ\s*=|AUC)/.test(s)) sc += 3;
-else if (/[0-9０-９]/.test(s)) sc += 1;
-if (demoteDemo && /^(対象は|対象者は|年齢|男性|女性)/.test(s)) sc -= 3;
-if (/(目的|有意|関連|示唆|結論|重要|必要|課題|未解明|限界|対象|評価項目|主要評価|解析|改善|効果|困難|予測)/.test(s)) sc += 2;
-if (i===0) sc += 2;
-if (i===sents.length-1 && /(目的|結論|示唆|重要|必要|今後)/.test(s)) sc += 1;
+if (/目的(?!変数)/.test(s)) sc += 5;
+if (/(未解明|課題|限界|困難|不明|明らかでない|限られている)/.test(s)) sc += 4;
+if (/(有意|関連|相関|示唆|結論|重要|必要|独立)/.test(s)) sc += 3;
+if (/(主要評価項目|主要アウトカム)/.test(s)) sc += 5;
+if (/を対象とした|を対象に/.test(s)) sc += 3;
+if (/(対象|解析)/.test(s)) sc += 1.2;
+if (/有意水準/.test(s)) sc -= 3;
+if (/統計解析は.*を用いて/.test(s)) sc -= 2;
+if (/(?:\d+\.\d+|\d+\s*(?:%|％|名|例|点|歳|日)|p\s*[<=>]|ρ\s*=|AUC)/.test(s)) sc += 2;
+else if (/[0-9０-９]/.test(s)) sc += 0.8;
+if (demoteDemo && /^(対象は|対象者は|年齢|男性|女性)/.test(s.trim())) sc -= 6;
+if (i===0) sc += 1;
 if (s.length>170) sc -= 1;
 return { s: s, i: i, sc: sc };
 });
@@ -24892,7 +25091,11 @@ var picked = scored.slice().sort(function(a, c){ return (c.sc-a.sc) || (a.i-c.i)
 var seen = {}, out = [];
 picked.forEach(function(p){
 var line = prShortenSent(p.s, maxLen);
-if (line && !seen[line]){ seen[line] = 1; out.push(line); }
+if (!line) return;
+var key = line.replace(/[\s、。,．]/g, "").slice(0, 18);
+if (seen[key]) return;
+seen[key] = 1;
+out.push(line);
 });
 return out.length? out.join("\n"): b;
 }
@@ -24996,23 +25199,23 @@ return { r:r, p: tPval(t, X.length-2), slope:slope, inter:inter };
 function prFigDescriptive(ds){
 var rows = [], used = 0;
 ds.headers.forEach(function(h, i){
-if (used>=10) return;
+if (used>=7) return;
 if (ds.types[i]==="num"){
 var v = prColVals(ds, i); if (v.length<2) return;
-rows.push([h, String(v.length), fmt(mean(v),2)+" ± "+fmt(sd(v),2), fmt(median(v),2)+" ["+fmt(quantile(v,0.25),2)+", "+fmt(quantile(v,0.75),2)+"]"]);
+rows.push([h, String(v.length), fmt(median(v),2)+" ["+fmt(quantile(v,0.25),2)+", "+fmt(quantile(v,0.75),2)+"]"]);
 used++;
 } else {
 var counts = {}, order = [];
 ds.rows.forEach(function(r){ var g=String(r[i]==null?"":r[i]).trim(); if (!g) return; if (!counts[g]){ counts[g]=0; order.push(g); } counts[g]++; });
 var tot = order.reduce(function(s,k){ return s+counts[k]; }, 0);
 if (!order.length || order.length>6 || tot<2) return;
-order.forEach(function(k, j){ rows.push([(j===0? h+"：": "　")+k, String(counts[k]), fmt(100*counts[k]/tot,1)+"%", ""]); });
+order.forEach(function(k, j){ rows.push([(j===0? h+"：": "　")+k, String(counts[k]), counts[k]+" ("+fmt(100*counts[k]/tot,1)+"%)"]); });
 used++;
 }
 });
 if (rows.length<2) return null;
-return { kind:"table", role:"chars", title:"対象者の背景と測定値の要約", head:["項目","n","平均 ± SD（または割合）","中央値 [四分位範囲]"], rows: rows,
-note:"数値変数は平均 ± SDと中央値［第1四分位, 第3四分位］、カテゴリ変数は人数（%）で示した。nは欠測を除いた実数。データ「"+(ds.name||"解析データ")+"」（"+ds.rows.length+"行）から端末内で計算した。" };
+return { kind:"table", role:"chars", title:"対象者の背景と測定値", head:["項目","n","中央値［四分位範囲］／人数（%）"], rows: rows.slice(0,7),
+note:"数値：中央値［四分位範囲］、カテゴリ：人数（%）。nは欠測を除く。" };
 }
 function prFigGroupSet(ds){
 var gi = -1;
@@ -25047,11 +25250,7 @@ else { test = prAnova(groups); methodName = "一元配置分散分析"; }
 }
 var items = groups.map(function(g){ return { label: g.name, mean: mean(g.vals), sd: sd(g.vals), median: median(g.vals), n: g.vals.length }; });
 out.push({ kind:"bars", role:"result", title: ds.headers[vi]+"の群別平均（"+ds.headers[gi]+"別）", yLabel: ds.headers[vi], items: items,
-note: "棒は平均値、ひげは標準偏差（SD）。"+(test? "群間比較は"+methodName+"（"+test.stat+"、p = "+fmtP(test.p)+"）。": "")+"nは各群の実数。値はデータから端末内で計算した。" });
-if (vi===numCols[0]){
-out.push({ kind:"table", role:"result", title: ds.headers[vi]+"の群別要約", head:["群","n","平均 ± SD","中央値"], rows: items.map(function(it){ return [it.label, String(it.n), fmt(it.mean,2)+" ± "+fmt(it.sd,2), fmt(it.median,2)]; }),
-note: (test? "群間比較は"+methodName+"（"+test.stat+"、p = "+fmtP(test.p)+"）。": "")+"値はデータから端末内で計算した。" });
-}
+note: "平均±SD。"+(test? methodName+"（"+test.stat+"、p = "+fmtP(test.p)+"）。": "") });
 });
 return out;
 }
@@ -25094,8 +25293,9 @@ note: "セルは人数（行%）。カイ二乗検定：χ² = "+fmt(chi,3)+"、
 function prFigsFromDataset(ds){
 var figs = [];
 var d = prFigDescriptive(ds); if (d) figs.push(d);
-prFigGroupSet(ds).forEach(function(f){ figs.push(f); });
-var s = prFigScatter(ds); if (s) figs.push(s);
+var groupFigs = prFigGroupSet(ds);
+groupFigs.forEach(function(f){ figs.push(f); });
+if (!groupFigs.length){ var s = prFigScatter(ds); if (s) figs.push(s); }
 var c = prFigContingency(ds); if (c) figs.push(c);
 return figs.slice(0,5);
 }
@@ -25104,8 +25304,14 @@ return figs.slice(0,5);
    相関／AUCの横棒グラフ・効果量のフォレスト図・主要数値カード・主要数値の表。
    値はすべて文章の表記のまま転記し、新しい数値は作らない。 */
 function prCleanLabel(s){
-s = String(s||"").trim();
+s = String(s||"").trim().replace(/^[\s、。：:（）(),.．]+/, "");
+var segParts = s.split(/[、,，]/);
+if (segParts.length>1 && segParts[segParts.length-1].trim().length>=2) s = segParts[segParts.length-1].trim();
 s = s.replace(/^(また|さらに|一方で|一方|なかでも|特に|次いで|続いて|加えて|と)[、,]?/, "");
+/* 「入院時SIASは退院時FIM運動利得と有意な正の相関を示した」のような文では
+   主語だけをラベルにする（文全体がラベルになると図が読めない） */
+var sm = /^(.{2,18}?)(?:は|が).{0,28}?(?:相関|関連|有意|示し|認め|低か|高か)/.exec(s);
+if (sm && sm[1].indexOf("と")<0) s = sm[1];
 var m = /^(.{2,16}?)(?:は|が)(?:有意|弱|強|高|低|大|小|認め|示し|関連|多|少)/.exec(s);
 if (m) s = m[1];
 else {
@@ -25133,15 +25339,15 @@ if (total!=null) steps.push({ head:"対象者", big:"n = "+total });
 if (excl!=null) steps.push({ head:"除外", big:"n = "+excl });
 if (anal!=null && anal!==total) steps.push({ head:"解析対象", big:"n = "+anal });
 if (groupParts.length>=2) steps.push({ head:"群の内訳", big:"", sub: groupParts.join("／") });
-if (steps.length>=2) figs.push({ kind:"flow", role:"flow", title:"対象者の流れ", steps: steps, note:"人数は抄録・原稿の記載どおり。文章に記載のない段階は表示していない。" });
+if (steps.length>=2) figs.push({ kind:"flow", role:"flow", title:"対象者の流れ", steps: steps, note:"" });
 /* 対象者の特性表（年齢・性別・入院日数など、結果に書かれた値） */
 var charRows = [];
 if (total!=null) charRows.push(["対象者", "n = "+total]);
 if (anal!=null && anal!==total) charRows.push(["解析対象", "n = "+anal]);
 var ageM = /(平均年齢|年齢(?:の)?(?:中央値|平均)?)\s*(?:は)?\s*(\d+(?:\.\d+)?)\s*歳(?:\s*[（(]([^）)]{1,24})[）)])?/.exec(results);
 if (ageM) charRows.push(["年齢"+(ageM[1].indexOf("平均")>=0? "（平均）": ageM[1].indexOf("中央値")>=0? "（中央値）": ""), ageM[2]+"歳"+(ageM[3]? "（"+ageM[3]+"）": "")]);
-var sexM = /(男性|男)\s*(\d+)\s*(?:名|例|人)[、・\s]*(女性|女)\s*(\d+)\s*(?:名|例|人)/.exec(results)
-|| /(女性|女)\s*(\d+)\s*(?:名|例|人)[、・\s]*(男性|男)\s*(\d+)\s*(?:名|例|人)/.exec(results);
+var sexM = /(男性|男)\s*(\d+)\s*(?:名|例|人)[、,・\s]*(女性|女)\s*(\d+)\s*(?:名|例|人)/.exec(results)
+|| /(女性|女)\s*(\d+)\s*(?:名|例|人)[、,・\s]*(男性|男)\s*(\d+)\s*(?:名|例|人)/.exec(results);
 if (sexM) charRows.push(["性別", sexM[1]+sexM[2]+"名・"+sexM[3]+sexM[4]+"名"]);
 else {
 var sex1 = /(女性|男性)\s*(\d+)\s*(?:名|例|人)\s*[（(](\d+(?:\.\d+)?)\s*[%％][）)]/.exec(results);
@@ -25152,11 +25358,13 @@ var re = new RegExp(pair[0]+"(?:の)?(中央値|平均)?\\s*(?:は)?\\s*(\\d+(?:
 var mm = re.exec(results);
 if (mm) charRows.push([pair[0]+(mm[1]? "（"+mm[1]+"）": ""), mm[2]+pair[1]+(mm[3]? "（"+mm[3]+"）": "")]);
 });
-if (charRows.length>=2) figs.push({ kind:"table", role:"chars", title:"対象者の特性（記載の値）", head:["項目","値"], leftVals: true, rows: charRows.slice(0,8), note:"値は抄録・原稿の結果に記載された数値のみを転記した。" });
+if (charRows.length>=2) figs.push({ kind:"table", role:"chars", title:"対象者の特性", head:["項目","値"], leftVals: true, rows: charRows.slice(0,6), note:"" });
 /* 研究の流れ（方法）：対象 → 主要評価項目 → 解析手法 */
-var outcomeM = /主要(?:評価項目|アウトカム)(?:は|として|：|:)\s*([^、。]{2,34})/.exec(methods)
-|| /主要(?:評価項目|アウトカム)(?:は|として|：|:)\s*([^、。]{2,34})/.exec(intro);
+var outcomeM = /主要(?:評価項目|アウトカム)(?:は|として|：|:)\s*([^、。,.]{2,34})/.exec(methods)
+|| /主要(?:評価項目|アウトカム)(?:は|として|：|:)\s*([^、。,.]{2,34})/.exec(intro);
 var outcome = outcomeM? outcomeM[1].replace(/(とし|とした|である|であった)$/, "").trim(): "";
+outcome = outcome.replace(/（([^）]*?)の[^）]*）/, "（$1）");
+if (outcome.length>22) outcome = outcome.replace(/（[^）]*）/g, "").trim();
 var METHOD_NAMES = ["多変量ロジスティック回帰分析","ロジスティック回帰分析","多変量線形回帰分析","重回帰分析","線形回帰分析","Cox比例ハザードモデル","比例ハザードモデル","ROC解析","ROC曲線","Spearmanの順位相関係数","Pearsonの相関係数","Mann-Whitney U検定","Wilcoxon符号付順位検定","Kruskal-Wallis検定","対応のあるt検定","Welchのt検定","t検定","一元配置分散分析","二元配置分散分析","分散分析","カイ二乗検定","Fisherの正確検定","共分散分析","相関分析","回帰分析","傾向スコア","多重代入法"];
 var foundMethods = [];
 METHOD_NAMES.forEach(function(name){ var at = methods.indexOf(name); if (at>=0) foundMethods.push({ name: name, at: at }); });
@@ -25170,7 +25378,7 @@ var mSteps = [];
 if (total!=null) mSteps.push({ head:"対象", big:"n = "+total, sub: groupParts.length>=2? groupParts.join("／"): "" });
 if (outcome) mSteps.push({ head:"主要評価項目", big:"", sub: outcome });
 if (keptMethods.length) mSteps.push({ head:"解析", big:"", sub: keptMethods.slice(0,3).map(function(f){ return f.name; }).join("、") });
-if (mSteps.length>=2 && (outcome || keptMethods.length)) figs.push({ kind:"flow", role:"method", title:"研究の流れ（方法）", steps: mSteps, note:"方法の記載から要点だけを示した。詳細は原稿の方法を確認すること。" });
+if (mSteps.length>=2 && (outcome || keptMethods.length)) figs.push({ kind:"flow", role:"method", title:"研究の流れ（方法）", steps: mSteps, note:"" });
 /* ---- 結果の図表 ---- */
 var resultFigs = [];
 /* 前後比較（入院時→退院時など、同じ項目の2時点） */
@@ -25211,15 +25419,15 @@ var oa = tpOrder[a]!=null? tpOrder[a]: 1+parseFloat(a)/100, ob = tpOrder[b]!=nul
 return oa-ob;
 });
 var items = tps.slice(0,3).map(function(tp){ var p = g.pts[tp]; return { label: tp, mean: p.val, disp: p.disp, lo: p.lo, hi: p.hi }; });
-resultFigs.push({ kind:"bars", role:"result", title: (g.item? g.item+"の推移": tps[0]+"と"+tps[1]+"の値")+"（記載の値）", yLabel: g.unit||"", items: items,
-note: "棒は結果に記載の値"+(items.some(function(it){ return it.lo!=null; })? "、ひげは括弧内の範囲（四分位範囲など。原稿の記載で確認すること）": "")+"。" });
+resultFigs.push({ kind:"bars", role:"result", title: (g.item? g.item+"の推移": tps[0]+"と"+tps[1]+"の値"), yLabel: g.unit||"", items: items,
+note: "棒：記載値"+(items.some(function(it){ return it.lo!=null; })? "、ひげ：括弧内の範囲": "")+"。" });
 baCount++;
 });
 /* 群別の平均値 ± SD */
 var items2 = [], seen2 = {};
 var bre = /([^\s、。：:（）()\dと名]{1,14}群)\s*(?:は|が|：|:)?\s*(\d+(?:\.\d+)?)\s*(?:±|＋|\+)\s*(\d+(?:\.\d+)?)/g, bm;
 while ((bm = bre.exec(results)) && items2.length<4){ if (!seen2[bm[1]]){ seen2[bm[1]]=1; items2.push({ label: bm[1], mean: parseFloat(bm[2]), sd: parseFloat(bm[3]), disp: bm[2] }); } }
-if (items2.length>=2) resultFigs.push({ kind:"bars", role:"result", title:"群別の平均値（結果に記載の値）", yLabel:"平均値", items: items2, note:"棒は平均値、ひげは ± の値（標準偏差か標準誤差かは原稿の記載で確認すること）。値は抄録・原稿の記載どおり。" });
+if (items2.length>=2) resultFigs.push({ kind:"bars", role:"result", title:"群別の平均値", yLabel:"平均値", items: items2, note:"棒は平均値、ひげは ± の値（標準偏差か標準誤差かは原稿の記載で確認すること）。値は抄録・原稿の記載どおり。" });
 /* 群別の割合（%） */
 var pctItems = [], pctSeen = {};
 var pctre = /([^\s、。：:（）()\dと名]{1,14}群)\s*(?:は|が|：|:)?\s*(\d+(?:\.\d+)?)\s*[%％]/g, pctm;
@@ -25227,7 +25435,7 @@ while ((pctm = pctre.exec(results)) && pctItems.length<4){
 var pv = parseFloat(pctm[2]);
 if (pv>=0 && pv<=100 && !pctSeen[pctm[1]]){ pctSeen[pctm[1]]=1; pctItems.push({ label: pctm[1], mean: pv, disp: pctm[2]+"%" }); }
 }
-if (pctItems.length>=2) resultFigs.push({ kind:"bars", role:"result", pct: true, title:"群別の割合（結果に記載の値）", yLabel:"割合（%）", items: pctItems, note:"値は抄録・原稿の結果に記載された割合のとおり。分母（対象者数）は原稿で確認すること。" });
+if (pctItems.length>=2) resultFigs.push({ kind:"bars", role:"result", pct: true, title:"群別の割合", yLabel:"割合（%）", items: pctItems, note:"値は抄録・原稿の結果に記載された割合のとおり。分母（対象者数）は原稿で確認すること。" });
 /* 群別の値（単位つき、±なし） */
 if (items2.length<2){
 var valItems = [], valSeen = {}, valUnit = "";
@@ -25236,7 +25444,7 @@ while ((valm = valre.exec(results)) && valItems.length<4){
 if (!valUnit) valUnit = valm[3];
 if (valm[3]===valUnit && !valSeen[valm[1]]){ valSeen[valm[1]]=1; valItems.push({ label: valm[1], mean: parseFloat(valm[2]), disp: valm[2]+valm[3] }); }
 }
-if (valItems.length>=2) resultFigs.push({ kind:"bars", role:"result", title:"群別の値（結果に記載の値）", yLabel: valUnit, items: valItems, note:"値は抄録・原稿の結果に記載された数値のとおり（平均値か中央値かは原稿の記載で確認すること）。" });
+if (valItems.length>=2) resultFigs.push({ kind:"bars", role:"result", title:"群別の値", yLabel: valUnit, items: valItems, note:"値は抄録・原稿の結果に記載された数値のとおり（平均値か中央値かは原稿の記載で確認すること）。" });
 }
 /* 相関係数の横棒グラフ */
 var corrItems = [], corrSeen = {};
@@ -25250,15 +25458,15 @@ var k = label+"|"+valStr;
 if (corrSeen[k]) return; corrSeen[k] = 1;
 corrItems.push({ label: label, value: v, disp: sym+" = "+valStr, sym: sym });
 }
-var cre1 = /([^\s、。：:（）()]{2,24}?)[（(]\s*(ρ|rs|r)\s*[=＝]\s*(-?\d+(?:\.\d+)?)(\s*[〜~～]\s*-?\d+(?:\.\d+)?)?/g, cm1;
+var cre1 = /([^\s、。：:（）(),.]{2,40}?)[（(]\s*(ρ|rs|r)\s*[=＝]\s*(-?\d+(?:\.\d+)?)(\s*[〜~～]\s*-?\d+(?:\.\d+)?)?/g, cm1;
 while ((cm1 = cre1.exec(results))) addCorr(cm1[1], cm1[2], cm1[3], !!cm1[4]);
-var cre2 = /([^\s、。：:（）()]{2,20}?)(?:は|が|で)?\s*(ρ|rs)\s*[=＝]\s*(-?\d+(?:\.\d+)?)(\s*[〜~～]\s*-?\d+(?:\.\d+)?)?/g, cm2;
+var cre2 = /([^\s、。：:（）(),.]{2,20}?)(?:は|が|で)?\s*(ρ|rs)\s*[=＝]\s*(-?\d+(?:\.\d+)?)(\s*[〜~～]\s*-?\d+(?:\.\d+)?)?/g, cm2;
 while ((cm2 = cre2.exec(results))) addCorr(cm2[1], cm2[2], cm2[3], !!cm2[4]);
 var topCorr = null;
 corrItems.forEach(function(it){ if (!topCorr || Math.abs(it.value)>Math.abs(topCorr.value)) topCorr = it; });
 if (corrItems.length>=3){
-var corrSorted = corrItems.slice().sort(function(a, b){ return Math.abs(b.value)-Math.abs(a.value); }).slice(0,8);
-resultFigs.push({ kind:"hbars", role:"result", title:"相関係数（結果に記載の値）", items: corrSorted,
+var corrSorted = corrItems.slice().sort(function(a, b){ return Math.abs(b.value)-Math.abs(a.value); }).slice(0,6);
+resultFigs.push({ kind:"hbars", role:"result", title:"相関係数", items: corrSorted,
 note:"棒は相関係数（"+corrSorted[0].sym+"）。絶対値の大きい順に並べた。値は抄録・原稿の記載どおり。" });
 }
 /* AUCの横棒グラフ */
@@ -25272,15 +25480,15 @@ var k = label+"|"+valStr;
 if (aucSeen[k]) return; aucSeen[k] = 1;
 aucItems.push({ label: label, value: v, disp: valStr });
 }
-var are1 = /([^\s、。：:（）()]{2,24}?)[（(]\s*AUC\s*[=＝]?\s*(\d+(?:\.\d+)?)/g, am1;
+var are1 = /([^\s、。：:（）(),.]{2,40}?)[（(]\s*AUC\s*[=＝]?\s*(\d+(?:\.\d+)?)/g, am1;
 while ((am1 = are1.exec(results))) addAuc(am1[1], am1[2]);
-var are2 = /([^\s、。：:（）()]{2,20}?)(?:の|は|が)?\s*AUC\s*(?:は|=|＝)?\s*(\d+(?:\.\d+)?)/g, am2;
+var are2 = /([^\s、。：:（）(),.]{2,20}?)(?:の|は|が)?\s*AUC\s*(?:は|=|＝)?\s*(\d+(?:\.\d+)?)/g, am2;
 while ((am2 = are2.exec(results))) addAuc(am2[1], am2[2]);
 var topAuc = null;
 aucItems.forEach(function(it){ if (!topAuc || it.value>topAuc.value) topAuc = it; });
 if (aucItems.length>=3){
-var aucSorted = aucItems.slice().sort(function(a, b){ return b.value-a.value; }).slice(0,8);
-resultFigs.push({ kind:"hbars", role:"result", auc: true, ref: 0.5, refLabel: "偶然水準 0.5", title:"AUC（結果に記載の値）", items: aucSorted,
+var aucSorted = aucItems.slice().sort(function(a, b){ return b.value-a.value; }).slice(0,6);
+resultFigs.push({ kind:"hbars", role:"result", auc: true, ref: 0.5, refLabel: "偶然水準 0.5", title:"AUC", items: aucSorted,
 note:"棒はAUC。破線は偶然水準（0.5）。値は抄録・原稿の記載どおり。" });
 }
 /* 効果量（オッズ比・ハザード比・偏回帰係数＋95%信頼区間）のフォレスト図 */
@@ -25293,9 +25501,9 @@ if (coefSeen[k]) return; coefSeen[k] = 1;
 coefs.push({ label: label, type: type, value: parseFloat(valStr), valStr: valStr,
 lo: loStr!=null? parseFloat(loStr): null, hi: hiStr!=null? parseFloat(hiStr): null, loStr: loStr, hiStr: hiStr, pStr: pStr||"" });
 }
-var coefRe1 = /([^\s、。：:（）()]{2,24}?)\s*[（(](?:調整後の)?(偏回帰係数|オッズ比|ハザード比)\s*(-?\d+(?:\.\d+)?)(?:、95%信頼区間\s*(-?\d+(?:\.\d+)?)〜(-?\d+(?:\.\d+)?))?(?:、p\s*([<=>])\s*(0?\.\d+))?/g, cf1;
+var coefRe1 = /([^\s、。：:（）(),.]{2,40}?)\s*[（(](?:調整後の)?(偏回帰係数|オッズ比|ハザード比)\s*(-?\d+(?:\.\d+)?)(?:、95%信頼区間\s*(-?\d+(?:\.\d+)?)〜(-?\d+(?:\.\d+)?))?(?:、p\s*([<=>])\s*(0?\.\d+))?/g, cf1;
 while ((cf1 = coefRe1.exec(results))) addCoef(cf1[1], cf1[2], cf1[3], cf1[4], cf1[5], cf1[6]? "p"+cf1[6]+cf1[7]: "");
-var coefRe2 = /([^\s、。：:（）()]{2,24}?)(?:の)?(偏回帰係数|オッズ比|ハザード比)(?:は|=|＝)\s*(-?\d+(?:\.\d+)?)\s*[（(]95%信頼区間\s*(-?\d+(?:\.\d+)?)\s*[〜~～]\s*(-?\d+(?:\.\d+)?)[）)]/g, cf2;
+var coefRe2 = /([^\s、。：:（）(),.]{2,40}?)(?:の)?(偏回帰係数|オッズ比|ハザード比)(?:は|=|＝)\s*(-?\d+(?:\.\d+)?)\s*[（(]95%信頼区間\s*(-?\d+(?:\.\d+)?)\s*[〜~～]\s*(-?\d+(?:\.\d+)?)[）)]/g, cf2;
 while ((cf2 = coefRe2.exec(results))) addCoef(cf2[1], cf2[2], cf2[3], cf2[4], cf2[5], "");
 var coefWithCi = coefs.filter(function(c){ return c.lo!=null && c.hi!=null; });
 var coefTypes = {};
@@ -25303,11 +25511,11 @@ coefWithCi.forEach(function(c){ coefTypes[c.type] = (coefTypes[c.type]||0)+1; })
 var forestType = null;
 Object.keys(coefTypes).forEach(function(t){ if (!forestType || coefTypes[t]>coefTypes[forestType]) forestType = t; });
 if (forestType && coefTypes[forestType]>=2){
-var fItems = coefWithCi.filter(function(c){ return c.type===forestType; }).slice(0,8).map(function(c){
+var fItems = coefWithCi.filter(function(c){ return c.type===forestType; }).slice(0,6).map(function(c){
 return { label: c.label, value: c.value, lo: c.lo, hi: c.hi,
 disp: forestType+" "+c.valStr+"（95%信頼区間 "+c.loStr+"〜"+c.hiStr+"）"+(c.pStr? "、"+c.pStr: "") };
 });
-resultFigs.push({ kind:"forest", role:"result", log: forestType!=="偏回帰係数", title: forestType+"と95%信頼区間（結果に記載の値）", items: fItems,
+resultFigs.push({ kind:"forest", role:"result", log: forestType!=="偏回帰係数", title: forestType+"と95%信頼区間", items: fItems,
 note:"点は"+forestType+"、横線は95%信頼区間。縦線は"+(forestType==="偏回帰係数"? "0（関連なし）": "1（関連なし）")+"。値は抄録・原稿の記載どおり。" });
 }
 resultFigs.forEach(function(f){ figs.push(f); });
@@ -25319,7 +25527,7 @@ else { var aucm = /AUC\s*(?:は|=|＝)?\s*(\d+(?:\.\d+)?)/.exec(results); if (au
 if (topCorr) cardItems.push({ label: topCorr.label+"との相関", disp: topCorr.disp });
 if (coefs.length) cardItems.push({ label: coefs[0].label+"の"+coefs[0].type, disp: coefs[0].valStr });
 if (cardItems.length>=2 && (topAuc || topCorr || coefs.length))
-figs.push({ kind:"cards", role:"key", title:"主要数値", items: cardItems.slice(0,4), note:"値は抄録・原稿の記載どおり。" });
+figs.push({ kind:"cards", role:"key", title:"主要数値", items: cardItems.slice(0,3), note:"値は抄録・原稿の記載どおり。" });
 /* 主要数値の表（結果の図が作れない場合の受け皿） */
 if (!resultFigs.length){
 var rows = [], rseen = {};
@@ -25338,7 +25546,7 @@ var r2m = /調整済みR²は\s*(\d+(?:\.\d+)?)/.exec(results);
 if (r2m) addRow("調整済みR²", r2m[1]);
 var aucm2 = /AUC\s*(?:は)?\s*(\d+(?:\.\d+)?)/.exec(results);
 if (aucm2) addRow("AUC", aucm2[1]);
-results.split(/。/).forEach(function(sent){
+splitSentences(results).forEach(function(sent){
 var m2 = /p\s*[=＝<＜>＞]\s*(?:0?\.\d+|0\.001)/.exec(sent.replace(/\s+/g," "));
 if (!m2) return;
 var lab = sent.replace(/\s+/g," ").trim().split(/[、,]/)[0].slice(0,24);
@@ -25451,18 +25659,17 @@ if (idx<0) idx = outSecs.length-1;
 outSecs.splice(idx+1, 0, ["", ""]);
 outFigs.splice(idx+1, 0, fig);
 }
-var methodFigs = figs.filter(function(g){ return g.role==="method" || g.role==="flow" || g.role==="chars"; });
-var resultFigs = figs.filter(function(g){ return g.role!=="method" && g.role!=="flow" && g.role!=="chars" && g.role!=="key"; });
-figs.forEach(function(g){ if (g.role==="key") cards = g; });
-var roleOrder = { method: 0, flow: 1, chars: 2 };
-methodFigs.sort(function(a, b){ return (roleOrder[a.role]!=null? roleOrder[a.role]: 9)-(roleOrder[b.role]!=null? roleOrder[b.role]: 9); });
+var sel = prSelectPosterFigs(figs);
+cards = sel.cards;
+var methodFigs = sel.method.concat(sel.chars);
+var resultFigs = sel.result;
 methodFigs.slice().reverse().forEach(function(g){ insertAfter("方法", g); });
 resultFigs.slice().reverse().forEach(function(g){ insertAfter("結果", g); });
 return { sections: outSecs, figs: outFigs, cards: cards };
 }
 /* ---- 図表の描画（プレビュー用） ---- */
 function prFigTableHtml(g){
-var s = '<div class="pv-fig"><p class="pv-tabcap"><span class="pv-no">'+esc(g.no||"表")+'</span>　'+esc(g.title)+'</p><table class="pv-table"><thead><tr>' +
+var s = '<div class="pv-fig"><p class="pv-tabcap"><span class="pv-no">'+esc(g.no||"表")+'</span>　'+esc(g.title)+'</p><table class="pv-table'+(g.rows.length>=11? " pv-table-xdense": g.rows.length>=7? " pv-table-dense": "")+'"><thead><tr>' +
 g.head.map(function(h,j){ return '<th'+(j>0 && !g.leftVals? ' class="num"': "")+'>'+esc(h)+'</th>'; }).join("") + '</tr></thead><tbody>' +
 g.rows.map(function(r){ return '<tr>' + r.map(function(c,j){ return '<td'+(j>0 && !g.leftVals? ' class="num"': "")+'>'+esc(c)+'</td>'; }).join("") + '</tr>'; }).join("") +
 '</tbody></table>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
@@ -25588,7 +25795,7 @@ return s;
 function prFigCardsHtml(g){
 return '<div class="pv-fig"><div class="pv-cards">' +
 g.items.map(function(it){ return '<div class="pv-card"><span class="v">'+esc(it.disp)+'</span><span class="l">'+esc(it.label)+'</span></div>'; }).join("") +
-'</div><p class="pv-figcap"><span class="pv-no">'+esc(g.no||"図")+'</span>　'+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
+'</div><p class="pv-figcap">'+(g.no? '<span class="pv-no">'+esc(g.no)+'</span>　': "")+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
 }
 function prFigScatterSvg(g){
 var W=880, H=302, left=66, right=18, top=18, bot=46;
@@ -25615,8 +25822,88 @@ s += '<text x="'+left+'" y="'+(top+2)+'" font-size="15" fill="var(--ink)">'+esc(
 s += '</svg><p class="pv-figcap"><span class="pv-no">'+esc(g.no||"図")+'</span>　'+esc(g.title)+'</p>' + (g.note? '<p class="pv-fignote">'+esc(g.note)+'</p>': "") + '</div>';
 return s;
 }
+/* 図表の題・注記は短くする。保存済みの旧構成案の図表も、表示・書き出しの
+   ときに同じ形へそろえる（元の数値は変えない）。 */
+function prShortFigTitle(t){
+t = String(t||"").replace(/（(?:結果に)?記載の値）/g, "").replace(/（記載値）/g, "");
+if (/群別/.test(t)) t = t.replace(/（[^）]*別）$/, "");
+return t;
+}
+function prShortFigNote(note){
+if (!note) return "";
+var keep = [];
+prSents(note).forEach(function(x){
+x = x.replace(/[。.．]$/, "").trim();
+if (!x) return;
+if (/記載どおり|転記した|端末内で計算した|要点だけを示した|表示していない|新しい数値は作っていない/.test(x)) return;
+if ((x.match(/[（(]/g)||[]).length !== (x.match(/[）)]/g)||[]).length) return;
+if (/^nは/.test(x)) return;
+if (/確認すること|詳細は原稿/.test(x) && !/(p\s*[<=>]|検定|AUC|信頼区間)/.test(x)) return;
+x = x.replace(/^棒は平均値、ひげは標準偏差（SD）$/, "平均±SD");
+x = x.replace(/^棒は平均値、ひげは ± の値.*$/, "平均±（SDかSEかは原稿で確認）");
+x = x.replace(/^群間比較は/, "");
+x = x.replace(/^棒は相関係数（(.+)）$/, "相関係数（$1）・絶対値順");
+x = x.replace(/^絶対値の大きい順に並べた$/, "");
+x = x.replace(/^棒はAUC$/, "AUC");
+x = x.replace(/^点は(.+)、横線は95%信頼区間$/, "点：$1、横線：95%信頼区間");
+x = x.replace(/^数値変数は平均 ± SDと中央値［第1四分位, 第3四分位］、カテゴリ変数は人数（%）で示した$/,
+"数値：中央値［四分位範囲］、カテゴリ：人数（%）");
+if (x) keep.push(x);
+});
+var out = keep.join("。");
+if (out) out += "。";
+if (out.length>76 && keep.length>2) out = keep.slice(0, 2).join("。") + "。";
+return out;
+}
+function prFigDisplay(g){
+if (!g) return g;
+var d = {};
+Object.keys(g).forEach(function(k){ d[k] = g[k]; });
+d.title = prShortFigTitle(g.title);
+d.note = prShortFigNote(g.note);
+if (Array.isArray(g.rows)) d.rows = g.rows.slice(0, 7);
+if (Array.isArray(g.items)) d.items = g.items.slice(0, g.kind==="cards"? 3: 6);
+if (g.kind==="table" && Array.isArray(g.head) && g.head.length===4 &&
+/平均/.test(g.head[2]) && /中央値/.test(g.head[3])){
+d.head = [g.head[0], g.head[1], "中央値［四分位範囲］"];
+d.rows = (g.rows||[]).slice(0, 7).map(function(r){ return [r[0], r[1], r[3]||r[2]||""]; });
+}
+return d;
+}
+/* ポスターに入れる図表を選ぶ：方法の流れ1点＋対象特性1点＋結果は
+   効果量・相関・AUC・群比較を優先して最大3点。棒グラフと同じ内容の
+   表や、結果図が多いときの散布図は落とす（文字と図表の詰め込みを防ぐ）。 */
+function prFigRole(g){
+if (!g) return "";
+if (g.role) return g.role;
+if (g.kind==="cards") return "key";
+if (g.kind==="flow") return "method";
+if (g.kind==="table" && /対象者/.test(g.title||"")) return "chars";
+return "result";
+}
+function prSelectPosterFigs(figs){
+var list = (figs||[]).filter(Boolean);
+var barsStems = list.filter(function(g){ return g.kind==="bars"; })
+.map(function(g){ return String(g.title||"").replace(/の群別平均.*$/, ""); });
+list = list.filter(function(g){
+if (g.kind!=="table") return true;
+var stem = String(g.title||"").replace(/の群別要約.*$/, "");
+return !(stem!==String(g.title||"") && barsStems.indexOf(stem)>=0);
+});
+var method = list.filter(function(g){ return prFigRole(g)==="method" || prFigRole(g)==="flow"; }).slice(0, 1);
+var chars = list.filter(function(g){ return prFigRole(g)==="chars"; }).slice(0, 1);
+var prio = { forest:0, hbars:1, bars:2, table:3, scatter:4, flow:5, cards:6 };
+var result = list.filter(function(g){ return prFigRole(g)==="result"; })
+.map(function(g, i){ return { g: g, i: i }; })
+.sort(function(a, b){ return ((prio[a.g.kind]!=null? prio[a.g.kind]: 9)-(prio[b.g.kind]!=null? prio[b.g.kind]: 9)) || (a.i-b.i); })
+.slice(0, 3).map(function(x){ return x.g; });
+var cards = list.filter(function(g){ return prFigRole(g)==="key"; })[0] || null;
+return { method: method, chars: chars, result: result, cards: cards,
+all: method.concat(chars).concat(result) };
+}
 function prFigHtml(g){
 if (!g) return "";
+g = prFigDisplay(g);
 if (g.kind==="table") return prFigTableHtml(g);
 if (g.kind==="flow") return prFigFlowHtml(g);
 if (g.kind==="bars") return prFigBarsSvg(g);
@@ -25628,7 +25915,8 @@ return "";
 }
 function prFigText(g){
 if (!g) return "";
-var head = (g.no||"")+"　"+(g.title||"");
+g = prFigDisplay(g);
+var head = (g.no? g.no+"　": "")+(g.title||"");
 if (g.kind==="table") return head+"\n"+[g.head.join("\t")].concat(g.rows.map(function(r){ return r.join("\t"); })).join("\n")+(g.note? "\n注："+g.note: "");
 if (g.kind==="flow") return head+"\n"+g.steps.map(function(st){ return st.head+" "+(st.big||"")+(st.sub? "（"+st.sub+"）": ""); }).join(" → ")+(g.note? "\n注："+g.note: "");
 if (g.kind==="bars") return head+"\n"+g.items.map(function(it){ return it.label+"："+(it.disp!=null? it.disp: fmt(it.mean,2))+(it.sd!=null? " ± "+fmt(it.sd,2): "")+(it.lo!=null? "（"+fmt(it.lo,2)+"〜"+fmt(it.hi,2)+"）": "")+(it.n? "（n="+it.n+"）": ""); }).join("\n")+(g.note? "\n注："+g.note: "")+"\n（棒グラフはプレビューで表示されます）";
@@ -25637,36 +25925,47 @@ if (g.kind==="cards") return head+"\n"+g.items.map(function(it){ return it.label
 if (g.kind==="scatter") return head+"\n散布図（n = "+g.n+"、"+(g.spear? "ρ": "r")+" = "+fmt(g.r,3)+"、p = "+fmtP(g.p)+"）。点の配置はプレビューで表示されます。"+(g.note? "\n注："+g.note: "");
 return head;
 }
-function prFigSummaryHtml(bundle){
+function prFigSummaryHtml(bundle, kind){
 if (!bundle) return "";
 if (bundle.off) return '<p class="small">図表は入れていません（「図表の入れ方」で「自動で入れる」に変えると、材料から図表を作成します）。本文は要点だけに絞っています。</p>';
 if (!bundle.figs.length) return '<div class="notice warnbox">図表にできる数値が材料から見つからなかったため、今回は図表なしで作成しました。対象者数や群別の平均値などが文章に含まれているか確認するか、「図表の材料」で保存済み解析・データセットを選ぶか、資料欄にExcel／CSVの解析データを追加すると、そのデータから図表を作成できます。</div>';
-return '<div class="notice"><b>入れた図表（'+bundle.figs.length+'点）</b><br>' +
-bundle.figs.map(function(g){ return esc((g.no||"")+"　"+g.title+"（"+(g.kind==="table"? "表": g.kind==="flow"? "流れ図": g.kind==="bars"? "棒グラフ": g.kind==="hbars"? "横棒グラフ": g.kind==="forest"? "フォレスト図": g.kind==="cards"? "主要数値カード": "散布図")+"）"); }).join("<br>") +
-'<br><span class="small">'+(bundle.fromData? "解析データから端末内の計算で作成しました（数値は計算結果どおり）。": "抄録・原稿の文章に書かれた数値の範囲で作成しました。")+'体裁：表の題は表の上、図の題は図の下に置き、表は縦線なし、グラフは色を絞って値を直接表示しています。本文は1枚・1枠に最大4行の要点だけに絞り、元の文章は発表者ノート（スライド）と元の下書きに残しています。</span></div>';
+var sumFigs;
+if (kind==="poster"){
+var sumSel = prSelectPosterFigs(bundle.figs);
+sumFigs = sumSel.method.concat(sumSel.chars).concat(sumSel.result);
+if (sumSel.cards) sumFigs.push(sumSel.cards);
+} else sumFigs = bundle.figs.slice();
+return '<div class="notice"><b>入れた図表（'+sumFigs.length+'点）</b><br>' +
+sumFigs.map(function(g){ return esc(prShortFigTitle(g.title)+"（"+(g.kind==="table"? "表": g.kind==="flow"? "流れ図": g.kind==="bars"? "棒グラフ": g.kind==="hbars"? "横棒グラフ": g.kind==="forest"? "フォレスト図": g.kind==="cards"? "主要数値カード": "散布図")+"）"); }).join("<br>") +
+'<br><span class="small">'+(bundle.fromData? "解析データから端末内の計算で作成しました（数値は計算結果どおり）。": "抄録・原稿の文章に書かれた数値の範囲で作成しました。")+'体裁：表の題は表の上、図の題は図の下に置き、表は縦線なし、グラフは色を絞って値を直接表示しています。本文は短い要点フレーズだけに絞り（ポスターは1枠2点まで、結果は要点1行＋図表）、元の文章は発表者ノート（スライド）と元の下書きに残しています。</span></div>';
 }
-function prBulletsHtml(body, poster, demoteDemo){
+function prBulletsHtml(body, poster, demoteDemo, label, hasFig){
 var b = (body||"").trim();
 if (!b || b==="未記載") return '<p class="'+(poster? "pv-pbody": "pv-body")+'">'+esc(b||"")+'</p>';
-/* 保存済みの旧構成案（全文のまま）も、表示時に要点へ絞る */
-var lines = prCondense(b, 4, poster? 48: 56, demoteDemo).split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
-if (lines.length<=1) return '<p class="'+(poster? "pv-pbody": "pv-body")+'">'+prEmphNums(esc(lines[0]||b))+'</p>';
-return '<ul class="'+(poster? "pv-pbullets": "pv-bullets")+'">'+lines.map(function(s){ return '<li>'+prEmphNums(esc(s))+'</li>'; }).join("")+'</ul>';
+label = label || "";
+var opts = { excludeConclusion: label==="考察" || label.indexOf("考察")===0 };
+var lines;
+if (poster){
+var land = poster===3;
+var maxItems = label==="結果"? (hasFig? 1: 3): 2;
+var maxLen = label==="結果" && hasFig? 44: (land? 32: 38);
+lines = prCondense(b, maxItems, maxLen, demoteDemo, opts).split(/\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+if (label==="結果" && hasFig && lines.length)
+return '<p class="pv-ptake">'+prEmphNums(esc(lines[0]))+'</p>';
+if (lines.length<=1) return '<p class="pv-pbody">'+prEmphNums(esc(lines[0]||b))+'</p>';
+return '<ul class="pv-pbullets">'+lines.map(function(x){ return '<li>'+prEmphNums(esc(x))+'</li>'; }).join("")+'</ul>';
+}
+var isConcl = label==="結論";
+lines = prCondense(b, isConcl? 1: 3, isConcl? 68: 44, demoteDemo, opts).split(/\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+if (lines.length<=1) return '<p class="pv-body">'+prEmphNums(esc(lines[0]||b))+'</p>';
+return '<ul class="pv-bullets">'+lines.map(function(x){ return '<li>'+prEmphNums(esc(x))+'</li>'; }).join("")+'</ul>';
 }
 function prTakeHtml(body, demoteDemo){
 var b = (body||"").trim();
 if (!b || b==="未記載") return "";
-var lines = prCondense(b, 4, 56, demoteDemo).split(/\n/).filter(Boolean);
+var lines = prCondense(b, 1, 48, demoteDemo).split(/\n/).filter(Boolean);
 if (!lines.length) return "";
-var best = lines[0], bestSc = -99;
-lines.forEach(function(l, i){
-var sc = -i*0.1;
-if (/(有意|関連|高く|高かった|低く|低かった|改善|差を認|示し|示唆|重要|必要|目的)/.test(l)) sc += 2;
-if (/[0-9０-９]/.test(l)) sc += 1;
-if (/^(対象は|対象者は|年齢|男性|女性)/.test(l)) sc -= 3;
-if (sc>bestSc){ bestSc = sc; best = l; }
-});
-return '<p class="pv-take">'+prEmphNums(esc(best))+'</p>';
+return '<p class="pv-take'+(lines[0].length>56? " pv-take-long": "")+'">'+prEmphNums(esc(lines[0]))+'</p>';
 }
 /* 材料（下書きの節＋解析データ）から構成案レコードを組み立てて保存・表示する */
 /* 結果の図表が多い場合は、背景・目的などを統合して指定枚数に収める */
@@ -25705,23 +26004,33 @@ var secs = allocateSecs(objs, minutes);
 var notes = objs.map(function(o){ return makeNote(o.label, o.body, !!o.fig); });
 objs.forEach(function(o){
 if (o.label!=="タイトル" && o.label!=="謝辞・利益相反" && o.body)
-o.body = prCondense(o.body, o.label==="結論"? 3: 4, o.label==="結論"? 64: 56, o.label.indexOf("結果")===0 || o.label==="考察" || o.label==="結論");
+o.body = prCondense(o.body, o.label==="結論"? 1: (o.fig && o.label.indexOf("結果")===0? 1: 3),
+o.label==="結論"? 68: (o.fig && o.label.indexOf("結果")===0? 48: 44),
+o.label.indexOf("結果")===0 || o.label==="考察" || o.label==="結論",
+{ excludeConclusion: o.label.indexOf("考察")===0 });
 });
 rec = { id: uid(), kind: kind, size: size, title: title||"", sections: objs.map(function(o){ return [o.label, o.body]; }), figs: objs.map(function(o){ return o.fig||null; }), notes: notes, slideSecs: secs, minutes: minutes, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString() };
 } else {
+var selFigs = prSelectPosterFigs(bundle.figs);
+var hasMethodFig = selFigs.method.length>0;
+var hasResultFig = selFigs.result.length>0;
 var base = [
-["タイトル・著者", (title||"未記載")], ["背景・目的", prCondense(S("intro"), 4, 48)], ["方法", prCondense(S("methods"), 4, 48)],
-["結果", prCondense(S("results"), 4, 48, true)], ["考察", prCondense(S("discussion"), 4, 48, true)], ["結論", prCondense(S("conclusion"), 3, 64, true)], ["参考文献・謝辞", "未記載"]];
+["タイトル・著者", (title||"未記載")], ["背景・目的", prCondense(S("intro"), 2, 38)],
+["方法", prCondense(S("methods"), hasMethodFig? 1: 2, 38)],
+["結果", prCondense(S("results"), hasResultFig? 1: 3, hasResultFig? 44: 38, true)],
+["考察", prCondense(S("discussion"), 2, 38, true, { excludeConclusion: true })],
+["結論", prCondense(S("conclusion"), 1, 68, true)], ["参考文献・謝辞", "未記載"]];
 var secs2 = base, figs2 = base.map(function(){ return null; }), cards = null;
 if (bundle.figs.length){ var att = prAttachToPoster(base, bundle.figs); secs2 = att.sections; figs2 = att.figs; cards = att.cards; }
 rec = { id: uid(), kind: kind, size: size, title: title||"", sections: secs2, figs: figs2, cards: cards, conf: $("#prConf").value||"", presenter: $("#prPresenter").value||"", updated: new Date().toISOString() };
 }
+prRenumberForDisplay(rec);
 rec.text = presText(rec);
 store.data.presentations.push(rec); store.save(); refreshList();
 var overNote = "";
 if (kind==="slide" && rec.sections.length>slideCountVal())
 overNote = "図表を1枚に1点ずつ入れるため、指定の"+slideCountVal()+"枚から全"+rec.sections.length+"枚に増やしています。";
-out.innerHTML = '<div class="okline">✓ できました。図表入りのプレビューはすぐ下に表示しています。'+overNote+'</div><div class="card"><h3 style="margin-top:0">'+esc(heading)+'</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' + prFigSummaryHtml(bundle) + '</div>' + '<div id="prPv"></div>';
+out.innerHTML = '<div class="okline">✓ できました。図表入りのプレビューはすぐ下に表示しています。'+overNote+'</div><div class="card"><h3 style="margin-top:0">'+esc(heading)+'</h3><textarea readonly class="tall">'+esc(rec.text)+'</textarea>' + prFigSummaryHtml(bundle, kind) + '</div>' + '<div id="prPv"></div>';
 showPreview(rec);
     showResult(out);
 return rec;
@@ -25737,6 +26046,7 @@ return list;
 /* 構成案レコードから書き出し用テキストを組み立てる（ノート保存時にも再利用） */
 function presText(rec){
 var head = (rec.kind==="slide"? "スライド": "ポスター")+"構成案（"+rec.size+"）\n学会・提出先："+(rec.conf||"未記載")+"\n発表者・所属："+(rec.presenter||"未記載");
+if (rec.kind==="poster") head += "\nレイアウト："+posterCols(sizeDims("poster", rec.size))+"列の段組み（タイトル帯の下に結論帯、その下は左列の上から下へ、次に右列へ読む配置。図表は列の中に入れ、用紙の縦横比ちょうど1枚に収める）";
 if (rec.kind==="slide" && rec.minutes) head += "\nスライド枚数："+rec.sections.length+"枚／発表時間："+rec.minutes+"分";
 var body = rec.sections.map(function(t, i){ var ft = rec.figs? prFigText(rec.figs[i]): ""; return (rec.kind==="slide"? "スライド"+(i+1)+"：": "■ ") + t[0] + "\n" + t[1] + (ft? "\n\n［図表］\n"+ft: ""); }).join("\n\n");
 if (rec.kind==="poster" && rec.cards) body += "\n\n［図表］\n" + prFigText(rec.cards);
@@ -25779,6 +26089,9 @@ var p = store.data.presentations.filter(function(x){ return x.id===b.dataset.exp
 });});
 $$("[data-pv]", $("#prList")).forEach(function(b){ b.addEventListener("click", function(){
 var p = store.data.presentations.filter(function(x){ return x.id===b.dataset.pv;})[0]; if (!p || !p.sections) return;
+/* プレビューは「新しく作る」画面側にあるため、保存済み一覧から開いた
+   場合もその画面へ移ってから表示する（隠れたままにならないように） */
+if (typeof flowGo==="function") flowGo("pres", "create");
 $("#prOut").innerHTML = '<div id="prPv"></div>';
 showPreview(p);
 var box = $("#prPv"); if (box) box.scrollIntoView({behavior:"smooth", block:"start"});
@@ -25824,8 +26137,27 @@ pvRO.observe(st);
 var fr = $("#pvFrame"); if (fr) pvRO.observe(fr);
 }
 }
+/* 図表番号は表示順に振り直す（結論帯の主要数値カードは図番号を付けない。
+   作成時の並びのまま番号を付けると、タイトル直下の帯に「図5」が出て
+   列の中の図1〜4より先に現れるなど、学術体裁として順序が崩れるため）。
+   保存済みの旧構成案も、開いたときに正しい番号へそろえる。 */
+function prRenumberForDisplay(rec){
+var f = 0, t = 0, changed = false;
+function num(g){
+if (!g) return;
+var no;
+if (g.kind==="cards") no = "";
+else if (g.kind==="table"){ t++; no = "表"+t; }
+else { f++; no = "図"+f; }
+if (g.no!==no){ g.no = no; changed = true; }
+}
+(rec.figs||[]).forEach(num);
+if (rec.cards) num(rec.cards);
+if (changed){ rec.text = presText(rec); store.save(); }
+}
 function showPreview(rec){
 var box = $("#prPv"); if (!box || !rec.sections) return;
+prRenumberForDisplay(rec);
 pvState = { rec: rec, idx: 0 };
 if (rec.kind==="slide") renderSlidePv(); else renderPosterPv();
 }
@@ -25848,7 +26180,7 @@ if (fig){
 var demote = sec[0].indexOf("結果")===0 || sec[0]==="考察" || sec[0]==="結論";
 inner = '<div class="pv-slide-body pv-hasfig'+conclCls+'"><p class="pv-label">'+esc(sec[0])+'</p>' + prTakeHtml(sec[1], demote) + prFigHtml(fig) + foot + '</div>';
 } else {
-inner = '<div class="pv-slide-body'+conclCls+'"><p class="pv-label">'+esc(sec[0])+'</p>' + prBulletsHtml(sec[1], false, sec[0].indexOf("結果")===0 || sec[0]==="考察" || sec[0]==="結論") + foot + '</div>';
+inner = '<div class="pv-slide-body'+conclCls+'"><p class="pv-label">'+esc(sec[0])+'</p>' + prBulletsHtml(sec[1], false, sec[0].indexOf("結果")===0 || sec[0]==="考察" || sec[0]==="結論", sec[0], !!fig) + foot + '</div>';
 }
 }
 return '<div class="pv-stage" id="pvStage" style="width:'+PV_STAGE_W+'px;height:'+h+'px">'+inner+'</div>';
@@ -25916,41 +26248,198 @@ return '<div class="pv-note">'+head+
 '<textarea id="pvNoteText" rows="5" aria-label="発表者ノート" placeholder="このスライドで話す内容を書きます">'+esc(note)+'</textarea>'+
 '<p><button type="button" class="btn sub sm" id="pvNoteSave">ノートを保存</button> <span class="small" id="pvNoteMsg" aria-live="polite"></span></p></div>';
 }
+/* ---- ポスターの段組み（学術発表の標準形） ----
+   縦向きは2列、横向きは3列。セクションと図表の枠を読み順のまま
+   列へ連続して割り振り、列の高さがそろう境目を選ぶ（左列を上から
+   下へ読み、次に右列へ進む）。図表は全幅に広げず列の中に入れるため、
+   図表が多くても縦に伸びず、用紙の縦横比のシートに収まる。 */
+function posterCols(dims){ return dims[0]/dims[1]>=1.2? 3: 2; }
+function prPosterFigEst(g){
+if (!g) return 0;
+var noteH = g.note? Math.ceil(String(g.note).length/30)*20+6: 0;
+if (g.kind==="table") return 36+(g.rows.length+1)*25+noteH;
+if (g.kind==="flow"){
+var mx = 0;
+(g.steps||[]).forEach(function(st){ mx = Math.max(mx, String(st.sub||"").length, String(st.big||"").length); });
+return 96+Math.ceil(mx/9)*23+34+noteH;
+}
+if (g.kind==="hbars" || g.kind==="forest"){
+var rowH = g.kind==="forest"? 48: 46;
+return Math.round(400*(60+(g.items||[]).length*rowH)/880)+34+noteH;
+}
+if (g.kind==="cards") return 150+noteH;
+return 176+noteH; /* bars / scatter */
+}
+function prPosterTextEst(label, body){
+var b = String(body||"").trim();
+var h = 74; /* 見出し＋枠の余白 */
+if (!b || b==="未記載") return h+30;
+var lines = prCondense(b, label==="結果"? 1: 2, 38, label==="結果" || label==="考察", { excludeConclusion: label==="考察" }).split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+if (!lines.length) lines = [b];
+lines.forEach(function(l){ h += Math.max(1, Math.ceil(l.length/20))*34+8; });
+return h;
+}
+/* 読み順を保ったまま cols 列へ分け、最も高い列が最も低くなる境目を選ぶ */
+function prPosterPartition(ests, cols){
+var n = ests.length;
+if (!n) return [];
+cols = Math.max(1, Math.min(cols, n));
+var pre = [0];
+ests.forEach(function(e){ pre.push(pre[pre.length-1]+e+18); });
+function segH(a, b){ return pre[b]-pre[a]-18; }
+var best = null;
+function rec2(start, left, cuts){
+if (left===1){
+var all = cuts.concat([n]);
+var mx = 0, mn = Infinity;
+var prev = 0;
+all.forEach(function(c){ var h = segH(prev, c); mx = Math.max(mx, h); mn = Math.min(mn, h); prev = c; });
+var score = mx*1000+(mx-mn);
+if (!best || score<best.score) best = { score: score, cuts: all };
+return;
+}
+for (var c=start+1; c<=n-left+1; c++) rec2(c, left-1, cuts.concat([c]));
+}
+rec2(0, cols, []);
+var groups = [], prev2 = 0;
+best.cuts.forEach(function(c){
+var idx = [];
+for (var i=prev2; i<c; i++) idx.push(i);
+groups.push(idx); prev2 = c;
+});
+return groups;
+}
+/* シート（用紙比率）の高さに内容を収める。収まる場合は枠を縦に伸ばして
+   シート全体を使い、収まらない場合は内側の幅を広げて全体を縮小表示する
+   ことで、文字も図表も切らずに1枚へ収める（縦長に伸ばさない）。 */
+function fitPosterInner(){
+var stage = $("#pvStage"), inner = $("#pvPosterInner");
+if (!stage || !inner) return;
+var sheetH = parseFloat(stage.dataset.sheetH||"0");
+if (!(sheetH>0)) return;
+inner.classList.remove("fill");
+inner.style.height = "auto";
+inner.style.width = PV_STAGE_W+"px";
+inner.style.transform = "";
+var naturalH = inner.offsetHeight;
+if (naturalH<=sheetH){
+/* 内容が少ない場合は全体を拡大してシートを使い切り、文字と図表を
+   大きく見せる（下半分が空白のポスターにしない） */
+function scaledUpH(w){
+inner.style.width = w+"px";
+return inner.offsetHeight*PV_STAGE_W/w;
+}
+var minW = Math.round(PV_STAGE_W/1.45);
+var wUp = minW;
+if (scaledUpH(minW)>=sheetH){
+var lo2 = minW, hi2 = PV_STAGE_W;
+for (var i2=0; i2<12; i2++){
+var mid2 = (lo2+hi2)/2;
+if (scaledUpH(mid2)<=sheetH){ wUp = mid2; hi2 = mid2; } else lo2 = mid2;
+}
+}
+inner.style.width = wUp+"px";
+inner.style.transform = "scale("+(PV_STAGE_W/wUp)+")";
+inner.style.height = Math.round(sheetH*wUp/PV_STAGE_W)+"px";
+inner.classList.add("fill");
+return;
+}
+/* 幅Wで描いて 960/W 倍に縮小したときの高さがシートに収まる最小のWを探す */
+function scaledH(w){
+inner.style.width = w+"px";
+return inner.offsetHeight*PV_STAGE_W/w;
+}
+var lo = PV_STAGE_W, hi = PV_STAGE_W*3.1, found = null;
+if (scaledH(hi)<=sheetH){
+for (var i=0; i<12; i++){
+var mid = (lo+hi)/2;
+if (scaledH(mid)<=sheetH){ found = mid; hi = mid; } else lo = mid;
+}
+}
+if (found===null){
+/* 極端に内容が多い場合は切らずにシートを伸ばす（内容を失わない） */
+inner.style.width = PV_STAGE_W+"px";
+stage.style.height = naturalH+"px";
+return;
+}
+inner.style.width = found+"px";
+inner.style.transform = "scale("+(PV_STAGE_W/found)+")";
+inner.style.height = Math.round(sheetH*found/PV_STAGE_W)+"px";
+inner.classList.add("fill");
+}
 function renderPosterPv(){
 var rec = pvState.rec;
 var box = $("#prPv"); if (!box) return;
 var dims = sizeDims("poster", rec.size); var pw = dims[0], ph = dims[1];
-var cols = pw>ph? 4: 2;
-var minH = Math.round(PV_STAGE_W * ph / pw);
-/* 結論はタイトル直下の帯に大きく示し、本文枠には入れない（要点を最初に読める配置） */
-var concl = null;
-rec.sections.forEach(function(s){ if (s[0]==="結論") concl = s[1]; });
-var conclLines = concl && concl!=="未記載"? prCondense(concl, 2, 72).split(/\n/).filter(Boolean): [];
+var cols = posterCols(dims);
+var sheetH = Math.round(PV_STAGE_W * ph / pw);
+/* 結論はタイトル直下の帯に1行で大きく示し、本文枠には入れない */
+var concl = null, refs = "";
+rec.sections.forEach(function(s){
+if (s[0]==="結論") concl = s[1];
+if (s[0]==="参考文献・謝辞") refs = s[1] || "";
+});
+var conclLines = concl && concl!=="未記載"? prCondense(concl, 1, 68, true).split(/\n/).filter(Boolean): [];
 var band = conclLines.length?
 '<div class="pv-pband"><p class="pv-plabel">結論</p><p class="pv-pband-txt">' +
 conclLines.map(function(l){ return prEmphNums(esc(l)); }).join("<br>") + '</p>' +
-(rec.cards? prFigCardsHtml(rec.cards): "") + '</div>': "";
+(rec.cards? prFigCardsHtml(prFigDisplay(rec.cards)): "") + '</div>': "";
+/* 保存済みの旧構成案も、図表は要点のものだけに絞って表示する */
+var allFigs = (rec.figs||[]).filter(Boolean);
+var sel = prSelectPosterFigs(allFigs);
+var keep = {};
+sel.all.forEach(function(g){ keep[allFigs.indexOf(g)] = 1; });
+var hasMethodFig = sel.method.length>0;
+var hasResultFig = sel.result.length>0;
+var figNo = 0, tabNo = 0;
+function dispFig(fig){
+var d = {};
+Object.keys(fig).forEach(function(k){ d[k] = fig[k]; });
+if (fig.kind==="cards") d.no = "";
+else if (fig.kind==="table"){ tabNo++; d.no = "表"+tabNo; }
+else { figNo++; d.no = "図"+figNo; }
+return d;
+}
 var secNo = 0;
-var gridHtml = rec.sections.map(function(s, i){
-if (i===0 || s[0]==="結論") return "";
+var blocks = [];
+rec.sections.forEach(function(s, i){
+if (i===0 || s[0]==="結論" || s[0]==="参考文献・謝辞") return;
 var fig = rec.figs? rec.figs[i]: null;
-if (fig && !s[0]) return '<div class="pv-pbox pv-pbox-wide">'+prFigHtml(fig)+'</div>';
+if (fig && allFigs.indexOf(fig)>=0 && !keep[allFigs.indexOf(fig)]) fig = null;
+if (fig && !s[0]){
+blocks.push({ html: '<div class="pv-pbox">'+prFigHtml(dispFig(fig))+'</div>', est: 30+prPosterFigEst(prFigDisplay(fig)) });
+return;
+}
+if (!s[0]) return;
 secNo++;
-var wide = s[0]==="結果"? " pv-pbox-wide": "";
-return '<div class="pv-pbox'+wide+'"><p class="pv-plabel"><span class="pv-pnum">'+secNo+'</span>'+esc(s[0])+'</p>' +
-prBulletsHtml(s[1], true, s[0]==="結果" || s[0]==="考察") + (fig? prFigHtml(fig): "") + '</div>';
+var hasFig = s[0]==="結果"? hasResultFig: (s[0]==="方法"? hasMethodFig: !!fig);
+blocks.push({
+html: '<div class="pv-pbox"><p class="pv-plabel"><span class="pv-pnum">'+secNo+'</span>'+esc(s[0])+'</p>' +
+prBulletsHtml(s[1], cols, s[0]==="結果" || s[0]==="考察", s[0], hasFig) +
+(fig? prFigHtml(dispFig(fig)): "") + '</div>',
+est: prPosterTextEst(s[0], s[1]) + (fig? prPosterFigEst(prFigDisplay(fig)): 0)
+});
+});
+var groups = prPosterPartition(blocks.map(function(b){ return b.est; }), cols);
+var colsHtml = groups.map(function(idx){
+return '<div class="pv-pcol">'+idx.map(function(i){ return blocks[i].html; }).join("")+'</div>';
 }).join("");
+var refsHtml = refs? '<p class="pv-prefs">参考文献・謝辞：'+esc(refs)+'</p>': "";
 box.innerHTML = '<div class="card"><div class="pv-head"><h3>ポスタープレビュー</h3>' +
-'<span class="pv-meta">'+esc(rec.size)+'（全体・レイアウトの目安）</span></div>' +
-'<div class="pv-frame" id="pvFrame"><div class="pv-stage" id="pvStage" style="width:'+PV_STAGE_W+'px;min-height:'+minH+'px">' +
+'<span class="pv-meta">'+esc(rec.size)+'・'+cols+'列レイアウト（全体）</span></div>' +
+'<div class="pv-frame" id="pvFrame"><div class="pv-stage pv-poster-stage" id="pvStage" data-sheet-h="'+sheetH+'" style="width:'+PV_STAGE_W+'px;height:'+sheetH+'px">' +
+'<div class="pv-poster-inner'+(cols>=3? " pv-poster-land": "")+'" id="pvPosterInner" style="width:'+PV_STAGE_W+'px">' +
 '<div class="pv-phead"><p class="pv-ptitle">'+esc(rec.title||"無題")+'</p>' +
 (rec.presenter? '<p class="pv-pauth">'+esc(rec.presenter)+'</p>': "") +
 (rec.conf? '<p class="pv-pev">'+esc(rec.conf)+'</p>': "") + '</div>' +
 band +
-'<div class="pv-pgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">' +
-gridHtml +
+'<div class="pv-pcols">' + colsHtml + '</div>' + refsHtml +
 '</div></div></div></div>';
-fitPvStage(); requestAnimationFrame(fitPvStage); observePvStage();
+fitPosterInner();
+fitPvStage();
+requestAnimationFrame(function(){ fitPosterInner(); fitPvStage(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitPosterInner(); fitPvStage(); });
+observePvStage();
 }
 $("#prGen").addEventListener("click", function(){
 var out = $("#prOut");
@@ -28673,22 +29162,36 @@ function ovQa(body){
     });
     return list;
   }
+  var qaPrevIpCount = 0, qaManualSrc = false, qaRefreshing = false;
   function refreshSrcs(){
+    if (qaRefreshing) return;
+    qaRefreshing = true;
+    try { refreshSrcsInner(); } finally { qaRefreshing = false; }
+  }
+  function refreshSrcsInner(){
     var sel = $("#qaSrc");
     var prev = sel.value;
     qaSrcsLive = buildSrcs();
     sel.innerHTML = qaSrcsLive.length? qaSrcsLive.map(function(s,i){ return '<option value="'+i+'">'+esc(s.kind)+"："+esc(s.title)+'</option>'; }).join("") : '<option value="">（資料がありません）</option>';
-    if (prev!=="" && qaSrcsLive[parseInt(prev,10)]) sel.value = prev;
+    var ipCount = ipItems("qaIp").length;
+    if (ipCount > qaPrevIpCount) qaManualSrc = false;
+    if (ipCount > qaPrevIpCount && qaSrcsLive.length){
+      /* 資料を追加したら、その資料を「元の資料」に自動で選ぶ
+         （保存済み下書きが既定のままだと、貼った資料が使われない） */
+      sel.value = String(qaSrcsLive.length - 1);
+    } else if (prev!=="" && qaSrcsLive[parseInt(prev,10)]) sel.value = prev;
+    qaPrevIpCount = ipCount;
   }
   ipInit("qaIp", { onChange: function(){ refreshSrcs(); } });
   ipWire("qaIp");
   refreshSrcs();
+  $("#qaSrc").addEventListener("change", function(){ qaManualSrc = true; });
   if (typeof aiMountQa==="function") aiMountQa(qaSrcsLive);
   $("#qaGen").addEventListener("click", function(){
     var out = $("#qaOut");
     var hadPaste = !!($("#qaIpText") && $("#qaIpText").value.trim());
     ipFlush("qaIp"); refreshSrcs();
-    if (hadPaste && qaSrcsLive.length) $("#qaSrc").value = String(qaSrcsLive.length - 1);
+    if ((hadPaste || (ipItems("qaIp").length && !qaManualSrc)) && qaSrcsLive.length) $("#qaSrc").value = String(qaSrcsLive.length - 1);
     var s = qaSrcsLive[parseInt($("#qaSrc").value,10)];
     if (!s){ needInput($("#qaIpText"), out, "まだ資料が入っていません。欄に抄録・論文の文章を貼り付けるかファイルを選んでから、もう一度大きなボタンを押してください。"); return; }
     showResult(out);
@@ -29590,7 +30093,7 @@ var out = $("#ocAiOut");
 var r = getResult();
 if (!r || !r.matches.length){ out.innerHTML = '<div class="notice warnbox">先に「ライブラリで引く」で指標を検索してください。</div>'; return;}
 var source = r.matches.slice(0, 8).map(function(m){
-var ss = (String(m.text || "").replace(/\s+/g, " ").match(/[^。]+。|[^。]+$/g)||[]).map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 8 && s.length <= 220 && ((r.terms || []).some(function(t){ return s.toLowerCase().indexOf(String(t).toLowerCase()) >= 0; }) || /MCID|MDC|最小臨床重要差|カットオフ/.test(s)); });
+var ss = splitSentences(String(m.text || "").replace(/\s+/g, " ")).filter(function(s){ return s.length >= 8 && s.length <= 220 && ((r.terms || []).some(function(t){ return s.toLowerCase().indexOf(String(t).toLowerCase()) >= 0; }) || /MCID|MDC|最小臨床重要差|カットオフ/.test(s)); });
 return ss.slice(0, 6).join("");
 }).join("\n\n");
 var user = "以下は「" + r.q + "」で検索して集めた抜粋です。この評価指標について、(1)意味・何を測るか、(2)スコア範囲・構成、(3)解釈、(4)MCID・変化の解釈 を、テキストに書かれている範囲でのみ抽出してください。テキストに記載がない項目は「記載なし」と書いてください。テキストにない数値を創作してはいけません。\n\n" + source.slice(0, 14000);
@@ -29835,9 +30338,9 @@ if (kind==="slide"){
 var nEl = document.getElementById("prSlides"), mEl = document.getElementById("prMinutes");
 var n = nEl? Math.min(30, Math.max(3, parseInt(nEl.value, 10) || 11)): 11;
 var mins = mEl? Math.min(60, Math.max(1, parseInt(mEl.value, 10) || 10)): 10;
-user = "次の原稿をもとに、発表スライドの文章下書きを、指定のスライド枚数（" + n + "枚）と発表時間（合計" + mins + "分）に合わせて作成してください。スライドごとに「スライド番号・見出し・本文（箇条書き中心の簡潔な文）」と、そのスライドの「発表者ノート」（話す内容と目安時間。合計が" + mins + "分に収まるよう配分する）をセットで書いてください。本文は文字をできるだけ減らし、1スライド最大4行・1行40字程度の体言止め中心の箇条書きにしてください。数値を本文に並べず、図表で示せるもの（対象者の流れ、対象者の特性、前後比較、群別比較、相関、AUC、効果量と95%信頼区間）は必ず図表に回してください。結果のスライドは図表1点と要点1行を基本とし、結論のスライドには主要数値を大きく示してください。元の文章の詳しい説明は発表者ノートに書いてください。各スライドには、原稿と図表材料の数値から作れる図表を1点まで指定してください（対象者の流れ図、対象者の特性表、前後比較・群別比較の棒グラフ、相関・AUCの横棒グラフ、効果量のフォレスト図、主要数値カード、散布図など、解析の種類に合うもの）。図表は「図表：種類と内容（使う数値）」の形で具体的に書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+user = "次の原稿をもとに、発表スライドの文章下書きを、指定のスライド枚数（" + n + "枚）と発表時間（合計" + mins + "分）に合わせて作成してください。スライドごとに「スライド番号・見出し・本文（箇条書き中心の簡潔な文）」と、そのスライドの「発表者ノート」（話す内容と目安時間。合計が" + mins + "分に収まるよう配分する）をセットで書いてください。本文は文字をできるだけ減らし、1スライド最大3点・1点44字以内の短い要点フレーズ（体言止め中心）にしてください。文章をそのまま切り取らず、要点だけを書いてください。数値を本文に並べず、図表で示せるもの（対象者の流れ、対象者の特性、前後比較、群別比較、相関、AUC、効果量と95%信頼区間）は必ず図表に回してください。結果のスライドは図表1点と要点1行を基本とし、結論のスライドには主要数値を大きく示してください。元の文章の詳しい説明は発表者ノートに書いてください。各スライドには、原稿と図表材料の数値から作れる図表を1点まで指定してください（対象者の流れ図、対象者の特性表、前後比較・群別比較の棒グラフ、相関・AUCの横棒グラフ、効果量のフォレスト図、主要数値カード、散布図など、解析の種類に合うもの）。図表は「図表：種類と内容（使う数値）」の形で具体的に書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
 } else {
-user = "次の原稿をもとに、ポスターの文章下書きを作成してください。結論はタイトルのすぐ下に大きく1〜2行で示す配置にし、セクションごとに見出し（背景・目的／方法／結果／考察）を付けてください。各セクションの本文は文字をできるだけ減らし、最大4行・1行40字程度の体言止め中心の箇条書きにしてください。数値を本文に並べず、図表で示せるもの（対象者の流れ、対象者の特性、前後比較、群別比較、相関、AUC、効果量と95%信頼区間）は必ず図表に回し、結果は図表を中心に広く配置してください。各セクションには、原稿と図表材料の数値から作れる図表（対象者の流れ図、対象者の特性表、前後比較・群別比較の棒グラフ、相関・AUCの横棒グラフ、効果量のフォレスト図、主要数値カード、散布図など、解析の種類に合うもの）を、配置指定として「図表：種類と内容（使う数値）」の形で書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
+user = "次の原稿をもとに、ポスターの文章下書きを作成してください。結論はタイトルのすぐ下に大きく1行（68字以内）で示す配置にし、セクションごとに見出し（背景・目的／方法／結果／考察）を付けてください。各セクションの本文は文字をできるだけ減らし、最大2点・1点38字以内の短い要点フレーズ（体言止め中心）にしてください。結果のセクションは要点1行だけにし、数値は図表に回してください。文章をそのまま切り取らず、要点だけを書いてください。数値を本文に並べず、図表で示せるもの（対象者の流れ、対象者の特性、前後比較、群別比較、相関、AUC、効果量と95%信頼区間）は必ず図表に回し、配置は学術ポスターの標準形（縦向き2列の段組みで、左列に背景・目的と方法、右列に結果と考察を置き、左列の上から下へ、次に右列へ読む形）を前提にし、結果は図表を中心に配置してください。各セクションには、原稿と図表材料の数値から作れる図表（対象者の流れ図、対象者の特性表、前後比較・群別比較の棒グラフ、相関・AUCの横棒グラフ、効果量のフォレスト図、主要数値カード、散布図など、解析の種類に合うもの）を、配置指定として「図表：種類と内容（使う数値）」の形で書き、表の題は表の上、図の題は図の下に置く体裁にしてください。数値は原稿の表記のまま逐語で使い、新しい数値を作らないでください。原稿にない項目は「未記載」としてください。\n\n\n" + srcText.slice(0, 10000);
 }
 aiRunInto(out, { system: AI_SYS, user: user, source: srcText, fallback: function(){ var b = document.getElementById(document.getElementById("prSrc").value? "prGen": "prGenPaste"); if (b) b.click(); }, onPass: function(txt){
 out.innerHTML = '<div class="card"><h3 style="margin-top:0">AIによる発表資料の文章下書き</h3><p class="small">数値チェック済み：下書き中の数値はすべて原稿に存在する数値です。構成案の作成・保存は通常のボタンから行ってください。</p><textarea rows="12">' + esc(txt) + '</textarea></div>';
